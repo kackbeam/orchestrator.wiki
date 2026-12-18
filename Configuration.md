@@ -36,7 +36,9 @@ Settings come from three places, strongest first:
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Max minutes per model call from dsh to Ollama (via the live proxy) |
 | `ORCH_NO_LIVE` | | `1` turns the live proxy off |
 | `ORCH_CONTEXT_MAX` | from Ollama | Context window size shown in the live view |
+| `ORCH_SNAPSHOT` | 1 | `0` turns off the git snapshot of the working tree before each worker attempt (`refs/orch/<task>/<attempt>`); HEAD is not touched |
 | `ORCH_TEST_RECHECK` | `auto` | Re-run passing tests: `auto` (after an earlier failure), `always`, `never` |
+| `ORCH_TEST_ALLOW` | | Comma-separated programs a test may start, e.g. `python,node`; tests that start anything else are refused, also via the test bridge. Empty = all allowed |
 
 ## Test run
 

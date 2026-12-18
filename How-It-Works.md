@@ -69,6 +69,9 @@ flowchart TD
   stopped; you decide.
 - **Interrupted attempts.** If the orchestrator stops mid-attempt (Ctrl+C, closed window,
   killed process), that attempt doesn't count when you start again.
+- **Snapshots.** Before each worker attempt the working tree is saved as a commit under
+  `refs/orch/<task>/<attempt>` (without touching HEAD), so a failed attempt can be inspected
+  or restored. Off with `ORCH_SNAPSHOT=0`.
 
 ## New code without a restart
 

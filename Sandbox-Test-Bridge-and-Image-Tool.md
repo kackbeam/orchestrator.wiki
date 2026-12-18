@@ -17,6 +17,8 @@ python .orch\logs\bridge\koer_test.py
 ```
 
 - Only the test command the planner wrote is run. The worker can't send other commands through.
+  With `ORCH_TEST_ALLOW` set (e.g. `python,node`), a test that starts another program is
+  refused; empty = all programs allowed.
 - The main window shows `⇄ worker bad om testkørsel uden sandkasse (#1)` (worker asked for a
   test run outside the sandbox).
 - At most `ORCH_BRIDGE_MAX_RUNS` (20) runs per attempt. The helper waits

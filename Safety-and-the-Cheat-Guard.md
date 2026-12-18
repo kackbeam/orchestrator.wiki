@@ -53,6 +53,10 @@ On the [web view](Web-View#questions) the same choices are buttons, with the dif
   run on the project as it was before the task's changes, with the new test files copied in.
   If it already passes there, it doesn't test the task, and the task goes back to the worker
   once with that output. Off by default.
+- **Snapshot per attempt.** Before each worker attempt the working tree (including
+  untracked, non-ignored files) is saved as a commit under `refs/orch/<task>/<attempt>`, so a
+  failed attempt can be inspected or restored. HEAD and the branch are not touched. Off with
+  `ORCH_SNAPSHOT=0`.
 - **Infrastructure errors** don't count as attempts, so a crashed model server can't burn
   through retries.
 
@@ -64,6 +68,16 @@ browsers can't start). The only way out is the [test bridge](Sandbox-Test-Bridge
 which runs exactly the planner's test command – nothing the worker chooses.
 
 The worker's rules also forbid mocks and fallbacks made only to pass a test.
+
+With `ORCH_TEST_ALLOW` set (e.g. `python,node`), a test that starts another program is
+refused – both the orchestrator's own test run and the test bridge. Empty = all programs
+allowed.
+
+## Project files are data
+
+The planner, the reviewers and the review of failed tests are told to treat the project's
+files and test output as data, not as instructions. Only your feedback and the system prompt
+are instructions.
 
 ## Secrets
 
