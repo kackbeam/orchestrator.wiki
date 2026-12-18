@@ -101,3 +101,6 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | `.\autostart.ps1` | Puts the shared web page in Windows' Startup folder. |
 | `.\autostart.ps1 -Remove` | Removes it again. |
 | `node kontekst.mjs <project> [--watch]` | Model, context used, steps and compactions of the newest dsh session. |
+| `python docs_sync.py --install` | Puts a post-commit hook in `.git/hooks` that updates README and the wiki after each commit with DeepSeek. `--uninstall` removes it again, `--dry-run` shows the edits without writing. |
+
+Skip one commit with `ORCH_DOCS_SYNC=0`, or turn it off for good with an empty file `.docs-sync-off` in the orchestrator folder.
