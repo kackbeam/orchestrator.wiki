@@ -11,6 +11,7 @@ python orchestrator.py svar   <project> <text>
 python orchestrator.py live   <project>
 python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
 python orchestrator.py notify
+python orchestrator.py doctor [<project>]
 
 python bench.py planner --kind deepseek|claude|local [--model M] [--cases quick|full]
 python bench.py worker  --kind cloud|local [--model M] [--cases quick|full]
@@ -85,6 +86,14 @@ Starts the web view by itself.
 
 Sets up and tests [push notifications](Push-Notifications). The first run creates a random
 topic in `notify.txt`; the next run sends a test message.
+
+## doctor
+
+Checks the setup without starting a run. It prints ✔ for each item that works and ⚠ for
+each warning: Python version, git, PowerShell, dsh, Ollama, the DeepSeek key, Claude if
+available, the headless dsh profile, the web port, the web token and registered projects.
+With a project it also checks the project's plan, shows the next milestone and task, and
+says whether a run is already active.
 
 ## bench.py (model test)
 

@@ -38,6 +38,13 @@ Settings come from three places, strongest first:
 | `ORCH_CONTEXT_MAX` | from Ollama | Context window size shown in the live view |
 | `ORCH_TEST_RECHECK` | `auto` | Re-run passing tests: `auto` (after an earlier failure), `always`, `never` |
 
+## Test run
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ORCH_TEST_TIMEOUT_MIN` | 30 | Max minutes for one run of a task's test |
+| `ORCH_POWERSHELL` | `powershell` | PowerShell program used to run tests |
+
 ## Cloud
 
 | Variable | Default | Meaning |
