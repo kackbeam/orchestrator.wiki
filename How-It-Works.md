@@ -1,0 +1,82 @@
+# How It Works
+
+## The roles
+
+- **Planner** – knows the whole goal but writes no code. Every call starts from the files
+  (goal, `HANDOVER.md`, `analyse.md`, git log, earlier runs), so it never runs out of context.
+- **Worker** – a coding agent (dsh or Hermes) that gets one small task with an empty context.
+- **The orchestrator script** – runs the tests, decides pass/fail, commits, guards against
+  cheating, retries and asks you.
+- **You** – approve milestones and decide when something looks suspicious.
+
+## The loop
+
+```mermaid
+flowchart TD
+    G[Goal file] --> P[Planner]
+    P -->|one milestone, 2-8 tasks| A{You approve<br/>or correct}
+    A -->|corrections| P
+    A -->|yes| W[Worker, fresh context]
+    W --> T[Orchestrator runs the test]
+    T -->|fails| R[Retry with the failure,<br/>escalate or ask the planner]
+    R --> W
+    T -->|passes| V[Test review + cheat guard]
+    V -->|ok| C[git commit]
+    V -->|suspicious| A2{You decide}
+    A2 --> C
+    C -->|next task| W
+    C -->|milestone done| M[Milestone review,<br/>analyse.md + HANDOVER.md]
+    M --> P
+```
+
+1. **Planning.** The planner proposes **one milestone at a time** with 2–8 small tasks. Each
+   task has a prompt, the files it may touch, a test command and a "done when". Up to
+   `ORCH_CLOUD_MAX` (4) of the hardest tasks are marked ☁ for the cloud worker.
+2. **Approval.** You answer yes, stop or write corrections; the planner re-plans with them.
+3. **Execution.** Each task runs in a new worker session.
+4. **Test.** The orchestrator runs the task's test itself. The worker's own claims don't count.
+5. **Review and guard.** New or changed tests are reviewed by a cloud model; the
+   [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. Then `git commit`.
+6. **Milestone end.** The whole milestone diff is reviewed. The planner writes a section in
+   `analyse.md` and a new `HANDOVER.md`, findings included, and asks before the next milestone.
+
+## When a task fails
+
+| Situation | What happens |
+|---|---|
+| Test fails | The worker gets a new attempt with the test output. Before that, DeepSeek looks at the failure and sends its guess at the cause along ([fail reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
+| Local model failed twice | The cloud worker takes over (up to 2 attempts) and builds on the uncommitted changes. See [Cloud Worker](Cloud-Worker-and-Reviews). |
+| Still failing | The planner decides: retry, split the task, skip it, or ask you. Uncommitted changes from a task that is given up are saved with `git stash`. |
+| Test review finds important problems | The task goes back to the worker once with the findings. |
+
+## Special cases
+
+- **Flaky tests.** If a test failed earlier in the same task and then passes, it is run once
+  more. If the repeat fails, it counts as failed with "USTABIL TEST" (unstable test), so
+  worker and planner know it is timing-dependent. `ORCH_TEST_RECHECK=always` re-runs after
+  every pass, `never` turns it off.
+- **No changes.** If the test passes but the worker changed no files (besides `.orch`), the
+  task is not committed by itself. You choose: try again, accept as done, or stop.
+- **Infrastructure errors.** If the worker fails with something like "SERVER: 502", "Ollama
+  not available" or no answer at all, and changed nothing, the attempt doesn't count and the
+  test isn't run. If Ollama is down, the orchestrator waits (one push), then retries – at most
+  3 times per task.
+- **The model goes in circles.** The live proxy warns "⚠ modellen gentager sig" (the model is
+  repeating itself) when the last 400 characters of a model call already appeared twice in
+  the same call; the orchestrator also warns when the worker calls the same tool with the
+  exact same arguments 3 times in a row. Each gives one push per attempt – the worker isn't
+  stopped; you decide.
+- **Interrupted attempts.** If the orchestrator stops mid-attempt (Ctrl+C, closed window,
+  killed process), that attempt doesn't count when you start again.
+
+## New code without a restart
+
+`run` starts the orchestrator itself as a child process. Between tasks (and before planning
+a new milestone) it checks whether `orchestrator.py` or `liveproxy.py` changed. If so, and
+the new code compiles, it saves its state and restarts on the new code ("↻ Ny
+orchestrator-kode fundet"). The running task is always finished first; new code with a
+syntax error is ignored (with one warning). The same mechanism applies settings saved on the
+[web page](Web-View#settings).
+
+`webview.py` reloads itself inside the running server, and open pages reload themselves when
+the page changes.

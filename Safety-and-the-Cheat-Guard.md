@@ -1,0 +1,74 @@
+# Safety and the Cheat Guard
+
+Coding agents under pressure sometimes "solve" a task by weakening the test, mocking the
+hard part or leaving a temporary hack in. The orchestrator is built so that doesn't slip
+through unnoticed.
+
+## The test runs outside the model
+
+The worker can't declare a task passed. The orchestrator runs the task's test command
+itself, outside the worker's session, and only a pass from that run counts. New or changed
+tests are also [reviewed](Cloud-Worker-and-Reviews#test-review) by a cloud model.
+
+## The cheat guard
+
+After a passing test, before committing, the orchestrator inspects the changes. It stops and
+asks you if:
+
+- **a test file was changed, deleted or renamed** without being listed in the task's files.
+  Test files are the test command's script, `test_*`, `selftest_*`, `check_*` and `tests/`.
+  (Reports in `findings/`, e.g. `findings/test_build.txt`, are not test files.)
+- **a new line looks like a temporary hack:** `TEMP DIAG`, `DEBUG-MIDLERTIDIG`, `mock`, `fake`,
+  `MemReg`, or "midlertidig" (temporary) together with words like diagnosis, debug, hack, fix,
+  code, patch. Markdown files, `.orch`, very long minified lines and phrases like "no mocks"
+  are ignored.
+
+`mock` and `fake` are allowed in unit-test folders (`src/test/`, `src/androidTest/`,
+`__tests__/`, `*.test.js/.ts`, `*.spec.*`), where test doubles are normal. That doesn't apply
+to the test command's own scripts, and `TEMP DIAG` etc. are caught everywhere.
+
+### Your answer
+
+| Key | Meaning |
+|---|---|
+| `c` | Commit anyway |
+| `r` | Send back to the worker with an explanation |
+| `q` | Stop; the changes stay uncommitted (`git diff --cached` shows them) |
+| `a` | Ask Claude to analyse |
+| any text | Your own message to the worker |
+
+With **`a`**, Claude reads the task, the guard's findings and the whole change, and recommends
+commit, send back or stop with a short reason. The question comes back with the
+recommendation; you still decide. If Claude suggests sending back, `m` sends Claude's
+message to the worker. The analysis uses Claude Code (your Claude subscription; sign in once
+with `claude` → `/login`) or else `ANTHROPIC_API_KEY`.
+
+On the [web view](Web-View#questions) the same choices are buttons, with the diff one tap away.
+
+## Other checks
+
+- **No changes, but the test passes** → not committed by itself; you're asked.
+- **Flaky test** → re-run after a pass that followed a failure; a failed repeat counts as failed.
+- **Infrastructure errors** don't count as attempts, so a crashed model server can't burn
+  through retries.
+
+## Sandbox
+
+The dsh worker runs with `--permission-mode workspace-write --approval-policy never`: it can
+edit the project but runs sandboxed (e.g. registry writes are denied, windowed programs and
+browsers can't start). The only way out is the [test bridge](Sandbox-Test-Bridge-and-Image-Tool),
+which runs exactly the planner's test command – nothing the worker chooses.
+
+The worker's rules also forbid mocks and fallbacks made only to pass a test.
+
+## Secrets
+
+- `web-token.txt`, `notify.txt`, `projects.json` and everything under `.orch/logs/`,
+  `settings.json`, `push.json`, `RUN.json` and `QUESTION.json` are kept out of git.
+- Push messages contain only the project name, task id and a short reason.
+- The web view needs the secret key; see [Web View](Web-View#first-visit-and-access).
+
+## Cloud means sharing
+
+In cloud tasks and reviews, the project's code is sent to DeepSeek. Use `--no-cloud` (or
+"Kun lokalt" in the web settings) if the code must not leave the machine.

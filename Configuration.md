@@ -1,0 +1,85 @@
+# Configuration
+
+Settings come from three places, strongest first:
+
+1. **The web page** – ⚙ in the [web view](Web-View#settings), saved per project in
+   `.orch/settings.json`. Applied between tasks; the orchestrator restarts itself to use them.
+2. **`run` flags** – `--planner`, `--worker`, `--no-cloud`, `--cloud-only`.
+3. **Environment variables** – below. Set them with `setx NAME value` (new terminal afterwards)
+   or for one session with `$env:NAME = "value"`.
+
+## Keys
+
+| Variable | Meaning |
+|---|---|
+| `DEEPSEEK_API_KEY` | DeepSeek: planner, cloud worker, reviews |
+| `ANTHROPIC_API_KEY` | `--planner claude` and Claude analysis (if Claude Code isn't signed in) |
+
+## Planner
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ORCH_DEEPSEEK_MODEL` | `deepseek-flash` | Model for `--planner deepseek` |
+| `ORCH_DEEPSEEK_MAX_TOKENS` | 131072 | Max output tokens per planner call |
+| `ORCH_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Model for `--planner local` |
+
+## Worker
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DSH_CMD` | dsh in DeepSeek Harness | Path to `dsh` |
+| `ORCH_DSH_MODEL` | headless profile's default | Local model for the dsh worker |
+| `ORCH_HERMES_MODEL` | Hermes' default | Model for `--worker hermes` |
+| `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Max minutes per worker attempt |
+| `ORCH_WORKER_CONTEXT_K` | 256 (dsh) / 64 (hermes) | Worker context in k tokens, as told in the prompts |
+| `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Max minutes per model call from dsh to Ollama (via the live proxy) |
+| `ORCH_NO_LIVE` | | `1` turns the live proxy off |
+| `ORCH_CONTEXT_MAX` | from Ollama | Context window size shown in the live view |
+| `ORCH_TEST_RECHECK` | `auto` | Re-run passing tests: `auto` (after an earlier failure), `always`, `never` |
+
+## Cloud
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ORCH_CLOUD_ONLY` | | `1`: every task on DeepSeek |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` | Cloud worker model |
+| `ORCH_CLOUD_MAX` | 4 | ☁ tasks per milestone |
+| `ORCH_CLOUD_EFFORT` | `high` | Thinking: `off`, `low`, `high`, `max` |
+| `ORCH_CLOUD_CONTEXT_K` | 256 | Context dsh plans for |
+
+## Reviews
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ORCH_REVIEW_TESTS` | 1 | `0` turns test review off |
+| `ORCH_REVIEW_MILESTONE` | 1 | `0` turns milestone review off |
+| `ORCH_FAIL_REVIEWS` | 3 | Reviews of failed tests per attempt |
+
+## Test bridge and image tool
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ORCH_BRIDGE_MAX_RUNS` | 20 | Test runs outside the sandbox per attempt |
+| `ORCH_BRIDGE_WAIT_S` | 540 | Seconds the helper waits for a bridge run |
+| `ORCH_VISION_MODEL` | `qwen2.5vl:7b` | Vision model for the image tool |
+| `ORCH_VISION_MAX` | 15 | Images per attempt |
+
+## Web view and notifications
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ORCH_WEB` | 1 | `0` turns the web view off |
+| `ORCH_WEB_PORT` | 8765 | Port |
+| `ORCH_WEB_HOST` | `0.0.0.0` | `127.0.0.1` hides the page from the home network |
+| `ORCH_WEB_URL` | detected | Address put in push messages (normally found from Tailscale) |
+| `ORCH_NTFY` | | ntfy topic or address, instead of `notify.txt` |
+| `ORCH_NOTIFY_HOURS` | 3 | Push when a task has run this long without passing |
+
+## Files in the orchestrator folder (not in git)
+
+| File | Contents |
+|---|---|
+| `web-token.txt` | The web view's secret key |
+| `notify.txt` | The ntfy topic |
+| `projects.json` | Projects shown in the project picker |
+| `model-mem.json` | Measured model memory use (for the GPU-fit estimate) |

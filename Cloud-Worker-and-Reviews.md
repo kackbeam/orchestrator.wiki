@@ -1,0 +1,70 @@
+# Cloud Worker and Reviews
+
+Most tasks can run on a local model. The hardest ones – and reviews – go to DeepSeek's API.
+
+## Cloud worker
+
+Two kinds of tasks run on DeepSeek (`deepseek-flash` with thinking on), in the same dsh
+sandbox and with the same rules as local tasks:
+
+- **☁ tasks.** The planner marks at most `ORCH_CLOUD_MAX` (4) tasks per milestone as the
+  hardest or most important. They show ☁ when you approve the milestone; write e.g.
+  "M5.T2 lokalt" (locally) as a correction to change it.
+- **Escalation.** When the local model has failed a task twice, DeepSeek takes over (at most
+  2 attempts) and builds on the uncommitted changes.
+
+The project's code is sent to DeepSeek in those tasks. The key is the same `DEEPSEEK_API_KEY`
+the planner uses. Your own dsh configuration is not changed – the orchestrator writes its
+own `.orch\logs\dsh-cloud.patch.yml`. The live view works for cloud tasks too.
+
+| Setting | Meaning |
+|---|---|
+| `--no-cloud` | Everything local; no cloud worker, no reviews. |
+| `--cloud-only` / `ORCH_CLOUD_ONLY=1` | Every task on DeepSeek; the local model isn't used by the worker, all tasks are ☁, no escalation. If the cloud worker can't start (e.g. no key), it stops instead of falling back. |
+| `ORCH_CLOUD_MAX` | ☁ tasks per milestone (default 4). |
+| `ORCH_CLOUD_EFFORT` | Thinking level: `off`, `low`, `high` (default), `max`. |
+| `ORCH_CLOUD_MODEL` | Another model (e.g. `deepseek-v4-pro`, more expensive). |
+| `ORCH_CLOUD_CONTEXT_K` | Context dsh plans for (default 256k; the model can do more, the limit keeps cost down). |
+
+All of these can also be set under ⚙ in the [web view](Web-View#settings).
+
+## Reviews
+
+When the cloud worker is enabled, DeepSeek also reviews. These are plain API calls – a review
+can't change anything in the project.
+
+### Test review
+If a task writes or changes a test (the test command's script, or `test_*`, `selftest_*`,
+`check_*`, `tests/`), the test is reviewed before commit: does it really test "done when"?
+Could it pass while the code doesn't work? Is it flaky? Are there leftovers of diagnostics?
+Important findings send the task back to the worker once. Off with `ORCH_REVIEW_TESTS=0`.
+
+### Milestone review
+When the milestone's last task passes, the whole milestone diff is reviewed. Findings are
+shown before "plan next?", saved in `.orch\logs\review-M<n>.md`, included in the
+documentation, and the important ones go to the planner so the next milestone starts by
+fixing them. Off with `ORCH_REVIEW_MILESTONE=0`.
+
+### Reviews of failed tests
+When a test fails – one the worker asked for via the [test bridge](Sandbox-Test-Bridge-and-Image-Tool),
+or the orchestrator's own run – DeepSeek looks at the task, the output and the changes so far,
+and sends its guess at the cause and next step back to the worker together with the result.
+At most `ORCH_FAIL_REVIEWS` (3) per attempt; the same failure with the same changes is
+reviewed only once.
+
+## Cost
+
+Rough numbers with `deepseek-flash`:
+
+| What | Typical cost |
+|---|---|
+| Planning call | under a cent |
+| Review | about a cent |
+| Failed-test review | about half a cent |
+| Cloud task | a few cents |
+| A whole milestone, everything in the cloud | $0.20 – $1 |
+
+After every cloud call the orchestrator prints tokens and an estimated price (from
+DeepSeek's price page, including cheaper off-peak hours). Everything is logged in
+`.orch\logs\cloud-usage.jsonl`; the web view's ⚙ tab shows spend per day, month, milestone,
+task and project, and the account balance.

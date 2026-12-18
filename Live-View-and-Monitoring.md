@@ -1,0 +1,89 @@
+# Live View and Monitoring
+
+A model step can take 20 minutes or more before anything is "finished". The orchestrator
+gives you several ways to see what's happening in the meantime.
+
+## In the browser
+
+The **Live** tab of the [web view](Web-View#live) shows the model's thinking, its tool calls
+and a to-do list while it writes. That's the easiest way.
+
+## In the main terminal
+
+With the dsh worker (default) the terminal shows what the worker does after each step:
+
+```
+[22:22:52]     ▸ write: tools\dc6.py
+[22:26:50]     ▸ pwsh: python tools\dc6.py --check  [kontekst 21k/256k = 8%]
+[22:27:08]     » RESULTAT: Round-trip OK for 40 filer ...
+[22:27:08]     worker brugte 3 trin, største kontekst 21k af 256k (8%)
+```
+
+- `▸` a tool call (write a file, run a command …), `»` text from the worker, `✘` an error.
+- `[kontekst …]` is the context the worker had at its last finished step. The window size
+  comes from Ollama (the loaded model); `ORCH_CONTEXT_MAX` overrides it.
+- All events are saved in `.orch\logs\<task>-<attempt>.events.jsonl`.
+- With `--worker hermes` there is no live view; model calls and tokens are shown when the task ends.
+
+A heartbeat line every minute tells you what the model is doing:
+
+```
+worker arbejder ... 12 min · tænker · 3.412 tokens (19 tok/s) · "…last text"
+worker arbejder ... 14 min · modellen læser prompten (2 min, intet output endnu)
+⚠ modelkald #7 blev afbrudt af dsh efter 10.0 min (11800 tokens) – timeout?
+```
+
+(*working … · thinking · tokens* / *the model is reading the prompt, no output yet* /
+*model call #7 was cut off by dsh – timeout?*). If nothing has come for more than 90 seconds,
+it says "stille i N min" (quiet for N min) and why.
+
+## Watching the model write: `live`
+
+```powershell
+python orchestrator.py live <project>
+```
+
+Run it in a second PowerShell window. It follows the newest live file and switches to the
+next task by itself; it also shows the planner's calls (planning, reviews, documentation,
+judging failed tasks) while DeepSeek writes them. Ctrl+C only stops the view.
+
+### How it works: the live proxy
+
+For local models the orchestrator starts a small proxy between dsh and Ollama
+(`liveproxy.py`). It passes everything through unchanged and at the same time writes the
+model's text – thinking, answer and tool calls – to `.orch\logs\<task>-<attempt>.live.txt`.
+Planner calls go to `.orch\logs\planner-*.live.txt`.
+
+- The proxy is attached with `--patch .orch\logs\dsh-live.patch.yml`: a copy of your headless
+  profile's Ollama section with only the address changed. Your own dsh config isn't touched.
+- The same overlay raises two dsh limits for Ollama to 60 minutes
+  (`ORCH_DSH_MODEL_TIMEOUT_MIN`): the whole call (normally 10 min) and stream idle time
+  (normally 5 min). Ollama sends a tool call in one piece when it's done, so writing a big file
+  means more than 5 minutes of silence – without the overlay dsh gave up and restarted the
+  step again and again.
+- The proxy sends a small keep-alive every 30 seconds. If dsh hangs up, the proxy closes the
+  call to Ollama so the model doesn't keep computing an answer nobody waits for.
+- `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again).
+
+## Context usage
+
+```powershell
+node kontekst.mjs C:\path\to\project --watch
+```
+
+Shows model, tokens used of the context window, steps and compactions for the newest dsh
+session in the project, every 30 seconds (without `--watch`: once). The number updates after
+each step, not while the model thinks.
+
+## Logs
+
+Everything is in `<project>\.orch\logs\` (not in git):
+
+| File | Contents |
+|---|---|
+| `orchestrator.log` | Copy of the console (what the web Log tab reads) |
+| `<task>-<attempt>.*` | Prompt, reply, reasoning, test output, events, live text, bridge runs |
+| `planner-*.live.txt` | Planner calls as they were written |
+| `review-M<n>.md` | Milestone review |
+| `cloud-usage.jsonl` | Every cloud call with tokens and estimated cost |
+| `push-log.jsonl` | Every push and whether it was sent |

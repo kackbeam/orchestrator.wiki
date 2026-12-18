@@ -1,0 +1,86 @@
+# Commands
+
+All commands are run with `python orchestrator.py <command> …`.
+
+```powershell
+python orchestrator.py init   <project> --goal-file mål.md [--offset N]
+python orchestrator.py run    <project> [--planner deepseek|claude|local] [--worker dsh|hermes] [--no-cloud | --cloud-only]
+python orchestrator.py status <project>
+python orchestrator.py pause  <project>
+python orchestrator.py svar   <project> <text>
+python orchestrator.py live   <project>
+python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
+python orchestrator.py notify
+```
+
+## init
+
+Creates `<project>\.orch\` with the goal.
+
+| Option | Meaning |
+|---|---|
+| `--goal-file FILE` | The goal file (see [Writing a Goal File](Writing-a-Goal-File)). |
+| `--offset N` | N milestones were already done without the orchestrator; numbering continues at M(N+1). |
+
+## run
+
+Plans, executes, tests and commits until you stop it or it asks you something. Also starts
+the [web view](Web-View) on port 8765.
+
+| Option | Meaning |
+|---|---|
+| `--planner deepseek` | Default. DeepSeek API (`DEEPSEEK_API_KEY`). |
+| `--planner claude` | Claude via `ANTHROPIC_API_KEY`. |
+| `--planner local` | Local model in Ollama (`ORCH_LOCAL_MODEL`). |
+| `--worker dsh` | Default. DeepSeek Harness, headless profile. |
+| `--worker hermes` | Hermes Agent (`hermes -z`). |
+| `--no-cloud` | Everything runs locally; no cloud worker and no cloud reviews. |
+| `--cloud-only` | Every task runs on the DeepSeek cloud worker. |
+
+Settings saved on the web page win over these flags.
+
+## status
+
+Shows the current milestone, its tasks and their status.
+
+## pause
+
+Stops after the task that is running now (it is finished and committed first). The same as
+placing an empty file `PAUSE` or `PAUSE.txt` in `<project>\.orch\`. A PAUSE file that is
+already there when `run` starts is removed as stale. `run` continues with the next task.
+
+## svar
+
+Answers a pending question from another window ("svar" = answer), e.g.
+`python orchestrator.py svar C:\proj j`. The web page uses the same mechanism.
+
+## live
+
+Shows the newest model output in the terminal while it is being written – the worker's
+thinking, text and tool calls, and the planner's calls. See
+[Live View and Monitoring](Live-View-and-Monitoring).
+
+## web
+
+Starts the web view by itself.
+
+| Form | Meaning |
+|---|---|
+| `web <project>` | Web view for one project, e.g. when nothing is running, or to print the links again. |
+| `web` | The shared page for all projects. |
+| `web --wait` | Start the shared page; if the port is busy (a `run` owns it), wait and take over when it ends. |
+| `web --stop` | Stop the shared page. |
+| `--port N` | Another port than 8765. |
+
+## notify
+
+Sets up and tests [push notifications](Push-Notifications). The first run creates a random
+topic in `notify.txt`; the next run sends a test message.
+
+## Helper scripts
+
+| Command | What it does |
+|---|---|
+| `.\autostart.ps1` | Puts the shared web page in Windows' Startup folder. |
+| `.\autostart.ps1 -Remove` | Removes it again. |
+| `node kontekst.mjs <project> [--watch]` | Model, context used, steps and compactions of the newest dsh session. |
