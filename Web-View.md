@@ -37,7 +37,12 @@ Always visible at the top:
   højst 10 min** (waits at most 10 min). It turns orange if the time runs out. If the job
   finishes early, the worker moves on and the bar disappears. It is computed from the model
   call's own times, so it's right even if you open the page in the middle of the wait.
-- **Context used** and a segmented progress bar for the milestone.
+- **Context used** and a segmented progress bar for the milestone. While a test runs outside
+  the sandbox – the worker asking via the [test bridge](Sandbox-Test-Bridge-and-Image-Tool),
+  or the orchestrator's own test after the worker is done – the bar expands and shows
+  **🧪 Kører testen uden for sandkassen** (running the test outside the sandbox) with a clock
+  counting from the request. If the worker is waiting for the result, the line adds
+  *(workeren venter på svar)* (the worker is waiting for the answer).
 
 The footer shows planner → worker, time on the task, attempt, context %, tokens/s, the task's
 cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**. Model names are shown in a
