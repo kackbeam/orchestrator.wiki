@@ -123,6 +123,7 @@ timeout and when a long task pushes. Then press **Gem** (save).
   between two tasks and restarts itself with it; the running task finishes first. Settings on
   the page win over `run` flags. "Nulstil" resets to defaults.
 - **Dagsbudget** (daily DeepSeek budget) – see [Cloud Worker and Reviews](Cloud-Worker-and-Reviews#daily-budget).
+- **🧭 Stående instrukser** (standing instructions) – your own rules for the planner, e.g. "use only the standard library" or "keep task texts short". They are included in the planner's context at every new milestone. Saved in `<project>/.orch/USER_NOTE.txt` (not in git); empty = none.
 - Cards for **system** (GPU, VRAM, RAM, loaded models, DeepSeek balance), **models in
   practice** (pass rate, tokens/s, cost per task – counted from the logs), **🧪 model test**
   (test a model on fixed tasks and compare on a leaderboard – see [Model Test](Model-Test)),

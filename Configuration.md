@@ -54,6 +54,7 @@ Settings come from three places, strongest first:
 | `ORCH_CLOUD_MAX` | 4 | ☁ tasks per milestone |
 | `ORCH_CLOUD_EFFORT` | `high` | Thinking: `off`, `low`, `high`, `max` |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Context dsh plans for |
+| `ORCH_CLOUD_PRICES` | DeepSeek's prices | Override or add prices as JSON: `{"flash": [cache hit, cache miss, output], ...}` in USD per 1M tokens; the model name is matched by substring, `flash` and `pro` are the fallbacks |
 
 ## Reviews
 

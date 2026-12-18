@@ -65,7 +65,10 @@ Rough numbers with `deepseek-flash`:
 | A whole milestone, everything in the cloud | $0.20 – $1 |
 
 After every cloud call the orchestrator prints tokens and an estimated price (from
-DeepSeek's price page, including cheaper off-peak hours). Everything is logged in
+DeepSeek's price page, including cheaper off-peak hours). Override or add prices with
+`ORCH_CLOUD_PRICES`, a JSON object like `{"flash": [cache hit, cache miss, output]}` in
+USD per 1M tokens; the model name is matched by substring, with `flash` and `pro` as
+fallbacks. Everything is logged in
 `.orch\logs\cloud-usage.jsonl`; the web view's ⚙ tab shows spend per day, month, milestone,
 task and project (all registered projects), and the account balance.
 

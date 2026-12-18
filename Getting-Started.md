@@ -69,6 +69,7 @@ page). Ctrl+C stops immediately; an attempt interrupted this way doesn't count. 
     ├── plan.json        # milestones, tasks, status, attempts
     ├── settings.json    # web-page settings (not in git)
     ├── push.json        # push choices (not in git)
+    ├── USER_NOTE.txt    # standing instructions from the web view (not in git)
     ├── RUN.json         # is it running? (not in git)
     ├── RUN.lock         # one run at a time per project (not in git)
     ├── QUESTION.json    # pending question (not in git)
