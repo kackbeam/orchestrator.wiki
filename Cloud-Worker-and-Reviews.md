@@ -68,3 +68,10 @@ After every cloud call the orchestrator prints tokens and an estimated price (fr
 DeepSeek's price page, including cheaper off-peak hours). Everything is logged in
 `.orch\logs\cloud-usage.jsonl`; the web view's ⚙ tab shows spend per day, month, milestone,
 task and project, and the account balance.
+
+## Daily budget
+
+Under **⚙** you can set **Dagsbudget for DeepSeek ($)** (daily budget). When today's spend
+reaches it, the rest of the day runs locally: no ☁ tasks, no escalation and no reviews. In
+cloud-only mode the run stops instead ("run it again tomorrow, or raise the budget"). You
+get one push per day when the budget is hit. Leave it empty for no limit.

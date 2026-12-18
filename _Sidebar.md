@@ -12,6 +12,7 @@
 - [Remote Access with Tailscale](Remote-Access-with-Tailscale)
 - [Push Notifications](Push-Notifications)
 - [Live View and Monitoring](Live-View-and-Monitoring)
+- [Model Test](Model-Test)
 
 **Under the hood**
 - [Cloud Worker and Reviews](Cloud-Worker-and-Reviews)

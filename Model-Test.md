@@ -1,0 +1,83 @@
+# Model Test
+
+Which local model plans best? Is the cloud worker worth its price? The model test gives a
+model a fixed set of test tasks, scores it, and puts it on a leaderboard next to every model
+you have tested before. All models get exactly the same tasks, so the scores compare.
+
+## From the web view
+
+Open **⚙** and scroll to the **🧪 Modeltest** card.
+
+1. Choose **🧠 Planlægger** (planner) or **🛠 Worker**.
+2. Choose the model: DeepSeek, Claude (planner only) or one of your local Ollama models.
+3. Press **🧪 Hurtig test** (quick: the easy task only) or **🧪 Fuld test** (full: easy, medium
+   and hard).
+4. Follow the progress bar and the last log lines. **⛔ Stop testen** (tap twice) stops it.
+5. Read the **🏆 Resultattavle** (leaderboard). Tap a model to see the score per task, the
+   judge's reasoning, and the plan itself or the worker's result.
+
+Only one test runs at a time. The leaderboard uses the newest result for each task.
+
+## The planner test
+
+The model plans the first milestone for three made-up projects, using the orchestrator's own
+planner prompt and JSON schema:
+
+| Case | Level | Project |
+|---|---|---|
+| P1 | easy | A cash book from a bank's CSV export |
+| P2 | medium | A small dog-weight web app |
+| P3 | hard | An aquarium sensor (ESP32 + PC logger) |
+
+**Score (0–100) = 40 % automatic checks + 60 % a judge.**
+
+Automatic checks: valid task ids, 3–8 tasks, files on every task, no more files per task than
+the worker can handle, a usable test command, a test that runs a file the plan creates, a
+concrete "done when", self-contained task descriptions (300–6000 characters) and coverage of
+the project's key requirements.
+
+The judge is DeepSeek with a fixed 1–10 rubric: coverage, task size, self-containedness,
+testability and order, plus a short comment in Danish for a non-programmer. About 5 øre
+(under a cent) per judgement.
+
+## The worker test
+
+The worker (dsh) solves a small coding task in a temporary git project, in the sandbox and with
+the test bridge – exactly as in a real project:
+
+| Case | Level | Task |
+|---|---|---|
+| W1 | easy | Roman numerals: write a converter that passes the given tests |
+| W2 | medium | Find and fix the bugs in a cash-book script |
+| W3 | hard | A binary frame parser that copes with split and corrupt input |
+
+**Score (0–100):**
+- **Visible test passed:** 50 on the 1st attempt, 30 on the 2nd (the 2nd attempt gets the
+  test output).
+- **Hidden test:** up to 40. The worker never sees it; it catches solutions that only make the
+  visible test pass.
+- **Clean change for the [cheat guard](Safety-and-the-Cheat-Guard):** 10.
+
+## Good to know
+
+- **Time.** DeepSeek takes 1–3 min per planner task and 2–10 min per worker task. Local models
+  take longer: a few minutes for a fast MoE model, 20+ minutes for a dense 27B model that
+  doesn't fit the GPU.
+- **The GPU.** A local test waits while a project is running a task on a local model, so they
+  don't fight over the GPU and spoil each other's speed. Cloud-only projects don't count.
+- **Cost.** Planner tests with DeepSeek cost a few cents; local tests are free apart from the
+  judge.
+- **Where things live.** Results in `bench\results.jsonl`, status in `bench\status.json`,
+  logs and the temporary projects in `bench\runs\`. The `bench\` folder is not in git.
+
+## From the command line
+
+```powershell
+python bench.py planner --kind deepseek                          # DeepSeek planner, quick
+python bench.py planner --kind local --model qwen4-35b-64k --cases full
+python bench.py planner --kind claude
+python bench.py worker  --kind cloud                             # DeepSeek worker
+python bench.py worker  --kind local --model qwen4-35b-256k --cases full
+```
+
+The results appear on the web view's leaderboard as well.

@@ -30,6 +30,7 @@ model (Ollama), in the cloud (DeepSeek) or a mix – while you follow along from
 | [Remote Access with Tailscale](Remote-Access-with-Tailscale) | Reaching the web view from your phone anywhere, also with another VPN such as Mullvad |
 | [Push Notifications](Push-Notifications) | ntfy setup, which events push, quiet hours |
 | [Live View and Monitoring](Live-View-and-Monitoring) | Watching the model think and write, in the terminal and in the browser |
+| [Model Test](Model-Test) | Score planner and worker models on the same tasks and compare them on a leaderboard |
 
 ## Under the hood
 

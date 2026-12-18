@@ -83,3 +83,5 @@ Settings come from three places, strongest first:
 | `notify.txt` | The ntfy topic |
 | `projects.json` | Projects shown in the project picker |
 | `model-mem.json` | Measured model memory use (for the GPU-fit estimate) |
+| `report.json` | Morning report on/off and time |
+| `bench\` | [Model test](Model-Test) results, status, logs and temporary projects |

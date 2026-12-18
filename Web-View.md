@@ -20,13 +20,42 @@ works on a big screen too.
   also need the cookie and a special request header.
 - Away from home: use [Tailscale](Remote-Access-with-Tailscale). Never open the port in your router.
 
-## The top card
+## The top card: model status
 
-Always visible: what the worker is doing right now (reading the prompt, thinking, writing,
-calling a tool, running a tool), the model-call number and a ticking clock, context used, a
-short status line, and a segmented progress bar for the milestone. The footer shows planner
-→ worker, time on the task, attempt, context %, tokens/s, the task's cloud cost and the run's
-total, plus **⏸ Pause**.
+Always visible at the top:
+
+- **The phase** – reading the prompt, thinking, writing, calling a tool or running a tool –
+  with the model-call number, the number of tool calls and a ticking clock.
+- **What it is doing, in plain words** – e.g. *Læser projektinformation* (reading project
+  info), *Retter kode* (fixing code), *Dokumenterer fund* (documenting findings), *Beder om en
+  testkørsel* (asking for a test run), *Bygger firmware med ESPHome*, *Venter på et
+  baggrundsjob* (waiting on a background job). Hover it to see the task and the raw tool call.
+- **A playful word** next to it, in the spirit of "noodling…": *drejer på potentiometeret*,
+  *finder gaffatapen frem*, *spoler kassettebåndet tilbage* … It changes every few seconds.
+- **A wait bar** when the worker waits on a tool with a time limit (`job_output` with a
+  timeout, `Start-Sleep`, …): a bar fills up next to a clock, e.g. **⏳ 3:12 / 10:00 · venter
+  højst 10 min** (waits at most 10 min). It turns orange if the time runs out. If the job
+  finishes early, the worker moves on and the bar disappears. It is computed from the model
+  call's own times, so it's right even if you open the page in the middle of the wait.
+- **Context used** and a segmented progress bar for the milestone.
+
+The footer shows planner → worker, time on the task, attempt, context %, tokens/s, the task's
+cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**.
+
+- **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
+  open. It needs https (the Tailscale address) and remembers your choice.
+- **📝 Tip** sends a message to the worker. It is added to the worker's next model call while
+  it works (via the live proxy) and to every later attempt at the task.
+- **⏸** stops *after this task*, *after this milestone* or *at a set time* (no new task starts
+  after it). The button shows what's set.
+- **🌅 Morning card** – after a night's run, a card at the top sums up what happened per project
+  (passed, failed, milestones, cost, crashes). See [Push Notifications](Push-Notifications#morning-report).
+
+## On a computer
+
+The page is built phone-first, but on a wide screen everything – the top card, the log
+filters, the tabs' content, the question sheet and the project picker – shares one centred
+column (max 1240 px), so it reads well on an ultrawide monitor too.
 
 ## Tabs
 
@@ -37,7 +66,10 @@ attempt, tool calls, duration, model). Finished sections fold themselves.
 
 - Filters **Alle / Vigtige / Fejl** (all / important / errors); the ⚠️/❌ counter jumps to errors.
 - 🔍 search hides non-matching rows.
-- Paths are shown relative to the project, file names in bold.
+- Paths are shown relative to the project, file names in bold; long tool lines fill the row
+  and end in "…".
+- **🧾 Task details**: the commit diff, the last test output, the review and the worker's
+  reply. On a computer they open in a column to the right of the log.
 
 ![Log on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-log.png)
 
@@ -52,9 +84,10 @@ The model while it works, split in three:
 - **📋 To-do** (right side) – the worker's own to-do list if it made one, otherwise the plan
   and steps extracted from its thinking.
 
-Both dividers can be dragged (the vertical one has a large invisible grab zone around its
-knob); tap the vertical one to hide or show the to-do pane. "↓ nyeste" (newest) resumes
-following.
+On the phone the panes are stacked: both dividers can be dragged (the vertical one has a large
+invisible grab zone around its knob), and tapping the vertical one hides or shows the to-do
+pane. On a computer the three panes stand side by side as equal, fixed columns. "↓ nyeste"
+(newest) resumes following.
 
 ![Live view on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
 
@@ -65,6 +98,7 @@ following.
   ☁ tasks and review findings, and "why this milestone".
 - The task timeline: done tasks folded with their duration, the current task with a live
   "now" line, test command, "done when", files and result.
+- **🕒 Timeline**: every attempt of every task on a time axis, coloured local / cloud / failed.
 - Earlier milestones as foldable cards.
 
 ### Settings
@@ -78,9 +112,14 @@ timeout and when a long task pushes. Then press **Gem** (save).
 - Saved in `<project>/.orch/settings.json` (not in git). The orchestrator notices the change
   between two tasks and restarts itself with it; the running task finishes first. Settings on
   the page win over `run` flags. "Nulstil" resets to defaults.
+- **Dagsbudget** (daily DeepSeek budget) – see [Cloud Worker and Reviews](Cloud-Worker-and-Reviews#daily-budget).
 - Cards for **system** (GPU, VRAM, RAM, loaded models, DeepSeek balance), **models in
-  practice** (pass rate, tokens/s, cost per task – counted from the logs), **DeepSeek spend**
-  (today, month, per milestone, per project) and **push** choices.
+  practice** (pass rate, tokens/s, cost per task – counted from the logs), **🧪 model test**
+  (test a model on fixed tasks and compare on a leaderboard – see [Model Test](Model-Test)),
+  **DeepSeek spend** (today, month, per milestone, per project) and **push** choices.
+- **🔥 Hold varm 30 min / Frigiv** next to local models loads a model into memory ahead of time
+  (so the first task doesn't wait for it to load) or frees the GPU again. While a run uses a
+  local model you're asked to confirm, since loading another model could push it out.
 
 ## Questions
 
@@ -94,7 +133,12 @@ question type (approve new milestone, milestone done, stuck, suspicious change �
   for a milestone means corrections to the plan.
 - The sheet can be minimised to a pill and answered later. The tab title gets a ❓.
 
-The answer goes the same way as the `svar` command.
+- On a suspicious change, **🔬 Send til Claude for analyse** asks Claude for a recommendation
+  first; if Claude suggests sending it back, **📨 Send Claudes besked til workeren** appears.
+  See [Safety and the Cheat Guard](Safety-and-the-Cheat-Guard#your-answer).
+
+The answer goes the same way as the `svar` command. You can also answer straight from the
+push notification – see [Push Notifications](Push-Notifications#answering-from-the-notification).
 
 ## Several projects
 
@@ -107,6 +151,11 @@ Tap the project name at the top ("MyProject ▾"):
   at a time: if another is running, the page offers to pause it first, and the new one starts
   by itself when the running task is committed ("⏳ X starts after Y"; **✕ Fortryd kø** cancels).
 - **⏸ Pause / ▶ Fortryd pause** – pause or un-pause the selected project.
+- **➕ Kø** (queue) – put a stopped project in line; it starts by itself when the running one
+  stops. **⬆** moves it up, **✕ Ud af køen** takes it out. The queue is shown under the name.
+
+The header always shows the project you are looking at; if the running project changes, the
+page reloads itself so name, log and questions match.
 
 A project is listed once you run `init` or `run` on it (`projects.json`, not in git).
 

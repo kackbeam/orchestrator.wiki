@@ -11,6 +11,9 @@ python orchestrator.py svar   <project> <text>
 python orchestrator.py live   <project>
 python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
 python orchestrator.py notify
+
+python bench.py planner --kind deepseek|claude|local [--model M] [--cases quick|full]
+python bench.py worker  --kind cloud|local [--model M] [--cases quick|full]
 ```
 
 ## init
@@ -45,7 +48,9 @@ Shows the current milestone, its tasks and their status.
 
 ## pause
 
-Stops after the task that is running now (it is finished and committed first). The same as
+Stops after the task that is running now (it is finished and committed first). On the
+web view the **⏸** button also offers *after this milestone* and *at a set time* (no new task
+starts after that time). The same as
 placing an empty file `PAUSE` or `PAUSE.txt` in `<project>\.orch\`. A PAUSE file that is
 already there when `run` starts is removed as stale. `run` continues with the next task.
 
@@ -76,6 +81,18 @@ Starts the web view by itself.
 
 Sets up and tests [push notifications](Push-Notifications). The first run creates a random
 topic in `notify.txt`; the next run sends a test message.
+
+## bench.py (model test)
+
+Gives a planner or worker model fixed test tasks, scores them and adds the result to the
+leaderboard on the web view. See [Model Test](Model-Test).
+
+| Option | Meaning |
+|---|---|
+| `planner` / `worker` | What to test. |
+| `--kind` | Planner: `deepseek`, `claude` or `local`. Worker: `cloud` or `local`. |
+| `--model M` | The Ollama model (for `local`), or another DeepSeek model. |
+| `--cases quick` | Default: only the easy task. `full`: easy, medium and hard. |
 
 ## Helper scripts
 

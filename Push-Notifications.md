@@ -25,7 +25,23 @@ output.
 | A task has run longer than `ORCH_NOTIFY_HOURS` (3) without passing | on |
 | The model seems to go in circles | on |
 
+| The daily DeepSeek budget is used up (once a day) | on |
+
 If the [web view](Web-View) is reachable via Tailscale, tapping a notification opens it.
+
+## Answering from the notification
+
+When a question waits, its choices (e.g. *Ja* / *Commit*) are buttons in the notification – at
+most three. Each button carries a one-time code that only exists while that question waits;
+the web view's key is never in the message. This needs an https address for the web view
+(Tailscale, or `ORCH_WEB_URL`).
+
+## Morning report
+
+Every morning at a time you choose (default 07:00) you get one push with the night's result
+across all projects: tasks passed and failed, cloud cost and whether anything is waiting for
+you. The same summary is a card at the top of the web view. It's only sent when something
+happened. Switch it on or off and set the time under **⚙ → 🔔 Push-beskeder → Morgenrapport**.
 
 ## Push settings on the web page
 
