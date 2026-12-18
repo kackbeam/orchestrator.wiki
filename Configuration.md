@@ -92,6 +92,7 @@ Settings come from three places, strongest first:
 | File | Contents |
 |---|---|
 | `web-token.txt` | The web view's secret key |
+| `web-service.log` | Output from the shared web page (it runs without a window) |
 | `notify.txt` | The ntfy topic |
 | `projects.json` | Projects shown in the project picker |
 | `model-mem.json` | Measured model memory use (for the GPU-fit estimate) |

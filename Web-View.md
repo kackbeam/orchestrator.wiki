@@ -182,6 +182,11 @@ nothing is running. `autostart.ps1` starts it when you log in to Windows. If a `
 owns the port, the shared page waits and takes over when the run ends. It can only start
 `orchestrator.py run` on listed projects, and only with the key.
 
+Because it has no window, its output goes to `web-service.log` in the orchestrator folder:
+a line when it starts (*Fælles webside starter (pid …, port …) …* – shared web page starting)
+and *Websiden stopper.* (the web page stops) when it stops. That makes it possible to see why
+it stopped.
+
 ## Good to know
 
 - The page reloads itself when `webview.py` changes (it waits if you're typing or have
