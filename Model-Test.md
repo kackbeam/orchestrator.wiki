@@ -9,7 +9,11 @@ you have tested before. All models get exactly the same tasks, so the scores com
 Open **⚙** and scroll to the **🧪 Modeltest** card.
 
 1. Choose **🧠 Planlægger** (planner) or **🛠 Worker**.
-2. Choose the model: DeepSeek, Claude (planner only) or one of your local Ollama models.
+2. Choose the model: DeepSeek, Claude (planner only) or one of your local Ollama models. Each
+   local model shows how much of it fits on the GPU – 🟢 all on the GPU, 🟡 partly, 🔴 mostly
+   in RAM (⚪ unknown) – and the label says *helt på GPU* (all on the GPU) or the share on the
+   GPU; a `~` means it is estimated from model size and context, otherwise it is measured. If
+   the chosen model only partly fits, the card warns with the share and the GPU's VRAM.
 3. Press **🧪 Hurtig test** (quick: the easy task only) or **🧪 Fuld test** (full: easy, medium
    and hard).
 4. Follow the progress bar and the last log lines. The log follows the newest line, and if you
