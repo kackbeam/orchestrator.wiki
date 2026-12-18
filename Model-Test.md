@@ -14,7 +14,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
    and hard).
 4. Follow the progress bar and the last log lines. **⛔ Stop testen** (tap twice) stops it.
 5. Read the **🏆 Resultattavle** (leaderboard). Tap a model to see the score per task, the
-   judge's reasoning, and the plan itself or the worker's result.
+   judge's reasoning, and the plan itself or the worker's result. Tap 🗑 on a single result
+   twice to delete it. Model names are shown in a readable form, e.g. *Qwen4 35B · 64k*.
 
 Only one test runs at a time. The leaderboard uses the newest result for each task.
 

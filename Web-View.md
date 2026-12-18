@@ -40,7 +40,8 @@ Always visible at the top:
 - **Context used** and a segmented progress bar for the milestone.
 
 The footer shows planner → worker, time on the task, attempt, context %, tokens/s, the task's
-cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**.
+cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**. Model names are shown in a
+readable form, e.g. **Qwen4 35B · 64k**.
 
 - **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
   open. It needs https (the Tailscale address) and remembers your choice.
@@ -48,6 +49,9 @@ cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**.
   it works (via the live proxy) and to every later attempt at the task.
 - **⏸** stops *after this task*, *after this milestone* or *at a set time* (no new task starts
   after it). The button shows what's set.
+- When the project shown is stopped, the same button turns green and becomes **▶ Start**. It
+  starts the project; if another project is running, you are asked whether to pause it first,
+  and this one then starts when the running task is committed.
 - **🌅 Morning card** – after a night's run, a card at the top sums up what happened per project
   (passed, failed, milestones, cost, crashes). See [Push Notifications](Push-Notifications#morning-report).
 
@@ -109,6 +113,7 @@ timeout and when a long task pushes. Then press **Gem** (save).
 - Presets: **Kun lokalt** (local only), **Standard**, **Maks kvalitet** (max quality).
 - The model picker shows context size, parameters, size on disk, whether the model is in
   memory, an estimate of how much of it fits on the GPU, and measured pass rate and speed.
+  Model names are shown in a readable form, e.g. **Qwen4 35B · 64k**; hover to see the raw name.
 - Saved in `<project>/.orch/settings.json` (not in git). The orchestrator notices the change
   between two tasks and restarts itself with it; the running task finishes first. Settings on
   the page win over `run` flags. "Nulstil" resets to defaults.
