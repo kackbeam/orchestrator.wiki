@@ -44,6 +44,10 @@ Always visible at the top:
   sandkassen** (running the test outside the sandbox) with a clock counting from the request,
   and the active segment of the progress bar turns amber-striped. The status card is shared
   by all tabs.
+- **When it has stopped**, the card says why and when, e.g. *kl. 22:14 · Du satte pause efter
+  opgaven* (you paused after the task). The reason is what actually stopped the run: you
+  (pause, Ctrl+C, stopping at a question), the planner finding the goal reached, the daily
+  budget running out, or an error. Errors are shown in red.
 
 The footer shows planner → worker, time on the task, attempt, context %, tokens/s, the task's
 cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**. Model names are shown in a
@@ -184,5 +188,5 @@ owns the port, the shared page waits and takes over when the run ends. It can on
   unsaved settings) and keeps the tab you were on.
 - `ORCH_WEB=0` turns the page off, `ORCH_WEB_PORT` changes the port, and
   `ORCH_WEB_HOST=127.0.0.1` hides it from the home network (use with `tailscale serve`).
-- It reads `.orch/logs/orchestrator.log` (a copy of the console), `.orch/QUESTION.json` and
-  `.orch/RUN.json`.
+- It reads `.orch/logs/orchestrator.log` (a copy of the console), `.orch/QUESTION.json`,
+  `.orch/RUN.json` and `.orch/STOPPED.json` (why and when the last run stopped).
