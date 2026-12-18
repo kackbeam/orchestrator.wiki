@@ -5,7 +5,7 @@
 | Needed | Notes |
 |---|---|
 | **Windows 10/11** | Developed and tested on Windows with PowerShell. Most of the code is plain Python, but paths and helper scripts assume Windows. |
-| **Python 3.12+** | Standard library only – there is nothing to `pip install`. |
+| **Python 3.12+** | Standard library only – nothing to `pip install` for the orchestrator itself. `--planner claude` (and the Claude analysis) need the `anthropic` package: `pip install anthropic`. |
 | **Git** on PATH | Each project must be a git repo (or becomes one on `init`). |
 | **A worker** | DeepSeek Harness (`dsh`) with a `headless` profile (default), or Hermes Agent (`hermes -z`). |
 | **A planner** | DeepSeek API (default), Claude, or a local model in Ollama. |
