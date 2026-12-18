@@ -49,6 +49,10 @@ On the [web view](Web-View#questions) the same choices are buttons, with the dif
 
 - **No changes, but the test passes** → not committed by itself; you're asked.
 - **Flaky test** → re-run after a pass that followed a failure; a failed repeat counts as failed.
+- **Red test** (with `ORCH_RED_TEST=1`) → when a task adds or changes test files, the test is
+  run on the project as it was before the task's changes, with the new test files copied in.
+  If it already passes there, it doesn't test the task, and the task goes back to the worker
+  once with that output. Off by default.
 - **Infrastructure errors** don't count as attempts, so a crashed model server can't burn
   through retries.
 

@@ -44,6 +44,7 @@ Settings come from three places, strongest first:
 |---|---|---|
 | `ORCH_TEST_TIMEOUT_MIN` | 30 | Max minutes for one run of a task's test |
 | `ORCH_POWERSHELL` | `powershell` | PowerShell program used to run tests |
+| `ORCH_RED_TEST` | | `1`: when a task adds or changes test files, run the test on the state before the task's changes; if it already passes there, the task goes back to the worker once |
 
 ## Cloud
 

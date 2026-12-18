@@ -48,6 +48,7 @@ flowchart TD
 | Local model failed twice | The cloud worker takes over (up to 2 attempts) and builds on the uncommitted changes. See [Cloud Worker](Cloud-Worker-and-Reviews). |
 | Still failing | The planner decides: retry, split the task, skip it, or ask you. Uncommitted changes from a task that is given up are saved with `git stash`. |
 | Test review finds important problems | The task goes back to the worker once with the findings. |
+| Test already passes without the task's changes (`ORCH_RED_TEST=1`) | The test doesn't show that the task works; the task goes back to the worker once with the output. |
 
 ## Special cases
 
