@@ -30,6 +30,10 @@ Creates `<project>\.orch\` with the goal.
 Plans, executes, tests and commits until you stop it or it asks you something. Also starts
 the [web view](Web-View) on port 8765.
 
+Only one `run` at a time per project: a lock file `.orch\RUN.lock` holds the supervisor's
+pid, and a second `run` on the same project says it is already running. A stale lock from a
+killed process is cleaned up automatically.
+
 | Option | Meaning |
 |---|---|
 | `--planner deepseek` | Default. DeepSeek API (`DEEPSEEK_API_KEY`). |
@@ -101,6 +105,6 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | `.\autostart.ps1` | Puts the shared web page in Windows' Startup folder. |
 | `.\autostart.ps1 -Remove` | Removes it again. |
 | `node kontekst.mjs <project> [--watch]` | Model, context used, steps and compactions of the newest dsh session. |
-| `python docs_sync.py --install` | Puts a post-commit hook in `.git/hooks` that updates README and the wiki after each commit with DeepSeek. `--uninstall` removes it again, `--dry-run` shows the edits without writing. |
+| `python docs_sync.py --install` | Puts a post-commit hook in `.git/hooks` that updates README and the wiki after each commit with DeepSeek; an existing hook is kept as `post-commit.before-docs-sync.bak`. `--uninstall` removes it again, `--dry-run` shows the edits without writing or fetching the wiki. |
 
 Skip one commit with `ORCH_DOCS_SYNC=0`, or turn it off for good with an empty file `.docs-sync-off` in the orchestrator folder.

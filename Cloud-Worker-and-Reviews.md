@@ -67,11 +67,15 @@ Rough numbers with `deepseek-flash`:
 After every cloud call the orchestrator prints tokens and an estimated price (from
 DeepSeek's price page, including cheaper off-peak hours). Everything is logged in
 `.orch\logs\cloud-usage.jsonl`; the web view's ⚙ tab shows spend per day, month, milestone,
-task and project, and the account balance.
+task and project (all registered projects), and the account balance.
+
+Transient DeepSeek errors (429, 5xx, network) are retried with exponential backoff, at most
+`ORCH_DEEPSEEK_RETRIES` (4) times; a bad key (401) or a bad request (400) fails at once.
 
 ## Daily budget
 
 Under **⚙** you can set **Dagsbudget for DeepSeek ($)** (daily budget). When today's spend
 reaches it, the rest of the day runs locally: no ☁ tasks, no escalation and no reviews. In
 cloud-only mode the run stops instead ("run it again tomorrow, or raise the budget"). You
-get one push per day when the budget is hit. Leave it empty for no limit.
+get one push per day when the budget is hit. Leave it empty for no limit. The budget counts
+cloud spend from every registered project, also those in other folders.
