@@ -13,7 +13,7 @@ python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
 python orchestrator.py notify
 python orchestrator.py doctor [<project>]
 
-python bench.py planner --kind deepseek|claude|local [--model M] [--cases quick|full]
+python bench.py planner --kind deepseek|claude|nvidia|local [--model M] [--cases quick|full]
 python bench.py worker  --kind cloud|nvidia|local [--model M] [--cases quick|full]
 ```
 
@@ -104,8 +104,8 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | Option | Meaning |
 |---|---|
 | `planner` / `worker` | What to test. |
-| `--kind` | Planner: `deepseek`, `claude` or `local`. Worker: `cloud`, `nvidia` or `local`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM. |
-| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `minimaxai/minimax-m3.1-flash` or `z-ai/glm-5.3-flash`), or a specific DeepSeek model; names may contain `/` and `@`. |
+| `--kind` | Planner: `deepseek`, `claude`, `nvidia` or `local`. Worker: `cloud`, `nvidia` or `local`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM. |
+| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`, required: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash` or `nvidia/nemotron-3.5-super-vl-120b-a12b`), or a specific DeepSeek model; names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
 ## Helper scripts

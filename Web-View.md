@@ -123,9 +123,9 @@ thinking level, max ☁ tasks per milestone, reviews, worker timeout and when a 
 pushes. Then press **Gem** (save).
 
 The cloud worker's provider is DeepSeek or NVIDIA NIM; the planner and the reviews always use
-DeepSeek. The cloud model list follows the chosen provider (NVIDIA: MiniMax M3.1 Flash and
-GLM 5.3 Flash), and the default follows it too; a DeepSeek model saved before a switch is not
-used.
+DeepSeek. The cloud model list follows the chosen provider (NVIDIA: MiniMax M3.1 Flash, GLM
+5.3 Flash and Nemotron 3.5 Super 120B), and the default follows it too; a DeepSeek model saved
+before a switch is not used.
 
 - Presets: **Kun lokalt** (local only), **Standard**, **Maks kvalitet** (max quality).
 - The model picker shows context size, parameters, size on disk, whether the model is in

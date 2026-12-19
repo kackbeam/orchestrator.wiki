@@ -10,8 +10,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 
 1. Choose **🧠 Planlægger** (planner) or **🛠 Worker**.
 2. Choose the model: a cloud model, Claude (planner only) or one of your local Ollama models.
-   The planner's cloud choice is DeepSeek; the worker's are DeepSeek (models from `/models`) and
-   the NVIDIA NIM models MiniMax M3.1 Flash and GLM 5.3 Flash, whichever cloud worker is chosen
+   The cloud choices are DeepSeek (models from `/models`) and the NVIDIA NIM models MiniMax
+   M3.1 Flash, GLM 5.3 Flash and Nemotron 3.5 Super 120B, whichever cloud worker is chosen
    under ⚙. Each local
    model shows how much of it fits on the GPU – 🟢 all on the GPU, 🟡 partly, 🔴 mostly
    in RAM (⚪ unknown) – and the label says *helt på GPU* (all on the GPU) or the share on the
@@ -83,7 +83,8 @@ the test bridge – exactly as in a real project:
 - **The GPU.** A local test waits while a project is running a task on a local model, so they
   don't fight over the GPU and spoil each other's speed. Cloud-only projects don't count.
 - **Cost.** Planner tests with DeepSeek cost a few cents; local tests are free apart from the
-  judge.
+  judge. Planner tests on NVIDIA NIM need `NVIDIA_API_KEY`, and as with the NVIDIA cloud worker
+  no cost is estimated.
 - **Where things live.** Results in `bench\results.jsonl`, status in `bench\status.json`,
   logs and the temporary projects in `bench\runs\`. The `bench\` folder is not in git.
 
@@ -91,6 +92,7 @@ the test bridge – exactly as in a real project:
 
 ```powershell
 python bench.py planner --kind deepseek                          # DeepSeek planner, quick
+python bench.py planner --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
 python bench.py planner --kind local --model qwen4-35b-64k --cases full
 python bench.py planner --kind claude
 python bench.py worker  --kind cloud                             # DeepSeek cloud worker
@@ -98,7 +100,8 @@ python bench.py worker  --kind nvidia --model minimaxai/minimax-m3.1-flash
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 
 # "cloud" always tests DeepSeek, whatever the cloud-worker setting says; --kind nvidia tests
-# an NVIDIA NIM model (--model is required). --model can also pick a specific DeepSeek model.
+# an NVIDIA NIM model, for planner or worker (--model is required). --model can also pick a
+# specific DeepSeek model.
 python bench.py planner --kind deepseek --model deepseek-v4-pro
 python bench.py worker  --kind cloud --model deepseek-v4-pro
 ```
