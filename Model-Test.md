@@ -22,7 +22,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 3. Press **🧪 Hurtig test** (quick: the easy task only) or **🧪 Fuld test** (full: every case —
    three planner cases, five worker cases).
 4. Follow the progress bar and the last log lines. The log follows the newest line, and if you
-   scroll up to read something it stays there until you scroll back down. **⛔ Stop testen**
+   scroll up to read something it stays there until you scroll back down. The page keeps its
+   scroll position when the card redraws. **⛔ Stop testen**
    (tap twice) stops it.
 
 While a test runs, a watchdog warns – it never stops the test – when the model gives no output
