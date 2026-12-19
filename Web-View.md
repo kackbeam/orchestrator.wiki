@@ -100,10 +100,9 @@ The model while it works, split in three:
 - **📋 To-do** (right side) – the worker's own to-do list if it made one, otherwise the plan
   and steps extracted from its thinking.
 
-On the phone the panes are stacked: both dividers can be dragged (the vertical one has a large
-invisible grab zone around its knob), and tapping the vertical one hides or shows the to-do
-pane. On a computer the three panes stand side by side as equal, fixed columns. "↓ nyeste"
-(newest) resumes following.
+On the phone, 📋 To-do stands beside 🛠 Handlinger in Live, and 💭 Overvejelser has its own
+tab (**💭 Overvejelser**). On a computer the three panes stand side by side as equal, fixed
+columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 
 ![Live view on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
 
