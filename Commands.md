@@ -37,13 +37,13 @@ killed process is cleaned up automatically.
 
 | Option | Meaning |
 |---|---|
-| `--planner deepseek` | Default. DeepSeek API (`DEEPSEEK_API_KEY`). |
+| `--planner deepseek` | Default. The cloud API: DeepSeek (`DEEPSEEK_API_KEY`) or, with `ORCH_CLOUD_PROVIDER=nvidia`, NVIDIA NIM (`NVIDIA_API_KEY`). |
 | `--planner claude` | Claude via `ANTHROPIC_API_KEY`. |
 | `--planner local` | Local model in Ollama (`ORCH_LOCAL_MODEL`). |
 | `--worker dsh` | Default. DeepSeek Harness, headless profile. |
 | `--worker hermes` | Hermes Agent (`hermes -z`). |
 | `--no-cloud` | Everything runs locally; no cloud worker and no cloud reviews. |
-| `--cloud-only` | Every task runs on the DeepSeek cloud worker. |
+| `--cloud-only` | Every task runs on the cloud worker. |
 
 Settings saved on the web page win over these flags.
 
@@ -90,8 +90,9 @@ topic in `notify.txt`; the next run sends a test message.
 ## doctor
 
 Checks the setup without starting a run. It prints ✔ for each item that works and ⚠ for
-each warning: Python version, git, PowerShell, dsh, Ollama, the DeepSeek key, Claude if
-available, the headless dsh profile, the web port, the web token and registered projects.
+each warning: Python version, git, PowerShell, dsh, Ollama, the cloud provider (name, base
+URL and whether its key is set), Claude if available, the headless dsh profile, the web port,
+the web token and registered projects.
 With a project it also checks the project's plan, shows the next milestone and task, and
 says whether a run is already active.
 

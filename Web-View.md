@@ -117,8 +117,13 @@ pane. On a computer the three panes stand side by side as equal, fixed columns. 
 
 ### Settings
 The ⚙ tab. Choose planner, worker, cloud worker (on / off / cloud only), local models for dsh and
-Hermes, DeepSeek models, cloud thinking level, max ☁ tasks per milestone, reviews, worker
-timeout and when a long task pushes. Then press **Gem** (save).
+Hermes, the cloud models for the planner and the cloud worker, cloud thinking level, max ☁ tasks
+per milestone, reviews, worker timeout and when a long task pushes. Then press **Gem** (save).
+
+The cloud model lists come from the configured
+[cloud API](Cloud-Worker-and-Reviews#cloud-provider) (DeepSeek by default, NVIDIA NIM with
+`ORCH_CLOUD_PROVIDER=nvidia`), and the defaults follow the provider; a DeepSeek model saved
+before a switch is not used. The planner's cloud choice is labelled with the provider's name.
 
 - Presets: **Kun lokalt** (local only), **Standard**, **Maks kvalitet** (max quality).
 - The model picker shows context size, parameters, size on disk, whether the model is in
@@ -129,7 +134,8 @@ timeout and when a long task pushes. Then press **Gem** (save).
   the page win over `run` flags. "Nulstil" resets to defaults.
 - **Dagsbudget** (daily DeepSeek budget) – see [Cloud Worker and Reviews](Cloud-Worker-and-Reviews#daily-budget).
 - **🧭 Stående instrukser** (standing instructions) – your own rules for the planner, e.g. "use only the standard library" or "keep task texts short". They are included in the planner's context at every new milestone. Saved in `<project>/.orch/USER_NOTE.txt` (not in git); empty = none.
-- Cards for **system** (GPU, VRAM, RAM, loaded models, DeepSeek balance), **models in
+- Cards for **system** (GPU, VRAM, RAM, loaded models, and with DeepSeek the account balance),
+  **models in
   practice** (pass rate, tokens/s, cost per task – counted from the logs), **🧪 model test**
   (test a model on fixed tasks and compare on a leaderboard – see [Model Test](Model-Test)),
   **DeepSeek spend** (today, month, per milestone, per project) and **push** choices.

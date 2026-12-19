@@ -31,11 +31,16 @@ It never edits code.
 | Planner | Flag | Needs | Notes |
 |---|---|---|---|
 | DeepSeek | `--planner deepseek` (default) | `DEEPSEEK_API_KEY` | Uses `deepseek-flash`; a planning call usually costs under a cent. Change model with `ORCH_DEEPSEEK_MODEL`. |
+| NVIDIA NIM | `--planner deepseek` + `ORCH_CLOUD_PROVIDER=nvidia` | `NVIDIA_API_KEY` | The same OpenAI-compatible API through another provider; model `qwen/qwen4-35b-a3b`, change with `ORCH_CLOUD_MODEL`. See [Cloud Worker and Reviews](Cloud-Worker-and-Reviews#cloud-provider). |
 | Claude | `--planner claude` | `ANTHROPIC_API_KEY` with credit | Cost is shown after each call. |
 | Local | `--planner local` | Ollama | Free, but weaker at splitting hard work. Model: `ORCH_LOCAL_MODEL`. |
 
 ```powershell
 setx DEEPSEEK_API_KEY "your-key"
+
+# Optional: NVIDIA NIM instead of DeepSeek
+# setx ORCH_CLOUD_PROVIDER nvidia
+# setx NVIDIA_API_KEY "your-key"
 ```
 
 Open a new terminal afterwards so the variable is visible.

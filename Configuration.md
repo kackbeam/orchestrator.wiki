@@ -13,13 +13,14 @@ Settings come from three places, strongest first:
 | Variable | Meaning |
 |---|---|
 | `DEEPSEEK_API_KEY` | DeepSeek: planner, cloud worker, reviews |
+| `NVIDIA_API_KEY` | NVIDIA NIM: planner, cloud worker, reviews, with `ORCH_CLOUD_PROVIDER=nvidia` |
 | `ANTHROPIC_API_KEY` | `--planner claude` and Claude analysis (if Claude Code isn't signed in) |
 
 ## Planner
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ORCH_DEEPSEEK_MODEL` | `deepseek-flash` | Model for `--planner deepseek` |
+| `ORCH_DEEPSEEK_MODEL` | `deepseek-flash` | The cloud planner's model; DeepSeek names are ignored when `ORCH_CLOUD_PROVIDER` is another provider |
 | `ORCH_DEEPSEEK_MAX_TOKENS` | 131072 | Max output tokens per planner call |
 | `ORCH_DEEPSEEK_RETRIES` | 4 | Retries on transient DeepSeek errors (429/5xx/network), with exponential backoff; 400/401 fail at once |
 | `ORCH_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Model for `--planner local` |
@@ -52,12 +53,17 @@ Settings come from three places, strongest first:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ORCH_CLOUD_ONLY` | | `1`: every task on DeepSeek |
-| `ORCH_CLOUD_MODEL` | `deepseek-flash` | Cloud worker model |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud API used by planner, cloud worker and reviews: `deepseek` or `nvidia` (NVIDIA NIM) |
+| `ORCH_CLOUD_BASE_URL` | by provider | The cloud API's base URL, no trailing `/` |
+| `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
+| `ORCH_CLOUD_API_KEY_ENV` | by provider | Name of the variable holding the cloud key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
+| `ORCH_CLOUD_ONLY` | | `1`: every task in the cloud |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `qwen/qwen4-35b-a3b` (NVIDIA) | Cloud worker model |
+| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 16384 | Max output tokens per cloud call |
 | `ORCH_CLOUD_MAX` | 4 | ☁ tasks per milestone |
 | `ORCH_CLOUD_EFFORT` | `high` | Thinking: `off`, `low`, `high`, `max` |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Context dsh plans for |
-| `ORCH_CLOUD_PRICES` | DeepSeek's prices | Override or add prices as JSON: `{"flash": [cache hit, cache miss, output], ...}` in USD per 1M tokens; the model name is matched by substring, `flash` and `pro` are the fallbacks |
+| `ORCH_CLOUD_PRICES` | DeepSeek's prices | Override or add prices as JSON: `{"flash": [cache hit, cache miss, output], ...}` in USD per 1M tokens; the model name is matched by substring, `flash` and `pro` are the fallbacks. DeepSeek's built-in prices apply only to DeepSeek; other providers cost $0.00 without a matching entry |
 
 ## Reviews
 

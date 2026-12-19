@@ -1,11 +1,33 @@
 # Cloud Worker and Reviews
 
-Most tasks can run on a local model. The hardest ones – and reviews – go to DeepSeek's API.
+Most tasks can run on a local model. The hardest ones – and reviews – go to a cloud API.
+
+## Cloud provider
+
+The planner, the cloud worker and the reviews all speak the same OpenAI-compatible API.
+DeepSeek is the default; `ORCH_CLOUD_PROVIDER=nvidia` switches to NVIDIA NIM
+(`https://integrate.api.nvidia.com/v1`, model `qwen/qwen4-35b-a3b`, key in `NVIDIA_API_KEY`).
+An unknown provider needs an explicit `ORCH_CLOUD_BASE_URL` and `ORCH_CLOUD_API_KEY_ENV`.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | `deepseek` or `nvidia` (NVIDIA NIM) |
+| `ORCH_CLOUD_BASE_URL` | by provider | The API's base URL (no trailing `/`) |
+| `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
+| `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
+| `ORCH_CLOUD_MODEL` | `qwen/qwen4-35b-a3b` (NVIDIA) | The cloud worker's model |
+| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 16384 | Max output tokens per call |
+
+Values that only exist in the Windows user environment are read from the registry and copied
+into the environment, so the dsh child gets the key too. A DeepSeek key must start with `sk-`.
+Saved DeepSeek model names (e.g. `deepseek-flash`) are ignored after a switch to another
+provider – pick the new model under ⚙. `python orchestrator.py doctor` prints the provider,
+its base URL and whether the key is set.
 
 ## Cloud worker
 
-Two kinds of tasks run on DeepSeek (`deepseek-flash` with thinking on), in the same dsh
-sandbox and with the same rules as local tasks:
+Two kinds of tasks run on the cloud model (`deepseek-flash` by default, thinking on), in the
+same dsh sandbox and with the same rules as local tasks:
 
 - **☁ tasks.** The planner marks at most `ORCH_CLOUD_MAX` (4) tasks per milestone as the
   hardest or most important. They show ☁ when you approve the milestone; write e.g.
@@ -13,8 +35,9 @@ sandbox and with the same rules as local tasks:
 - **Escalation.** When the local model has failed a task twice, DeepSeek takes over (at most
   2 attempts) and builds on the uncommitted changes.
 
-The project's code is sent to DeepSeek in those tasks. The key is the same `DEEPSEEK_API_KEY`
-the planner uses. Your own dsh configuration is not changed – the orchestrator writes its
+The project's code is sent to the cloud provider in those tasks. The key is the same one the
+planner uses ([above](#cloud-provider)). Your own dsh configuration is not changed – the
+orchestrator writes its
 own `.orch\logs\dsh-cloud.patch.yml`. The live view works for cloud tasks too.
 
 | Setting | Meaning |
@@ -64,13 +87,15 @@ Rough numbers with `deepseek-flash`:
 | Cloud task | a few cents |
 | A whole milestone, everything in the cloud | $0.20 – $1 |
 
-After every cloud call the orchestrator prints tokens and an estimated price (from
-DeepSeek's price page, including cheaper off-peak hours). Override or add prices with
+After every cloud call the orchestrator prints tokens and an estimated price (with DeepSeek
+from its price page, including cheaper off-peak hours). With another provider, and no matching
+`ORCH_CLOUD_PRICES`, the cost is shown as $0.00 – DeepSeek's built-in prices apply only to
+DeepSeek. Override or add prices with
 `ORCH_CLOUD_PRICES`, a JSON object like `{"flash": [cache hit, cache miss, output]}` in
 USD per 1M tokens; the model name is matched by substring, with `flash` and `pro` as
 fallbacks. Everything is logged in
 `.orch\logs\cloud-usage.jsonl`; the web view's ⚙ tab shows spend per day, month, milestone,
-task and project (all registered projects), and the account balance.
+task and project (all registered projects) and, with DeepSeek, the account balance.
 
 Transient DeepSeek errors (429, 5xx, network) are retried with exponential backoff, at most
 `ORCH_DEEPSEEK_RETRIES` (4) times; a bad key (401) or a bad request (400) fails at once.
