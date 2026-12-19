@@ -131,7 +131,9 @@ The cloud worker's provider is DeepSeek or NVIDIA NIM. The planner has its own c
 (DeepSeek, NVIDIA, Claude or local); with NVIDIA the planner model comes from the NVIDIA
 models and defaults to Nemotron 3.5 Super 120B. With Claude you can pick Opus, Sonnet or
 Haiku, or leave it empty for Claude Code's own default (it runs via the Claude Code CLI on
-your subscription). The reviews always use DeepSeek. The cloud
+your subscription). The reviews always use DeepSeek. Under ⚙ you can also choose after how
+many failed attempts (0, 2–5; default 3) Claude Code takes over as worker; it uses the Claude
+model from the planner setting. The cloud
 model list follows the chosen provider (NVIDIA: 9 models, including GLM 5.3 Flash,
 Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B), and the
 default follows it

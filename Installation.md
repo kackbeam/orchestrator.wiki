@@ -80,6 +80,13 @@ Hermes uses its own configuration; `ORCH_HERMES_MODEL` overrides the model. In `
 Hermes approves all commands itself, and there is no live view (token use is shown when the
 task ends).
 
+### Claude Code as escalation worker
+
+If `claude` (Claude Code) is installed and you use the dsh worker, Claude Code can take over
+as worker after repeated failures (default after 3, chosen under ⚙ or with
+`ORCH_CLAUDE_ESCALATE_AFTER`). It runs on your Claude subscription; see
+[How It Works](How-It-Works#when-a-task-fails).
+
 ## 4. Optional extras
 
 ```powershell

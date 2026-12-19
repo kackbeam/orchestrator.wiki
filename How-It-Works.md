@@ -5,6 +5,7 @@
 - **Planner** – knows the whole goal but writes no code. Every call starts from the files
   (goal, `HANDOVER.md`, `analyse.md`, git log, earlier runs), so it never runs out of context.
 - **Worker** – a coding agent (dsh or Hermes) that gets one small task with an empty context.
+  With dsh, Claude Code can take over as an escalation worker after repeated failures.
 - **The orchestrator script** – runs the tests, decides pass/fail, commits, guards against
   cheating, retries and asks you.
 - **You** – approve milestones and decide when something looks suspicious.
@@ -49,6 +50,17 @@ flowchart TD
 | Still failing | The planner decides: retry, split the task, skip it, or ask you. Uncommitted changes from a task that is given up are saved with `git stash`. |
 | Test review finds important problems | The task goes back to the worker once with the findings. |
 | Test already passes without the task's changes (`ORCH_RED_TEST=1`) | The test doesn't show that the task works; the task goes back to the worker once with the output. |
+| Local model still failing, Claude Code installed | With the dsh worker, after `ORCH_CLAUDE_ESCALATE_AFTER` failed attempts (default 3) the next attempt runs on Claude Code (`claude -p`, your subscription) instead. `0` turns it off; the setting is under ⚙ (0, 2–5). |
+
+### Claude Code as escalation worker
+
+When the dsh worker has failed a task `ORCH_CLAUDE_ESCALATE_AFTER` times (default 3) and
+`claude` is on PATH, the next attempt runs on Claude Code instead of dsh. It uses the model
+from the Claude planner setting (`ORCH_CLAUDE_MODEL`; empty = Claude Code's own default) and
+your subscription, so no API cost is counted. It runs without the sandbox and runs the task's
+test itself, and it may not commit or touch git history; web fetch and web search are
+disallowed. Tool calls are shown in the log as with dsh, and the log line is marked 🟠 Claude
+Code. The orchestrator still runs the test and commits afterwards.
 
 ## Special cases
 

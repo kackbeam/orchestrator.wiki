@@ -40,7 +40,9 @@ in the same dsh sandbox and with the same rules as local tasks:
   hardest or most important. They show ☁ when you approve the milestone; write e.g.
   "M5.T2 lokalt" (locally) as a correction to change it.
 - **Escalation.** When the local model has failed a task twice, DeepSeek takes over (at most
-  2 attempts) and builds on the uncommitted changes.
+  2 attempts) and builds on the uncommitted changes. Separately, Claude Code can take over as
+  worker after repeated failures (default 3) – see
+  [How It Works](How-It-Works#when-a-task-fails).
 
 The project's code is sent to the cloud provider in those tasks. The key is the worker
 provider's own ([above](#cloud-provider)). Your own dsh configuration is not changed – the

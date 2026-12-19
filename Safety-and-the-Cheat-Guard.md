@@ -71,6 +71,11 @@ edit the project but runs sandboxed (e.g. registry writes are denied, windowed p
 browsers can't start). The only way out is the [test bridge](Sandbox-Test-Bridge-and-Image-Tool),
 which runs exactly the planner's test command – nothing the worker chooses.
 
+The Claude Code escalation worker is started without the sandbox and may run the task's test
+itself. It is told not to commit or touch git history (commit, push, reset, rebase and
+checkout are disallowed), and web fetch and web search are off. The orchestrator still runs
+the test and commits afterwards.
+
 The worker's rules also forbid mocks and fallbacks made only to pass a test.
 
 With `ORCH_TEST_ALLOW` set (e.g. `python,node`), a test that starts another program is

@@ -22,7 +22,7 @@ Settings come from three places, strongest first:
 |---|---|---|
 | `ORCH_DEEPSEEK_MODEL` | `deepseek-flash` | The planner's model |
 | `ORCH_NVIDIA_PLANNER_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | The planner's model with `--planner nvidia` |
-| `ORCH_CLAUDE_MODEL` | Claude Code's default | The planner's model with `--planner claude`, and the model for the Claude analysis: `opus`, `sonnet` or `haiku`, sent to the Claude Code CLI as `--model`. Empty = Claude Code's own default |
+| `ORCH_CLAUDE_MODEL` | Claude Code's default | The planner's model with `--planner claude`, the model for the Claude analysis and for the Claude Code worker on escalation: `opus`, `sonnet` or `haiku`, sent to the Claude Code CLI as `--model`. Empty = Claude Code's own default |
 | `ORCH_DEEPSEEK_MAX_TOKENS` | 131072 | Max output tokens per planner call |
 | `ORCH_DEEPSEEK_RETRIES` | 4 | Retries on transient DeepSeek errors (429/5xx/network), with exponential backoff; 400/401 fail at once |
 | `ORCH_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Model for `--planner local` |
@@ -35,6 +35,7 @@ Settings come from three places, strongest first:
 | `ORCH_DSH_MODEL` | headless profile's default | Local model for the dsh worker |
 | `ORCH_HERMES_MODEL` | Hermes' default | Model for `--worker hermes` |
 | `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Max minutes per worker attempt |
+| `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | After this many failed attempts at one task (dsh worker), the next attempt runs on Claude Code (`claude -p`, subscription) if `claude` is installed. `0` = never |
 | `ORCH_WORKER_CONTEXT_K` | 256 (dsh) / 64 (hermes) | Worker context in k tokens, as told in the prompts |
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Max minutes per model call from dsh to Ollama (via the live proxy) |
 | `ORCH_NO_LIVE` | | `1` turns the live proxy off |
