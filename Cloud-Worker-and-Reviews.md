@@ -45,7 +45,7 @@ own `.orch\logs\dsh-cloud.patch.yml`. The live view works for cloud tasks too.
 | `--no-cloud` | Everything local; no cloud worker, no reviews. |
 | `--cloud-only` / `ORCH_CLOUD_ONLY=1` | Every task on DeepSeek; the local model isn't used by the worker, all tasks are ☁, no escalation. If the cloud worker can't start (e.g. no key), it stops instead of falling back. |
 | `ORCH_CLOUD_MAX` | ☁ tasks per milestone (default 4). |
-| `ORCH_CLOUD_EFFORT` | Thinking level: `off`, `low`, `high` (default), `max`. |
+| `ORCH_CLOUD_EFFORT` | Thinking level: `off`, `low`, `high` (default), `max`. Only used with DeepSeek; other cloud APIs decide their own thinking. |
 | `ORCH_CLOUD_MODEL` | Another model (e.g. `deepseek-v4-pro`, more expensive). |
 | `ORCH_CLOUD_CONTEXT_K` | Context dsh plans for (default 256k; the model can do more, the limit keeps cost down). |
 

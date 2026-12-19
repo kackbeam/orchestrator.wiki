@@ -61,7 +61,7 @@ Settings come from three places, strongest first:
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `qwen/qwen4-35b-a3b` (NVIDIA) | Cloud worker model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per cloud call |
 | `ORCH_CLOUD_MAX` | 4 | ☁ tasks per milestone |
-| `ORCH_CLOUD_EFFORT` | `high` | Thinking: `off`, `low`, `high`, `max` |
+| `ORCH_CLOUD_EFFORT` | `high` | Thinking: `off`, `low`, `high`, `max`. Only sent to DeepSeek; other cloud providers decide their own thinking |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Context dsh plans for |
 | `ORCH_CLOUD_PRICES` | DeepSeek's prices | Override or add prices as JSON: `{"flash": [cache hit, cache miss, output], ...}` in USD per 1M tokens; the model name is matched by substring, `flash` and `pro` are the fallbacks. DeepSeek's built-in prices apply only to DeepSeek; other providers cost $0.00 without a matching entry |
 
