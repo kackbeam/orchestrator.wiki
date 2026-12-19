@@ -14,7 +14,7 @@ Settings come from three places, strongest first:
 |---|---|
 | `DEEPSEEK_API_KEY` | DeepSeek: planner, reviews, and the cloud worker when its provider is DeepSeek |
 | `NVIDIA_API_KEY` | NVIDIA NIM: the cloud worker with `ORCH_CLOUD_PROVIDER=nvidia`, and `--planner nvidia` |
-| `ANTHROPIC_API_KEY` | `--planner claude` and Claude analysis (if Claude Code isn't signed in) |
+| `ANTHROPIC_API_KEY` | Fallback for `--planner claude` and Claude analysis (if Claude Code isn't signed in) |
 
 ## Planner
 
