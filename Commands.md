@@ -105,7 +105,7 @@ leaderboard on the web view. See [Model Test](Model-Test).
 |---|---|
 | `planner` / `worker` | What to test. |
 | `--kind` | Planner: `deepseek`, `claude`, `nvidia` or `local`. Worker: `cloud`, `nvidia` or `local`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM. |
-| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`, required: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash` or `nvidia/nemotron-3.5-super-vl-120b-a12b`), or a specific DeepSeek model; names may contain `/` and `@`. |
+| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`, required: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b` or `nvidia/nemotron-3.5-super-vl-120b-a12b`), or a specific DeepSeek model; names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
 ## Helper scripts

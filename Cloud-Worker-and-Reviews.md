@@ -23,8 +23,9 @@ Values that only exist in the Windows user environment are read from the registr
 into the environment, so the dsh child gets the key too. A DeepSeek key must start with `sk-`.
 Saved DeepSeek model names (e.g. `deepseek-flash`) are ignored after a switch to another
 provider – pick the new model under ⚙; for NVIDIA the page offers MiniMax M3.1 Flash
-(`minimaxai/minimax-m3.1-flash`), GLM 5.3 Flash (`z-ai/glm-5.3-flash`) and Nemotron 3.5 Super 120B
-(`nvidia/nemotron-3.5-super-vl-120b-a12b`). `python
+(`minimaxai/minimax-m3.1-flash`), GLM 5.3 Flash (`z-ai/glm-5.3-flash`), Nemotron 3.5 Super 120B
+(`nvidia/nemotron-3.5-super-vl-120b-a12b`) and Nemotron 3 Ultra 550B A55B
+(`nvidia/nemotron-3-ultra-550b-a55b`). `python
 orchestrator.py doctor` prints the provider, its base URL and whether the key is set.
 
 ## Cloud worker

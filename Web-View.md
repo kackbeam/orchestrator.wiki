@@ -124,7 +124,8 @@ pushes. Then press **Gem** (save).
 
 The cloud worker's provider is DeepSeek or NVIDIA NIM; the planner and the reviews always use
 DeepSeek. The cloud model list follows the chosen provider (NVIDIA: MiniMax M3.1 Flash, GLM
-5.3 Flash and Nemotron 3.5 Super 120B), and the default follows it too; a DeepSeek model saved
+5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B), and the default follows it
+too; a DeepSeek model saved
 before a switch is not used.
 
 - Presets: **Kun lokalt** (local only), **Standard**, **Maks kvalitet** (max quality).
