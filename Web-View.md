@@ -67,7 +67,8 @@ readable form, e.g. **Qwen4 35B · 64k**.
   show the planner and the worker on the current task, e.g. **🧠 Planner DeepSeek → 🛠 Worker
   Qwen4 35B · 64k**. The worker comes from the task's start line in the log (icon and model),
   with the run's worker as fallback. On the phone the words Planner and Worker are left out,
-  and the pills disappear when it has stopped. Tap a pill to switch: a list opens with the
+  and the pills disappear when it has stopped. The worker pill also shows the worker's speed
+  on its last model call, e.g. **⚡ 42 tok/s**. Tap a pill to switch: a list opens with the
   choices grouped by cloud, NVIDIA and local (for the worker: all tasks in the cloud, a local
   model, or a local model with the cloud as fallback). The choice is saved at once and used
   from the next task; the task that is running is finished first.
