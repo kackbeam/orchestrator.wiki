@@ -34,7 +34,10 @@ fires at most once every 2 minutes per case.
    models in the right, 6 per column, with a **Vis flere** (show more) button when there are
    more. Cloud results are grouped by provider and model. Each row shows the points and how
    many tasks were tested, time per task, tokens/s,
-   points per minute and cost; with equal points the faster model ranks first. Tap a model to
+   points per minute and cost. It sorts by points by default (with equal points the faster
+   model ranks first); **Sortér efter** (sort by) above the columns switches to **Tokens pr.
+   sekund** (tokens per second) or **Tid pr. opgave** (time per task), and the browser
+   remembers the choice. Tap a model to
    see the score per task, the judge's reasoning, and the plan itself or the worker's result.
    Tap 🗑 on a single result twice to delete it. Model names are shown in a readable form, e.g. *Qwen4 35B · 64k*.
 
