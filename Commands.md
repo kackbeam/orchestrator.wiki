@@ -16,7 +16,7 @@ python orchestrator.py doctor [<project>]
 python bench.py planner --kind deepseek|claude|nvidia|local [--model M] [--cases quick|full]
 python bench.py worker  --kind cloud|nvidia|local [--model M] [--cases quick|full]
 
-python speed_test.py [--runs N] [--models a,b] [--local]
+python speed_test.py [--runs N] [--models a,b] [--local] [--local-model M]
 ```
 
 ## init
@@ -117,15 +117,18 @@ leaderboard on the web view. See [Model Test](Model-Test).
 Measures how fast models write, separate from the [model test](Model-Test): the same prompt
 (a long Danish text about how a kettle works) is streamed to each model, 3 times by default,
 with no tools and no grading (at most 600 tokens per run). It covers DeepSeek
-(`deepseek-flash`) and the NVIDIA NIM models, and with `--local` also the local Ollama model
-`qwen4-35b-128k:latest`. Every run is appended to `bench\speed_results.jsonl`, and the
-average tokens/s per model is printed at the end.
+(`deepseek-flash`) and the NVIDIA NIM models, and with `--local` also a local Ollama model
+(`qwen4-35b-128k:latest` by default). Every run is appended to `bench\speed_results.jsonl`,
+and the average tokens/s per model is printed at the end. A model that gives no answer within
+90 seconds counts as a failed run, and its remaining runs are skipped. The same test can be
+started under ⚙ in the [web view](Web-View#speed-test).
 
 | Option | Meaning |
 |---|---|
 | `--runs N` | Runs per model (default 3). |
 | `--models a,b` | Only these models, by model name. |
-| `--local` | Also test the local Qwen model via Ollama. |
+| `--local` | Also test a local model via Ollama. |
+| `--local-model M` | Which Ollama model `--local` uses (default `qwen4-35b-128k:latest`). |
 
 ## Helper scripts
 

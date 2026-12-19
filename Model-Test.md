@@ -146,3 +146,9 @@ python bench.py worker  --kind cloud --model deepseek-v4-pro
 ```
 
 The results appear on the web view's leaderboard as well.
+
+## Speed test
+
+Separate from the model test, the **⚡ Hastighedstest** card under ⚙ measures how fast models
+write (tokens per second) with the same text task and no grading. See
+[Web View](Web-View#speed-test) and [Commands](Commands#speed_testpy-speed-test).

@@ -151,11 +151,24 @@ before a switch is not used.
   **models in
   practice** (pass rate, tokens/s, cost per task – counted from the logs), **🧪 model test**
   (test a model on fixed tasks, queue several models and compare them on a leaderboard – see
-  [Model Test](Model-Test)),
+  [Model Test](Model-Test)), **⚡ speed test** (see [Speed test](#speed-test)),
   **DeepSeek spend** (today, month, per milestone, per project) and **push** choices.
 - **🔥 Hold varm 30 min / Frigiv** next to local models loads a model into memory ahead of time
   (so the first task doesn't wait for it to load) or frees the GPU again. While a run uses a
   local model you're asked to confirm, since loading another model could push it out.
+
+### Speed test
+
+Under ⚙, below the model test, the **⚡ Hastighedstest (tokens pr. sekund)** card measures how
+fast models write. Tick the cloud models (DeepSeek Flash and the NVIDIA models) and/or pick a
+local Ollama model, choose 1, 2, 3 or 5 runs per model and press **⚡ Start hastighedstest**
+(start speed test). Each model gets the same text task with no tools and no grading. The
+result list shows the average tokens/s and reply time per model (the last 20 runs each) with
+a bar, the number of runs and any errors. **⛔ Stop hastighedstesten** (stop the speed test)
+stops it. A model that gives no answer within 90 seconds counts as a failed run and its
+remaining runs are skipped, so a dead endpoint doesn't hold up the others. It's best run
+while the model test isn't using the same models. The same runs from the command line with
+`speed_test.py` (see [Commands](Commands#speed_testpy-speed-test)).
 
 ## Questions
 
