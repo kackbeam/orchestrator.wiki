@@ -59,7 +59,7 @@ Settings come from three places, strongest first:
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Name of the variable holding the cloud key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
 | `ORCH_CLOUD_ONLY` | | `1`: every task in the cloud |
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `qwen/qwen4-35b-a3b` (NVIDIA) | Cloud worker model |
-| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 16384 | Max output tokens per cloud call |
+| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per cloud call |
 | `ORCH_CLOUD_MAX` | 4 | ☁ tasks per milestone |
 | `ORCH_CLOUD_EFFORT` | `high` | Thinking: `off`, `low`, `high`, `max` |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Context dsh plans for |

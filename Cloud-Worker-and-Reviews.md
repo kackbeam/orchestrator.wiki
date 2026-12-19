@@ -16,7 +16,7 @@ An unknown provider needs an explicit `ORCH_CLOUD_BASE_URL` and `ORCH_CLOUD_API_
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
 | `ORCH_CLOUD_MODEL` | `qwen/qwen4-35b-a3b` (NVIDIA) | The cloud worker's model |
-| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 16384 | Max output tokens per call |
+| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call |
 
 Values that only exist in the Windows user environment are read from the registry and copied
 into the environment, so the dsh child gets the key too. A DeepSeek key must start with `sk-`.
