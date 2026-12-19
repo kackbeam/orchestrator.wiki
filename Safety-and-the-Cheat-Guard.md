@@ -88,6 +88,7 @@ are instructions.
 
 ## Cloud means sharing
 
-In cloud tasks and reviews, the project's code is sent to the cloud provider (DeepSeek or,
-with `ORCH_CLOUD_PROVIDER=nvidia`, NVIDIA NIM). Use `--no-cloud` (or
+In cloud tasks and reviews, the project's code is sent to the cloud API: DeepSeek for the
+planner and reviews, and the chosen cloud worker (DeepSeek, or NVIDIA NIM with
+`ORCH_CLOUD_PROVIDER=nvidia`). Use `--no-cloud` (or
 "Kun lokalt" in the web settings) if the code must not leave the machine.

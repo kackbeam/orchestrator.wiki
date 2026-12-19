@@ -10,9 +10,9 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 
 1. Choose **🧠 Planlægger** (planner) or **🛠 Worker**.
 2. Choose the model: a cloud model, Claude (planner only) or one of your local Ollama models.
-   The cloud choices are labelled with the configured cloud provider's name and list its models
-   from `/models` (DeepSeek by default, NVIDIA NIM with `ORCH_CLOUD_PROVIDER=nvidia`), both under
-   **🧠 Planlægger** and **🛠 Worker**; the provider's own default model comes first. Each local
+   The planner's cloud choice is DeepSeek; the worker's are DeepSeek (models from `/models`) and
+   the NVIDIA NIM models MiniMax M3.1 Flash and GLM 5.3 Flash, whichever cloud worker is chosen
+   under ⚙. Each local
    model shows how much of it fits on the GPU – 🟢 all on the GPU, 🟡 partly, 🔴 mostly
    in RAM (⚪ unknown) – and the label says *helt på GPU* (all on the GPU) or the share on the
    GPU; a `~` means it is estimated from model size and context, otherwise it is measured. If
@@ -48,8 +48,7 @@ the worker can handle, a usable test command, a test that runs a file the plan c
 concrete "done when", self-contained task descriptions (300–6000 characters) and coverage of
 the project's key requirements.
 
-The judge is the configured cloud provider (DeepSeek by default, NVIDIA NIM with
-`ORCH_CLOUD_PROVIDER=nvidia`) with a fixed 1–10 rubric: coverage, task size, self-
+The judge is DeepSeek with a fixed 1–10 rubric: coverage, task size, self-
 containedness, testability and order, plus a short comment in Danish for a non-programmer.
 The anchors are strict (10 = nearly perfect, 8–9 = a strong plan with only small gaps): a plan
 without concrete, testable tasks or without covering the goal's main requirements gets at most
@@ -91,16 +90,17 @@ the test bridge – exactly as in a real project:
 ## From the command line
 
 ```powershell
-python bench.py planner --kind deepseek                          # cloud planner, quick
+python bench.py planner --kind deepseek                          # DeepSeek planner, quick
 python bench.py planner --kind local --model qwen4-35b-64k --cases full
 python bench.py planner --kind claude
-python bench.py worker  --kind cloud                             # cloud worker
+python bench.py worker  --kind cloud                             # DeepSeek cloud worker
+python bench.py worker  --kind nvidia --model minimaxai/minimax-m3.1-flash
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 
-# "deepseek" and "cloud" use the configured cloud provider (DeepSeek by default, NVIDIA NIM
-# with ORCH_CLOUD_PROVIDER=nvidia); --model picks a specific one and may contain / and @
-python bench.py planner --kind deepseek --model qwen/qwen4-35b-a3b
-python bench.py worker  --kind cloud --model qwen/qwen4-35b-a3b
+# "cloud" always tests DeepSeek, whatever the cloud-worker setting says; --kind nvidia tests
+# an NVIDIA NIM model (--model is required). --model can also pick a specific DeepSeek model.
+python bench.py planner --kind deepseek --model deepseek-v4-pro
+python bench.py worker  --kind cloud --model deepseek-v4-pro
 ```
 
 The results appear on the web view's leaderboard as well.

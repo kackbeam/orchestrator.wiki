@@ -14,7 +14,7 @@ python orchestrator.py notify
 python orchestrator.py doctor [<project>]
 
 python bench.py planner --kind deepseek|claude|local [--model M] [--cases quick|full]
-python bench.py worker  --kind cloud|local [--model M] [--cases quick|full]
+python bench.py worker  --kind cloud|nvidia|local [--model M] [--cases quick|full]
 ```
 
 ## init
@@ -37,7 +37,7 @@ killed process is cleaned up automatically.
 
 | Option | Meaning |
 |---|---|
-| `--planner deepseek` | Default. The cloud API: DeepSeek (`DEEPSEEK_API_KEY`) or, with `ORCH_CLOUD_PROVIDER=nvidia`, NVIDIA NIM (`NVIDIA_API_KEY`). |
+| `--planner deepseek` | Default. DeepSeek (`DEEPSEEK_API_KEY`). The cloud worker's provider setting does not change the planner. |
 | `--planner claude` | Claude via `ANTHROPIC_API_KEY`. |
 | `--planner local` | Local model in Ollama (`ORCH_LOCAL_MODEL`). |
 | `--worker dsh` | Default. DeepSeek Harness, headless profile. |
@@ -104,8 +104,8 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | Option | Meaning |
 |---|---|
 | `planner` / `worker` | What to test. |
-| `--kind` | Planner: `deepseek`, `claude` or `local`. Worker: `cloud` or `local`. `deepseek` and `cloud` use the configured cloud provider. |
-| `--model M` | The Ollama model (for `local`), or a specific model of the configured cloud provider; names may contain `/` and `@`, e.g. `qwen/qwen4-35b-a3b`. |
+| `--kind` | Planner: `deepseek`, `claude` or `local`. Worker: `cloud`, `nvidia` or `local`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM. |
+| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `minimaxai/minimax-m3.1-flash` or `z-ai/glm-5.3-flash`), or a specific DeepSeek model; names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
 ## Helper scripts

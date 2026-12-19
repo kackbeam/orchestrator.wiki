@@ -4,30 +4,32 @@ Most tasks can run on a local model. The hardest ones – and reviews – go to 
 
 ## Cloud provider
 
-The planner, the cloud worker and the reviews all speak the same OpenAI-compatible API.
-DeepSeek is the default; `ORCH_CLOUD_PROVIDER=nvidia` switches to NVIDIA NIM
-(`https://integrate.api.nvidia.com/v1`, model `qwen/qwen4-35b-a3b`, key in `NVIDIA_API_KEY`).
-An unknown provider needs an explicit `ORCH_CLOUD_BASE_URL` and `ORCH_CLOUD_API_KEY_ENV`.
+The cloud worker speaks an OpenAI-compatible API. DeepSeek is the default; the cloud worker
+can run on NVIDIA NIM instead (`https://integrate.api.nvidia.com/v1`, key in
+`NVIDIA_API_KEY`), chosen with `ORCH_CLOUD_PROVIDER=nvidia` or under ⚙ in the web view. The
+planner and the reviews always stay on DeepSeek. An unknown provider needs an explicit
+`ORCH_CLOUD_BASE_URL` and `ORCH_CLOUD_API_KEY_ENV`.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | `deepseek` or `nvidia` (NVIDIA NIM) |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek` or `nvidia` (NVIDIA NIM) |
 | `ORCH_CLOUD_BASE_URL` | by provider | The API's base URL (no trailing `/`) |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
-| `ORCH_CLOUD_MODEL` | `qwen/qwen4-35b-a3b` (NVIDIA) | The cloud worker's model |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `minimaxai/minimax-m3.1-flash` (NVIDIA) | The cloud worker's model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call |
 
 Values that only exist in the Windows user environment are read from the registry and copied
 into the environment, so the dsh child gets the key too. A DeepSeek key must start with `sk-`.
 Saved DeepSeek model names (e.g. `deepseek-flash`) are ignored after a switch to another
-provider – pick the new model under ⚙. `python orchestrator.py doctor` prints the provider,
-its base URL and whether the key is set.
+provider – pick the new model under ⚙; for NVIDIA the page offers MiniMax M3.1 Flash
+(`minimaxai/minimax-m3.1-flash`) and GLM 5.3 Flash (`z-ai/glm-5.3-flash`). `python
+orchestrator.py doctor` prints the provider, its base URL and whether the key is set.
 
 ## Cloud worker
 
-Two kinds of tasks run on the cloud model (`deepseek-flash` by default, thinking on), in the
-same dsh sandbox and with the same rules as local tasks:
+Two kinds of tasks run on the cloud model (DeepSeek `deepseek-flash` by default, thinking on),
+in the same dsh sandbox and with the same rules as local tasks:
 
 - **☁ tasks.** The planner marks at most `ORCH_CLOUD_MAX` (4) tasks per milestone as the
   hardest or most important. They show ☁ when you approve the milestone; write e.g.
@@ -35,15 +37,15 @@ same dsh sandbox and with the same rules as local tasks:
 - **Escalation.** When the local model has failed a task twice, DeepSeek takes over (at most
   2 attempts) and builds on the uncommitted changes.
 
-The project's code is sent to the cloud provider in those tasks. The key is the same one the
-planner uses ([above](#cloud-provider)). Your own dsh configuration is not changed – the
+The project's code is sent to the cloud provider in those tasks. The key is the worker
+provider's own ([above](#cloud-provider)). Your own dsh configuration is not changed – the
 orchestrator writes its
 own `.orch\logs\dsh-cloud.patch.yml`. The live view works for cloud tasks too.
 
 | Setting | Meaning |
 |---|---|
 | `--no-cloud` | Everything local; no cloud worker, no reviews. |
-| `--cloud-only` / `ORCH_CLOUD_ONLY=1` | Every task on DeepSeek; the local model isn't used by the worker, all tasks are ☁, no escalation. If the cloud worker can't start (e.g. no key), it stops instead of falling back. |
+| `--cloud-only` / `ORCH_CLOUD_ONLY=1` | Every task on the cloud worker; the local model isn't used by the worker, all tasks are ☁, no escalation. If the cloud worker can't start (e.g. no key), it stops instead of falling back. |
 | `ORCH_CLOUD_MAX` | ☁ tasks per milestone (default 4). |
 | `ORCH_CLOUD_EFFORT` | Thinking level: `off`, `low`, `high` (default), `max`. Only used with DeepSeek; other cloud APIs decide their own thinking. |
 | `ORCH_CLOUD_MODEL` | Another model (e.g. `deepseek-v4-pro`, more expensive). |
@@ -88,9 +90,9 @@ Rough numbers with `deepseek-flash`:
 | A whole milestone, everything in the cloud | $0.20 – $1 |
 
 After every cloud call the orchestrator prints tokens and an estimated price (with DeepSeek
-from its price page, including cheaper off-peak hours). With another provider, and no matching
-`ORCH_CLOUD_PRICES`, the cost is shown as $0.00 – DeepSeek's built-in prices apply only to
-DeepSeek. Override or add prices with
+from its price page, including cheaper off-peak hours). No price is estimated for NVIDIA: it
+is shown as $0.00 (see the API's own usage page), and `ORCH_CLOUD_PRICES` does not apply.
+Override or add DeepSeek prices with
 `ORCH_CLOUD_PRICES`, a JSON object like `{"flash": [cache hit, cache miss, output]}` in
 USD per 1M tokens; the model name is matched by substring, with `flash` and `pro` as
 fallbacks. Everything is logged in

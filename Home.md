@@ -36,7 +36,7 @@ model (Ollama), in the cloud (DeepSeek) or a mix – while you follow along from
 
 | Page | What you'll find |
 |---|---|
-| [Cloud Worker and Reviews](Cloud-Worker-and-Reviews) | When DeepSeek takes over, cloud-only mode, test and milestone reviews, cost |
+| [Cloud Worker and Reviews](Cloud-Worker-and-Reviews) | When the cloud worker takes over, cloud-only mode, test and milestone reviews, cost |
 | [Safety and the Cheat Guard](Safety-and-the-Cheat-Guard) | Why the model can't fake a pass, and what makes the orchestrator stop and ask |
 | [Sandbox, Test Bridge and Image Tool](Sandbox-Test-Bridge-and-Image-Tool) | What the worker may run, and how it gets browser tests and screenshots |
 | [Configuration](Configuration) | All environment variables and web settings |

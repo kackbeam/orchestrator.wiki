@@ -117,14 +117,15 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 - Earlier milestones as foldable cards.
 
 ### Settings
-The ⚙ tab. Choose planner, worker, cloud worker (on / off / cloud only), local models for dsh and
-Hermes, the cloud models for the planner and the cloud worker, cloud thinking level, max ☁ tasks
-per milestone, reviews, worker timeout and when a long task pushes. Then press **Gem** (save).
+The ⚙ tab. Choose planner, worker, cloud worker (on / off / cloud only) and its provider, local
+models for dsh and Hermes, the cloud models for the planner and the cloud worker, cloud
+thinking level, max ☁ tasks per milestone, reviews, worker timeout and when a long task
+pushes. Then press **Gem** (save).
 
-The cloud model lists come from the configured
-[cloud API](Cloud-Worker-and-Reviews#cloud-provider) (DeepSeek by default, NVIDIA NIM with
-`ORCH_CLOUD_PROVIDER=nvidia`), and the defaults follow the provider; a DeepSeek model saved
-before a switch is not used. The planner's cloud choice is labelled with the provider's name.
+The cloud worker's provider is DeepSeek or NVIDIA NIM; the planner and the reviews always use
+DeepSeek. The cloud model list follows the chosen provider (NVIDIA: MiniMax M3.1 Flash and
+GLM 5.3 Flash), and the default follows it too; a DeepSeek model saved before a switch is not
+used.
 
 - Presets: **Kun lokalt** (local only), **Standard**, **Maks kvalitet** (max quality).
 - The model picker shows context size, parameters, size on disk, whether the model is in
