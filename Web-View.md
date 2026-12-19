@@ -110,7 +110,9 @@ The model while it works, split in three:
   thinking is shown as code blocks.
 - **🛠 Handlinger** (actions) – each model call is a card with its tool calls: files read,
   edits shown as a small diff, files written, commands run (with the description and the full
-  command when opened).
+  command when opened). Tool calls have coloured chips by kind (read, edit, run). A model
+  answer in JSON (e.g. a review or a plan) is shown as quiet code with the field names
+  highlighted, one finding per line.
 - **📋 To-do** (right side) – the worker's own to-do list if it made one, otherwise the plan
   and steps extracted from its thinking.
 
