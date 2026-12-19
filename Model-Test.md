@@ -30,8 +30,10 @@ shows up in the log such as an HTTP error, an unknown tool, an invalid reply, a 
 call with 0 output tokens (**OVERVÅGNING (fejl)** – error). A warning is a line in the log and a push to your phone; if
 DeepSeek answers, it also adds a short plain-language explanation. The same kind of warning
 fires at most once every 2 minutes per case.
-5. Read the **🏆 Resultattavle** (leaderboard); cloud results are grouped by provider and
-   model. Each row shows the points and how many tasks were tested, time per task, tokens/s,
+5. Read the **🏆 Resultattavle** (leaderboard): local models in the left column and cloud
+   models in the right, 6 per column, with a **Vis flere** (show more) button when there are
+   more. Cloud results are grouped by provider and model. Each row shows the points and how
+   many tasks were tested, time per task, tokens/s,
    points per minute and cost; with equal points the faster model ranks first. Tap a model to
    see the score per task, the judge's reasoning, and the plan itself or the worker's result.
    Tap 🗑 on a single result twice to delete it. Model names are shown in a readable form, e.g. *Qwen4 35B · 64k*.
