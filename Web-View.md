@@ -37,6 +37,10 @@ Always visible at the top:
   højst 10 min** (waits at most 10 min). It turns orange if the time runs out. If the job
   finishes early, the worker moves on and the bar disappears. It is computed from the model
   call's own times, so it's right even if you open the page in the middle of the wait.
+- **A GPU ring** on the right of the card: a ring that fills up with the graphics card's load,
+  with the percent in the middle. It turns amber from 60 % and red from 85 %, and fades out
+  while there are no GPU figures. Hover it for the card's name, VRAM used of total,
+  temperature and watts.
 - **Context used** and a slim segmented progress bar for the milestone. While a test runs
   outside the sandbox – the worker asking via the
   [test bridge](Sandbox-Test-Bridge-and-Image-Tool), or the orchestrator's own test after the
