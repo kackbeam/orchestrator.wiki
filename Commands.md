@@ -41,7 +41,7 @@ killed process is cleaned up automatically.
 |---|---|
 | `--planner deepseek` | Default. DeepSeek (`DEEPSEEK_API_KEY`). The cloud worker's provider setting does not change the planner. |
 | `--planner nvidia` | NVIDIA NIM (`NVIDIA_API_KEY`), with Nemotron 3.5 Super 120B by default (`ORCH_NVIDIA_PLANNER_MODEL` changes it). Reviews still use DeepSeek. |
-| `--planner claude` | Claude via the Claude Code CLI (subscription), with `ANTHROPIC_API_KEY` as fallback. |
+| `--planner claude` | Claude via the Claude Code CLI (subscription), with `ANTHROPIC_API_KEY` as fallback. Model from `ORCH_CLAUDE_MODEL`: `opus`, `sonnet` or `haiku`; empty = Claude Code's own default. |
 | `--planner local` | Local model in Ollama (`ORCH_LOCAL_MODEL`). |
 | `--worker dsh` | Default. DeepSeek Harness, headless profile. |
 | `--worker hermes` | Hermes Agent (`hermes -z`). |
