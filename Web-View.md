@@ -106,8 +106,10 @@ text rather than raw JSON.
 ### Live
 The model while it works, split in three:
 
-- **💭 Overvejelser** (thoughts) – the model's thinking, grouped per model call; code in
-  thinking is shown as code blocks.
+- **💭 Overvejelser** (thoughts) – the model's thinking, grouped per model call. Each round
+  is a soft card with one continuous side line; code in thinking is shown as code blocks,
+  and inline `code` and numbered points are highlighted. When a round is folded, its header
+  shows a short preview of the first thought.
 - **🛠 Handlinger** (actions) – each model call is a card with its tool calls: files read,
   edits shown as a small diff, files written, commands run (with the description and the full
   command when opened). Tool calls have coloured chips by kind (read, edit, run). A model
