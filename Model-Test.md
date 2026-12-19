@@ -46,9 +46,9 @@ fires at most once every 2 minutes per case.
    sekund** (tokens per second) or **Tid pr. opgave** (time per task), and the browser
    remembers the choice. Tap a model to
    see the score per task, the judge's reasoning, and the plan itself or the worker's result.
-   Tap 🗑 on a single result twice to delete it. Tap ↻ on a model to queue the same test
-   again – quick if it was tested quick, full if it was tested full – with the queue's time
-   limit per task. Model names are shown in a readable form, e.g. *Qwen4 35B · 64k*.
+   Tap 🗑 on a single result twice to delete it. Tap ↻ on a model to queue a full test
+   again, with the queue's time limit per task. Model names are shown in a readable form,
+   e.g. *Qwen4 35B · 64k*.
 
 ### Compare all tested models
 
