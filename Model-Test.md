@@ -54,10 +54,11 @@ Only one test runs at a time. The leaderboard uses the newest result for each ta
 
 Under **☑ Sæt flere i kø** (put several in the queue) in the card you can tick models and press
 **➕ Sæt valgte i kø** (put the selected in the queue). Choose **Hurtig test** or **Fuld test**
-and the time limit per model in minutes (1–30, default 5). The models are tested one after
-another. If a model goes over its time limit, it is stopped and the next one starts; that
-result is shown with ⏱ and *Tidsgrænse nået (N min)* (time limit reached) instead of the
-usual ✔. The list
+and the time limit per task in minutes (1–30, default 5). The models are tested one after
+another. Each task gets the time limit anew, so a full test is not cut off because an
+earlier task was slow. If a model goes over its time limit on one task, it is stopped and
+the next one starts; that result is shown with ⏱ and *Tidsgrænse nået (N min på én opgave)*
+(time limit reached on one task) instead of the usual ✔. The list
 shows what is waiting; **🗑 Ryd køen** (clear the queue) empties the waiting list without
 stopping the test that is running. The same model is not put in the queue twice.
 
