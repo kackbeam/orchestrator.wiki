@@ -15,6 +15,8 @@ python orchestrator.py doctor [<project>]
 
 python bench.py planner --kind deepseek|claude|nvidia|local [--model M] [--cases quick|full]
 python bench.py worker  --kind cloud|nvidia|local [--model M] [--cases quick|full]
+
+python speed_test.py [--runs N] [--models a,b] [--local]
 ```
 
 ## init
@@ -110,6 +112,21 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `bigcode/starcoder2-15b`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini`, `thinkingmachines/inkling-2-small`, `google/gemma-3-12b-it` or `google/gemma-3-4b-it`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), or a specific DeepSeek model; names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
+## speed_test.py (speed test)
+
+Measures how fast models write, separate from the [model test](Model-Test): the same prompt
+(a long Danish text about how a kettle works) is streamed to each model, 3 times by default,
+with no tools and no grading (at most 600 tokens per run). It covers DeepSeek
+(`deepseek-flash`) and the NVIDIA NIM models, and with `--local` also the local Ollama model
+`qwen4-35b-128k:latest`. Every run is appended to `bench\speed_results.jsonl`, and the
+average tokens/s per model is printed at the end.
+
+| Option | Meaning |
+|---|---|
+| `--runs N` | Runs per model (default 3). |
+| `--models a,b` | Only these models, by model name. |
+| `--local` | Also test the local Qwen model via Ollama. |
+
 ## Helper scripts
 
 | Command | What it does |
@@ -117,6 +134,7 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | `.\autostart.ps1` | Puts the shared web page in Windows' Startup folder. |
 | `.\autostart.ps1 -Remove` | Removes it again. |
 | `node kontekst.mjs <project> [--watch]` | Model, context used, steps and compactions of the newest dsh session. |
+| `python speed_test.py` | Speed test: the same prompt, 3 runs per model, no tools; average in tokens/s. |
 | `python docs_sync.py --install` | Puts a post-commit hook in `.git/hooks` that updates README and the wiki after each commit with DeepSeek; an existing hook is kept as `post-commit.before-docs-sync.bak`. `--uninstall` removes it again, `--dry-run` shows the edits without writing or fetching the wiki. |
 
 Skip one commit with `ORCH_DOCS_SYNC=0`, or turn it off for good with an empty file `.docs-sync-off` in the orchestrator folder.
