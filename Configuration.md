@@ -58,6 +58,7 @@ Settings come from three places, strongest first:
 | Variable | Default | Meaning |
 |---|---|---|
 | `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek` or `nvidia` (NVIDIA NIM). The planner is chosen separately, and reviews always use DeepSeek |
+| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA to DeepSeek when NVIDIA is down |
 | `ORCH_CLOUD_BASE_URL` | by provider | The cloud API's base URL, no trailing `/` |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Name of the variable holding the cloud key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |

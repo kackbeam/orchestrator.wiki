@@ -17,6 +17,7 @@ An unknown provider needs an explicit
 | `ORCH_CLOUD_BASE_URL` | by provider | The API's base URL (no trailing `/`) |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
+| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA to DeepSeek when NVIDIA is down |
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) | The cloud worker's model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call |
 
@@ -30,6 +31,12 @@ provider – pick the new model under ⚙; for NVIDIA the page offers 9 models: 
 `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`,
 `thinkingmachines/inkling-2-mini` and `thinkingmachines/inkling-2-small`. `python
 orchestrator.py doctor` prints the provider, its base URL and whether the key is set.
+
+### Automatic fallback to DeepSeek
+
+If the cloud worker is set to NVIDIA and NVIDIA refuses a probe (e.g. a DEGRADED function) or
+two attempts in a row fail to get going, the cloud worker switches to DeepSeek for the rest of
+the run and sends a push. The saved settings are not changed. `ORCH_NO_FALLBACK=1` turns it off.
 
 ## Cloud worker
 

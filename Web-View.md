@@ -37,10 +37,10 @@ Always visible at the top:
   højst 10 min** (waits at most 10 min). It turns orange if the time runs out. If the job
   finishes early, the worker moves on and the bar disappears. It is computed from the model
   call's own times, so it's right even if you open the page in the middle of the wait.
-- **A GPU ring** on the right of the card: a ring that fills up with the graphics card's load,
-  with the percent in the middle. It turns amber from 60 % and red from 85 %, and fades out
-  while there are no GPU figures. Hover it for the card's name, VRAM used of total,
-  temperature and watts.
+- **Two rings** on the right of the card: one for the graphics card's load (amber from 60 %,
+  red from 85 %) and one for its memory, **VRAM** (amber from 85 %, red from 97 %; hidden on
+  the phone). Each shows the percent in the middle and fades out while there are no figures.
+  Hover a ring for the card's name, VRAM used of total, temperature and watts.
 - **Context used** and a slim segmented progress bar for the milestone. While a test runs
   outside the sandbox – the worker asking via the
   [test bridge](Sandbox-Test-Bridge-and-Image-Tool), or the orchestrator's own test after the
@@ -55,8 +55,8 @@ Always visible at the top:
   `.orch/STOPPED.json`, or found in the log when the run was paused; if none is known, it
   says *ingen årsag registreret* (no reason registered).
 
-The footer shows planner → worker, time on the task, attempt, context %, tokens/s, the task's
-cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**. Model names are shown in a
+The footer shows planner → worker (🖥 local or ☁ cloud), time on the task, attempt, context %,
+tokens/s, the task's cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**. Model names are shown in a
 readable form, e.g. **Qwen4 35B · 64k**.
 
 - **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
@@ -74,7 +74,8 @@ readable form, e.g. **Qwen4 35B · 64k**.
   starts the project; if another project is running, you are asked whether to pause it first,
   and this one then starts when the running task is committed.
 - **🌅 Morning card** – after a night's run, a card at the top sums up what happened per project
-  (passed, failed, milestones, cost, crashes). See [Push Notifications](Push-Notifications#morning-report).
+  (passed, failed, milestones, cost, crashes). The details start folded; the ▾ button opens
+  them. See [Push Notifications](Push-Notifications#morning-report).
 
 ## On a computer
 
@@ -123,10 +124,16 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 - The task timeline: done tasks folded with their duration, the current task with a live
   "now" line, test command, "done when", files and result.
 - **🕒 Timeline**: every attempt of every task on a time axis, coloured local / cloud / failed.
+- **📈 Tidslinje** (timeline) over milestones: one bar per milestone, as long as the worker's
+  time, coloured by attempts per task (amber above 1.5, red above 2.5), with attempts, cost and
+  failed tasks. Shown when at least two milestones have work.
 - Earlier milestones as foldable cards.
 
 ### Settings
-The ⚙ tab. Choose planner, worker, cloud worker (on / off / cloud only) and its provider, local
+The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run), **🧪 Modeller og
+test** (models and test) and **🖥 System**, plus **Alle** (all); the page remembers the choice.
+
+Choose planner, worker, cloud worker (on / off / cloud only) and its provider, local
 models for dsh and Hermes, the cloud models for the planner and the cloud worker, cloud
 thinking level, max ☁ tasks per milestone, reviews, worker timeout and when a long task
 pushes. Then press **Gem** (save).

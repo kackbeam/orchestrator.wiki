@@ -48,6 +48,15 @@ fires at most once every 2 minutes per case.
    see the score per task, the judge's reasoning, and the plan itself or the worker's result.
    Tap 🗑 on a single result twice to delete it. Model names are shown in a readable form, e.g. *Qwen4 35B · 64k*.
 
+### Compare all tested models
+
+Below the leaderboard, **📊 Sammenligning af alle testede modeller** (comparison of all tested
+models) shows one table with every model that has been tested: planner score, worker score,
+tokens/s (from the speed test if it has been run, otherwise from the worker test) and time per
+task. ★ marks the best planner and the best worker. **✨ Brug de bedste** (use the best) sets
+them as the project's planner and worker after you confirm; the change applies from the next
+start of the run.
+
 Only one test runs at a time. The leaderboard uses the newest result for each task.
 
 ## Queue several models
