@@ -32,7 +32,9 @@ DeepSeek answers, it also adds a short plain-language explanation. The same kind
 fires at most once every 2 minutes per case.
 5. Read the **🏆 Resultattavle** (leaderboard): local models in the left column and cloud
    models in the right, 6 per column, with a **Vis flere** (show more) button when there are
-   more. Cloud results are grouped by provider and model. Each row shows the points and how
+   more. On the phone only one column fits, so a dropdown next to **Sortér efter** picks
+   **Lokale modeller** (local models, the default) or **Cloud-modeller** (cloud models); the
+   browser remembers the choice. Cloud results are grouped by provider and model. Each row shows the points and how
    many tasks were tested, time per task, tokens/s,
    points per minute and cost. It sorts by points by default (with equal points the faster
    model ranks first); **Sortér efter** (sort by) above the columns switches to **Tokens pr.
