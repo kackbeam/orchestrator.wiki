@@ -23,6 +23,13 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 4. Follow the progress bar and the last log lines. The log follows the newest line, and if you
    scroll up to read something it stays there until you scroll back down. **⛔ Stop testen**
    (tap twice) stops it.
+
+While a test runs, a watchdog warns – it never stops the test – when the model gives no output
+for 3 minutes during a case (**OVERVÅGNING (ingen svar)** – no answer), or when an error line
+shows up in the log such as an HTTP error, an unknown tool, an invalid reply or a timeout
+(**OVERVÅGNING (fejl)** – error). A warning is a line in the log and a push to your phone; if
+DeepSeek answers, it also adds a short plain-language explanation. The same kind of warning
+fires at most once every 2 minutes per case.
 5. Read the **🏆 Resultattavle** (leaderboard); cloud results are grouped by provider and
    model. Each row shows the points and how many tasks were tested, time per task, tokens/s,
    points per minute and cost; with equal points the faster model ranks first. Tap a model to
