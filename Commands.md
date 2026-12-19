@@ -106,7 +106,7 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | `planner` / `worker` | What to test. |
 | `--kind` | Planner: `deepseek`, `claude` or `local`. Worker: `cloud` or `local`. `deepseek` and `cloud` use the configured cloud provider. |
 | `--model M` | The Ollama model (for `local`), or a specific model of the configured cloud provider; names may contain `/` and `@`, e.g. `qwen/qwen4-35b-a3b`. |
-| `--cases quick` | Default: only the easy task. `full`: easy, medium and hard. |
+| `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
 ## Helper scripts
 

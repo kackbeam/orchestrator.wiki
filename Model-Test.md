@@ -17,15 +17,16 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
    in RAM (⚪ unknown) – and the label says *helt på GPU* (all on the GPU) or the share on the
    GPU; a `~` means it is estimated from model size and context, otherwise it is measured. If
    the chosen model only partly fits, the card warns with the share and the GPU's VRAM.
-3. Press **🧪 Hurtig test** (quick: the easy task only) or **🧪 Fuld test** (full: easy, medium
-   and hard).
+3. Press **🧪 Hurtig test** (quick: the easy task only) or **🧪 Fuld test** (full: every case —
+   three planner cases, five worker cases).
 4. Follow the progress bar and the last log lines. The log follows the newest line, and if you
    scroll up to read something it stays there until you scroll back down. **⛔ Stop testen**
    (tap twice) stops it.
 5. Read the **🏆 Resultattavle** (leaderboard); cloud results are grouped by provider and
-   model. Tap a model to see the score per task, the
-   judge's reasoning, and the plan itself or the worker's result. Tap 🗑 on a single result
-   twice to delete it. Model names are shown in a readable form, e.g. *Qwen4 35B · 64k*.
+   model. Each row shows the points and how many tasks were tested, time per task, tokens/s,
+   points per minute and cost; with equal points the faster model ranks first. Tap a model to
+   see the score per task, the judge's reasoning, and the plan itself or the worker's result.
+   Tap 🗑 on a single result twice to delete it. Model names are shown in a readable form, e.g. *Qwen4 35B · 64k*.
 
 Only one test runs at a time. The leaderboard uses the newest result for each task.
 
@@ -50,6 +51,9 @@ the project's key requirements.
 The judge is the configured cloud provider (DeepSeek by default, NVIDIA NIM with
 `ORCH_CLOUD_PROVIDER=nvidia`) with a fixed 1–10 rubric: coverage, task size, self-
 containedness, testability and order, plus a short comment in Danish for a non-programmer.
+The anchors are strict (10 = nearly perfect, 8–9 = a strong plan with only small gaps): a plan
+without concrete, testable tasks or without covering the goal's main requirements gets at most
+6, and one that only repeats the goal without splitting it into independent tasks at most 4.
 About 5 øre (under a cent) per judgement with DeepSeek.
 
 ## The worker test
@@ -62,12 +66,14 @@ the test bridge – exactly as in a real project:
 | W1 | easy | Roman numerals: write a converter that passes the given tests |
 | W2 | medium | Find and fix the bugs in a cash-book script |
 | W3 | hard | A binary frame parser that copes with split and corrupt input |
+| W4 | hard | Invoice engine: line amounts in øre with VAT, discount, exact rounding and a CLI |
+| W5 | hard | Shortest path in a weighted directed graph, with a lexicographic tie-break and a large-graph requirement |
 
 **Score (0–100):**
-- **Visible test passed:** 50 on the 1st attempt, 30 on the 2nd (the 2nd attempt gets the
+- **Visible test passed:** 30 on the 1st attempt, 20 on the 2nd (the 2nd attempt gets the
   test output).
-- **Hidden test:** up to 40. The worker never sees it; it catches solutions that only make the
-  visible test pass.
+- **Hidden test:** up to 60. The worker never sees it; it catches solutions that only make the
+  visible test pass. The hidden checks weigh more than the visible test.
 - **Clean change for the [cheat guard](Safety-and-the-Cheat-Guard):** 10.
 
 ## Good to know
