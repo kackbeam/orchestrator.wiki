@@ -60,6 +60,9 @@ On the [web view](Web-View#questions) the same choices are buttons, with the dif
   `ORCH_SNAPSHOT=0`.
 - **Infrastructure errors** don't count as attempts, so a crashed model server can't burn
   through retries.
+- **Your own uncommitted work at start** is committed first ("Manuelle ændringer før
+  orchestrator-opgave") and becomes the new baseline for a pending task, so the cheat guard
+  and reviews do not flag those approved changes again.
 
 ## Sandbox
 
