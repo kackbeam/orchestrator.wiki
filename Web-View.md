@@ -63,6 +63,8 @@ readable form, e.g. **Qwen4 35B · 64k**.
   after it). The button shows what's set.
 - **⛔ Nødstop** (emergency stop) appears while the orchestrator runs. Tap it twice: the run
   is killed at once, and the current task is not finished (its changes stay uncommitted).
+  After the first tap the button turns red and says *⚠ Tryk igen for at stoppe* (tap again to
+  stop); the second tap must come 1–5 seconds later – a quick double tap doesn't count.
   **⏸ Pause** finishes the task first.
 - When the project shown is stopped, the same button turns green and becomes **▶ Start**. It
   starts the project; if another project is running, you are asked whether to pause it first,

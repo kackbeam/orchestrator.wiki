@@ -58,8 +58,8 @@ Shows the current milestone, its tasks and their status.
 
 Stops after the task that is running now (it is finished and committed first). On the
 web view the **⏸** button also offers *after this milestone* and *at a set time* (no new task
-starts after that time), while **⛔ Nødstop** (tap twice) stops the run at once without
-finishing the current task. The same as
+starts after that time), while **⛔ Nødstop** (tap twice, 1–5 seconds apart) stops the run at
+once without finishing the current task. The same as
 placing an empty file `PAUSE` or `PAUSE.txt` in `<project>\.orch\`. A PAUSE file that is
 already there when `run` starts is removed as stale. `run` continues with the next task.
 
