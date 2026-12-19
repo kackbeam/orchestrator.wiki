@@ -146,7 +146,8 @@ before a switch is not used.
 - Cards for **system** (GPU, VRAM, RAM, loaded models, and with DeepSeek the account balance),
   **models in
   practice** (pass rate, tokens/s, cost per task – counted from the logs), **🧪 model test**
-  (test a model on fixed tasks and compare on a leaderboard – see [Model Test](Model-Test)),
+  (test a model on fixed tasks, queue several models and compare them on a leaderboard – see
+  [Model Test](Model-Test)),
   **DeepSeek spend** (today, month, per milestone, per project) and **push** choices.
 - **🔥 Hold varm 30 min / Frigiv** next to local models loads a model into memory ahead of time
   (so the first task doesn't wait for it to load) or frees the GPU again. While a run uses a

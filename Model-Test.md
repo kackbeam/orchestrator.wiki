@@ -38,6 +38,15 @@ fires at most once every 2 minutes per case.
 
 Only one test runs at a time. The leaderboard uses the newest result for each task.
 
+## Queue several models
+
+Under **☑ Sæt flere i kø** (put several in the queue) in the card you can tick models and press
+**➕ Sæt valgte i kø** (put the selected in the queue). Choose **Hurtig test** or **Fuld test**
+and the time limit per model in minutes (1–30, default 5). The models are tested one after
+another. If a model goes over its time limit, it is stopped and the next one starts. The list
+shows what is waiting; **🗑 Ryd køen** (clear the queue) empties the waiting list without
+stopping the test that is running. The same model is not put in the queue twice.
+
 ## The planner test
 
 The model plans the first milestone for three made-up projects, using the orchestrator's own
