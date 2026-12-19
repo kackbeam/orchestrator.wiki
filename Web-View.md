@@ -88,7 +88,11 @@ column (max 1240 px), so it reads well on an ultrawide monitor too.
 ### Log
 Everything the console prints, as readable rows: time, an icon per kind of line, text. Each
 task is a foldable section with chips (running / passed / failed / sent back / stopped,
-attempt, tool calls, duration, model). Finished sections fold themselves.
+attempt, tool calls, duration, model). Finished sections fold themselves. Tool calls get a
+coloured chip by kind – read, edit or run – and rows highlight on hover. The context share is
+only shown when it moves (at least 3 points, or at or above 70 %), so a run of identical
+percentages doesn't clutter the log. The worker's result (» RESULTAT) is shown as its summary
+text rather than raw JSON.
 
 - Filters **Alle / Vigtige / Fejl** (all / important / errors); the ⚠️/❌ counter jumps to errors.
 - 🔍 search hides non-matching rows.
