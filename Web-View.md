@@ -41,13 +41,15 @@ Always visible at the top:
   outside the sandbox – the worker asking via the
   [test bridge](Sandbox-Test-Bridge-and-Image-Tool), or the orchestrator's own test after the
   worker is done – the status card's activity line shows **🧪 Kører testen uden for
-  sandkassen** (running the test outside the sandbox) with a clock counting from the request,
-  and the active segment of the progress bar turns amber-striped. The status card is shared
-  by all tabs.
+  sandkassen** (running the test outside the sandbox), and a line above the progress bar shows
+  the same text with a clock counting from the request, while the active segment of the bar
+  turns amber-striped. The status card is shared by all tabs.
 - **When it has stopped**, the card says why and when, e.g. *kl. 22:14 · Du satte pause efter
   opgaven* (you paused after the task). The reason is what actually stopped the run: you
   (pause, Ctrl+C, stopping at a question), the planner finding the goal reached, the daily
-  budget running out, or an error. Errors are shown in red.
+  budget running out, or an error. Errors are shown in red. The reason is read from
+  `.orch/STOPPED.json`, or found in the log when the run was paused; if none is known, it
+  says *ingen årsag registreret* (no reason registered).
 
 The footer shows planner → worker, time on the task, attempt, context %, tokens/s, the task's
 cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**. Model names are shown in a
