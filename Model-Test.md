@@ -26,8 +26,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 
 While a test runs, a watchdog warns – it never stops the test – when the model gives no output
 for 3 minutes during a case (**OVERVÅGNING (ingen svar)** – no answer), or when an error line
-shows up in the log such as an HTTP error, an unknown tool, an invalid reply or a timeout
-(**OVERVÅGNING (fejl)** – error). A warning is a line in the log and a push to your phone; if
+shows up in the log such as an HTTP error, an unknown tool, an invalid reply, a timeout or a
+call with 0 output tokens (**OVERVÅGNING (fejl)** – error). A warning is a line in the log and a push to your phone; if
 DeepSeek answers, it also adds a short plain-language explanation. The same kind of warning
 fires at most once every 2 minutes per case.
 5. Read the **🏆 Resultattavle** (leaderboard); cloud results are grouped by provider and
@@ -94,6 +94,10 @@ the test bridge – exactly as in a real project:
   judge. Planner tests on NVIDIA NIM need `NVIDIA_API_KEY`, use the same NVIDIA planner as
   `--planner nvidia` (Nemotron 3.5 Super 120B by default), and as with the NVIDIA cloud worker
   no cost is estimated.
+- **A model that is down.** If a cloud run gives no tokens at all and a quick probe shows
+  the model doesn't answer (e.g. an HTTP error), the result is marked **⛔ nede, ikke målt**
+  (down, not measured) and left out of the leaderboard's average instead of counting as 0
+  points. The score per task shows the reason.
 - **Where things live.** Results in `bench\results.jsonl`, status in `bench\status.json`,
   logs and the temporary projects in `bench\runs\`. The `bench\` folder is not in git.
 
