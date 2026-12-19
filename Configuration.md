@@ -13,7 +13,7 @@ Settings come from three places, strongest first:
 | Variable | Meaning |
 |---|---|
 | `DEEPSEEK_API_KEY` | DeepSeek: planner, reviews, and the cloud worker when its provider is DeepSeek |
-| `NVIDIA_API_KEY` | NVIDIA NIM: the cloud worker, with `ORCH_CLOUD_PROVIDER=nvidia` |
+| `NVIDIA_API_KEY` | NVIDIA NIM: the cloud worker with `ORCH_CLOUD_PROVIDER=nvidia`, and `--planner nvidia` |
 | `ANTHROPIC_API_KEY` | `--planner claude` and Claude analysis (if Claude Code isn't signed in) |
 
 ## Planner
@@ -21,6 +21,7 @@ Settings come from three places, strongest first:
 | Variable | Default | Meaning |
 |---|---|---|
 | `ORCH_DEEPSEEK_MODEL` | `deepseek-flash` | The planner's model |
+| `ORCH_NVIDIA_PLANNER_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | The planner's model with `--planner nvidia` |
 | `ORCH_DEEPSEEK_MAX_TOKENS` | 131072 | Max output tokens per planner call |
 | `ORCH_DEEPSEEK_RETRIES` | 4 | Retries on transient DeepSeek errors (429/5xx/network), with exponential backoff; 400/401 fail at once |
 | `ORCH_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Model for `--planner local` |
@@ -53,7 +54,7 @@ Settings come from three places, strongest first:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek` or `nvidia` (NVIDIA NIM). The planner and reviews always use DeepSeek |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek` or `nvidia` (NVIDIA NIM). The planner is chosen separately, and reviews always use DeepSeek |
 | `ORCH_CLOUD_BASE_URL` | by provider | The cloud API's base URL, no trailing `/` |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Name of the variable holding the cloud key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |

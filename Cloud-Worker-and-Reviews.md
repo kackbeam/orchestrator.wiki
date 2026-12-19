@@ -7,7 +7,8 @@ Most tasks can run on a local model. The hardest ones – and reviews – go to 
 The cloud worker speaks an OpenAI-compatible API. DeepSeek is the default; the cloud worker
 can run on NVIDIA NIM instead (`https://integrate.api.nvidia.com/v1`, key in
 `NVIDIA_API_KEY`), chosen with `ORCH_CLOUD_PROVIDER=nvidia` or under ⚙ in the web view. The
-planner and the reviews always stay on DeepSeek. An unknown provider needs an explicit
+reviews always stay on DeepSeek; the planner can also run on NVIDIA NIM (`--planner nvidia`).
+An unknown provider needs an explicit
 `ORCH_CLOUD_BASE_URL` and `ORCH_CLOUD_API_KEY_ENV`.
 
 | Variable | Default | Meaning |

@@ -83,7 +83,8 @@ the test bridge – exactly as in a real project:
 - **The GPU.** A local test waits while a project is running a task on a local model, so they
   don't fight over the GPU and spoil each other's speed. Cloud-only projects don't count.
 - **Cost.** Planner tests with DeepSeek cost a few cents; local tests are free apart from the
-  judge. Planner tests on NVIDIA NIM need `NVIDIA_API_KEY`, and as with the NVIDIA cloud worker
+  judge. Planner tests on NVIDIA NIM need `NVIDIA_API_KEY`, use the same NVIDIA planner as
+  `--planner nvidia` (Nemotron 3.5 Super 120B by default), and as with the NVIDIA cloud worker
   no cost is estimated.
 - **Where things live.** Results in `bench\results.jsonl`, status in `bench\status.json`,
   logs and the temporary projects in `bench\runs\`. The `bench\` folder is not in git.
@@ -100,8 +101,9 @@ python bench.py worker  --kind nvidia --model minimaxai/minimax-m3.1-flash
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 
 # "cloud" always tests DeepSeek, whatever the cloud-worker setting says; --kind nvidia tests
-# an NVIDIA NIM model, for planner or worker (--model is required). --model can also pick a
-# specific DeepSeek model.
+# an NVIDIA NIM model, for planner or worker (--model is optional for the planner: it then
+# uses the NVIDIA planner model, Nemotron 3.5 Super 120B). --model can also pick a specific
+# DeepSeek model.
 python bench.py planner --kind deepseek --model deepseek-v4-pro
 python bench.py worker  --kind cloud --model deepseek-v4-pro
 ```

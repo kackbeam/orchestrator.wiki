@@ -4,7 +4,7 @@ All commands are run with `python orchestrator.py <command> …`.
 
 ```powershell
 python orchestrator.py init   <project> --goal-file mål.md [--offset N]
-python orchestrator.py run    <project> [--planner deepseek|claude|local] [--worker dsh|hermes] [--no-cloud | --cloud-only]
+python orchestrator.py run    <project> [--planner deepseek|nvidia|claude|local] [--worker dsh|hermes] [--no-cloud | --cloud-only]
 python orchestrator.py status <project>
 python orchestrator.py pause  <project>
 python orchestrator.py svar   <project> <text>
@@ -38,6 +38,7 @@ killed process is cleaned up automatically.
 | Option | Meaning |
 |---|---|
 | `--planner deepseek` | Default. DeepSeek (`DEEPSEEK_API_KEY`). The cloud worker's provider setting does not change the planner. |
+| `--planner nvidia` | NVIDIA NIM (`NVIDIA_API_KEY`), with Nemotron 3.5 Super 120B by default (`ORCH_NVIDIA_PLANNER_MODEL` changes it). Reviews still use DeepSeek. |
 | `--planner claude` | Claude via `ANTHROPIC_API_KEY`. |
 | `--planner local` | Local model in Ollama (`ORCH_LOCAL_MODEL`). |
 | `--worker dsh` | Default. DeepSeek Harness, headless profile. |
@@ -105,7 +106,7 @@ leaderboard on the web view. See [Model Test](Model-Test).
 |---|---|
 | `planner` / `worker` | What to test. |
 | `--kind` | Planner: `deepseek`, `claude`, `nvidia` or `local`. Worker: `cloud`, `nvidia` or `local`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM. |
-| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`, required: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b` or `nvidia/nemotron-3.5-super-vl-120b-a12b`), or a specific DeepSeek model; names may contain `/` and `@`. |
+| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b` or `nvidia/nemotron-3.5-super-vl-120b-a12b`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), or a specific DeepSeek model; names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
 ## Helper scripts

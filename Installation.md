@@ -8,7 +8,7 @@
 | **Python 3.12+** | Standard library only – nothing to `pip install` for the orchestrator itself. `--planner claude` (and the Claude analysis) need the `anthropic` package: `pip install anthropic`. |
 | **Git** on PATH | Each project must be a git repo (or becomes one on `init`). |
 | **A worker** | DeepSeek Harness (`dsh`) with a `headless` profile (default), or Hermes Agent (`hermes -z`). |
-| **A planner** | DeepSeek API (default), Claude, or a local model in Ollama. |
+| **A planner** | DeepSeek API (default), NVIDIA NIM, Claude, or a local model in Ollama. |
 
 Optional:
 - [Ollama](https://ollama.com) – local worker models and the small vision model used by the [image tool](Sandbox-Test-Bridge-and-Image-Tool).
@@ -31,6 +31,7 @@ It never edits code.
 | Planner | Flag | Needs | Notes |
 |---|---|---|---|
 | DeepSeek | `--planner deepseek` (default) | `DEEPSEEK_API_KEY` | Uses `deepseek-flash`; a planning call usually costs under a cent. Change model with `ORCH_DEEPSEEK_MODEL`. |
+| NVIDIA NIM | `--planner nvidia` | `NVIDIA_API_KEY` | Uses Nemotron 3.5 Super 120B by default; change model with `ORCH_NVIDIA_PLANNER_MODEL`. Reviews still use DeepSeek. |
 | Claude | `--planner claude` | `ANTHROPIC_API_KEY` with credit | Cost is shown after each call. |
 | Local | `--planner local` | Ollama | Free, but weaker at splitting hard work. Model: `ORCH_LOCAL_MODEL`. |
 
@@ -45,7 +46,8 @@ setx DEEPSEEK_API_KEY "your-key"
 Open a new terminal afterwards so the variable is visible.
 
 The cloud worker can run on NVIDIA NIM instead of DeepSeek (`ORCH_CLOUD_PROVIDER=nvidia`,
-key in `NVIDIA_API_KEY`); the planner and the reviews stay on DeepSeek. See
+key in `NVIDIA_API_KEY`); the reviews stay on DeepSeek, and the planner can also run on NVIDIA
+NIM (`--planner nvidia`). See
 [Cloud Worker and Reviews](Cloud-Worker-and-Reviews#cloud-provider).
 
 > The DeepSeek *account login* used by the dsh app does not work in headless mode. Make a

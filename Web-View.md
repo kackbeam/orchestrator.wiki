@@ -122,8 +122,10 @@ models for dsh and Hermes, the cloud models for the planner and the cloud worker
 thinking level, max ☁ tasks per milestone, reviews, worker timeout and when a long task
 pushes. Then press **Gem** (save).
 
-The cloud worker's provider is DeepSeek or NVIDIA NIM; the planner and the reviews always use
-DeepSeek. The cloud model list follows the chosen provider (NVIDIA: MiniMax M3.1 Flash, GLM
+The cloud worker's provider is DeepSeek or NVIDIA NIM. The planner has its own choice
+(DeepSeek, NVIDIA, Claude or local); with NVIDIA the planner model comes from the NVIDIA
+models and defaults to Nemotron 3.5 Super 120B. The reviews always use DeepSeek. The cloud
+model list follows the chosen provider (NVIDIA: MiniMax M3.1 Flash, GLM
 5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B), and the default follows it
 too; a DeepSeek model saved
 before a switch is not used.
