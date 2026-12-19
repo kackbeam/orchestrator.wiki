@@ -61,6 +61,9 @@ readable form, e.g. **Qwen4 35B · 64k**.
   it works (via the live proxy) and to every later attempt at the task.
 - **⏸** stops *after this task*, *after this milestone* or *at a set time* (no new task starts
   after it). The button shows what's set.
+- **⛔ Nødstop** (emergency stop) appears while the orchestrator runs. Tap it twice: the run
+  is killed at once, and the current task is not finished (its changes stay uncommitted).
+  **⏸ Pause** finishes the task first.
 - When the project shown is stopped, the same button turns green and becomes **▶ Start**. It
   starts the project; if another project is running, you are asked whether to pause it first,
   and this one then starts when the running task is committed.
@@ -125,8 +128,9 @@ pushes. Then press **Gem** (save).
 The cloud worker's provider is DeepSeek or NVIDIA NIM. The planner has its own choice
 (DeepSeek, NVIDIA, Claude or local); with NVIDIA the planner model comes from the NVIDIA
 models and defaults to Nemotron 3.5 Super 120B. The reviews always use DeepSeek. The cloud
-model list follows the chosen provider (NVIDIA: MiniMax M3.1 Flash, GLM
-5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B), and the default follows it
+model list follows the chosen provider (NVIDIA: 13 models, including MiniMax
+M3.1 Flash, GLM 5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B), and the
+default follows it
 too; a DeepSeek model saved
 before a switch is not used.
 

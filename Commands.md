@@ -56,7 +56,8 @@ Shows the current milestone, its tasks and their status.
 
 Stops after the task that is running now (it is finished and committed first). On the
 web view the **⏸** button also offers *after this milestone* and *at a set time* (no new task
-starts after that time). The same as
+starts after that time), while **⛔ Nødstop** (tap twice) stops the run at once without
+finishing the current task. The same as
 placing an empty file `PAUSE` or `PAUSE.txt` in `<project>\.orch\`. A PAUSE file that is
 already there when `run` starts is removed as stale. `run` continues with the next task.
 
@@ -106,7 +107,7 @@ leaderboard on the web view. See [Model Test](Model-Test).
 |---|---|
 | `planner` / `worker` | What to test. |
 | `--kind` | Planner: `deepseek`, `claude`, `nvidia` or `local`. Worker: `cloud`, `nvidia` or `local`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM. |
-| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b` or `nvidia/nemotron-3.5-super-vl-120b-a12b`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), or a specific DeepSeek model; names may contain `/` and `@`. |
+| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `bigcode/starcoder2-15b`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini`, `thinkingmachines/inkling-2-small`, `google/gemma-3-12b-it` or `google/gemma-3-4b-it`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), or a specific DeepSeek model; names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
 ## Helper scripts
