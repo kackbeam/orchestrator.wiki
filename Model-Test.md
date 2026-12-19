@@ -10,6 +10,7 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 
 1. Choose **🧠 Planlægger** (planner) or **🛠 Worker**.
 2. Choose the model: a cloud model, Claude (planner only) or one of your local Ollama models.
+   Every entry in the list says whether it is tested as *planlægger* (planner) or *worker*.
    The cloud choices are DeepSeek (models from `/models`) and 13 NVIDIA NIM models (MiniMax
    M3.1 Flash, GLM 5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B among
    them), whichever cloud worker is chosen under ⚙. Each local
