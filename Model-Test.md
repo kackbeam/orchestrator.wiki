@@ -21,7 +21,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
    the chosen model only partly fits, the card warns with the share and the GPU's VRAM.
 3. Press **🧪 Hurtig test** (quick: the easy task only) or **🧪 Fuld test** (full: every case —
    three planner cases, five worker cases).
-4. Follow the progress bar and the last log lines. The log follows the newest line, and if you
+4. Follow the progress bar and the last log lines. The progress card names the model with where
+   it runs: **🖥 Lokal**, **☁ NVIDIA** or **🟠 Claude**. The log follows the newest line, and if you
    scroll up to read something it stays there until you scroll back down. The page keeps its
    scroll position when the card redraws. **⛔ Stop testen**
    (tap twice) stops it.
@@ -29,7 +30,9 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 While a test runs, a watchdog warns – it never stops the test – when the model gives no output
 for 3 minutes during a case (**OVERVÅGNING (ingen svar)** – no answer), or when an error line
 shows up in the log such as an HTTP error, an unknown tool, an invalid reply, a timeout or a
-call with 0 output tokens (**OVERVÅGNING (fejl)** – error). A warning is a line in the log and a push to your phone; if
+call with 0 output tokens (**OVERVÅGNING (fejl)** – error). A planner answers in one call
+without streaming, so the "no answer" rule is only used for worker tests; planner tests use
+the error rule alone. A warning is a line in the log and a push to your phone; if
 DeepSeek answers, it also adds a short plain-language explanation. The same kind of warning
 fires at most once every 2 minutes per case.
 5. Read the **🏆 Resultattavle** (leaderboard): local models in the left column and cloud
