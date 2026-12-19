@@ -37,12 +37,15 @@ Always visible at the top:
   højst 10 min** (waits at most 10 min). It turns orange if the time runs out. If the job
   finishes early, the worker moves on and the bar disappears. It is computed from the model
   call's own times, so it's right even if you open the page in the middle of the wait.
-- **Three rings** on the right of the card: one for the worker's context (purple, amber from
-  70 %, red from 85 %), one for the graphics card's load (amber from 60 %, red from 85 %) and
-  one for its memory, **VRAM** (amber from 85 %, red from 97 %; hidden on the phone). Each
-  shows the percent in the middle and fades out while there are no figures (the context ring
-  when no model is running). Hover a ring for the context's tokens used of total and tokens/s,
-  or the card's name, VRAM used of total, temperature and watts.
+- **Five rings** on the right of the card: the worker's context (purple, amber from 70 %,
+  red from 85 %), the graphics card's load (amber from 60 %, red from 85 %), its memory,
+  **VRAM** (amber from 85 %, red from 97 %), system **RAM** (amber from 80 %, red from 92 %)
+  and the graphics card's **TEMP** (amber from 70 °C, red from 83 °C; the ring is full at
+  100 °C). On the phone only the context and load rings are shown. Each ring shows the figure
+  in the middle (percent, or °C for TEMP) and fades out while there are no figures (the
+  context ring when no model is running). Hover a ring for the context's tokens used of total
+  and tokens/s, the card's name, VRAM used of total, temperature and watts, or RAM used of
+  total – including how much of the loaded model did not fit in VRAM.
 - **A slim segmented progress bar** for the milestone. While a test runs
   outside the sandbox – the worker asking via the
   [test bridge](Sandbox-Test-Bridge-and-Image-Tool), or the orchestrator's own test after the
