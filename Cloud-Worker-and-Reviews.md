@@ -17,15 +17,15 @@ An unknown provider needs an explicit
 | `ORCH_CLOUD_BASE_URL` | by provider | The API's base URL (no trailing `/`) |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
-| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `minimaxai/minimax-m3.1-flash` (NVIDIA) | The cloud worker's model |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) | The cloud worker's model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call |
 
 Values that only exist in the Windows user environment are read from the registry and copied
 into the environment, so the dsh child gets the key too. A DeepSeek key must start with `sk-`.
 Saved DeepSeek model names (e.g. `deepseek-flash`) are ignored after a switch to another
-provider – pick the new model under ⚙; for NVIDIA the page offers 10 models: MiniMax M3.1
-Flash (`minimaxai/minimax-m3.1-flash`), GLM 5.3 Flash (`z-ai/glm-5.3-flash`), Nemotron 3.5
-Super 120B (`nvidia/nemotron-3.5-super-vl-120b-a12b`), Nemotron 3 Ultra 550B A55B
+provider – pick the new model under ⚙; for NVIDIA the page offers 9 models: GLM 5.3 Flash
+(`z-ai/glm-5.3-flash`), Nemotron 3.5 Super 120B
+(`nvidia/nemotron-3.5-super-vl-120b-a12b`; the default), Nemotron 3 Ultra 550B A55B
 (`nvidia/nemotron-3-ultra-550b-a55b`), `poolside/laguna-xs-2.1`,
 `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`,
 `thinkingmachines/inkling-2-mini` and `thinkingmachines/inkling-2-small`. `python

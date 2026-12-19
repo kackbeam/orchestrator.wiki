@@ -12,8 +12,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 2. Choose the model: a cloud model, Claude (planner only) or one of your local Ollama models.
    For Claude you can pick the standard model, Opus, Sonnet or Haiku. Every entry in the list
    says whether it is tested as *planlægger* (planner) or *worker*.
-   The cloud choices are DeepSeek (models from `/models`) and 10 NVIDIA NIM models (MiniMax
-   M3.1 Flash, GLM 5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B among
+   The cloud choices are DeepSeek (models from `/models`) and 9 NVIDIA NIM models (GLM 5.3
+   Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B among
    them), whichever cloud worker is chosen under ⚙. Each local
    model shows how much of it fits on the GPU – 🟢 all on the GPU, 🟡 partly, 🔴 mostly
    in RAM (⚪ unknown) – and the label says *helt på GPU* (all on the GPU) or the share on the
@@ -134,7 +134,7 @@ python bench.py planner --kind local --model qwen4-35b-64k --cases full
 python bench.py planner --kind claude
 python bench.py planner --kind claude --model opus               # standard, opus, sonnet or haiku
 python bench.py worker  --kind cloud                             # DeepSeek cloud worker
-python bench.py worker  --kind nvidia --model minimaxai/minimax-m3.1-flash
+python bench.py worker  --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 
 # "cloud" always tests DeepSeek, whatever the cloud-worker setting says; --kind nvidia tests
