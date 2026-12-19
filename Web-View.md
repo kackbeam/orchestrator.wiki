@@ -40,10 +40,10 @@ Always visible at the top:
 - **Context used** and a slim segmented progress bar for the milestone. While a test runs
   outside the sandbox – the worker asking via the
   [test bridge](Sandbox-Test-Bridge-and-Image-Tool), or the orchestrator's own test after the
-  worker is done – the status card's activity line shows **🧪 Kører testen uden for
-  sandkassen** (running the test outside the sandbox), and a line above the progress bar shows
-  the same text with a clock counting from the request, while the active segment of the bar
-  turns amber-striped. The status card is shared by all tabs.
+  worker is done – the top of the status card shows **🧪** with the test's label and a clock
+  counting from the request (e.g. **🧪 … · ⏱ 2:05**), the activity line says **Kører uden
+  sandkasse** (running outside the sandbox), and the active segment of the progress bar turns
+  amber-striped. The status card is shared by all tabs.
 - **When it has stopped**, the card says why and when, e.g. *kl. 22:14 · Du satte pause efter
   opgaven* (you paused after the task). The reason is what actually stopped the run: you
   (pause, Ctrl+C, stopping at a question), the planner finding the goal reached, the daily
