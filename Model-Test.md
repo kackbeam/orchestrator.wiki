@@ -10,7 +10,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 
 1. Choose **🧠 Planlægger** (planner) or **🛠 Worker**.
 2. Choose the model: a cloud model, Claude (planner only) or one of your local Ollama models.
-   Every entry in the list says whether it is tested as *planlægger* (planner) or *worker*.
+   For Claude you can pick the standard model, Opus, Sonnet or Haiku. Every entry in the list
+   says whether it is tested as *planlægger* (planner) or *worker*.
    The cloud choices are DeepSeek (models from `/models`) and 11 NVIDIA NIM models (MiniMax
    M3.1 Flash, GLM 5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B among
    them), whichever cloud worker is chosen under ⚙. Each local
@@ -126,6 +127,7 @@ python bench.py planner --kind deepseek                          # DeepSeek plan
 python bench.py planner --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
 python bench.py planner --kind local --model qwen4-35b-64k --cases full
 python bench.py planner --kind claude
+python bench.py planner --kind claude --model opus               # standard, opus, sonnet or haiku
 python bench.py worker  --kind cloud                             # DeepSeek cloud worker
 python bench.py worker  --kind nvidia --model minimaxai/minimax-m3.1-flash
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
@@ -133,7 +135,7 @@ python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 # "cloud" always tests DeepSeek, whatever the cloud-worker setting says; --kind nvidia tests
 # an NVIDIA NIM model, for planner or worker (--model is optional for the planner: it then
 # uses the NVIDIA planner model, Nemotron 3.5 Super 120B). --model can also pick a specific
-# DeepSeek model.
+# DeepSeek model, or with --kind claude: opus, sonnet or haiku (empty = Claude Code's default).
 python bench.py planner --kind deepseek --model deepseek-v4-pro
 python bench.py worker  --kind cloud --model deepseek-v4-pro
 ```
