@@ -12,7 +12,7 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 2. Choose the model: a cloud model, Claude (planner only) or one of your local Ollama models.
    For Claude you can pick the standard model, Opus, Sonnet or Haiku. Every entry in the list
    says whether it is tested as *planlægger* (planner) or *worker*.
-   The cloud choices are DeepSeek (models from `/models`) and 11 NVIDIA NIM models (MiniMax
+   The cloud choices are DeepSeek (models from `/models`) and 10 NVIDIA NIM models (MiniMax
    M3.1 Flash, GLM 5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B among
    them), whichever cloud worker is chosen under ⚙. Each local
    model shows how much of it fits on the GPU – 🟢 all on the GPU, 🟡 partly, 🔴 mostly
