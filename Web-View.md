@@ -61,6 +61,11 @@ The footer shows planner → worker (🖥 local or ☁ cloud), time on the task,
 tokens/s, the task's cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**. Model names are shown in a
 readable form, e.g. **Qwen4 35B · 64k**.
 
+- **🧠 Planner → 🛠 Worker** next to the project name: while the run is going, two small pills
+  show the planner and the worker on the current task, e.g. **🧠 Planner DeepSeek → 🛠 Worker
+  Qwen4 35B · 64k**. The worker comes from the task's start line in the log (icon and model),
+  with the run's worker as fallback. On the phone the words Planner and Worker are left out,
+  and the pills disappear when it has stopped.
 - **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
   open. It needs https (the Tailscale address) and remembers your choice.
 - **📝 Tip** sends a message to the worker. It is added to the worker's next model call while
