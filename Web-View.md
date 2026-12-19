@@ -123,16 +123,19 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 ![Live view on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
 
 ### Plan
-- A road map of milestones (M1…Mn) and the project's goal.
+- A road map of milestones (M1…Mn) and the project's goal. With more than 14 milestones the
+  ones in between fold into **··· N ···**, so M1 and the last 11 stay visible.
 - The current milestone: progress ring, time used, estimated time left and finish time,
-  attempts, DeepSeek cost, a bar where each segment's width is a task's duration (tap to jump),
+  attempts and the cloud cost (labelled **sky** – cloud), shown as compact key figures, a bar
+  where each segment's width is a task's duration (tap to jump),
   ☁ tasks and review findings, and "why this milestone".
 - The task timeline: done tasks folded with their duration, the current task with a live
   "now" line, test command, "done when", files and result.
 - **🕒 Timeline**: every attempt of every task on a time axis, coloured local / cloud / failed.
-- **📈 Tidslinje** (timeline) over milestones: one bar per milestone, as long as the worker's
-  time, coloured by attempts per task (amber above 1.5, red above 2.5), with attempts, cost and
-  failed tasks. Shown when at least two milestones have work.
+- **📈 Alle milepæle** (all milestones): a foldable timeline over the milestones – one bar per
+  milestone, as long as the worker's time, coloured by attempts per task (amber above 1.5, red
+  above 2.5), with attempts, cost and failed tasks. Shown when at least two milestones have
+  work.
 - Earlier milestones as foldable cards.
 
 ### Settings
