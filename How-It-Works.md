@@ -32,7 +32,9 @@ flowchart TD
 
 1. **Planning.** The planner proposes **one milestone at a time** with 2–8 small tasks. Each
    task has a prompt, the files it may touch, a test command and a "done when". Up to
-   `ORCH_CLOUD_MAX` (4) of the hardest tasks are marked ☁ for the cloud worker.
+   `ORCH_CLOUD_MAX` (4) of the hardest tasks are marked ☁ for the cloud worker. Feature wishes
+   you sent with the **💡 Ønske** button or the `ønske` command are included: the planner plans
+   tasks for each, or defers it with a reason. Planned wishes are written into the goal.
 2. **Approval.** You answer yes, stop or write corrections; the planner re-plans with them.
 3. **Execution.** Each task runs in a new worker session.
 4. **Test.** The orchestrator runs the task's test itself. The worker's own claims don't count.

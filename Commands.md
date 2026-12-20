@@ -8,6 +8,7 @@ python orchestrator.py run    <project> [--planner deepseek|nvidia|claude|local]
 python orchestrator.py status <project>
 python orchestrator.py pause  <project>
 python orchestrator.py svar   <project> <text>
+python orchestrator.py ønske <project> <text>
 python orchestrator.py live   <project>
 python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
 python orchestrator.py notify
@@ -67,6 +68,17 @@ already there when `run` starts is removed as stale. `run` continues with the ne
 
 Answers a pending question from another window ("svar" = answer), e.g.
 `python orchestrator.py svar C:\proj j`. The web page uses the same mechanism.
+
+## ønske
+
+Wish for a new feature ("ønske" = wish; `onske` and `wish` work too), e.g.
+`python orchestrator.py ønske C:\proj "Mulighed for at udskrive loggen som PDF"`. The wish is
+saved in `.orch\WISHES.json` and the planner takes it into the next milestone, planning tasks
+with code, test and documentation for it. At approval each wish is either planned (and
+written into the project's goal, so it keeps working) or deferred with a reason. When the
+milestone is done, the wish is marked done. You can also send and manage wishes on the
+[web view](Web-View) with the **💡 Ønske** button. Without a text the command shows the list of
+wishes with their status.
 
 ## live
 

@@ -73,5 +73,6 @@ page). Ctrl+C stops immediately; an attempt interrupted this way doesn't count. 
     ├── RUN.json         # is it running? (not in git)
     ├── RUN.lock         # one run at a time per project (not in git)
     ├── QUESTION.json    # pending question (not in git)
+    ├── WISHES.json      # feature wishes from you (not in git)
     └── logs/            # prompts, replies, tests, reviews, costs (not in git)
 ```

@@ -78,6 +78,11 @@ readable form, e.g. **Qwen4 35B · 64k**.
   open. It needs https (the Tailscale address) and remembers your choice.
 - **📝 Tip** sends a message to the worker. It is added to the worker's next model call while
   it works (via the live proxy) and to every later attempt at the task.
+- **💡 Ønske** (wish) asks for a new feature for the planner, which takes it into the next
+  milestone with code, test and documentation. The sheet shows your wishes with status: waiting
+  for the next planning, planned in M*n*, done, or deferred with the planner's reason. Waiting
+  and deferred wishes can be edited, retried or deleted; done ones can be removed. A badge shows
+  how many are waiting. A planned wish is written into the project's goal.
 - **⏸** stops *after this task*, *after this milestone* or *at a set time* (no new task starts
   after it). The button shows what's set.
 - **⛔ Nødstop** (emergency stop) appears while the orchestrator runs. Tap it twice: the run
