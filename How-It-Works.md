@@ -91,7 +91,7 @@ the milestone.
 |---|---|
 | Test fails | The worker gets a new attempt with the test output. Before that, DeepSeek looks at the failure and sends its guess at the cause along ([fail reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
 | Local model failed twice | The cloud worker takes over (up to 2 attempts) and builds on the uncommitted changes. See [Cloud Worker](Cloud-Worker-and-Reviews). |
-| Still failing | The planner decides: retry, split the task, skip it, or ask you. Uncommitted changes from a task that is given up are saved with `git stash`. |
+| Still failing | The planner decides: retry, split the task, skip it, or ask you. Uncommitted changes from a task that is given up are saved with `git stash`. A task that is split into smaller tasks is shown as **↳ delt op** (split) in the web view instead of failed. |
 | Test review finds important problems | The task goes back to the worker once with the findings. |
 | Test already passes without the task's changes (`ORCH_RED_TEST=1`) | The test doesn't show that the task works; the task goes back to the worker once with the output. |
 | Local model still failing, Claude Code installed | With the dsh worker, after `ORCH_CLAUDE_ESCALATE_AFTER` failed attempts (default 3) the next attempt runs on Claude Code (`claude -p`, your subscription) instead. `0` turns it off; the setting is under ⚙ (0, 2–5). |

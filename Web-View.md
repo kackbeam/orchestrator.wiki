@@ -153,6 +153,9 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
   ☁ tasks and review findings, and "why this milestone".
 - The task timeline: done tasks folded with their duration, the current task with a live
   "now" line, test command, "done when", files and result.
+- A task the planner split into smaller tasks shows as **↳** with grey stripes and counts as
+done in the progress instead of showing as failed. Its details say **↳ delt op i mindre
+opgaver** (split into smaller tasks).
 - **🕒 Timeline**: every attempt of every task on a time axis, coloured local / cloud / failed.
 - **📈 Alle milepæle** (all milestones): a foldable timeline over the milestones – one bar per
   milestone, as long as the worker's time, coloured by attempts per task (amber above 1.5, red
