@@ -1,3 +1,5 @@
+[Dansk](Sandbox-Test-Bridge-and-Image-Tool-da)
+
 # Sandbox, Test Bridge and Image Tool
 
 ## The sandbox

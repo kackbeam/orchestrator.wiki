@@ -1,0 +1,274 @@
+[English](Web-View)
+
+# Websiden
+
+`run` starter en lille webserver (port 8765), så du kan følge og styre orchestratoren fra
+telefonen. Der er også en fælles side, der kører hele tiden og viser alle projekter.
+Brugerfladen er på dansk. Den er bygget til telefonen først, men virker også på en stor skærm.
+
+| Plan | Live | Indstillinger |
+|---|---|---|
+| ![Plan](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-plan.png) | ![Live](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-live.png) | ![Indstillinger](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-settings.png) |
+
+## Første besøg og adgang
+
+- Ved start skriver `run` links med en hemmelig nøgle (`?k=…`). Åbn et af dem **én gang** på
+  telefonen; browseren husker så nøglen i en cookie, og adressen uden nøgle virker.
+- Vælg "Føj til startskærm" i browserens menu for at få et app-ikon.
+- Nøglen ligger i `web-token.txt` i orchestrator-mappen. Slet filen for at lave en ny
+  (telefonen skal så have det nye link).
+- Uden nøglen får du kun "Ingen adgang". Ændringer (svar, pause, indstillinger) kræver også
+  cookien og en særlig header i forespørgslen.
+- Væk hjemmefra: brug [Tailscale](Remote-Access-with-Tailscale-da). Åbn aldrig porten i din router.
+
+## Topkortet: modellens status
+
+Altid synligt øverst:
+
+- **Fasen** – læser prompten, tænker, skriver, kalder et værktøj eller kører et værktøj – med
+  modelkaldets nummer, antal værktøjskald og et ur, der tikker.
+- **Hvad den laver, i almindelige ord** – fx *Læser projektinformation*, *Retter kode*,
+  *Dokumenterer fund*, *Beder om en testkørsel*, *Bygger firmware med ESPHome*, *Venter på et
+  baggrundsjob*. Hold musen over for at se opgaven og det rå værktøjskald.
+- **Et sjovt ord** ved siden af: *drejer på potentiometeret*, *finder gaffatapen frem*,
+  *spoler kassettebåndet tilbage* … Det skifter med få sekunders mellemrum.
+- **En ventebjælke**, når workeren venter på et værktøj med en tidsgrænse (`job_output` med en
+  timeout, `Start-Sleep`, …): en bjælke fyldes ved siden af et ur, fx **⏳ 3:12 / 10:00 · venter
+  højst 10 min**. Den bliver orange, hvis tiden løber ud. Bliver jobbet færdigt tidligt, går
+  workeren videre, og bjælken forsvinder. Den regnes ud fra modelkaldets egne tider, så den
+  passer, også hvis du åbner siden midt i ventetiden.
+- **Fem ringe** i højre side af kortet: workerens kontekst, grafikkortets belastning, dets
+  hukommelse **VRAM**, systemets **RAM** og grafikkortets **TEMP**. Hver ring fyldes som en
+  måler: den fyldte del går grøn → gul → rød langs ringen; TEMP-ringen er fuld ved 100 °C. På
+  telefonen vises kun kontekst- og belastningsringene. Hver ring viser tallet i midten (procent,
+  eller °C for TEMP) og tones ud, når der ikke er tal (kontekstringen, når ingen model kører).
+  Hold musen over en ring for kontekstens brugte tokens af det hele og tokens/s, kortets navn,
+  brugt VRAM af det hele, temperatur og watt, eller brugt RAM af det hele – inklusive hvor meget
+  af den indlæste model der ikke kunne være i VRAM.
+- **En smal opdelt statuslinje** for milepælen. Mens en test kører uden for sandkassen –
+  workeren der beder om det via [testbroen](Sandbox-Test-Bridge-and-Image-Tool-da), eller
+  orchestratorens egen test, når workeren er færdig – viser toppen af statuskortet **🧪** med
+  testens navn og et ur, der tæller fra anmodningen (fx **🧪 … · ⏱ 2:05**), aktivitetslinjen
+  siger **Kører uden sandkasse**, og det aktive stykke af statuslinjen bliver ravfarvet og
+  stribet. Statuskortet er fælles for alle faner.
+- **Når den er stoppet**, siger kortet hvorfor og hvornår, fx *kl. 22:14 · Du satte pause efter
+  opgaven*. Årsagen er det, der faktisk stoppede kørslen: dig (pause, Ctrl+C, stop ved et
+  spørgsmål), planlæggeren der fandt målet nået, dagsbudgettet der slap op, eller en fejl.
+  Fejl vises med rødt. Årsagen læses fra `.orch/STOPPED.json` eller findes i loggen, når
+  kørslen blev sat på pause; kendes ingen, står der *ingen årsag registreret*.
+
+Bunden viser planlægger → worker (🖥 lokal eller ☁ sky), tid på opgaven, forsøg, kontekst %,
+tokens/s, opgavens pris i skyen og kørslens samlede pris, plus **📝 Tip** og **⏸ Pause**.
+Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
+
+- **🧠 Planner → 🛠 Worker** ved siden af projektnavnet: mens kørslen er i gang, viser to små
+  knapper planlæggeren og workeren på den aktuelle opgave, fx **🧠 Planner DeepSeek → 🛠 Worker
+  Qwen4 35B · 64k**. Workeren kommer fra opgavens startlinje i loggen (ikon og model), med
+  kørslens worker som reserve. På telefonen udelades ordene Planner og Worker, og knapperne
+  forsvinder, når den er stoppet. Worker-knappen viser også workerens hastighed på dens seneste
+  modelkald, fx **⚡ 42 tok/s**. Giver live-proxyens opsummering kun kaldet i hele minutter (en
+  ældre proxy), anslås hastigheden ud fra det og vises med **≈** foran. Tryk på en knap for at
+  skifte: en liste åbner med valgene grupperet efter sky, NVIDIA og lokal (for workeren: alle
+  opgaver i skyen, en lokal model, eller en lokal model med skyen som reserve). Valget gemmes
+  med det samme og bruges fra næste opgave; den opgave, der kører, gøres færdig først.
+- **☀️ Skærm** ved siden af projektnavnet holder telefonens skærm tændt, mens siden er åben.
+  Det kræver https (Tailscale-adressen) og husker dit valg.
+- **📝 Tip** sender en besked til workeren. Den føjes til workerens næste modelkald, mens den
+  arbejder (via live-proxyen), og til alle senere forsøg på opgaven.
+- **💡 Ønske** beder planlæggeren om en ny funktion, som den tager med i næste milepæl med kode,
+  test og dokumentation. Arket viser dine ønsker med status: venter på næste planlægning,
+  planlagt i M*n*, udført, eller udskudt med planlæggerens begrundelse. Ventende og udskudte
+  ønsker kan rettes, prøves igen eller slettes; udførte kan fjernes. Et mærke viser, hvor mange
+  der venter. Et planlagt ønske skrives ind i projektets mål.
+- **⏸** stopper *efter denne opgave*, *efter denne milepæl* eller *på et bestemt tidspunkt*
+  (ingen ny opgave starter efter det). Knappen viser, hvad der er valgt.
+- **⛔ Nødstop** vises, mens orchestratoren kører. Tryk to gange: kørslen dræbes med det samme,
+  og den aktuelle opgave gøres ikke færdig (dens ændringer forbliver ucommittede). Efter første
+  tryk bliver knappen rød og siger *⚠ Tryk igen for at stoppe*; andet tryk skal komme 1–5
+  sekunder senere – et hurtigt dobbelttryk tæller ikke. **⏸ Pause** gør opgaven færdig først.
+- Når det viste projekt er stoppet, bliver samme knap grøn og hedder **▶ Start**. Den starter
+  projektet; kører et andet projekt, bliver du spurgt, om det skal på pause først, og dette
+  starter så, når den kørende opgave er committet.
+- **🌅 Morgenkort** – efter en nats kørsel opsummerer et kort øverst, hvad der skete pr. projekt
+  (bestået, fejlet, milepæle, pris, nedbrud). Detaljerne starter sammenfoldet; knappen ▾ åbner
+  dem. Se [Push-beskeder](Push-Notifications-da).
+
+## På en computer
+
+Siden er bygget til telefonen først, men på en bred skærm deler alt – topkortet, logfiltrene,
+fanernes indhold, spørgsmålsarket og projektvælgeren – én centreret kolonne (højst 1240 px), så
+den også er nem at læse på en ultrabred skærm.
+
+## Faner
+
+### Log
+Alt det, konsollen skriver, som læsbare rækker: tid, et ikon pr. slags linje, tekst. Hver opgave
+er et sammenfoldeligt afsnit med mærker (kører / bestået / fejlet / sendt tilbage / stoppet,
+forsøg, værktøjskald, varighed, model). Færdige afsnit folder sig selv sammen. Værktøjskald får
+et farvet mærke efter slags – læs, ret eller kør – og rækker lyser op, når musen er over dem.
+Kontekstandelen vises kun, når den flytter sig (mindst 3 procentpoint, eller ved eller over
+70 %), så en række ens procenter ikke roder loggen til. Workerens resultat (» RESULTAT) vises
+som dens opsummeringstekst i stedet for rå JSON.
+
+- Filtrene **Alle / Vigtige / Fejl**; ⚠️/❌-tælleren hopper til fejlene.
+- 🔍-søgning skjuler rækker, der ikke passer.
+- Stier vises i forhold til projektet, filnavne med fed; lange værktøjslinjer fylder rækken og
+  ender med "…".
+- **🧾 Opgavedetaljer**: commit-diffen, det sidste testoutput, reviewet og workerens svar. På en
+  computer åbner de i en kolonne til højre for loggen.
+
+![Log på en computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-log.png)
+
+### Live
+Modellen, mens den arbejder, delt i tre:
+
+- **💭 Overvejelser** – modellens tænkning, grupperet pr. modelkald. Hver runde er et blødt kort
+  med én sammenhængende sidelinje; kode i tænkningen vises som kodeblokke, og `kode` i teksten
+  og nummererede punkter fremhæves. Når en runde er foldet sammen, viser dens overskrift en kort
+  forsmag på den første tanke.
+- **🛠 Handlinger** – hvert modelkald er et kort med dets værktøjskald: læste filer, rettelser vist
+  som en lille diff, skrevne filer, kørte kommandoer (med beskrivelsen og hele kommandoen, når
+  den åbnes). Værktøjskald har farvede mærker efter slags (læs, ret, kør). Et modelsvar i JSON
+  (fx et review eller en plan) vises som rolig kode med feltnavnene fremhævet, ét fund pr. linje.
+- **📋 To-do** (højre side) – workerens egen to-do-liste, hvis den har lavet en, ellers planen og
+  trinnene trukket ud af dens tænkning.
+
+På telefonen står 📋 To-do ved siden af 🛠 Handlinger i Live, og 💭 Overvejelser har sin egen fane
+(**💭 Overvejelser**). På en computer står de tre ruder side om side som lige brede, faste
+kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
+
+![Live-visning på en computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
+
+### Plan
+- Et vejkort over milepælene (M1…Mn) og projektets mål. Med mere end 14 milepæle foldes dem
+  imellem sammen til **··· N ···**, så M1 og de sidste 11 forbliver synlige.
+- Den aktuelle milepæl: statusring, brugt tid, anslået resterende tid og sluttidspunkt, forsøg og
+  prisen i skyen (mærket **sky**), vist som kompakte nøgletal, en bjælke hvor hvert stykkes bredde
+  er en opgaves varighed (tryk for at hoppe dertil), ☁-opgaver og review-fund, og "hvorfor denne
+  milepæl".
+- Opgavernes tidslinje: færdige opgaver foldet sammen med deres varighed, den aktuelle opgave med
+  en levende "nu"-linje, testkommando, "færdig når", filer og resultat.
+- En opgave, planlæggeren har delt i mindre opgaver, vises som **↳** med grå striber og tæller som
+  færdig i fremskridtet i stedet for at vises som fejlet. Dens detaljer siger **↳ delt op i mindre
+  opgaver**.
+- **🕒 Tidslinje**: alle forsøg på alle opgaver på en tidsakse, farvet lokal / sky / fejlet.
+- **📈 Alle milepæle**: en sammenfoldelig tidslinje over milepælene – én bjælke pr. milepæl, så
+  lang som workerens tid, farvet efter forsøg pr. opgave (rav over 1,5, rød over 2,5), med forsøg,
+  pris og fejlede opgaver. Vises, når mindst to milepæle har arbejde.
+- Tidligere milepæle som sammenfoldelige kort.
+
+### Indstillinger
+⚙-fanen. Øverst deler tre grupper indstillingerne: **⚙ Kørsel**, **🧪 Modeller og test** og
+**🖥 System**, plus **Alle**; siden husker valget.
+
+Vælg planlægger, worker, cloud-worker (til / fra / kun sky) og dens udbyder, lokale modeller til
+dsh og Hermes, cloud-modellerne til planlæggeren og cloud-workeren, tænkeniveau i skyen, højst
+antal ☁-opgaver pr. milepæl, reviews, worker-timeout og hvornår en lang opgave sender besked.
+Tryk så **Gem**.
+
+Cloud-workerens udbyder er DeepSeek eller NVIDIA NIM. Planlæggeren har sit eget valg (DeepSeek,
+NVIDIA, Claude eller lokal); med NVIDIA kommer planlæggerens model fra NVIDIA-modellerne, med
+Nemotron 3.5 Super 120B som standard. Med Claude kan du vælge Opus, Sonnet eller Haiku, eller
+lade feltet være tomt for Claude Codes egen standard (den kører via Claude Code CLI på dit
+abonnement). Reviews bruger altid DeepSeek. Under ⚙ kan du også vælge, efter hvor mange fejlede
+forsøg (0, 2–5; standard 3) Claude Code tager over som worker; den bruger Claude-modellen fra
+planlægger-indstillingen. Listen over cloud-modeller følger den valgte udbyder (NVIDIA: 9
+modeller, bl.a. GLM 5.3 Flash, Nemotron 3.5 Super 120B og Nemotron 3 Ultra 550B A55B), og
+standarden følger også med; en DeepSeek-model, der er gemt før et skift, bruges ikke.
+
+- Forvalg: **Kun lokalt**, **Standard**, **Maks kvalitet**.
+- Modelvælgeren viser kontekststørrelse, parametre, størrelse på disken, om modellen er i
+  hukommelsen, et skøn over hvor meget af den der kan være på GPU'en, og målt beståelsesrate og
+  hastighed. Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**; hold musen over for at se
+  det rå navn.
+- Gemmes i `<project>/.orch/settings.json` (ikke i git). Orchestratoren opdager ændringen mellem
+  to opgaver og genstarter sig selv med den; den kørende opgave gøres færdig først. Indstillinger
+  på siden vinder over `run`-flag. "Nulstil" sætter standardværdierne tilbage.
+- **Dagsbudget** for DeepSeek – se [Cloud-worker og reviews](Cloud-Worker-and-Reviews-da).
+- **🧭 Stående instrukser** – dine egne regler til planlæggeren, fx "brug kun standardbiblioteket"
+  eller "hold opgavetekster korte". De kommer med i planlæggerens kontekst ved hver ny milepæl.
+  Gemmes i `<project>/.orch/USER_NOTE.txt` (ikke i git); tom = ingen.
+- Kort for **system** (GPU, VRAM, RAM, indlæste modeller, og med DeepSeek kontoens saldo),
+  **modeller i praksis** (beståelsesrate, tokens/s, pris pr. opgave – talt op fra loggene),
+  **🧪 modeltest** (test en model på faste opgaver, sæt flere modeller i kø og sammenlign dem på
+  en resultattavle – se [Modeltest](Model-Test-da)), **⚡ hastighedstest** (se
+  [Hastighedstest](#hastighedstest)), **DeepSeek-forbrug** (i dag, måned, pr. milepæl, pr.
+  projekt) og **push**-valg.
+- **🔥 Hold varm 30 min / Frigiv** ved lokale modeller indlæser en model i hukommelsen på forhånd
+  (så første opgave ikke venter på, at den indlæses) eller frigør GPU'en igen. Mens en kørsel
+  bruger en lokal model, bliver du bedt om at bekræfte, da indlæsning af en anden model kan
+  skubbe den ud.
+
+### Hastighedstest
+
+Under ⚙, under modeltesten, måler kortet **⚡ Hastighedstest (tokens pr. sekund)**, hvor hurtigt
+modeller skriver. Sæt flueben ved cloud-modellerne (DeepSeek Flash og NVIDIA-modellerne) og/eller
+vælg en lokal Ollama-model, vælg 1, 2, 3 eller 5 kørsler pr. model og tryk **⚡ Start
+hastighedstest**. Hver model får samme tekstopgave uden værktøjer og uden bedømmelse.
+Resultatlisten viser gennemsnitlig tokens/s og svartid pr. model (de sidste 20 kørsler for hver)
+med en bjælke, antal kørsler og eventuelle fejl. **⛔ Stop hastighedstesten** stopper den. En
+model, der ikke svarer inden for 90 sekunder, tæller som en fejlet kørsel, og dens resterende
+kørsler springes over, så et dødt endpoint ikke holder de andre op. Den køres bedst, når
+modeltesten ikke bruger de samme modeller. Samme test kan køres fra kommandolinjen med
+`speed_test.py` (se [Kommandoer](Commands-da)).
+
+## Spørgsmål
+
+Når orchestratoren har brug for dig, glider et ark op med en overskrift, der afhænger af
+spørgsmålets type (godkend ny milepæl, milepæl færdig, fastlåst, mistænkelig ændring …):
+
+- Én knap pr. svar, hver med en linje, der forklarer, hvad den gør. Stop kræver to tryk.
+- "📋 Hvad skete der" – loglinjerne før spørgsmålet.
+- "🧾 Ændringer" – den git-diff, det drejer sig om.
+- Et tekstfelt til dit eget svar (med forslag, seneste svar og diktering), som for en milepæl
+  betyder rettelser til planen.
+- Arket kan minimeres til en lille knap og besvares senere. Fanens titel får et ❓.
+
+- Ved en mistænkelig ændring beder **🔬 Send til Claude for analyse** først Claude om en
+  anbefaling; foreslår Claude at sende den tilbage, vises **📨 Send Claudes besked til workeren**.
+  Se [Sikkerhed og snydevagten](Safety-and-the-Cheat-Guard-da).
+
+Svaret går samme vej som `svar`-kommandoen. Du kan også svare direkte fra push-beskeden – se
+[Push-beskeder](Push-Notifications-da).
+
+## Flere projekter
+
+Tryk på projektnavnet øverst ("MitProjekt ▾"):
+
+- **Status** pr. projekt: 🟢 kører, ❓ venter på dig, ⏸ pause efter opgaven, ⏹ stoppet, plus
+  milepæl, fremskridt og hvornår det sidst var aktivt.
+- **👁 Vis** – se det projekt i alle faner. ⚙-indstillinger gælder for det projekt, du ser.
+- **▶ Start** – starter `run` på det projekt i et nyt vindue på pc'en. Kun ét projekt kører ad
+  gangen: kører et andet, tilbyder siden at sætte det på pause først, og det nye starter selv,
+  når den kørende opgave er committet ("⏳ X starter efter Y"; **✕ Fortryd kø** annullerer).
+- **⏸ Pause / ▶ Fortryd pause** – sæt det valgte projekt på pause eller fortryd pausen.
+- **➕ Kø** – sæt et stoppet projekt i kø; det starter selv, når det kørende stopper. **⬆** flytter
+  det op, **✕ Ud af køen** tager det ud. Køen vises under navnet.
+
+Overskriften viser altid det projekt, du ser på; skifter det kørende projekt, genindlæser siden
+sig selv, så navn, log og spørgsmål passer.
+
+Et projekt kommer på listen, når du kører `init` eller `run` på det (`projects.json`, ikke i git).
+
+## Den fælles side, der altid kører
+
+Siden kører også i baggrunden (`pythonw.exe`, uden vindue) og viser alle projekter, når intet
+kører. `autostart.ps1` starter den, når du logger ind i Windows. Ejer en `run` allerede porten,
+venter den fælles side og tager over, når kørslen slutter. Den kan kun starte
+`orchestrator.py run` på projekter på listen, og kun med nøglen.
+
+Fordi den ikke har et vindue, går dens output til `web-service.log` i orchestrator-mappen: en
+linje, når den starter (*Fælles webside starter (pid …, port …) …*), og *Websiden stopper.*, når
+den stopper. Så kan man se, hvorfor den stoppede.
+
+Start den via autostart-genvejen og ikke fra en terminal eller et andet program: lukker eller
+genstarter det program, lukker Windows også websiden og den kørsel, den har startet.
+
+## Godt at vide
+
+- Siden genindlæser sig selv, når `webview.py` ændres (den venter, hvis du skriver eller har
+  ugemte indstillinger), og bliver på den fane, du var på.
+- `ORCH_WEB=0` slår siden fra, `ORCH_WEB_PORT` ændrer porten, og `ORCH_WEB_HOST=127.0.0.1`
+  skjuler den for hjemmenetværket (brug sammen med `tailscale serve`).
+- Den læser `.orch/logs/orchestrator.log` (en kopi af konsollen), `.orch/QUESTION.json`,
+  `.orch/RUN.json` og `.orch/STOPPED.json` (hvorfor og hvornår den sidste kørsel stoppede).

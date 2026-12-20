@@ -1,3 +1,5 @@
+[Dansk](Home-da)
+
 # Orchestrator wiki
 
 **Orchestrator** is a "taskmaster" for AI coding agents. You write a goal for a project; the

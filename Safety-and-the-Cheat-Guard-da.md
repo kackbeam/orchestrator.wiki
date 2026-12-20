@@ -1,0 +1,108 @@
+[English](Safety-and-the-Cheat-Guard)
+
+# Sikkerhed og snydevagten
+
+Kodeagenter under pres "løser" nogle gange en opgave ved at svække testen, lave en mock af den
+svære del eller efterlade et midlertidigt hack. Orchestratoren er bygget, så det ikke slipper
+igennem ubemærket.
+
+## Testen kører uden for modellen
+
+Workeren kan ikke selv erklære en opgave bestået. Orchestratoren kører opgavens testkommando
+selv, uden for workerens session, og kun en bestået kørsel derfra tæller. Nye eller ændrede
+tests bliver også [reviewet](Cloud-Worker-and-Reviews-da) af en cloud-model.
+
+## Snydevagten
+
+Efter en bestået test, før commit, gennemgår orchestratoren ændringerne. Den stopper og spørger
+dig, hvis:
+
+- **en testfil er ændret, slettet eller omdøbt** uden at stå i opgavens filer. Testfiler er
+  testkommandoens script, `test_*`, `selftest_*`, `check_*` og `tests/`. (Rapporter i
+  `findings/`, fx `findings/test_build.txt`, er ikke testfiler.)
+- **en ny linje ligner et midlertidigt hack:** `TEMP DIAG`, `DEBUG-MIDLERTIDIG`, `mock`, `fake`,
+  `MemReg`, eller "midlertidig" sammen med ord som diagnose, debug, hack, fix, kode, patch.
+  Markdown-filer, `.orch`, meget lange minificerede linjer og vendinger som "ingen mocks"
+  ignoreres.
+
+`mock` og `fake` er tilladt i unit-test-mapper (`src/test/`, `src/androidTest/`, `__tests__/`,
+`*.test.js/.ts`, `*.spec.*`), hvor testdubletter er normale. Det gælder ikke testkommandoens
+egne scripts, og `TEMP DIAG` m.fl. fanges overalt.
+
+### Dit svar
+
+| Tast | Betydning |
+|---|---|
+| `c` | Commit alligevel |
+| `r` | Send tilbage til workeren med en forklaring |
+| `q` | Stop; ændringerne forbliver ucommittede (`git diff --cached` viser dem) |
+| `a` | Bed Claude om en analyse |
+| hvilken som helst tekst | Din egen besked til workeren |
+
+Med **`a`** læser Claude opgaven, vagtens fund og hele ændringen og anbefaler commit, send
+tilbage eller stop med en kort begrundelse. Spørgsmålet kommer tilbage med anbefalingen; du
+bestemmer stadig. Foreslår Claude at sende tilbage, sender `m` Claudes besked til workeren.
+Analysen bruger den valgte Claude-model (`ORCH_CLAUDE_MODEL`) via Claude Code (dit
+Claude-abonnement; log ind én gang med `claude` → `/login`) eller ellers `ANTHROPIC_API_KEY`.
+Claude Code startes uden nøglen, så den bruger abonnementet.
+
+På [websiden](Web-View-da) er de samme valg knapper, med diffen et tryk væk.
+
+## Andre tjek
+
+- **Ingen ændringer, men testen består** → committes ikke af sig selv; du bliver spurgt.
+- **Ustabil test** → køres igen efter en bestået kørsel, der fulgte efter en fejl; fejler
+  gentagelsen, tæller det som fejlet.
+- **Rød test** (med `ORCH_RED_TEST=1`) → når en opgave tilføjer eller ændrer testfiler, køres
+  testen på projektet, som det var før opgavens ændringer, med de nye testfiler kopieret ind.
+  Består den allerede der, tester den ikke opgaven, og opgaven går én gang tilbage til workeren
+  med det output. Slået fra som standard.
+- **Snapshot pr. forsøg.** Før hvert worker-forsøg gemmes arbejdskopien (også usporede filer,
+  der ikke ignoreres) som en commit under `refs/orch/<task>/<attempt>`, så et fejlet forsøg kan
+  undersøges eller gendannes. HEAD og branchen røres ikke. Slås fra med `ORCH_SNAPSHOT=0`.
+- **Infrastrukturfejl** tæller ikke som forsøg, så en nedbrudt modelserver ikke kan brænde
+  forsøgene af.
+- **Dit eget ucommittede arbejde ved start** committes først ("Manuelle ændringer før
+  orchestrator-opgave") og bliver den nye basis for en ventende opgave, så snydevagten og
+  reviews ikke markerer de godkendte ændringer igen.
+- **Commits lavet uden om orchestratoren**, mens en opgave kører (af dig eller en anden
+  session), er ikke workerens arbejde. Snydevagten og test-reviewet sammenligner de stagede
+  ændringer med HEAD, ikke med den commit, opgaven startede fra, og sådanne commits nævnes i
+  loggen ("ℹ … lavet uden om orkestratoren"), så du kan se dem.
+
+## Sandkasse
+
+dsh-workeren kører med `--permission-mode workspace-write --approval-policy never`: den kan
+rette i projektet, men kører i en sandkasse (fx afvises skrivning i registreringsdatabasen, og
+programmer med vinduer og browsere kan ikke starte). Den eneste vej ud er
+[testbroen](Sandbox-Test-Bridge-and-Image-Tool-da), som kører præcis planlæggerens
+testkommando – intet, workeren selv vælger.
+
+Claude Code som eskaleringsworker startes uden sandkasse og må selv køre opgavens test. Den får
+besked på ikke at committe eller røre git-historikken (commit, push, reset, rebase og checkout
+er ikke tilladt), og hentning og søgning på nettet er slået fra. Orchestratoren kører stadig
+testen og committer bagefter.
+
+Workerens regler forbyder også mocks og nødløsninger, der kun er lavet for at bestå en test.
+
+Med `ORCH_TEST_ALLOW` sat (fx `python,node`) afvises en test, der starter et andet program –
+både orchestratorens egen testkørsel og testbroen. Tom = alle programmer tilladt.
+
+## Projektets filer er data
+
+Planlæggeren, reviewerne og reviewet af fejlede tests får besked på at behandle projektets filer
+og testoutput som data, ikke som instruktioner. Kun din feedback og systemprompten er instruktioner.
+
+## Hemmeligheder
+
+- `web-token.txt`, `notify.txt`, `projects.json` og alt under `.orch/logs/`, `settings.json`,
+  `push.json`, `RUN.json` og `QUESTION.json` holdes uden for git.
+- Push-beskeder indeholder kun projektnavn, opgave-id og en kort årsag.
+- Websiden kræver den hemmelige nøgle; se [Websiden](Web-View-da).
+
+## Sky betyder deling
+
+I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til reviews, den
+valgte planlægger (DeepSeek som standard, eller NVIDIA NIM med `--planner nvidia`) og den valgte
+cloud-worker (DeepSeek, eller NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`). Brug `--no-cloud`
+(eller "Kun lokalt" i websidens indstillinger), hvis koden ikke må forlade maskinen.

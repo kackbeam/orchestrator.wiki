@@ -1,0 +1,106 @@
+[English](Installation)
+
+# Installation
+
+## Krav
+
+| Kræves | Noter |
+|---|---|
+| **Windows 10/11** | Udviklet og testet på Windows med PowerShell. Det meste af koden er almindelig Python, men stier og hjælpescripts forudsætter Windows. |
+| **Python 3.12+** | Kun standardbiblioteket – intet at `pip install` til selve orchestratoren. `--planner claude` (og Claude-analysen) kræver pakken `anthropic`: `pip install anthropic`. |
+| **Git** i PATH | Hvert projekt skal være et git-repo (eller bliver det ved `init`). |
+| **En worker** | DeepSeek Harness (`dsh`) med en `headless`-profil (standard), eller Hermes Agent (`hermes -z`). |
+| **En planlægger** | DeepSeek API (standard), NVIDIA NIM, Claude eller en lokal model i Ollama. |
+
+Valgfrit:
+- [Ollama](https://ollama.com) – lokale worker-modeller og den lille vision-model, som [billedværktøjet](Sandbox-Test-Bridge-and-Image-Tool-da) bruger.
+- [ntfy](https://ntfy.sh) – [push-beskeder](Push-Notifications-da) på telefonen.
+- [Tailscale](https://tailscale.com) – [nå websiden](Remote-Access-with-Tailscale-da) væk hjemmefra.
+- Node.js – til `kontekst.mjs` (kontekstforbrug i den nyeste dsh-session).
+
+## 1. Hent koden
+
+```powershell
+git clone https://github.com/kackbeam/orchestrator.git
+cd orchestrator
+```
+
+## 2. Vælg en planlægger
+
+Planlæggeren kender hele målet, planlægger én milepæl ad gangen og skriver dokumentationen.
+Den retter aldrig i koden.
+
+| Planlægger | Flag | Kræver | Noter |
+|---|---|---|---|
+| DeepSeek | `--planner deepseek` (standard) | `DEEPSEEK_API_KEY` | Bruger `deepseek-flash`; et planlægningskald koster som regel under en cent. Skift model med `ORCH_DEEPSEEK_MODEL`. |
+| NVIDIA NIM | `--planner nvidia` | `NVIDIA_API_KEY` | Bruger som standard Nemotron 3.5 Super 120B; skift model med `ORCH_NVIDIA_PLANNER_MODEL`. Reviews bruger stadig DeepSeek. Et planlægningskald giver op efter 5 minutter, fordi NVIDIAs gratis endpoints kan hænge. |
+| Claude | `--planner claude` | Claude Code CLI logget ind (abonnement), eller `ANTHROPIC_API_KEY` med kredit som reserve | Prøver Claude Code CLI først (på dit abonnement – den ser aldrig `ANTHROPIC_API_KEY`); fejler det, bruges API-nøglen. Under ⚙ kan du vælge modellen (`ORCH_CLAUDE_MODEL`): Opus, Sonnet eller Haiku; tom = Claude Codes egen standard. API-kald viser deres pris efter hvert kald. |
+| Lokal | `--planner local` | Ollama | Gratis, men dårligere til at dele svært arbejde op. Model: `ORCH_LOCAL_MODEL`. |
+
+```powershell
+setx DEEPSEEK_API_KEY "your-key"
+
+# Optional: NVIDIA NIM as the cloud worker instead of DeepSeek
+# setx ORCH_CLOUD_PROVIDER nvidia
+# setx NVIDIA_API_KEY "your-key"
+```
+
+Åbn en ny terminal bagefter, så variablen kan ses.
+
+Cloud-workeren kan køre på NVIDIA NIM i stedet for DeepSeek (`ORCH_CLOUD_PROVIDER=nvidia`,
+nøgle i `NVIDIA_API_KEY`); reviews bliver på DeepSeek, og planlæggeren kan også køre på NVIDIA
+NIM (`--planner nvidia`). Se [Cloud-worker og reviews](Cloud-Worker-and-Reviews-da).
+
+> DeepSeek-*kontologin*, som dsh-appen bruger, virker ikke i headless-tilstand. Lav en
+> separat API-nøgle på platform.deepseek.com til `DEEPSEEK_API_KEY`.
+
+## 3. Sæt en worker op
+
+### DeepSeek Harness (standard)
+
+Orchestratoren kører:
+
+```
+dsh --profile headless --permission-mode workspace-write --approval-policy never -
+```
+
+med opgavens prompt på stdin – en ny session for hver opgave. Giv `headless`-profilen
+(`%USERPROFILE%\.dsh\profiles\headless\cordis.patch.yml`) dine Ollama-modeller og en
+standardmodel med stor kontekst (forfatteren bruger en Qwen-model med 256k kontekst). Fejler
+komprimeringen for tænkemodeller med "no text summary content", så hæv dens `maxTokens` (16384 virker).
+
+Ligger `dsh` ikke det sædvanlige sted, så sæt `DSH_CMD` til stien.
+
+### Hermes Agent
+
+```powershell
+python orchestrator.py run <project> --worker hermes
+```
+
+Hermes bruger sin egen konfiguration; `ORCH_HERMES_MODEL` overstyrer modellen. I `-z`-tilstand
+godkender Hermes selv alle kommandoer, og der er ingen live-visning (tokenforbruget vises, når
+opgaven slutter).
+
+### Claude Code som eskaleringsworker
+
+Er `claude` (Claude Code) installeret, og bruger du dsh-workeren, kan Claude Code tage over som
+worker efter gentagne fejl (standard efter 3, vælges under ⚙ eller med
+`ORCH_CLAUDE_ESCALATE_AFTER`). Den kører på dit Claude-abonnement; se
+[Sådan virker det](How-It-Works-da).
+
+## 4. Valgfrit ekstra
+
+```powershell
+# The shared web page starts by itself when you log in to Windows
+.\autostart.ps1
+
+# Push notifications
+python orchestrator.py notify
+```
+
+Se [Websiden](Web-View-da), [Push-beskeder](Push-Notifications-da) og
+[Fjernadgang med Tailscale](Remote-Access-with-Tailscale-da).
+
+## Næste
+
+→ [Kom i gang](Getting-Started-da)

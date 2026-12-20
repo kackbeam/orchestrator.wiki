@@ -1,3 +1,5 @@
+[Dansk](Cloud-Worker-and-Reviews-da)
+
 # Cloud Worker and Reviews
 
 Most tasks can run on a local model. The hardest ones – and reviews – go to a cloud API.

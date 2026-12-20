@@ -1,0 +1,156 @@
+[English](Commands)
+
+# Kommandoer
+
+Alle kommandoer køres med `python orchestrator.py <command> …`.
+
+```powershell
+python orchestrator.py init   <project> --goal-file mål.md [--offset N]
+python orchestrator.py run    <project> [--planner deepseek|nvidia|claude|local] [--worker dsh|hermes] [--no-cloud | --cloud-only]
+python orchestrator.py status <project>
+python orchestrator.py pause  <project>
+python orchestrator.py svar   <project> <text>
+python orchestrator.py ønske <project> <text>
+python orchestrator.py live   <project>
+python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
+python orchestrator.py notify
+python orchestrator.py doctor [<project>]
+
+python bench.py planner --kind deepseek|claude|nvidia|local [--model M] [--cases quick|full]
+python bench.py worker  --kind cloud|nvidia|local [--model M] [--cases quick|full]
+
+python speed_test.py [--runs N] [--models a,b] [--local] [--local-model M]
+```
+
+## init
+
+Laver `<project>\.orch\` med målet.
+
+| Valg | Betydning |
+|---|---|
+| `--goal-file FILE` | Målfilen (se [Skriv en målfil](Writing-a-Goal-File-da)). |
+| `--offset N` | N milepæle er allerede lavet uden orchestratoren; nummereringen fortsætter ved M(N+1). |
+
+## run
+
+Planlægger, udfører, tester og committer, indtil du stopper den, eller den spørger dig om noget.
+Starter også [websiden](Web-View-da) på port 8765.
+
+Kun én `run` ad gangen pr. projekt: en låsefil `.orch\RUN.lock` holder supervisorens pid, og en
+anden `run` på samme projekt siger, at den allerede kører. En forældet lås fra en dræbt proces
+ryddes op automatisk.
+
+| Valg | Betydning |
+|---|---|
+| `--planner deepseek` | Standard. DeepSeek (`DEEPSEEK_API_KEY`). Cloud-workerens udbyderindstilling ændrer ikke planlæggeren. |
+| `--planner nvidia` | NVIDIA NIM (`NVIDIA_API_KEY`), som standard med Nemotron 3.5 Super 120B (`ORCH_NVIDIA_PLANNER_MODEL` ændrer den). Reviews bruger stadig DeepSeek. |
+| `--planner claude` | Claude via Claude Code CLI (abonnement), med `ANTHROPIC_API_KEY` som reserve. Model fra `ORCH_CLAUDE_MODEL`: `opus`, `sonnet` eller `haiku`; tom = Claude Codes egen standard. |
+| `--planner local` | Lokal model i Ollama (`ORCH_LOCAL_MODEL`). |
+| `--worker dsh` | Standard. DeepSeek Harness, headless-profil. |
+| `--worker hermes` | Hermes Agent (`hermes -z`). |
+| `--no-cloud` | Alt kører lokalt; ingen cloud-worker og ingen reviews i skyen. |
+| `--cloud-only` | Alle opgaver kører på cloud-workeren. |
+
+Indstillinger gemt på websiden vinder over disse flag.
+
+## status
+
+Viser den aktuelle milepæl, dens opgaver og deres status.
+
+## pause
+
+Stopper efter den opgave, der kører nu (den gøres færdig og committes først). På websiden
+tilbyder **⏸**-knappen også *efter denne milepæl* og *på et bestemt tidspunkt* (ingen ny opgave
+starter efter det tidspunkt), mens **⛔ Nødstop** (tryk to gange med 1–5 sekunders mellemrum)
+stopper kørslen med det samme uden at gøre den aktuelle opgave færdig. Det samme som at lægge
+en tom fil `PAUSE` eller `PAUSE.txt` i `<project>\.orch\`. En PAUSE-fil, der allerede ligger der,
+når `run` starter, fjernes som forældet. `run` fortsætter med næste opgave.
+
+## svar
+
+Svarer på et ventende spørgsmål fra et andet vindue, fx `python orchestrator.py svar C:\proj j`.
+Websiden bruger samme mekanisme.
+
+## ønske
+
+Ønske om en ny funktion (`onske` og `wish` virker også), fx
+`python orchestrator.py ønske C:\proj "Mulighed for at udskrive loggen som PDF"`. Ønsket gemmes i
+`.orch\WISHES.json`, og planlæggeren tager det med i næste milepæl og planlægger opgaver med
+kode, test og dokumentation til det. Ved godkendelsen bliver hvert ønske enten planlagt (og
+skrevet ind i projektets mål, så det bliver ved med at virke) eller udskudt med en begrundelse.
+Når milepælen er færdig, markeres ønsket som udført. Du kan også sende og styre ønsker på
+[websiden](Web-View-da) med knappen **💡 Ønske**. Uden tekst viser kommandoen listen over ønsker
+med deres status.
+
+## live
+
+Viser det nyeste modeloutput i terminalen, mens det skrives – workerens tænkning, tekst og
+værktøjskald, og planlæggerens kald. Se [Live-visning og overvågning](Live-View-and-Monitoring-da).
+
+## web
+
+Starter websiden alene.
+
+| Form | Betydning |
+|---|---|
+| `web <project>` | Webside for ét projekt, fx når intet kører, eller for at skrive linkene igen. |
+| `web` | Den fælles side for alle projekter. |
+| `web --wait` | Start den fælles side; er porten optaget (en `run` ejer den), venter den og tager over, når den slutter. |
+| `web --stop` | Stop den fælles side. |
+| `--port N` | En anden port end 8765. |
+
+## notify
+
+Sætter [push-beskeder](Push-Notifications-da) op og tester dem. Første kørsel laver et tilfældigt
+emne i `notify.txt`; næste kørsel sender en testbesked.
+
+## doctor
+
+Tjekker opsætningen uden at starte en kørsel. Den skriver ✔ for hvert punkt, der virker, og ⚠
+for hver advarsel: Python-version, git, PowerShell, dsh, Ollama, cloud-udbyderen (navn,
+basis-URL og om dens nøgle er sat), Claude hvis tilgængelig, headless-dsh-profilen, webporten,
+webnøglen og registrerede projekter. Med et projekt tjekker den også projektets plan, viser næste
+milepæl og opgave og siger, om en kørsel allerede er aktiv.
+
+## bench.py (modeltest)
+
+Giver en planlægger- eller worker-model faste testopgaver, giver point og føjer resultatet til
+resultattavlen på websiden. Se [Modeltest](Model-Test-da).
+
+| Valg | Betydning |
+|---|---|
+| `planner` / `worker` | Hvad der testes. |
+| `--kind` | Planlægger: `deepseek`, `claude`, `nvidia` eller `local`. Worker: `cloud`, `nvidia` eller `local`. `deepseek` og `cloud` bruger altid DeepSeek, uanset cloud-worker-indstillingen; `nvidia` bruger NVIDIA NIM. |
+| `--model M` | Ollama-modellen (for `local`), NVIDIA-modellen (for `nvidia`: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` eller `thinkingmachines/inkling-2-small`; valgfri for planlæggeren, som har Nemotron 3.5 Super 120B som standard), eller en bestemt DeepSeek-model; med `--kind claude` vælger den `opus`, `sonnet` eller `haiku` (tom = Claude Codes standard); navne må indeholde `/` og `@`. |
+| `--cases quick` | Standard: kun den lette opgave. `full`: alle opgaver (tre planlægger-opgaver, fem worker-opgaver). |
+
+## speed_test.py (hastighedstest)
+
+Måler, hvor hurtigt modeller skriver, adskilt fra [modeltesten](Model-Test-da): den samme prompt
+(en lang dansk tekst om, hvordan en elkedel virker) streames til hver model, som standard 3
+gange, uden værktøjer og uden bedømmelse (højst 600 tokens pr. kørsel). Den dækker DeepSeek
+(`deepseek-flash`) og NVIDIA NIM-modellerne, og med `--local` også en lokal Ollama-model
+(`qwen4-35b-128k:latest` som standard). Hver kørsel føjes til `bench\speed_results.jsonl`, og
+gennemsnittet i tokens/s pr. model skrives til sidst. En model, der ikke svarer inden for 90
+sekunder, tæller som en fejlet kørsel, og dens resterende kørsler springes over. Samme test kan
+startes under ⚙ på [websiden](Web-View-da).
+
+| Valg | Betydning |
+|---|---|
+| `--runs N` | Kørsler pr. model (standard 3). |
+| `--models a,b` | Kun disse modeller, efter modelnavn. |
+| `--local` | Test også en lokal model via Ollama. |
+| `--local-model M` | Hvilken Ollama-model `--local` bruger (standard `qwen4-35b-128k:latest`). |
+
+## Hjælpescripts
+
+| Kommando | Hvad den gør |
+|---|---|
+| `.\autostart.ps1` | Lægger den fælles webside i Windows' Start-mappe. |
+| `.\autostart.ps1 -Remove` | Fjerner den igen. |
+| `node kontekst.mjs <project> [--watch]` | Model, brugt kontekst, trin og komprimeringer i den nyeste dsh-session. |
+| `python speed_test.py` | Hastighedstest: samme prompt, 3 kørsler pr. model, ingen værktøjer; gennemsnit i tokens/s. |
+| `python docs_sync.py --install` | Lægger en post-commit-hook i `.git/hooks`, der opdaterer README og wikien efter hver commit med DeepSeek; en eksisterende hook gemmes som `post-commit.before-docs-sync.bak`. `--uninstall` fjerner den igen, `--dry-run` viser rettelserne uden at skrive eller hente wikien. |
+
+Spring én commit over med `ORCH_DOCS_SYNC=0`, eller slå det fra for altid med en tom fil
+`.docs-sync-off` i orchestrator-mappen.

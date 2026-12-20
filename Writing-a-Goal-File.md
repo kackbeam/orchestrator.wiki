@@ -1,3 +1,5 @@
+[Dansk](Writing-a-Goal-File-da)
+
 # Writing a Goal File
 
 The goal file is the most important input. The planner re-reads it before every milestone,

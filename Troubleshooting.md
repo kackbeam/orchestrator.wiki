@@ -1,3 +1,5 @@
+[Dansk](Troubleshooting-da)
+
 # Troubleshooting
 
 ## The worker

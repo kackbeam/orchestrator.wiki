@@ -1,3 +1,5 @@
+[Dansk](Installation-da)
+
 # Installation
 
 ## Requirements

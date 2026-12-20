@@ -1,3 +1,5 @@
+[Dansk](Commands-da)
+
 # Commands
 
 All commands are run with `python orchestrator.py <command> …`.

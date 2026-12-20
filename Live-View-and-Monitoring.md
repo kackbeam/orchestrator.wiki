@@ -1,3 +1,5 @@
+[Dansk](Live-View-and-Monitoring-da)
+
 # Live View and Monitoring
 
 A model step can take 20 minutes or more before anything is "finished". The orchestrator

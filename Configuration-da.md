@@ -1,0 +1,114 @@
+[English](Configuration)
+
+# Konfiguration
+
+Indstillinger kommer fra tre steder, det stærkeste først:
+
+1. **Websiden** – ⚙ på [websiden](Web-View-da), gemt pr. projekt i `.orch/settings.json`.
+   Bruges mellem opgaverne; orchestratoren genstarter sig selv for at bruge dem.
+2. **`run`-flag** – `--planner`, `--worker`, `--no-cloud`, `--cloud-only`.
+3. **Miljøvariabler** – nedenfor. Sæt dem med `setx NAME value` (ny terminal bagefter) eller for
+   én session med `$env:NAME = "value"`.
+
+## Nøgler
+
+| Variabel | Betydning |
+|---|---|
+| `DEEPSEEK_API_KEY` | DeepSeek: planlægger, reviews og cloud-workeren, når dens udbyder er DeepSeek |
+| `NVIDIA_API_KEY` | NVIDIA NIM: cloud-workeren med `ORCH_CLOUD_PROVIDER=nvidia`, og `--planner nvidia` |
+| `ANTHROPIC_API_KEY` | Reserve til `--planner claude` og Claude-analysen (hvis Claude Code ikke er logget ind). Den sendes ikke til Claude Code CLI, som altid kører på dit abonnement |
+
+## Planlægger
+
+| Variabel | Standard | Betydning |
+|---|---|---|
+| `ORCH_DEEPSEEK_MODEL` | `deepseek-flash` | Planlæggerens model |
+| `ORCH_NVIDIA_PLANNER_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Planlæggerens model med `--planner nvidia` |
+| `ORCH_CLAUDE_MODEL` | Claude Codes standard | Planlæggerens model med `--planner claude`, modellen til Claude-analysen og til Claude Code-workeren ved eskalering: `opus`, `sonnet` eller `haiku`, sendt til Claude Code CLI som `--model`. Tom = Claude Codes egen standard |
+| `ORCH_DEEPSEEK_MAX_TOKENS` | 131072 | Højst antal output-tokens pr. planlægningskald |
+| `ORCH_DEEPSEEK_RETRIES` | 4 | Nye forsøg ved forbigående DeepSeek-fejl (429/5xx/netværk), med stigende ventetid; 400/401 fejler med det samme |
+| `ORCH_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Model til `--planner local` |
+
+## Worker
+
+| Variabel | Standard | Betydning |
+|---|---|---|
+| `DSH_CMD` | dsh i DeepSeek Harness | Sti til `dsh` |
+| `ORCH_DSH_MODEL` | headless-profilens standard | Lokal model til dsh-workeren |
+| `ORCH_HERMES_MODEL` | Hermes' standard | Model til `--worker hermes` |
+| `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Højst antal minutter pr. worker-forsøg |
+| `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | Efter så mange fejlede forsøg på én opgave (dsh-worker) kører næste forsøg på Claude Code (`claude -p`, abonnement), hvis `claude` er installeret. `0` = aldrig |
+| `ORCH_LOOP_ABORT` | 8 | Stopper workeren, når den kalder samme værktøj med samme argumenter så mange gange i træk; forsøget tæller som fejlet. `0` = aldrig |
+| `ORCH_WORKER_CONTEXT_K` | 256 (dsh) / 64 (hermes) | Workerens kontekst i k tokens, som den oplyses i prompterne |
+| `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Højst antal minutter pr. modelkald fra dsh til Ollama (via live-proxyen) |
+| `ORCH_NO_LIVE` | | `1` slår live-proxyen fra |
+| `ORCH_CONTEXT_MAX` | fra Ollama | Kontekstvinduets størrelse, som vises i live-visningen |
+| `ORCH_SNAPSHOT` | 1 | `0` slår git-snapshot af arbejdskopien før hvert worker-forsøg fra (`refs/orch/<task>/<attempt>`); HEAD røres ikke |
+| `ORCH_TEST_RECHECK` | `auto` | Kør beståede tests igen: `auto` (efter en tidligere fejl), `always`, `never` |
+| `ORCH_TEST_ALLOW` | | Kommasepareret liste over programmer, en test må starte, fx `python,node`; tests, der starter noget andet, afvises, også via testbroen. Tom = alle tilladt |
+
+## Testkørsel
+
+| Variabel | Standard | Betydning |
+|---|---|---|
+| `ORCH_TEST_TIMEOUT_MIN` | 30 | Højst antal minutter for én kørsel af en opgaves test |
+| `ORCH_POWERSHELL` | `powershell` | PowerShell-program, der bruges til at køre tests |
+| `ORCH_RED_TEST` | | `1`: når en opgave tilføjer eller ændrer testfiler, køres testen på tilstanden før opgavens ændringer; består den allerede der, går opgaven én gang tilbage til workeren |
+| `ORCH_TEST_REUSE` | 1 | `0` slår genbrug af workerens sidste beståede kørsel via broen som sluttest fra (bruges kun, når intet i projektet er ændret siden) |
+
+## Sky
+
+| Variabel | Standard | Betydning |
+|---|---|---|
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek` eller `nvidia` (NVIDIA NIM). Planlæggeren vælges for sig, og reviews bruger altid DeepSeek |
+| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA til DeepSeek, når NVIDIA er nede |
+| `ORCH_CLOUD_BASE_URL` | efter udbyder | Cloud-API'ets basis-URL, uden `/` til sidst |
+| `ORCH_CLOUD_API_KEY` | | Nøglen direkte, i stedet for miljøvariablen |
+| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Navnet på variablen med cloud-nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
+| `ORCH_CLOUD_ONLY` | | `1`: alle opgaver i skyen |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) | Cloud-workerens model |
+| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. cloud-kald |
+| `ORCH_CLOUD_MAX` | 4 | ☁-opgaver pr. milepæl |
+| `ORCH_CLOUD_EFFORT` | `high` | Tænkning: `off`, `low`, `high`, `max`. Sendes kun til DeepSeek; andre cloud-udbydere bestemmer selv deres tænkning |
+| `ORCH_CLOUD_CONTEXT_K` | 256 | Den kontekst dsh planlægger efter |
+| `ORCH_CLOUD_PRICES` | DeepSeeks priser | Overstyr eller tilføj priser som JSON: `{"flash": [cache hit, cache miss, output], ...}` i USD pr. 1M tokens; modelnavnet matches på en delstreng, `flash` og `pro` er reserve. DeepSeeks indbyggede priser gælder kun DeepSeek; for andre udbydere anslås ingen pris (prisen vises som $0,00) |
+
+## Reviews
+
+| Variabel | Standard | Betydning |
+|---|---|---|
+| `ORCH_REVIEW_TESTS` | 1 | `0` slår test-review fra |
+| `ORCH_REVIEW_MILESTONE` | 1 | `0` slår milepæls-review fra |
+| `ORCH_FAIL_REVIEWS` | 3 | Reviews af fejlede tests pr. forsøg |
+
+## Testbro og billedværktøj
+
+| Variabel | Standard | Betydning |
+|---|---|---|
+| `ORCH_BRIDGE_MAX_RUNS` | 20 | Testkørsler uden for sandkassen pr. forsøg |
+| `ORCH_BRIDGE_WAIT_S` | 540 | Sekunder hjælpescriptet venter på en kørsel via broen |
+| `ORCH_VISION_MODEL` | `qwen2.5vl:7b` | Vision-model til billedværktøjet |
+| `ORCH_VISION_MAX` | 15 | Billeder pr. forsøg |
+
+## Webside og beskeder
+
+| Variabel | Standard | Betydning |
+|---|---|---|
+| `ORCH_WEB` | 1 | `0` slår websiden fra |
+| `ORCH_WEB_PORT` | 8765 | Port |
+| `ORCH_WEB_HOST` | `0.0.0.0` | `127.0.0.1` skjuler siden for hjemmenetværket |
+| `ORCH_WEB_URL` | findes selv | Adressen, der skrives i push-beskeder (findes normalt via Tailscale) |
+| `ORCH_NTFY` | | ntfy-emne eller -adresse, i stedet for `notify.txt` |
+| `ORCH_NOTIFY_HOURS` | 3 | Push, når en opgave har kørt så længe uden at bestå |
+
+## Filer i orchestrator-mappen (ikke i git)
+
+| Fil | Indhold |
+|---|---|
+| `web-token.txt` | Websidens hemmelige nøgle |
+| `web-service.log` | Output fra den fælles webside (den kører uden vindue) |
+| `notify.txt` | ntfy-emnet |
+| `projects.json` | Projekter, der vises i projektvælgeren |
+| `model-mem.json` | Målt hukommelsesforbrug pr. model (til GPU-estimatet) |
+| `report.json` | Morgenrapport til/fra og tidspunkt |
+| `bench\` | Resultater, status, logs og midlertidige projekter fra [modeltesten](Model-Test-da) og hastighedstesten |

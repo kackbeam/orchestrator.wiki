@@ -1,3 +1,5 @@
+[Dansk](Configuration-da)
+
 # Configuration
 
 Settings come from three places, strongest first:

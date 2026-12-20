@@ -1,3 +1,5 @@
+[Dansk](Remote-Access-with-Tailscale-da)
+
 # Remote Access with Tailscale
 
 [Tailscale](https://tailscale.com) makes a private network between your own devices, so the

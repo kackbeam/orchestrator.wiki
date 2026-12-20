@@ -1,3 +1,5 @@
+[Dansk](Safety-and-the-Cheat-Guard-da)
+
 # Safety and the Cheat Guard
 
 Coding agents under pressure sometimes "solve" a task by weakening the test, mocking the

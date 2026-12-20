@@ -1,3 +1,5 @@
+[Dansk](Web-View-da)
+
 # Web View
 
 `run` starts a small web server (port 8765) so you can follow and steer the orchestrator from

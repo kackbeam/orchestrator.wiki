@@ -1,0 +1,122 @@
+[English](Cloud-Worker-and-Reviews)
+
+# Cloud-worker og reviews
+
+De fleste opgaver kan køre på en lokal model. De sværeste – og reviews – går til et cloud-API.
+
+## Cloud-udbyder
+
+Cloud-workeren taler et OpenAI-kompatibelt API. DeepSeek er standard; cloud-workeren kan i
+stedet køre på NVIDIA NIM (`https://integrate.api.nvidia.com/v1`, nøgle i `NVIDIA_API_KEY`),
+valgt med `ORCH_CLOUD_PROVIDER=nvidia` eller under ⚙ på websiden. Reviews bliver altid på
+DeepSeek; planlæggeren kan også køre på NVIDIA NIM (`--planner nvidia`). En ukendt udbyder
+kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
+
+| Variabel | Standard | Betydning |
+|---|---|---|
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek` eller `nvidia` (NVIDIA NIM) |
+| `ORCH_CLOUD_BASE_URL` | efter udbyder | API'ets basis-URL (uden `/` til sidst) |
+| `ORCH_CLOUD_API_KEY` | | Nøglen direkte, i stedet for miljøvariablen |
+| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Variablen med nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
+| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA til DeepSeek, når NVIDIA er nede |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) | Cloud-workerens model |
+| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. kald |
+
+Værdier, der kun findes i Windows' brugermiljø, læses fra registreringsdatabasen og kopieres ind
+i miljøet, så dsh-processen også får nøglen. En DeepSeek-nøgle skal starte med `sk-`. Gemte
+DeepSeek-modelnavne (fx `deepseek-flash`) ignoreres efter skift til en anden udbyder – vælg den
+nye model under ⚙; for NVIDIA tilbyder siden 9 modeller: GLM 5.3 Flash (`z-ai/glm-5.3-flash`),
+Nemotron 3.5 Super 120B (`nvidia/nemotron-3.5-super-vl-120b-a12b`; standard), Nemotron 3 Ultra
+550B A55B (`nvidia/nemotron-3-ultra-550b-a55b`), `poolside/laguna-xs-2.1`,
+`moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`,
+`thinkingmachines/inkling-2-mini` og `thinkingmachines/inkling-2-small`. `python
+orchestrator.py doctor` skriver udbyderen, dens basis-URL og om nøglen er sat.
+
+### Automatisk skift til DeepSeek
+
+Er cloud-workeren sat til NVIDIA, og afviser NVIDIA et prøvekald (fx en DEGRADED-funktion),
+eller kommer to forsøg i træk ikke i gang, skifter cloud-workeren til DeepSeek resten af
+kørslen og sender en push-besked. De gemte indstillinger ændres ikke. `ORCH_NO_FALLBACK=1`
+slår det fra.
+
+## Cloud-worker
+
+To slags opgaver kører på cloud-modellen (DeepSeek `deepseek-flash` som standard, med
+tænkning), i samme dsh-sandkasse og med de samme regler som lokale opgaver:
+
+- **☁-opgaver.** Planlæggeren markerer højst `ORCH_CLOUD_MAX` (4) opgaver pr. milepæl som de
+  sværeste eller vigtigste. De vises med ☁, når du godkender milepælen; skriv fx "M5.T2 lokalt"
+  som rettelse for at ændre det.
+- **Eskalering.** Når den lokale model har fejlet en opgave to gange, tager DeepSeek over (højst
+  2 forsøg) og bygger videre på de ucommittede ændringer. Uafhængigt af det kan Claude Code tage
+  over som worker efter gentagne fejl (standard 3) – se [Sådan virker det](How-It-Works-da).
+
+Projektets kode sendes til cloud-udbyderen i de opgaver. Nøglen er worker-udbyderens egen
+([ovenfor](#cloud-udbyder)). Din egen dsh-opsætning ændres ikke – orchestratoren skriver sin egen
+`.orch\logs\dsh-cloud.patch.yml`. Live-visningen virker også for cloud-opgaver.
+
+| Indstilling | Betydning |
+|---|---|
+| `--no-cloud` | Alt lokalt; ingen cloud-worker, ingen reviews. |
+| `--cloud-only` / `ORCH_CLOUD_ONLY=1` | Alle opgaver på cloud-workeren; workeren bruger ikke den lokale model, alle opgaver er ☁, ingen eskalering. Kan cloud-workeren ikke starte (fx ingen nøgle), stopper den i stedet for at falde tilbage. |
+| `ORCH_CLOUD_MAX` | ☁-opgaver pr. milepæl (standard 4). |
+| `ORCH_CLOUD_EFFORT` | Tænkeniveau: `off`, `low`, `high` (standard), `max`. Bruges kun med DeepSeek; andre cloud-API'er bestemmer selv deres tænkning. |
+| `ORCH_CLOUD_MODEL` | En anden model (fx `deepseek-v4-pro`, dyrere). |
+| `ORCH_CLOUD_CONTEXT_K` | Den kontekst dsh planlægger efter (standard 256k; modellen kan mere, grænsen holder prisen nede). |
+
+Alle disse kan også sættes under ⚙ på [websiden](Web-View-da).
+
+## Reviews
+
+Når cloud-workeren er slået til, reviewer DeepSeek også. Det er almindelige API-kald – et review
+kan ikke ændre noget i projektet.
+
+### Test-review
+Skriver eller ændrer en opgave en test (testkommandoens script, eller `test_*`, `selftest_*`,
+`check_*`, `tests/`), reviewes testen før commit: tester den virkelig "færdig når"? Kan den bestå,
+mens koden ikke virker? Er den ustabil? Er der rester af diagnose? Vigtige fund sender opgaven
+tilbage til workeren én gang. Slås fra med `ORCH_REVIEW_TESTS=0`.
+
+### Milepæls-review
+Når milepælens sidste opgave består, reviewes hele milepælens diff. Fundene vises før "planlæg
+næste?", gemmes i `.orch\logs\review-M<n>.md`, kommer med i dokumentationen, og de vigtige går
+til planlæggeren, så næste milepæl starter med at rette dem. Slås fra med `ORCH_REVIEW_MILESTONE=0`.
+
+### Reviews af fejlede tests
+Når en test fejler – en, workeren bad om via [testbroen](Sandbox-Test-Bridge-and-Image-Tool-da),
+eller orchestratorens egen kørsel – ser DeepSeek på opgaven, outputtet og ændringerne indtil nu
+og sender sit gæt på årsagen og næste skridt tilbage til workeren sammen med resultatet. Højst
+`ORCH_FAIL_REVIEWS` (3) pr. forsøg; samme fejl med samme ændringer reviewes kun én gang.
+
+## Pris
+
+Grove tal med `deepseek-flash`:
+
+| Hvad | Typisk pris |
+|---|---|
+| Planlægningskald | under en cent |
+| Review | ca. en cent |
+| Review af fejlet test | ca. en halv cent |
+| Cloud-opgave | nogle få cent |
+| En hel milepæl, alt i skyen | $0,20 – $1 |
+
+Efter hvert cloud-kald skriver orchestratoren tokens og en anslået pris (for DeepSeek ud fra
+dens prisside, inklusive billigere timer uden for spidsbelastning). For NVIDIA anslås ingen pris:
+den vises som $0,00 (se API'ets egen forbrugsside), og `ORCH_CLOUD_PRICES` gælder ikke. Overstyr
+eller tilføj DeepSeek-priser med `ORCH_CLOUD_PRICES`, et JSON-objekt som
+`{"flash": [cache hit, cache miss, output]}` i USD pr. 1M tokens; modelnavnet matches på en
+delstreng, med `flash` og `pro` som reserve. Alt logges i `.orch\logs\cloud-usage.jsonl`;
+websidens ⚙-fane viser forbrug pr. dag, måned, milepæl, opgave og projekt (alle registrerede
+projekter) og, med DeepSeek, kontoens saldo.
+
+Forbigående DeepSeek-fejl (429, 5xx, netværk) prøves igen med stigende ventetid, højst
+`ORCH_DEEPSEEK_RETRIES` (4) gange; en forkert nøgle (401) eller en forkert forespørgsel (400)
+fejler med det samme.
+
+## Dagsbudget
+
+Under **⚙** kan du sætte **Dagsbudget for DeepSeek ($)**. Når dagens forbrug når det, kører
+resten af dagen lokalt: ingen ☁-opgaver, ingen eskalering og ingen reviews. I kun-sky-tilstand
+stopper kørslen i stedet ("kør den igen i morgen, eller hæv budgettet"). Du får én push-besked
+om dagen, når budgettet er nået. Lad feltet være tomt for ingen grænse. Budgettet tæller
+forbruget i skyen fra alle registrerede projekter, også dem i andre mapper.

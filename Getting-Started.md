@@ -1,3 +1,5 @@
+[Dansk](Getting-Started-da)
+
 # Getting Started
 
 ## 1. Write a goal file

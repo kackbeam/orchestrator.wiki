@@ -1,3 +1,5 @@
+[Dansk](Model-Test-da)
+
 # Model Test
 
 Which local model plans best? Is the cloud worker worth its price? The model test gives a
