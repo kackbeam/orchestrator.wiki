@@ -132,6 +132,12 @@ Sessionen gemmes: når den starter, viser loggen session-id'et (`🟠 Claude-ses
   der er blevet liggende (fx efter en dræbt supervisor), kan pege på en helt anden proces.
   Websiden regner kun kørslen for levende – og **⛔ Nødstop** dræber den kun – når den proces
   er startet før tidspunktet i `RUN.json`, altså når det virkelig er orchestratoren.
+- **Tekst i testkommandoen.** Testkommandoen er kode, men planlæggeren skriver nogle gange
+  en forklaring ind i den (fx `python tests\test_x.py -> exit 0; findings/x.txt slutter med
+  OK`). Før testen køres, beholder orchestratoren kun de rigtige kommandoer, gemmer den
+  rensede kommando på opgaven og skriver en advarsel med det, der blev sprunget over. Ellers
+  ville PowerShell køre hver enkelt del, og en filsti alene åbner filen i dens program (en
+  `.txt`-fil i Notesblok), så testen altid fejler.
 - **Snapshots.** Før hvert worker-forsøg gemmes arbejdsmappen som et commit under
   `refs/orch/<task>/<attempt>` (uden at røre HEAD), så et fejlet forsøg kan undersøges
   eller gendannes. Slås fra med `ORCH_SNAPSHOT=0`.

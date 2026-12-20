@@ -133,6 +133,12 @@ The session is saved: when it starts, the log shows the session id (`🟠 Claude
   behind (e.g. after a killed supervisor) can point at an unrelated process. The web page
   only counts the run as alive – and **⛔ Nødstop** only kills it – when that process was
   created before the time in `RUN.json`, i.e. when it really is the orchestrator.
+- **Prose in the test command.** The test command is code, but the planner sometimes
+  writes an explanation into it (e.g. `python tests\test_x.py -> exit 0; findings/x.txt
+  slutter med OK`). Before the test runs, the orchestrator keeps only the real commands,
+  saves the cleaned command on the task, and logs a warning with what was skipped. Otherwise
+  PowerShell would run every piece, and a bare file name opens that file in its program (a
+  `.txt` file in Notepad) so the test always fails.
 - **Snapshots.** Before each worker attempt the working tree is saved as a commit under
   `refs/orch/<task>/<attempt>` (without touching HEAD), so a failed attempt can be inspected
   or restored. Off with `ORCH_SNAPSHOT=0`.
