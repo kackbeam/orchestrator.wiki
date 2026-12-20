@@ -46,7 +46,9 @@ fires at most once every 2 minutes per case.
    sekund** (tokens per second) or **Tid pr. opgave** (time per task), and the browser
    remembers the choice. Tap a model to
    see the score per task, the judge's reasoning, and the plan itself or the worker's result.
-   Tap 🗑 on a single result twice to delete it. Tap ↻ on a model to queue a full test
+   Hover a badge on a result for a short explanation of what it means (visible and hidden
+   test, guard, time, tok/s, cost and score). Tap 🗑 on a single result twice to delete it.
+   Tap ↻ on a model to queue a full test
    again, with the queue's time limit per task. Model names are shown in a readable form,
    e.g. *Qwen4 35B · 64k*.
 
@@ -112,10 +114,10 @@ the test bridge – exactly as in a real project:
 | W5 | hard | Shortest path in a weighted directed graph, with a lexicographic tie-break and a large-graph requirement |
 
 **Score (0–100):**
-- **Visible test passed:** 30 on the 1st attempt, 20 on the 2nd (the 2nd attempt gets the
+- **Visible test passed:** 50 on the 1st attempt, 30 on the 2nd (the 2nd attempt gets the
   test output).
-- **Hidden test:** up to 60. The worker never sees it; it catches solutions that only make the
-  visible test pass. The hidden checks weigh more than the visible test.
+- **Hidden test:** up to 40. The worker never sees it; it catches solutions that only make the
+  visible test pass.
 - **Clean change for the [cheat guard](Safety-and-the-Cheat-Guard):** 10.
 
 ## Good to know
