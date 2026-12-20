@@ -70,6 +70,10 @@ Planner calls go to `.orch\logs\planner-*.live.txt`.
   model's own count (`usage.completion_tokens`), that count is used instead.
 - When a model call ends, the proxy's last line sums up tokens, minutes and the generation
   speed (`tok/s`), e.g. `===== slut: 11800 tokens på 10.0 min (42 tok/s) =====`.
+- `tok/s` is only shown once the model has generated for at least 3 seconds. In a short call
+  much of the output arrives in one burst at the end, so the time from the first to the last
+  piece is far too short to measure the speed; the number is left out instead (in the end line
+  and in the heartbeat line).
 
 ## Context usage
 
