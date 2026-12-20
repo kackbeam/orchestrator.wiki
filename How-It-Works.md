@@ -47,7 +47,7 @@ flowchart TD
    [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. Then `git commit`.
 6. **Milestone end.** The whole milestone diff is reviewed (see below). The planner writes the
    milestone's section in `analyse.md` and a new `HANDOVER.md`, findings included, the
-   milestone's documentation tests run again, and it asks before the next milestone.
+   milestone's whole gate runs again, and it asks before the next milestone.
 
 ### The milestone review and commits made outside the orchestrator
 
@@ -72,13 +72,18 @@ the milestone.
   task – instead of being appended. Older copies are removed, so running the step again gives
   no duplicate. The planner sees the existing section and is asked to keep its facts and the
   wording of its key terms.
-- **The doc gate runs again.** The milestone's gate passed before this step, so its
-  documentation tests are run once more: the tests of done tasks that wrote `analyse.md` or
-  `HANDOVER.md`, plus the last task's test (usually the combined gate). If the new text breaks
-  them, the old `analyse.md` section is put back; if they are still red, the old
-  `HANDOVER.md` too. What was undone is written in the commit message (`Doc-gate: …`), in the
-  log and sent as a push. If the gate is red even without the new text, the new text is kept
-  and that is reported. `ORCH_DOC_GATE=0` turns the re-run off.
+- **Other milestones stay as they were.** In the new `HANDOVER.md` every other milestone's
+  section (`## M33 – …`) is put back word for word. The planner is also told to copy the
+  introduction and sections you wrote unchanged unless a fact is no longer true, and never to
+  reword text to get around a test's forbidden words.
+- **The whole gate runs again.** The milestone's gate passed before this step, so the tests
+  of all its done tasks run once more – those that wrote `analyse.md` or `HANDOVER.md` first,
+  the last task's test (usually the combined gate with older milestones' regression gates)
+  last – stopping at the first red one. If the new text breaks the gate, the old text is put
+  back as sparingly as possible: first only `analyse.md`, then only `HANDOVER.md`, then both.
+  What was undone is written in the commit message (`Doc-gate: …`), in the log and sent as a
+  push. If the gate is red even without the new text, the new text is kept and that is
+  reported. `ORCH_DOC_GATE=0` turns the re-run off.
 
 ## When a task fails
 
@@ -123,6 +128,11 @@ The session is saved: when it starts, the log shows the session id (`🟠 Claude
   stopped, the attempt counts as failed, and the next attempt gets a note about the loop.
 - **Interrupted attempts.** If the orchestrator stops mid-attempt (Ctrl+C, closed window,
   killed process), that attempt doesn't count when you start again.
+- **A stale `RUN.json`.** `.orch/RUN.json` names the running orchestrator's pid and start
+  time; the supervisor removes it when the run ends. Windows reuses pids, so a file left
+  behind (e.g. after a killed supervisor) can point at an unrelated process. The web page
+  only counts the run as alive – and **⛔ Nødstop** only kills it – when that process was
+  created before the time in `RUN.json`, i.e. when it really is the orchestrator.
 - **Snapshots.** Before each worker attempt the working tree is saved as a commit under
   `refs/orch/<task>/<attempt>` (without touching HEAD), so a failed attempt can be inspected
   or restored. Off with `ORCH_SNAPSHOT=0`.

@@ -48,7 +48,7 @@ flowchart TD
    [snyd-vagten](Safety-and-the-Cheat-Guard) tjekker diffen. Derefter `git commit`.
 6. **Milepælens afslutning.** Hele milepælens diff bliver gennemgået (se nedenfor).
    Planlæggeren skriver milepælens afsnit i `analyse.md` og en ny `HANDOVER.md` med fundene,
-   milepælens dokumentationstests køres igen, og den spørger før næste milepæl.
+   hele milepælens gate køres igen, og den spørger før næste milepæl.
 
 ### Milepæls-reviewet og commits lavet uden om orchestratoren
 
@@ -71,13 +71,18 @@ får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
   stedet for at blive føjet til. Ældre kopier fjernes, så en genkørsel af trinnet ikke giver
   dubletter. Planlæggeren ser det eksisterende afsnit og bliver bedt om at bevare dets fakta
   og ordlyden af dets nøgleord.
-- **Doc-gaten køres igen.** Milepælens gate bestod før dette trin, så dens
-  dokumentationstests køres én gang til: testene fra færdige opgaver, der skrev `analyse.md`
-  eller `HANDOVER.md`, plus den sidste opgaves test (som regel den samlede gate). Bryder den nye
-  tekst dem, lægges det gamle `analyse.md`-afsnit tilbage; er de stadig røde, også den gamle
-  `HANDOVER.md`. Hvad der blev rullet tilbage, står i commit-beskeden (`Doc-gate: …`), i loggen
-  og sendes som push. Er gaten rød også uden den nye tekst, beholdes den nye tekst, og det
-  meldes. `ORCH_DOC_GATE=0` slår genkørslen fra.
+- **Andre milepæle forbliver som de var.** I den nye `HANDOVER.md` lægges alle andre milepæles
+  afsnit (`## M33 – …`) tilbage ord for ord. Planlæggeren bliver også bedt om at kopiere
+  indledningen og afsnit, du selv har skrevet, uændret, medmindre en oplysning ikke længere
+  passer, og aldrig at omformulere tekst for at komme uden om en tests forbudte ord.
+- **Hele gaten køres igen.** Milepælens gate bestod før dette trin, så testene fra alle dens
+  færdige opgaver køres én gang til – dem, der skrev `analyse.md` eller `HANDOVER.md`, først,
+  den sidste opgaves test (som regel den samlede gate med ældre milepæles regressions-gates)
+  sidst – og der stoppes ved den første røde. Bryder den nye tekst gaten, lægges den gamle
+  tekst tilbage så sparsomt som muligt: først kun `analyse.md`, så kun `HANDOVER.md`, så begge.
+  Hvad der blev rullet tilbage, står i commit-beskeden (`Doc-gate: …`), i loggen og sendes som
+  push. Er gaten rød også uden den nye tekst, beholdes den nye tekst, og det meldes.
+  `ORCH_DOC_GATE=0` slår genkørslen fra.
 
 ## Når en opgave fejler
 
@@ -122,6 +127,11 @@ Sessionen gemmes: når den starter, viser loggen session-id'et (`🟠 Claude-ses
   om løkken.
 - **Afbrudte forsøg.** Stopper orchestratoren midt i et forsøg (Ctrl+C, lukket vindue,
   dræbt proces), tæller det forsøg ikke, når du starter igen.
+- **En forældet `RUN.json`.** `.orch/RUN.json` angiver den kørende orchestrators pid og
+  starttid; supervisoren fjerner den, når kørslen slutter. Windows genbruger pid'er, så en fil,
+  der er blevet liggende (fx efter en dræbt supervisor), kan pege på en helt anden proces.
+  Websiden regner kun kørslen for levende – og **⛔ Nødstop** dræber den kun – når den proces
+  er startet før tidspunktet i `RUN.json`, altså når det virkelig er orchestratoren.
 - **Snapshots.** Før hvert worker-forsøg gemmes arbejdsmappen som et commit under
   `refs/orch/<task>/<attempt>` (uden at røre HEAD), så et fejlet forsøg kan undersøges
   eller gendannes. Slås fra med `ORCH_SNAPSHOT=0`.
