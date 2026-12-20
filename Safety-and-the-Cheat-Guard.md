@@ -63,6 +63,10 @@ On the [web view](Web-View#questions) the same choices are buttons, with the dif
 - **Your own uncommitted work at start** is committed first ("Manuelle ændringer før
   orchestrator-opgave") and becomes the new baseline for a pending task, so the cheat guard
   and reviews do not flag those approved changes again.
+- **Commits made outside the orchestrator** while a task runs (by you or another session)
+  are not the worker's work. The cheat guard and the test review compare the staged changes
+  with HEAD, not with the commit the task started from, and such commits are named in the
+  log ("ℹ … lavet uden om orkestratoren") so you can see them.
 
 ## Sandbox
 
