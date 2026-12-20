@@ -64,6 +64,8 @@ test itself, and it may not commit or touch git history; web fetch and web searc
 disallowed. Tool calls are shown in the log as with dsh, and the log line is marked 🟠 Claude
 Code. The orchestrator still runs the test and commits afterwards.
 
+The session is saved: when it starts, the log shows the session id (`🟠 Claude-session: <id> …`, also written to the live file), so you can open the session afterwards in the project folder with `claude --resume <id>`.
+
 ## Special cases
 
 - **Flaky tests.** If a test failed earlier in the same task and then passes, it is run once
