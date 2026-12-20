@@ -9,8 +9,8 @@ model (Ollama), in the cloud (DeepSeek) or a mix – while you follow along from
 ![The web view on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-plan.png)
 
 > The program's interface and its full manual (`BRUG.md`) are in Danish. This wiki is the
-> English documentation. Short overviews: [README (English)](https://github.com/kackbeam/orchestrator/blob/main/README.en.md) ·
-> [README (dansk)](https://github.com/kackbeam/orchestrator/blob/main/README.md).
+> English documentation. Short overviews: [README (English)](https://github.com/kackbeam/orchestrator/blob/main/README.md) ·
+> [README (dansk)](https://github.com/kackbeam/orchestrator/blob/main/README.da.md).
 
 ## Start here
 

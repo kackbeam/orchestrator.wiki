@@ -22,5 +22,5 @@
 - [Troubleshooting](Troubleshooting)
 
 ---
-[README (English)](https://github.com/kackbeam/orchestrator/blob/main/README.en.md) ·
-[README (dansk)](https://github.com/kackbeam/orchestrator/blob/main/README.md)
+[README (English)](https://github.com/kackbeam/orchestrator/blob/main/README.md) ·
+[README (dansk)](https://github.com/kackbeam/orchestrator/blob/main/README.da.md)
