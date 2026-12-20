@@ -42,7 +42,7 @@ commit, send back or stop with a short reason. The question comes back with the
 recommendation; you still decide. If Claude suggests sending back, `m` sends Claude's
 message to the worker. The analysis uses the selected Claude model (`ORCH_CLAUDE_MODEL`) via
 Claude Code (your Claude subscription; sign in once with `claude` → `/login`) or else
-`ANTHROPIC_API_KEY`.
+`ANTHROPIC_API_KEY`. Claude Code is started without the key, so it uses the subscription.
 
 On the [web view](Web-View#questions) the same choices are buttons, with the diff one tap away.
 

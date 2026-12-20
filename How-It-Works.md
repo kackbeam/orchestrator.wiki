@@ -108,6 +108,8 @@ Code. The orchestrator still runs the test and commits afterwards.
 
 The session is saved: when it starts, the log shows the session id (`🟠 Claude-session: <id> …`, also written to the live file), so you can open the session afterwards in the project folder with `claude --resume <id>`.
 
+Claude Code runs without `ANTHROPIC_API_KEY` in its environment, so it always bills your Claude subscription and not the API account – also when the key is set for the planner's API fallback.
+
 ## Special cases
 
 - **Flaky tests.** If a test failed earlier in the same task and then passes, it is run once

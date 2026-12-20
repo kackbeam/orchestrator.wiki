@@ -107,6 +107,8 @@ Code. Orchestratoren kører stadig testen og committer bagefter.
 
 Sessionen gemmes: når den starter, viser loggen session-id'et (`🟠 Claude-session: <id> …`, skrives også til live-filen), så du bagefter kan åbne sessionen i projektmappen med `claude --resume <id>`.
 
+Claude Code kører uden `ANTHROPIC_API_KEY` i miljøet, så den altid bruger dit Claude-abonnement og ikke API-kontoen – også når nøglen er sat til planlæggerens API-fallback.
+
 ## Særtilfælde
 
 - **Ustabile tests.** Fejlede en test tidligere i samme opgave og består den så, køres den én

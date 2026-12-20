@@ -32,7 +32,7 @@ It never edits code.
 |---|---|---|---|
 | DeepSeek | `--planner deepseek` (default) | `DEEPSEEK_API_KEY` | Uses `deepseek-flash`; a planning call usually costs under a cent. Change model with `ORCH_DEEPSEEK_MODEL`. |
 | NVIDIA NIM | `--planner nvidia` | `NVIDIA_API_KEY` | Uses Nemotron 3.5 Super 120B by default; change model with `ORCH_NVIDIA_PLANNER_MODEL`. Reviews still use DeepSeek. A planner call gives up after 5 minutes, since NVIDIA's free endpoints can hang. |
-| Claude | `--planner claude` | Claude Code CLI signed in (subscription), or `ANTHROPIC_API_KEY` with credit as fallback | Tries the Claude Code CLI first; if that fails, it uses the API key. Under ⚙ you can pick its model (`ORCH_CLAUDE_MODEL`): Opus, Sonnet or Haiku; empty = Claude Code's own default. API calls show their cost after each call. |
+| Claude | `--planner claude` | Claude Code CLI signed in (subscription), or `ANTHROPIC_API_KEY` with credit as fallback | Tries the Claude Code CLI first (on your subscription – it never sees `ANTHROPIC_API_KEY`); if that fails, it uses the API key. Under ⚙ you can pick its model (`ORCH_CLAUDE_MODEL`): Opus, Sonnet or Haiku; empty = Claude Code's own default. API calls show their cost after each call. |
 | Local | `--planner local` | Ollama | Free, but weaker at splitting hard work. Model: `ORCH_LOCAL_MODEL`. |
 
 ```powershell
