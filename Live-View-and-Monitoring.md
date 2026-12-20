@@ -64,6 +64,10 @@ Planner calls go to `.orch\logs\planner-*.live.txt`.
 - The proxy sends a small keep-alive every 30 seconds. If dsh hangs up, the proxy closes the
   call to Ollama so the model doesn't keep computing an answer nobody waits for.
 - `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again).
+- The proxy estimates tokens from the text length (about 4 characters per token, at least
+  1 per streamed piece), because cloud APIs such as NVIDIA and DeepSeek often send several
+  tokens per piece and tool-call arguments in big bursts. When the stream carries the
+  model's own count (`usage.completion_tokens`), that count is used instead.
 - When a model call ends, the proxy's last line sums up tokens, minutes and the generation
   speed (`tok/s`), e.g. `===== slut: 11800 tokens på 10.0 min (42 tok/s) =====`.
 
