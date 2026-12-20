@@ -1,0 +1,139 @@
+[English](How-It-Works)
+
+# Sådan virker det
+
+## Rollerne
+
+- **Planlæggeren** – kender hele målet, men skriver ingen kode. Hvert kald starter fra filerne
+  (målet, `HANDOVER.md`, `analyse.md`, git-loggen, tidligere forløb), så den løber aldrig tør for kontekst.
+- **Workeren** – en kodeagent (dsh eller Hermes), der får én lille opgave med tom kontekst.
+  Med dsh kan Claude Code tage over som eskalerings-worker efter gentagne fejl.
+- **Orchestrator-scriptet** – kører testene, afgør bestået/fejlet, committer, vogter mod
+  snyd, prøver igen og spørger dig.
+- **Dig** – godkender milepæle og afgør, når noget ser mistænkeligt ud.
+
+## Løkken
+
+```mermaid
+flowchart TD
+    G[Goal file] --> P[Planner]
+    P -->|one milestone, 2-8 tasks| A{You approve<br/>or correct}
+    A -->|corrections| P
+    A -->|yes| W[Worker, fresh context]
+    W --> T[Orchestrator runs the test]
+    T -->|fails| R[Retry with the failure,<br/>escalate or ask the planner]
+    R --> W
+    T -->|passes| V[Test review + cheat guard]
+    V -->|ok| C[git commit]
+    V -->|suspicious| A2{You decide}
+    A2 --> C
+    C -->|next task| W
+    C -->|milestone done| M[Milestone review,<br/>analyse.md + HANDOVER.md]
+    M --> P
+```
+
+1. **Planlægning.** Planlæggeren foreslår **én milepæl ad gangen** med 2–8 små opgaver. Hver
+   opgave har en prompt, de filer den må røre, en testkommando og et "færdig når". Op til
+   `ORCH_CLOUD_MAX` (4) af de sværeste opgaver mærkes ☁ til cloud-workeren. Ønsker om nye
+   funktioner, du har sendt med knappen **💡 Ønske** eller kommandoen `ønske`, kommer med:
+   planlæggeren planlægger opgaver til hvert ønske eller udskyder det med en begrundelse.
+   Planlagte ønsker skrives ind i målet.
+   Dine stående instrukser kommer med ved hver planlægning: **🧭 Stående instrukser**
+   under ⚙ › Kørsel på [websiden](Web-View), gemt i `<project>/.orch/USER_NOTE.txt`,
+   og `"user_note"` i `plan.json` (begge tæller; en kopi af samme tekst bruges én gang).
+2. **Godkendelse.** Du svarer ja, stop eller skriver rettelser; planlæggeren planlægger igen med dem.
+3. **Udførelse.** Hver opgave kører i en ny worker-session.
+4. **Test.** Orchestratoren kører selv opgavens test. Workerens egne påstande tæller ikke.
+5. **Review og vagt.** Nye eller ændrede tests bliver gennemgået af en cloud-model;
+   [snyd-vagten](Safety-and-the-Cheat-Guard) tjekker diffen. Derefter `git commit`.
+6. **Milepælens afslutning.** Hele milepælens diff bliver gennemgået (se nedenfor).
+   Planlæggeren skriver milepælens afsnit i `analyse.md` og en ny `HANDOVER.md` med fundene,
+   milepælens dokumentationstests køres igen, og den spørger før næste milepæl.
+
+### Milepæls-reviewet og commits lavet uden om orchestratoren
+
+Orchestratoren committer kun sine egne opgave-commits (`<task id>: …`) og det afsluttende
+dokumentations-commit. Alle andre commits lavet, mens milepælen kørte – af dig, af en anden
+session eller "Manuelle ændringer før orchestrator-opgave" – er ikke milepælens arbejde:
+
+- filer, som kun de commits har ændret, er udeladt af review-diffen;
+- filer, de deler med milepælen, er markeret i diffen, så kun milepælens del gennemgås;
+- revieweren får listen over de commits under "BRUGERENS EGNE COMMITS" og får at vide, at de
+  er uden for scope: ingen fund om dem og intet råd om at rulle dem tilbage eller ændre dem.
+
+Revieweren får også dine stående instrukser, og intet fund må gå imod dem. Dokumentationstrinnet
+får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
+
+### Det afsluttende dokumentationstrin
+
+- **Ét afsnit pr. milepæl.** Afsnittet (`## M34 – …`) erstatter et afsnit, som `analyse.md`
+  allerede har for samme milepæl – ofte skrevet af milepælens egen dokumentationsopgave – i
+  stedet for at blive føjet til. Ældre kopier fjernes, så en genkørsel af trinnet ikke giver
+  dubletter. Planlæggeren ser det eksisterende afsnit og bliver bedt om at bevare dets fakta
+  og ordlyden af dets nøgleord.
+- **Doc-gaten køres igen.** Milepælens gate bestod før dette trin, så dens
+  dokumentationstests køres én gang til: testene fra færdige opgaver, der skrev `analyse.md`
+  eller `HANDOVER.md`, plus den sidste opgaves test (som regel den samlede gate). Bryder den nye
+  tekst dem, lægges det gamle `analyse.md`-afsnit tilbage; er de stadig røde, også den gamle
+  `HANDOVER.md`. Hvad der blev rullet tilbage, står i commit-beskeden (`Doc-gate: …`), i loggen
+  og sendes som push. Er gaten rød også uden den nye tekst, beholdes den nye tekst, og det
+  meldes. `ORCH_DOC_GATE=0` slår genkørslen fra.
+
+## Når en opgave fejler
+
+| Situation | Hvad sker der |
+|---|---|
+| Testen fejler | Workeren får et nyt forsøg med testoutputtet. Før det ser DeepSeek på fejlen og sender sit bud på årsagen med ([fejl-reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
+| Den lokale model har fejlet to gange | Cloud-workeren tager over (op til 2 forsøg) og bygger videre på de ucommittede ændringer. Se [Cloud-worker](Cloud-Worker-and-Reviews). |
+| Fejler stadig | Planlæggeren afgør: prøv igen, del opgaven op, spring den over eller spørg dig. Ucommittede ændringer fra en opgave, der opgives, gemmes med `git stash`. |
+| Test-reviewet finder vigtige problemer | Opgaven går tilbage til workeren én gang med fundene. |
+| Testen består allerede uden opgavens ændringer (`ORCH_RED_TEST=1`) | Testen viser ikke, at opgaven virker; opgaven går tilbage til workeren én gang med outputtet. |
+| Den lokale model fejler stadig, Claude Code er installeret | Med dsh-workeren kører næste forsøg efter `ORCH_CLAUDE_ESCALATE_AFTER` fejlede forsøg (standard 3) på Claude Code (`claude -p`, dit abonnement) i stedet. `0` slår det fra; indstillingen ligger under ⚙ (0, 2–5). |
+
+### Claude Code som eskalerings-worker
+
+Når dsh-workeren har fejlet en opgave `ORCH_CLAUDE_ESCALATE_AFTER` gange (standard 3), og
+`claude` ligger på PATH, kører næste forsøg på Claude Code i stedet for dsh. Den bruger modellen
+fra Claude-planlæggerens indstilling (`ORCH_CLAUDE_MODEL`; tom = Claude Codes egen standard) og
+dit abonnement, så der tælles ingen API-pris. Den kører uden sandkasse og kører selv opgavens
+test, og den må ikke committe eller røre git-historikken; webhentning og websøgning er
+slået fra. Værktøjskald vises i loggen som med dsh, og loglinjen er mærket 🟠 Claude
+Code. Orchestratoren kører stadig testen og committer bagefter.
+
+Sessionen gemmes: når den starter, viser loggen session-id'et (`🟠 Claude-session: <id> …`, skrives også til live-filen), så du bagefter kan åbne sessionen i projektmappen med `claude --resume <id>`.
+
+## Særtilfælde
+
+- **Ustabile tests.** Fejlede en test tidligere i samme opgave og består den så, køres den én
+  gang til. Fejler gentagelsen, tæller den som fejlet med "USTABIL TEST", så worker og
+  planlægger ved, at den er tidsafhængig. `ORCH_TEST_RECHECK=always` kører igen efter
+  hver bestået test, `never` slår det fra.
+- **Ingen ændringer.** Består testen, men workeren har ikke ændret nogen filer (ud over `.orch`),
+  bliver opgaven ikke committet af sig selv. Du vælger: prøv igen, godkend som færdig eller stop.
+- **Infrastrukturfejl.** Fejler workeren med noget som "SERVER: 502", "Ollama
+  not available" eller slet intet svar, og har den intet ændret, tæller forsøget ikke, og
+  testen køres ikke. Er Ollama nede, venter orchestratoren (ét push) og prøver så igen – højst
+  3 gange pr. opgave.
+- **Modellen kører i ring.** Live-proxyen advarer "⚠ modellen gentager sig", når de sidste
+  400 tegn af et modelkald allerede er forekommet to gange i samme kald; orchestratoren advarer
+  også, når workeren kalder det samme værktøj med præcis de samme argumenter 3 gange i træk.
+  Hver giver ét push pr. forsøg. Efter `ORCH_LOOP_ABORT` ens værktøjskald i træk (standard 8;
+  `0` slår det fra) stoppes workeren, forsøget tæller som fejlet, og næste forsøg får en note
+  om løkken.
+- **Afbrudte forsøg.** Stopper orchestratoren midt i et forsøg (Ctrl+C, lukket vindue,
+  dræbt proces), tæller det forsøg ikke, når du starter igen.
+- **Snapshots.** Før hvert worker-forsøg gemmes arbejdsmappen som et commit under
+  `refs/orch/<task>/<attempt>` (uden at røre HEAD), så et fejlet forsøg kan undersøges
+  eller gendannes. Slås fra med `ORCH_SNAPSHOT=0`.
+
+## Ny kode uden genstart
+
+`run` starter selve orchestratoren som en underproces. Mellem opgaverne (og før en ny
+milepæl planlægges) tjekker den, om `orchestrator.py` eller `liveproxy.py` er ændret. Er de det,
+og kan den nye kode kompilere, gemmer den sin tilstand og genstarter på den nye kode ("↻ Ny
+orchestrator-kode fundet"). Den kørende opgave gøres altid færdig først; ny kode med en
+syntaksfejl ignoreres (med én advarsel). Samme mekanisme bruges til indstillinger gemt på
+[websiden](Web-View#settings).
+
+`webview.py` genindlæser sig selv inde i den kørende server, og åbne sider genindlæser sig selv, når
+siden ændrer sig.

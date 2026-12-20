@@ -1,3 +1,5 @@
+[Dansk](How-It-Works-da)
+
 # How It Works
 
 ## The roles
@@ -35,13 +37,48 @@ flowchart TD
    `ORCH_CLOUD_MAX` (4) of the hardest tasks are marked ☁ for the cloud worker. Feature wishes
    you sent with the **💡 Ønske** button or the `ønske` command are included: the planner plans
    tasks for each, or defers it with a reason. Planned wishes are written into the goal.
+   Your standing instructions are included at every planning: **🧭 Stående instrukser**
+   under ⚙ › Kørsel on the [web page](Web-View), saved in `<project>/.orch/USER_NOTE.txt`,
+   and `"user_note"` in `plan.json` (both count; a copy of the same text is used once).
 2. **Approval.** You answer yes, stop or write corrections; the planner re-plans with them.
 3. **Execution.** Each task runs in a new worker session.
 4. **Test.** The orchestrator runs the task's test itself. The worker's own claims don't count.
 5. **Review and guard.** New or changed tests are reviewed by a cloud model; the
    [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. Then `git commit`.
-6. **Milestone end.** The whole milestone diff is reviewed. The planner writes a section in
-   `analyse.md` and a new `HANDOVER.md`, findings included, and asks before the next milestone.
+6. **Milestone end.** The whole milestone diff is reviewed (see below). The planner writes the
+   milestone's section in `analyse.md` and a new `HANDOVER.md`, findings included, the
+   milestone's documentation tests run again, and it asks before the next milestone.
+
+### The milestone review and commits made outside the orchestrator
+
+The orchestrator only commits its own task commits (`<task id>: …`) and the closing
+documentation commit. Every other commit made while the milestone ran – by you, by another
+session, or "Manuelle ændringer før orchestrator-opgave" – is not the milestone's work:
+
+- files that only those commits changed are left out of the review diff;
+- files they share with the milestone are marked in the diff, so only the milestone's part
+  is reviewed;
+- the reviewer gets the list of those commits under "BRUGERENS EGNE COMMITS" and is told they
+  are out of scope: no findings about them, and no advice to revert or change them.
+
+Your standing instructions are given to the reviewer too, and no finding may contradict them.
+The documentation step also gets the list, so `HANDOVER.md` does not credit your commits to
+the milestone.
+
+### The closing documentation step
+
+- **One section per milestone.** The section (`## M34 – …`) replaces any section `analyse.md`
+  already has for the same milestone – often written by the milestone's own documentation
+  task – instead of being appended. Older copies are removed, so running the step again gives
+  no duplicate. The planner sees the existing section and is asked to keep its facts and the
+  wording of its key terms.
+- **The doc gate runs again.** The milestone's gate passed before this step, so its
+  documentation tests are run once more: the tests of done tasks that wrote `analyse.md` or
+  `HANDOVER.md`, plus the last task's test (usually the combined gate). If the new text breaks
+  them, the old `analyse.md` section is put back; if they are still red, the old
+  `HANDOVER.md` too. What was undone is written in the commit message (`Doc-gate: …`), in the
+  log and sent as a push. If the gate is red even without the new text, the new text is kept
+  and that is reported. `ORCH_DOC_GATE=0` turns the re-run off.
 
 ## When a task fails
 
