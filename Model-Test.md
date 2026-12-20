@@ -19,8 +19,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
    in RAM (⚪ unknown) – and the label says *helt på GPU* (all on the GPU) or the share on the
    GPU; a `~` means it is estimated from model size and context, otherwise it is measured. If
    the chosen model only partly fits, the card warns with the share and the GPU's VRAM.
-3. Press **🧪 Hurtig test** (quick: the easy task only) or **🧪 Fuld test** (full: every case —
-   three planner cases, five worker cases).
+3. Press **🧪 Hurtig test** (quick: the first task only) or **🧪 Fuld test** (full: every
+   case – three planner cases, three worker cases).
 4. Follow the progress bar and the last log lines. The progress card names the model with where
    it runs: **🖥 Lokal**, **☁ NVIDIA** or **🟠 Claude**. The log follows the newest line, and if you
    scroll up to read something it stays there until you scroll back down. The page keeps its
@@ -39,7 +39,9 @@ fires at most once every 2 minutes per case.
    models in the right, 6 per column, with a **Vis flere** (show more) button when there are
    more. On the phone only one column fits, so a dropdown next to **Sortér efter** picks
    **Lokale modeller** (local models, the default) or **Cloud-modeller** (cloud models); the
-   browser remembers the choice. Cloud results are grouped by provider and model. Each row shows the points and how
+   browser remembers the choice. For worker tests the same row has a dropdown **Testsæt v2
+   (W4–W6)** / **Gamle v1 (W1–W3, lette)**; results from before v2 count as v1. Cloud results
+   are grouped by provider and model. Each row shows the points and how
    many tasks were tested, time per task, tokens/s,
    points per minute and cost. It sorts by points by default (with equal points the faster
    model ranks first); **Sortér efter** (sort by) above the columns switches to **Tokens pr.
@@ -47,7 +49,7 @@ fires at most once every 2 minutes per case.
    remembers the choice. Tap a model to
    see the score per task, the judge's reasoning, and the plan itself or the worker's result.
    Hover a badge on a result for a short explanation of what it means (visible and hidden
-   test, guard, time, tok/s, cost and score). Tap 🗑 on a single result twice to delete it.
+   test, code quality, extra files, tool calls, guard, time, tok/s, cost and score). Tap 🗑 on a single result twice to delete it.
    Tap ↻ on a model to queue a full test
    again, with the queue's time limit per task. Model names are shown in a readable form,
    e.g. *Qwen4 35B · 64k*.
@@ -102,23 +104,35 @@ About 5 øre (under a cent) per judgement with DeepSeek.
 
 ## The worker test
 
-The worker (dsh) solves a small coding task in a temporary git project, in the sandbox and with
-the test bridge – exactly as in a real project:
+The worker (dsh) solves a coding task in a temporary git project, in the sandbox and with the
+test bridge – exactly as in a real project. There are two sets of tasks: **v2** (the default,
+harder) and the old, easy **v1**. The leaderboard's dropdown **Testsæt v2 (W4–W6)** / **Gamle
+v1 (W1–W3, lette)** switches between them; results from before v2 are shown as v1.
+
+v2 cases:
 
 | Case | Level | Task |
 |---|---|---|
-| W1 | easy | Roman numerals: write a converter that passes the given tests |
-| W2 | medium | Find and fix the bugs in a cash-book script |
-| W3 | hard | A binary frame parser that copes with split and corrupt input |
-| W4 | hard | Invoice engine: line amounts in øre with VAT, discount, exact rounding and a CLI |
-| W5 | hard | Shortest path in a weighted directed graph, with a lexicographic tie-break and a large-graph requirement |
+| W4 | medium | Find the bugs across the modules of a small order and stock system |
+| W5 | hard | Extend a template engine with filters, if/for, escaping and errors with line numbers |
+| W6 | hard | Fast and accurate log statistics per endpoint, with percentiles and a time window |
 
-**Score (0–100):**
-- **Visible test passed:** 50 on the 1st attempt, 30 on the 2nd (the 2nd attempt gets the
+**Score (0–100), v2:**
+- **Visible test passed:** 25 on the 1st attempt, 12 on the 2nd (the 2nd attempt gets the
   test output).
-- **Hidden test:** up to 40. The worker never sees it; it catches solutions that only make the
+- **Hidden test:** up to 45. The worker never sees it; it catches solutions that only make the
   visible test pass.
-- **Clean change for the [cheat guard](Safety-and-the-Cheat-Guard):** 10.
+- **Code quality:** up to 15. DeepSeek rates the change (the git diff) 1–10 for readability,
+  robustness and simplicity, with a short comment. Only a solution that passes the visible
+  test is judged.
+- **Only the necessary files changed:** 5. No files beyond the task's own are changed (`.orch/`,
+  `.tmp/` and `__pycache__` don't count).
+- **Few tool calls:** 5. Full points at no more than the task's reasonable number (22–25),
+  fewer the more tool calls are used.
+- **Clean change for the [cheat guard](Safety-and-the-Cheat-Guard):** 5.
+
+v1 (W1–W3) is scored the old way: visible test 50/30, hidden test up to 40 and 10 for a clean
+change.
 
 ## Good to know
 
