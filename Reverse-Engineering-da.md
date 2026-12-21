@@ -1,0 +1,62 @@
+[English](Reverse-Engineering)
+
+# Reverse engineering
+
+Vælg et program, skriv, hvad du vil vide, og få et projekt, som orchestratoren kan analysere.
+Programmet bliver kun læst. Det bliver aldrig startet, installeret eller ændret.
+
+## Fra websiden
+
+1. Åbn projektvælgeren, og tryk **🔬 Reverse engineer et program**.
+2. Tryk **📂 Browse**, og vælg filen. Browse virker kun på selve pc'en; fra en anden enhed skriver du stien.
+3. Skriv dit spørgsmål. Et præcist spørgsmål giver et bedre og billigere svar end "hvordan virker det".
+4. Tryk **🔬 Gør klar til analyse**. Det kører i baggrunden, ét job ad gangen.
+5. Tryk **▶ Start analysen**, og godkend planen som normalt.
+
+Svaret ender i `findings\svar.md` i det nye projekt.
+
+## Filtyper og værktøjer
+
+| Fil | Hvad der sker |
+|---|---|
+| msi, zip, 7z, rar, cab, NSIS-installationsfiler | Pakkes ud med 7-Zip, og derefter vælges hovedprogrammet |
+| C# (.NET) og Unity-spil | Oversættes til kildekode med ILSpy |
+| apk og jar | Oversættes til kildekode med jadx |
+| Andre exe, dll, so (maskinkode) | Analyseres med Ghidra |
+
+REA giver et ekstra overblik, når det er installeret. Inno Setup-installationsfiler kan ikke pakkes ud: vælg
+selve programfilen. I en msi udelades filer over 20 MB uden kode (lyd, grafik).
+
+## Manglende værktøjer
+
+Et manglende værktøj har en **⬇ Hent**-knap. Værktøjer kommer kun fra en fast liste:
+
+| Værktøj | Kilde |
+|---|---|
+| ILSpy, jadx, Ghidra | Projektets udgivelser på GitHub, kontrolleret mod den offentliggjorte SHA-256 |
+| 7-Zip, Java 21 | winget |
+| REA | npm (kræver Node.js) |
+
+Workeren kan ikke selv installere noget.
+
+## Kommandolinje
+
+```powershell
+python reverse.py tools
+python reverse.py install jadx
+python reverse.py create "C:\path\to\program.exe" "How is the checksum calculated?" --name my-analysis
+```
+
+`--local` bruger kun den lokale model.
+
+## Sådan tjekkes svarene
+
+Hver påstand i en rapport skal pege på et bevis, og `tests\check_report.py` tjekker, at beviset
+findes i programmet: en linje i den oversatte kildekode eller en adresse, tekst eller
+instruktion, som Ghidra har fundet. Det kan ikke afgøre, om selve forklaringen er rigtig.
+
+## Godt at vide
+
+- **Sky:** dele af den oversatte kode sendes til DeepSeek, medmindre du sætter kryds i **Brug kun den lokale model**.
+- **Licens:** tjek, at du må analysere programmet, og del ikke oversat kode, du ikke har ret til at dele.
+- **Grænser:** pakkede, beskyttede eller meget store programmer tager længere tid og giver mere usikre svar.

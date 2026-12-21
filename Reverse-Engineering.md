@@ -1,0 +1,62 @@
+[Dansk](Reverse-Engineering-da)
+
+# Reverse Engineering
+
+Pick a program, write what you want to know, and get a project the orchestrator can analyse.
+The program is only read. It is never started, installed or changed.
+
+## From the web view
+
+1. Open the project picker and press **🔬 Reverse engineer et program** (reverse engineer a program).
+2. Press **📂 Browse** and pick the file. Browse only works on the PC itself; from another device you type the path.
+3. Write your question. A precise question gives a better and cheaper answer than "how does it work".
+4. Press **🔬 Gør klar til analyse** (prepare for analysis). It runs in the background, one job at a time.
+5. Press **▶ Start analysen** (start the analysis) and approve the plan as usual.
+
+The answer ends up in `findings\svar.md` in the new project.
+
+## File types and tools
+
+| File | What happens |
+|---|---|
+| msi, zip, 7z, rar, cab, NSIS installers | Unpacked with 7-Zip, then the main program is picked |
+| C# (.NET) and Unity games | Decompiled to source code with ILSpy |
+| apk and jar | Decompiled to source code with jadx |
+| Other exe, dll, so (machine code) | Analysed with Ghidra |
+
+REA adds an extra overview when it is installed. Inno Setup installers cannot be unpacked: pick the
+program file itself. In an msi, files over 20 MB without code (sound, graphics) are left out.
+
+## Missing tools
+
+A missing tool has a **⬇ Hent** (fetch) button. Tools only come from a fixed list:
+
+| Tool | Source |
+|---|---|
+| ILSpy, jadx, Ghidra | The project's releases on GitHub, checked against the published SHA-256 |
+| 7-Zip, Java 21 | winget |
+| REA | npm (needs Node.js) |
+
+The worker cannot install anything itself.
+
+## Command line
+
+```powershell
+python reverse.py tools
+python reverse.py install jadx
+python reverse.py create "C:\path\to\program.exe" "How is the checksum calculated?" --name my-analysis
+```
+
+`--local` uses the local model only.
+
+## How the answers are checked
+
+Every claim in a report must point to evidence, and `tests\check_report.py` checks that the
+evidence exists in the program: a line of the decompiled source, or an address, text or
+instruction found by Ghidra. It cannot tell whether the explanation itself is right.
+
+## Good to know
+
+- **Cloud:** parts of the decompiled code are sent to DeepSeek unless you tick **Brug kun den lokale model** (use the local model only).
+- **Licence:** check that you may analyse the program, and do not share decompiled code you have no right to share.
+- **Limits:** packed, protected or very large programs take longer and give less certain answers.
