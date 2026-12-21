@@ -92,6 +92,8 @@ Alt ligger i `<project>\.orch\logs\` (ikke i git):
 |---|---|
 | `orchestrator.log` | Kopi af konsollen (det, websidens Log-fane læser) |
 | `<task>-<attempt>.*` | Prompt, svar, tænkning, testoutput, hændelser, live-tekst, kørsler via broen |
+| `<task>-<attempt>.context.json` | Forsøgets worker, model og kontekststørrelse, og om modellen er skiftet siden sidste forsøg |
+| `last-worker.json` | Sidste worker og model, så næste forsøg kan se, om modellen er skiftet |
 | `planner-*.live.txt` | Planlæggerens kald, som de blev skrevet |
 | `review-M<n>.md` | Milepæls-review |
 | `cloud-usage.jsonl` | Hvert cloud-kald med tokens og anslået pris |

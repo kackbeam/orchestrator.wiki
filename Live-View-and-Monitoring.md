@@ -95,6 +95,8 @@ Everything is in `<project>\.orch\logs\` (not in git):
 |---|---|
 | `orchestrator.log` | Copy of the console (what the web Log tab reads) |
 | `<task>-<attempt>.*` | Prompt, reply, reasoning, test output, events, live text, bridge runs |
+| `<task>-<attempt>.context.json` | The attempt's worker, model and context size, and whether the model changed since the last attempt |
+| `last-worker.json` | The last worker and model, so the next attempt can see whether the model changed |
 | `planner-*.live.txt` | Planner calls as they were written |
 | `review-M<n>.md` | Milestone review |
 | `cloud-usage.jsonl` | Every cloud call with tokens and estimated cost |
