@@ -84,6 +84,7 @@ readable form, e.g. **Qwen4 35B · 64k**.
   project, with an optional question. The answer shows a short explanation and a suggested message;
   **Brug som besked til workeren** (the button label stays in Danish) puts it into the message field, where you can edit it before sending.
   The planner runs in the background, and the answer is kept in `.orch/PLANNER_TIP.json`, which is not committed.
+  If no answer has come after 15 minutes, it is shown as failed.
 - **💡 Ønske** (wish) asks for a new feature for the planner, which takes it into the next
   milestone with code, test and documentation. The sheet shows your wishes with status: waiting
   for the next planning, planned in M*n*, done, or deferred with the planner's reason. Waiting

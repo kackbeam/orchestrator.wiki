@@ -11,6 +11,7 @@ python orchestrator.py status <project>
 python orchestrator.py pause  <project>
 python orchestrator.py svar   <project> <text>
 python orchestrator.py ønske <project> <text>
+python orchestrator.py tip    <project> [--planner deepseek|nvidia|claude|local]
 python orchestrator.py live   <project>
 python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
 python orchestrator.py notify
@@ -81,6 +82,21 @@ written into the project's goal, so it keeps working) or deferred with a reason.
 milestone is done, the wish is marked done. You can also send and manage wishes on the
 [web view](Web-View) with the **💡 Ønske** button. Without a text the command shows the list of
 wishes with their status.
+
+## tip
+
+Asks the planner for one concrete tip about the project or about how the orchestrator runs,
+based on the project's current state and the latest log. The answer is saved in
+`.orch\PLANNER_TIP.json` (not in git) and shown in the **📝 Tip** sheet on the
+[web view](Web-View), where **Brug som besked til workeren** puts it into the message field.
+The tip comes with a short reason and a suggested message to the worker.
+
+| Option | Meaning |
+|---|---|
+| `--planner …` | Which planner answers: `deepseek`, `nvidia`, `claude` or `local`. Default is the planner saved in the project's settings, otherwise DeepSeek. |
+
+The optional question is set in the environment variable `ORCH_TIP_QUESTION`; empty gives the
+most important tip now. On the web view you write the question in the sheet.
 
 ## live
 

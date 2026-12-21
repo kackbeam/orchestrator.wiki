@@ -11,6 +11,7 @@ python orchestrator.py status <project>
 python orchestrator.py pause  <project>
 python orchestrator.py svar   <project> <text>
 python orchestrator.py ønske <project> <text>
+python orchestrator.py tip    <project> [--planner deepseek|nvidia|claude|local]
 python orchestrator.py live   <project>
 python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
 python orchestrator.py notify
@@ -81,6 +82,21 @@ skrevet ind i projektets mål, så det bliver ved med at virke) eller udskudt me
 Når milepælen er færdig, markeres ønsket som udført. Du kan også sende og styre ønsker på
 [websiden](Web-View-da) med knappen **💡 Ønske**. Uden tekst viser kommandoen listen over ønsker
 med deres status.
+
+## tip
+
+Beder planlæggeren om ét konkret tip til projektet eller til måden orchestratoren kører på,
+ud fra projektets nuværende tilstand og den seneste log. Svaret gemmes i
+`.orch\PLANNER_TIP.json` (ikke i git) og vises i **📝 Tip**-vinduet på
+[websiden](Web-View-da), hvor **Brug som besked til workeren** lægger det i beskedfeltet.
+Tippet kommer med en kort forklaring og en foreslået besked til workeren.
+
+| Valg | Betydning |
+|---|---|
+| `--planner …` | Hvilken planlægger der svarer: `deepseek`, `nvidia`, `claude` eller `local`. Standard er planlæggeren, der er gemt i projektets indstillinger, ellers DeepSeek. |
+
+Det valgfrie spørgsmål sættes i miljøvariablen `ORCH_TIP_QUESTION`; tom = det vigtigste tip lige
+nu. På websiden skriver du spørgsmålet i vinduet.
 
 ## live
 
