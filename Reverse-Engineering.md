@@ -7,7 +7,7 @@ The program is only read. It is never started, installed or changed.
 
 ## From the web view
 
-1. Open the project picker and press **🔬 Reverse engineer et program** (reverse engineer a program).
+1. Open the project picker and press **🔬 Reverse engineer et program** (reverse engineer a program), or press **🔬 Vælg et program** (choose a program) on the card at the top of the Orchestrator tab.
 2. Press **📂 Browse** and pick the file. Browse only works on the PC itself; from another device you type the path.
 3. Write your question. A precise question gives a better and cheaper answer than "how does it work".
 4. Press **🔬 Gør klar til analyse** (prepare for analysis). It runs in the background, one job at a time.
