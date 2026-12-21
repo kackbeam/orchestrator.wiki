@@ -158,6 +158,13 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
   pris og fejlede opgaver. Vises, når mindst to milepæle har arbejde.
 - Tidligere milepæle som sammenfoldelige kort.
 
+### Orchestrator
+Viser, hvad workeren får besked om:
+
+- **Ekstra regler til workeren** – dine egne regler, gemt med indstillingerne (`worker_extra_rules`, højst 4000 tegn) og sat sidst i prompten til hvert worker-forsøg fra det næste forsøg. Et forsøg, der kører nu, bruger de gamle regler.
+- **Workerens faste regler** – sådan står reglerne i koden. `{CTX}` er workerens kontekstvindue, `{USABLE}` ca. 70 % af det; orchestratoren indsætter de rigtige tal.
+- **Prompt for et worker-forsøg** – de seneste gemte worker-prompts, én pr. forsøg (hvert forsøg starter med ny, tom kontekst). Tryk på et for at se den præcise prompt, det fik.
+
 ### Indstillinger
 ⚙-fanen. Øverst deler tre grupper indstillingerne: **⚙ Kørsel**, **🧪 Modeller og test** og
 **🖥 System**, plus **Alle**; siden husker valget.

@@ -166,6 +166,13 @@ opgaver** (split into smaller tasks).
   work.
 - Earlier milestones as foldable cards.
 
+### Orchestrator
+Shows how the worker is instructed:
+
+- **Ekstra regler til workeren** (extra rules for the worker) – your own rules, saved with the settings (`worker_extra_rules`, up to 4000 characters) and added at the end of the prompt to every worker attempt from the next attempt. An attempt already running uses the old rules.
+- **Workerens faste regler** (the worker's fixed rules) – the rules as they are written in the code. `{CTX}` is the worker's context window, `{USABLE}` about 70 % of it; the orchestrator inserts the real numbers.
+- **Prompt for et worker-forsøg** (prompt of a worker attempt) – the latest saved worker prompts, one per attempt (each attempt starts with a fresh, empty context). Tap one to see the exact prompt it got.
+
 ### Settings
 The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run), **🧪 Modeller og
 test** (models and test) and **🖥 System**, plus **Alle** (all); the page remembers the choice.
