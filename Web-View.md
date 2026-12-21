@@ -270,6 +270,11 @@ Tap the project name at the top ("MyProject ▾"):
 - **➕ Kø** (queue) – put a stopped project in line; it starts by itself when the running one
   stops. **⬆** moves it up, **✕ Ud af køen** takes it out. The queue is shown under the name.
 
+If another project than the one shown is running or waiting for an answer, a bar above the
+tabs says so, e.g. **🟢 <name> kører** (running) or **❓ <name> venter på dit svar** (waiting
+for your answer), with **👁 Vis** (show). One tap switches to that project. A run started in
+another browser does not change which project this browser shows.
+
 At the top of the project picker is **🔬 Reverse engineer et program** (reverse engineer a
 program). It opens a sheet where you pick a program file, write what you want to know,
 optionally name the project and tick **Brug kun den lokale model** (use the local model only,

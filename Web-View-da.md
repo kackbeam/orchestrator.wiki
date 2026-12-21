@@ -263,6 +263,11 @@ Tryk på projektnavnet øverst ("MitProjekt ▾"):
 - **➕ Kø** – sæt et stoppet projekt i kø; det starter selv, når det kørende stopper. **⬆** flytter
   det op, **✕ Ud af køen** tager det ud. Køen vises under navnet.
 
+Kører et andet projekt end det viste, eller venter det på svar, står det i en bjælke over
+fanerne, fx **🟢 <navn> kører** eller **❓ <navn> venter på dit svar**, med **👁 Vis**. Ét tryk
+skifter til det projekt. En kørsel startet i en anden browser ændrer ikke, hvilket projekt
+den her browser viser.
+
 Øverst i projektvælgeren står **🔬 Reverse engineer et program**. Den åbner et ark, hvor du
 vælger en programfil, skriver hvad du vil vide, eventuelt giver projektet et navn og sætter
 flueben ved **Brug kun den lokale model, så intet af koden sendes til skyen**. Filtypen vælger
