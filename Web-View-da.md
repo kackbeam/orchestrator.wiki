@@ -75,6 +75,10 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   Det kræver https (Tailscale-adressen) og husker dit valg.
 - **📝 Tip** sender en besked til workeren. Den føjes til workerens næste modelkald, mens den
   arbejder (via live-proxyen), og til alle senere forsøg på opgaven.
+  Det samme vindue kan bede planlæggeren (den, du valgte i topbjælken) om ét konkret tip til projektet,
+  med et valgfrit spørgsmål. Svaret viser en kort forklaring og en foreslået besked; **Brug som besked til workeren**
+  lægger den i beskedfeltet, hvor du kan redigere den, før du sender den.
+  Planlæggeren kører i baggrunden, og svaret gemmes i `.orch/PLANNER_TIP.json`, som ikke committes.
 - **💡 Ønske** beder planlæggeren om en ny funktion, som den tager med i næste milepæl med kode,
   test og dokumentation. Arket viser dine ønsker med status: venter på næste planlægning,
   planlagt i M*n*, udført, eller udskudt med planlæggerens begrundelse. Ventende og udskudte

@@ -80,6 +80,10 @@ readable form, e.g. **Qwen4 35B · 64k**.
   open. It needs https (the Tailscale address) and remembers your choice.
 - **📝 Tip** sends a message to the worker. It is added to the worker's next model call while
   it works (via the live proxy) and to every later attempt at the task.
+  The same sheet can ask the planner (the one chosen in the header) for one concrete tip about the
+  project, with an optional question. The answer shows a short explanation and a suggested message;
+  **Brug som besked til workeren** (the button label stays in Danish) puts it into the message field, where you can edit it before sending.
+  The planner runs in the background, and the answer is kept in `.orch/PLANNER_TIP.json`, which is not committed.
 - **💡 Ønske** (wish) asks for a new feature for the planner, which takes it into the next
   milestone with code, test and documentation. The sheet shows your wishes with status: waiting
   for the next planning, planned in M*n*, done, or deferred with the planner's reason. Waiting
