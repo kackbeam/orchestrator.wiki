@@ -115,7 +115,7 @@ fejler med det samme.
 
 ## Dagsbudget
 
-Under **⚙** kan du sætte **Dagsbudget for DeepSeek ($)**. Når dagens forbrug når det, kører
+Under **⚙** eller på Orchestrator-fanen kan du sætte **Dagsbudget for DeepSeek ($)**. Når dagens forbrug når det, kører
 resten af dagen lokalt: ingen ☁-opgaver, ingen eskalering og ingen reviews. I kun-sky-tilstand
 stopper kørslen i stedet ("kør den igen i morgen, eller hæv budgettet"). Du får én push-besked
 om dagen, når budgettet er nået. Lad feltet være tomt for ingen grænse. Budgettet tæller
