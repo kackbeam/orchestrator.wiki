@@ -31,8 +31,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
    the previous case first, then a separator (`──── ny opgave: … ────` – new case) and the new
    case, and the header says **⏳ modellen læser prompten, første ord er ikke kommet endnu** (the
    model is reading the prompt, the first word hasn't come yet). The header also shows the
-   file's name and, if it has not been updated for over 30 seconds, how long ago. The log always
-   jumps to the newest line on every update, even if you have scrolled up. The page keeps its
+   file's name and, if it has not been updated for over 30 seconds, how long ago. The small log
+   under it shows the newest 10 lines in a fixed box; there is nothing to scroll. The page keeps its
    scroll position when the card redraws. **⛔ Stop testen**
    (tap twice) stops it.
 

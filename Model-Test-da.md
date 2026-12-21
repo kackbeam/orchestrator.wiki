@@ -29,8 +29,8 @@ modeller, du har testet før. Alle modeller får præcis de samme opgaver, så p
    nyeste fil kun sin overskrift; vinduet viser så slutningen af den forrige opgave først,
    derefter en skillelinje (`──── ny opgave: … ────`) og den nye opgave, og overskriften siger
    **⏳ modellen læser prompten, første ord er ikke kommet endnu**. Overskriften viser også
-   filens navn og, hvis den ikke er opdateret i over 30 sek., hvor længe siden det var. Loggen hopper
-   altid til den nyeste linje ved hver opdatering, også hvis du har rullet op. Siden beholder sin rulleposition,
+   filens navn og, hvis den ikke er opdateret i over 30 sek., hvor længe siden det var. Loggen under
+   vinduet viser de nyeste 10 linjer i en fast boks; der er intet at rulle. Siden beholder sin rulleposition,
    når kortet tegnes igen. **⛔ Stop testen** (tryk to gange) stopper den.
 
 Mens en test kører, advarer en vagt – den stopper aldrig testen – når modellen ikke giver noget
