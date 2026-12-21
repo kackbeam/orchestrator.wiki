@@ -38,7 +38,7 @@ Settings come from three places, strongest first:
 | `ORCH_HERMES_MODEL` | Hermes' default | Model for `--worker hermes` |
 | `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Max minutes per worker attempt |
 | `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | After this many failed attempts at one task (dsh worker), the next attempt runs on Claude Code (`claude -p`, subscription) if `claude` is installed. `0` = never |
-| `ORCH_LOOP_ABORT` | 8 | Stops the worker when it calls the same tool with the same arguments this many times in a row; the attempt counts as failed. `0` = never |
+| `ORCH_LOOP_ABORT` | 8 | Stops the worker when it calls the same tool with the same arguments this many times in a row; the attempt counts as failed. A tip from the guard first gets a few calls to work; twice the limit always stops. `0` = never |
 | `ORCH_WORKER_EXTRA_RULES` | | Your own extra rules, added at the end of every worker prompt from the next attempt (also set on the Orchestrator tab) |
 | `ORCH_WORKER_CONTEXT_K` | 256 (dsh) / 64 (hermes) | Worker context in k tokens, as told in the prompts |
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Max minutes per model call from dsh to Ollama (via the live proxy) |
@@ -84,6 +84,7 @@ Settings come from three places, strongest first:
 | `ORCH_REVIEW_TESTS` | 1 | `0` turns test review off |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` turns milestone review off |
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews of failed tests per attempt |
+| `ORCH_LOOP_REVIEWS` | 2 | Reviews when the worker goes in circles, per attempt |
 
 ## Test bridge and image tool
 

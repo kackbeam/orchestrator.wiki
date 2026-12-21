@@ -124,9 +124,16 @@ Claude Code kører uden `ANTHROPIC_API_KEY` i miljøet, så den altid bruger dit
 - **Modellen kører i ring.** Live-proxyen advarer "⚠ modellen gentager sig", når de sidste
   400 tegn af et modelkald allerede er forekommet to gange i samme kald; orchestratoren advarer
   også, når workeren kalder det samme værktøj med præcis de samme argumenter 3 gange i træk.
-  Hver giver ét push pr. forsøg. Efter `ORCH_LOOP_ABORT` ens værktøjskald i træk (standard 8;
+  Hver giver ét push pr. forsøg. Når workeren gentager sig, sender vagten et fast tip ind i det
+  kørende forsøg med det samme, og DeepSeek ser på de seneste trin og ændringerne indtil nu og
+  erstatter det med et konkret tip; højst `ORCH_LOOP_REVIEWS` (2) reviews pr. forsøg. At vente
+  igen og igen på et baggrundsjob (`job_output`, `wait_agent`) tæller ikke som at gå i ring, og
+  modeltesten får ingen hjælp. Tippet kommer med i workerens næste modelkald og forsvinder,
+  når workeren kommer videre. Efter `ORCH_LOOP_ABORT` ens værktøjskald i træk (standard 8;
   `0` slår det fra) stoppes workeren, forsøget tæller som fejlet, og næste forsøg får en note
-  om løkken.
+  om løkken. Et review, der er på vej, får svare først, og tippet får 3 kald til at virke; det
+  dobbelte af grænsen stopper altid. Stoppes forsøget alligevel, følger reviewet med til næste
+  forsøg.
 - **Afbrudte forsøg.** Stopper orchestratoren midt i et forsøg (Ctrl+C, lukket vindue,
   dræbt proces), tæller det forsøg ikke, når du starter igen.
 - **En forældet `RUN.json`.** `.orch/RUN.json` angiver den kørende orchestrators pid og

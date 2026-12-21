@@ -38,7 +38,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_HERMES_MODEL` | Hermes' standard | Model til `--worker hermes` |
 | `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Højst antal minutter pr. worker-forsøg |
 | `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | Efter så mange fejlede forsøg på én opgave (dsh-worker) kører næste forsøg på Claude Code (`claude -p`, abonnement), hvis `claude` er installeret. `0` = aldrig |
-| `ORCH_LOOP_ABORT` | 8 | Stopper workeren, når den kalder samme værktøj med samme argumenter så mange gange i træk; forsøget tæller som fejlet. `0` = aldrig |
+| `ORCH_LOOP_ABORT` | 8 | Stopper workeren, når den kalder samme værktøj med samme argumenter så mange gange i træk; forsøget tæller som fejlet. Et tip fra vagten får først nogle kald til at virke; det dobbelte af grænsen stopper altid. `0` = aldrig |
 | `ORCH_WORKER_EXTRA_RULES` | | Dine egne ekstra regler, sat sidst i hver worker-prompt fra næste forsøg (sættes også på Orchestrator-fanen) |
 | `ORCH_WORKER_CONTEXT_K` | 256 (dsh) / 64 (hermes) | Workerens kontekst i k tokens, som den oplyses i prompterne |
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Højst antal minutter pr. modelkald fra dsh til Ollama (via live-proxyen) |
@@ -84,6 +84,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_REVIEW_TESTS` | 1 | `0` slår test-review fra |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` slår milepæls-review fra |
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews af fejlede tests pr. forsøg |
+| `ORCH_LOOP_REVIEWS` | 2 | Reviews, når workeren går i ring, pr. forsøg |
 
 ## Testbro og billedværktøj
 

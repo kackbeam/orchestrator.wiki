@@ -105,6 +105,13 @@ eller orchestratorens egen kørsel – ser DeepSeek på opgaven, outputtet og æ
 og sender sit gæt på årsagen og næste skridt tilbage til workeren sammen med resultatet. Højst
 `ORCH_FAIL_REVIEWS` (3) pr. forsøg; samme fejl med samme ændringer reviewes kun én gang.
 
+### Reviews, når workeren går i ring
+Når workeren kalder det samme værktøj med de samme argumenter 3 gange i træk (eller
+live-proxyen ser den samme tekst igen), ser DeepSeek på opgaven, de seneste trin og
+ændringerne indtil nu og sender en konkret vej frem ind i det kørende forsøg. Før svaret er
+klar, får workeren et fast tip med det samme. Højst `ORCH_LOOP_REVIEWS` (2) pr. forsøg;
+modeltesten får aldrig denne hjælp.
+
 ## Pris
 
 Grove tal med `deepseek-flash`:

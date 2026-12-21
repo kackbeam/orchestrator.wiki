@@ -125,9 +125,17 @@ Claude Code runs without `ANTHROPIC_API_KEY` in its environment, so it always bi
 - **The model goes in circles.** The live proxy warns "⚠ modellen gentager sig" (the model is
   repeating itself) when the last 400 characters of a model call already appeared twice in
   the same call; the orchestrator also warns when the worker calls the same tool with the
-  exact same arguments 3 times in a row. Each gives one push per attempt. After
-  `ORCH_LOOP_ABORT` identical tool calls in a row (default 8; `0` turns it off) the worker is
-  stopped, the attempt counts as failed, and the next attempt gets a note about the loop.
+  exact same arguments 3 times in a row. Each gives one push per attempt. When the worker
+  repeats itself, the guard sends a fixed tip into the running attempt at once ("Du går i
+  ring" – you are going in circles), and DeepSeek looks at the latest steps and the changes
+  so far and replaces it with a concrete tip; at most `ORCH_LOOP_REVIEWS` (2) reviews per
+  attempt. Repeated waiting on a background job (`job_output`, `wait_agent`) does not count
+  as going in circles, and the model test gets no help. The tip goes into the worker's next
+  model calls and disappears when the worker moves on. After `ORCH_LOOP_ABORT` identical
+  tool calls in a row (default 8; `0` turns it off) the worker is stopped, the attempt counts
+  as failed, and the next attempt gets a note about the loop. A review on its way gets to
+  answer first, and the tip gets 3 calls to work; twice the limit always stops. If the
+  attempt is stopped anyway, the review follows to the next attempt.
 - **Interrupted attempts.** If the orchestrator stops mid-attempt (Ctrl+C, closed window,
   killed process), that attempt doesn't count when you start again.
 - **A stale `RUN.json`.** `.orch/RUN.json` names the running orchestrator's pid and start

@@ -110,6 +110,13 @@ and sends its guess at the cause and next step back to the worker together with 
 At most `ORCH_FAIL_REVIEWS` (3) per attempt; the same failure with the same changes is
 reviewed only once.
 
+### Reviews when the worker goes in circles
+When the worker calls the same tool with the same arguments 3 times in a row (or the live
+proxy sees the same text again), DeepSeek looks at the task, the latest steps and the
+changes so far, and sends a concrete way forward into the running attempt. Before the
+answer arrives, the worker gets a fixed tip at once. At most `ORCH_LOOP_REVIEWS` (2) per
+attempt; the model test never gets this help.
+
 ## Cost
 
 Rough numbers with `deepseek-flash`:
