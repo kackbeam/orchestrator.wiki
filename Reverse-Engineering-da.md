@@ -7,7 +7,7 @@ Programmet bliver kun læst. Det bliver aldrig startet, installeret eller ændre
 
 ## Fra websiden
 
-1. Åbn projektvælgeren, og tryk **🔬 Reverse engineer et program**, eller tryk **🔬 Vælg et program** på kortet øverst på Orchestrator-fanen.
+1. Åbn projektvælgeren, og tryk **🔬 Reverse engineer et program**, eller tryk **Vælg et program** på kortet øverst på Orchestrator-fanen.
 2. Tryk **📂 Browse**, og vælg filen. Browse virker kun på selve pc'en; fra en anden enhed skriver du stien.
 3. Skriv dit spørgsmål. Et præcist spørgsmål giver et bedre og billigere svar end "hvordan virker det".
 4. Tryk **🔬 Gør klar til analyse**. Det kører i baggrunden, ét job ad gangen.
