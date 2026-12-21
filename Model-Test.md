@@ -24,7 +24,10 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 3. Press **🧪 Hurtig test** (quick: the first task only) or **🧪 Fuld test** (full: every
    case – three planner cases, three worker cases).
 4. Follow the progress bar and the last log lines. The progress card names the model with where
-   it runs: **🖥 Lokal**, **☁ NVIDIA** or **🟠 Claude**. The log follows the newest line, and if you
+   it runs: **🖥 Lokal**, **☁ NVIDIA** or **🟠 Claude**. While the test runs, the model's output
+   and reasoning are shown in a big window (60 % of the screen) with the newest content of the
+   `*.live.txt` for the running case; it scrolls along by itself. The header shows the file's
+   name and, if it has not been updated for over 30 seconds, how long ago. The log follows the newest line, and if you
    scroll up to read something it stays there until you scroll back down. The page keeps its
    scroll position when the card redraws. **⛔ Stop testen**
    (tap twice) stops it.
