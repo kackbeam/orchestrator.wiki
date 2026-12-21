@@ -117,3 +117,5 @@ Settings come from three places, strongest first:
 | `model-mem.json` | Measured model memory use (for the GPU-fit estimate) |
 | `report.json` | Morning report on/off and time |
 | `bench\` | [Model test](Model-Test) and speed test results, status, logs and temporary projects |
+| `reverse-job.json` | The latest [reverse engineering](Reverse-Engineering) job for the web view |
+| `re-tools\` | Downloaded tools for [reverse engineering](Reverse-Engineering) |

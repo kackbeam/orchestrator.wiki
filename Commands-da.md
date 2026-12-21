@@ -158,6 +158,25 @@ startes under ⚙ på [websiden](Web-View-da).
 | `--local` | Test også en lokal model via Ollama. |
 | `--local-model M` | Hvilken Ollama-model `--local` bruger (standard `qwen4-35b-128k:latest`). |
 
+## reverse.py (reverse engineering)
+
+Pakker et program ud eller oversætter det og laver et nyt projekt til at analysere det. Se
+[Reverse engineering](Reverse-Engineering-da).
+
+```powershell
+python reverse.py create FIL "SPØRGSMÅL" [--name NAVN] [--local]
+python reverse.py install VÆRKTØJ
+python reverse.py tools
+```
+
+| Kommando | Gør |
+|---|---|
+| `create` | Pakker eller oversætter programmet ind i et nyt projekt. `--name` sætter projektnavnet (standard `re-<filnavn>`); `--local` bruger kun den lokale model, så intet af koden sendes til skyen. |
+| `install` | Henter et af værktøjerne: `7zip`, `ilspy`, `jadx`, `ghidra`, `jdk` eller `rea`. |
+| `tools` | Viser værktøjerne med hvad de gør, hvor de kommer fra, og om de findes. |
+
+Websiden starter de samme kommandoer i baggrunden.
+
 ## Hjælpescripts
 
 | Kommando | Hvad den gør |

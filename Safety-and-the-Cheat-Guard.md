@@ -109,4 +109,6 @@ In cloud tasks and reviews, the project's code is sent to the cloud API: DeepSee
 reviews, the chosen planner (DeepSeek by default, or NVIDIA NIM with `--planner nvidia`) and
 the chosen cloud worker (DeepSeek, NVIDIA NIM with
 `ORCH_CLOUD_PROVIDER=nvidia`, or a model from the cloud model pool). Use `--no-cloud` (or
-"Kun lokalt" in the web settings) if the code must not leave the machine.
+"Kun lokalt" in the web settings) if the code must not leave the machine. In a
+[reverse engineering](Reverse-Engineering) project the decompiled code goes to the cloud too
+unless **Brug kun den lokale model** is ticked when the project is made.

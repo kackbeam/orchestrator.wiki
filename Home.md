@@ -33,6 +33,7 @@ model (Ollama), in the cloud (DeepSeek) or a mix – while you follow along from
 | [Push Notifications](Push-Notifications) | ntfy setup, which events push, quiet hours |
 | [Live View and Monitoring](Live-View-and-Monitoring) | Watching the model think and write, in the terminal and in the browser |
 | [Model Test](Model-Test) | Score planner and worker models on the same tasks and compare them on a leaderboard |
+| [Reverse Engineering](Reverse-Engineering) | Turn a program file into an analysis project, with tools fetched on request and the evidence checked |
 
 ## Under the hood
 

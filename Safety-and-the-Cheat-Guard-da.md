@@ -107,4 +107,6 @@ I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til
 valgte planlægger (DeepSeek som standard, eller NVIDIA NIM med `--planner nvidia`) og den valgte
 cloud-worker (DeepSeek, NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`, eller en model fra
 cloud-modelpuljen). Brug `--no-cloud`
-(eller "Kun lokalt" i websidens indstillinger), hvis koden ikke må forlade maskinen.
+(eller "Kun lokalt" i websidens indstillinger), hvis koden ikke må forlade maskinen. I et
+[reverse engineering](Reverse-Engineering-da)-projekt går den oversatte kildekode også til
+skyen, medmindre **Brug kun den lokale model** er sat, da projektet bliver lavet.

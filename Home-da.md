@@ -33,6 +33,7 @@ lokal model (Ollama), i skyen (DeepSeek) eller en blanding – mens du følger m
 | [Push-beskeder](Push-Notifications-da) | Opsætning af ntfy, hvilke hændelser der sender besked, stille timer |
 | [Live-visning og overvågning](Live-View-and-Monitoring-da) | Se modellen tænke og skrive, i terminalen og i browseren |
 | [Modeltest](Model-Test-da) | Giv planlægger- og worker-modeller point på de samme opgaver og sammenlign dem på en resultattavle |
+| [Reverse engineering](Reverse-Engineering-da) | Lav en programfil om til et analyseprojekt, med værktøjer der hentes ved behov, og beviserne tjekket |
 
 ## Under motorhjelmen
 

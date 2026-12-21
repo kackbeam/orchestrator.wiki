@@ -160,6 +160,25 @@ started under ⚙ in the [web view](Web-View#speed-test).
 | `--local` | Also test a local model via Ollama. |
 | `--local-model M` | Which Ollama model `--local` uses (default `qwen4-35b-128k:latest`). |
 
+## reverse.py (reverse engineering)
+
+Unpacks or decompiles a program and creates a new project for analysing it. See
+[Reverse Engineering](Reverse-Engineering).
+
+```powershell
+python reverse.py create FILE "QUESTION" [--name NAME] [--local]
+python reverse.py install TOOL
+python reverse.py tools
+```
+
+| Command | Does |
+|---|---|
+| `create` | Unpacks or decompiles the program into a new project. `--name` sets the project name (default `re-<file name>`); `--local` uses only the local model, so no code goes to the cloud. |
+| `install` | Fetches one of the tools: `7zip`, `ilspy`, `jadx`, `ghidra`, `jdk` or `rea`. |
+| `tools` | Lists the tools with what they do, where they come from and whether they are present. |
+
+The web view starts the same commands in the background.
+
 ## Helper scripts
 
 | Command | What it does |

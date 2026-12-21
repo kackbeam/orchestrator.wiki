@@ -117,3 +117,5 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `model-mem.json` | Målt hukommelsesforbrug pr. model (til GPU-estimatet) |
 | `report.json` | Morgenrapport til/fra og tidspunkt |
 | `bench\` | Resultater, status, logs og midlertidige projekter fra [modeltesten](Model-Test-da) og hastighedstesten |
+| `reverse-job.json` | Det seneste [reverse engineering](Reverse-Engineering-da)-job til websiden |
+| `re-tools\` | Hentede værktøjer til [reverse engineering](Reverse-Engineering-da) |

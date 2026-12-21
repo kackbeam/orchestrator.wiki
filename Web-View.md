@@ -269,6 +269,15 @@ Tap the project name at the top ("MyProject ▾"):
 - **➕ Kø** (queue) – put a stopped project in line; it starts by itself when the running one
   stops. **⬆** moves it up, **✕ Ud af køen** takes it out. The queue is shown under the name.
 
+At the top of the project picker is **🔬 Reverse engineer et program** (reverse engineer a
+program). It opens a sheet where you pick a program file, write what you want to know,
+optionally name the project and tick **Brug kun den lokale model** (use the local model only,
+so no code goes to the cloud). The file type decides the tools, and a missing tool has a
+**⬇ Hent** (fetch) button; **📂 Browse** opens the file dialog on the PC itself, while from
+another device you type the path. The program is only read, never started or installed. The
+job runs in the background on the PC, so you can close the sheet; when it is done, start the
+analysis from the sheet. See [Reverse Engineering](Reverse-Engineering).
+
 The header always shows the project you are looking at; if the running project changes, the
 page reloads itself so name, log and questions match.
 

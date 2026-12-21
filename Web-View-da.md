@@ -262,6 +262,14 @@ Tryk på projektnavnet øverst ("MitProjekt ▾"):
 - **➕ Kø** – sæt et stoppet projekt i kø; det starter selv, når det kørende stopper. **⬆** flytter
   det op, **✕ Ud af køen** tager det ud. Køen vises under navnet.
 
+Øverst i projektvælgeren står **🔬 Reverse engineer et program**. Den åbner et ark, hvor du
+vælger en programfil, skriver hvad du vil vide, eventuelt giver projektet et navn og sætter
+flueben ved **Brug kun den lokale model, så intet af koden sendes til skyen**. Filtypen vælger
+værktøjerne, og et manglende værktøj har en **⬇ Hent**-knap; **📂 Browse** åbner filvinduet på
+selve pc'en, mens du fra en anden enhed skriver stien. Programmet læses kun, startes eller
+installeres aldrig. Jobbet kører i baggrunden på pc'en, så du kan lukke arket; når det er
+færdigt, starter du analysen fra arket. Se [Reverse engineering](Reverse-Engineering-da).
+
 Overskriften viser altid det projekt, du ser på; skifter det kørende projekt, genindlæser siden
 sig selv, så navn, log og spørgsmål passer.
 
