@@ -36,7 +36,9 @@ modeller, du har testet før. Alle modeller får præcis de samme opgaver, så p
 Mens en test kører, advarer en vagt – den stopper aldrig testen – når modellen ikke giver noget
 output i 3 minutter under en opgave (**OVERVÅGNING (ingen svar)**), eller når der kommer en
 fejllinje i loggen, fx en HTTP-fejl, et ukendt værktøj, et ugyldigt svar, en timeout eller et
-kald med 0 output-tokens (**OVERVÅGNING (fejl)**). En planlægger svarer i ét kald uden
+kald med 0 output-tokens (**OVERVÅGNING (fejl)**). De 3 minutter regnes fra modellens sidste
+output og kun, mens workeren kører – ikke mens den venter på grafikkortet, testen eller
+dommeren. En planlægger svarer i ét kald uden
 streaming, så "ingen svar"-reglen bruges kun til worker-tests; planlægger-tests bruger kun
 fejlreglen. En advarsel er en linje i loggen og en push-besked til telefonen; svarer DeepSeek,
 tilføjer den også en kort forklaring i almindeligt sprog. Samme slags advarsel kommer højst én
@@ -47,13 +49,14 @@ gang hvert 2. minut pr. opgave.
    eller **Cloud-modeller**; browseren husker valget. For worker-tests har samme række en
    rullemenu **Testsæt v2 (W4–W6)** / **Gamle v1 (W1–W3, lette)**; resultater fra før v2 tæller
    som v1. Cloud-resultater er grupperet efter udbyder og model. Hver række viser pointene og hvor
-   mange opgaver der er testet, tid pr. opgave, tokens/s, point pr. minut og pris. Den sorterer
+   mange opgaver der er testet, workerens tid pr. opgave, ventetid på første svar (⏳),
+   skrivehastigheden (⚡ tok/s), point pr. minut og pris. Den sorterer
    efter point som standard (ved lige point kommer den hurtigste model først); **Sortér efter**
    over kolonnerne skifter til **Tokens pr. sekund** eller **Tid pr. opgave**, og browseren
    husker valget. Tryk på en model for at se point pr. opgave, dommerens begrundelse og selve
    planen eller workerens resultat. Hold musen over et mærke på et resultat for en kort
    forklaring (synlig og skjult test, kodekvalitet, ekstra filer, værktøjskald, vagt, tid,
-   tok/s, pris og point). Tryk to gange på 🗑 ved et enkelt resultat for at slette det. Tryk på
+   ventetid på første svar, tok/s, pris og point). Tryk to gange på 🗑 ved et enkelt resultat for at slette det. Tryk på
    ↻ ved en model for at sætte en fuld test i køen igen, med køens tidsgrænse pr. opgave.
    Modelnavne vises i en læsbar form, fx *Qwen4 35B · 64k*.
 
@@ -73,8 +76,8 @@ Under **☑ Sæt flere i kø** i kortet kan du sætte flueben ved modeller og tr
 kø**. Vælg **Hurtig test** eller **Fuld test** og tidsgrænsen pr. opgave i minutter (1–30,
 standard 5). Modellerne testes efter hinanden. Hver opgave får tidsgrænsen forfra, så en fuld
 test ikke afbrydes, fordi en tidligere opgave var langsom. Går en model over tidsgrænsen på én
-opgave, stoppes den, og den næste starter; det resultat vises med ⏱ og *Tidsgrænse nået (N min
-på én opgave)* i stedet for det sædvanlige ✔. Listen viser, hvad der venter; **🗑 Ryd køen**
+opgave, stoppes den, og den næste starter; det resultat gemmes som stoppet (⏹ stoppet) med
+årsagen og en streg i stedet for point, og det tæller ikke med i gennemsnittet. Listen viser, hvad der venter; **🗑 Ryd køen**
 tømmer ventelisten uden at stoppe den test, der kører. Den samme model sættes ikke i køen to gange.
 
 ## Planlægger-testen
@@ -151,6 +154,16 @@ ren ændring.
   prøvekald, at modellen ikke svarer (fx en HTTP-fejl), markeres resultatet **⛔ nede, ikke
   målt** og holdes uden for resultattavlens gennemsnit i stedet for at tælle som 0 point.
   Point pr. opgave viser årsagen.
+- **Hastighed og tid.** Tiden pr. opgave er kun workerens tid, uden dommeren og uden ventetid
+  på grafikkortet. Hastigheden er den rene skrivehastighed målt, mens modellen skriver, og
+  ventetiden på første svar (⏳) vises for sig.
+- **Gamle resultater.** Resultater fra før den nye måling er mærket *(gammel måling)*, fordi
+  ventetid og værktøjer var regnet med. For lokale modeller var det gamle tal forkert fra
+  anden opgave eller forsøg, så det skjules.
+- **Stoppede og nede tests.** En stoppet test og en test, hvor modellen var nede, holdes begge
+  uden for gennemsnittet på resultattavlen; den stoppede vises med ⏹.
+- **Modeltestens egne indstillinger.** Projektets cloud-modelpulje og ekstra worker-regler når
+  ikke ind i modeltesten, så modellen og opgaven er de samme.
 - **Hvor tingene ligger.** Resultater i `bench\results.jsonl`, status i `bench\status.json`,
   logs og de midlertidige projekter i `bench\runs\`. Mappen `bench\` er ikke i git.
 

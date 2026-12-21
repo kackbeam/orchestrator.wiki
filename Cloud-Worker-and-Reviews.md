@@ -45,7 +45,8 @@ the run and sends a push. The saved settings are not changed. `ORCH_NO_FALLBACK=
 Under **Cloud-modelpulje** on the Orchestrator tab you can put cloud models (NVIDIA NIM and
 DeepSeek) in a pool. For each cloud attempt the orchestrator picks the best usable model in
 it: models that are not down first, by their score from the model test rounded to the
-nearest 5 points, and a slow model last. At equal score the free NVIDIA model beats paid
+nearest 5 points (the newest result per task, from v2 if the model has any, without stopped
+or down tests), and a slow model last. At equal score the free NVIDIA model beats paid
 DeepSeek; an untested model ranks lowest. A model that fails (or fails a probe) is skipped
 for 30 minutes (`ORCH_POOL_DOWN_MIN`), and a model measured slower than 8 tokens/s
 (`ORCH_POOL_MIN_TPS`) counts as slow. Switching to another model makes a new proxy and

@@ -44,7 +44,8 @@ slår det fra.
 Under **Cloud-modelpulje** på Orchestrator-fanen kan du lægge cloud-modeller (NVIDIA NIM og
 DeepSeek) i en pulje. For hvert cloud-forsøg vælger orchestratoren den bedste brugbare model
 i den: modeller, der ikke er nede, først, efter deres point fra modeltesten afrundet til
-nærmeste 5, og en langsom model sidst. Ved lige point vinder den gratis NVIDIA-model over
+nærmeste 5 (nyeste resultat pr. opgave, fra v2 hvis modellen har nogen, uden stoppede eller
+nede tests), og en langsom model sidst. Ved lige point vinder den gratis NVIDIA-model over
 betalt DeepSeek; en model, der ikke er testet, står lavest. En model, der fejler (eller
 fejler et prøvekald), springes over i 30 min. (`ORCH_POOL_DOWN_MIN`), og en model, der er
 målt langsommere end 8 tokens/s (`ORCH_POOL_MIN_TPS`), tæller som langsom. Skift til en

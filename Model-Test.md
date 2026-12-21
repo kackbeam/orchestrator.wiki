@@ -39,7 +39,9 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 While a test runs, a watchdog warns – it never stops the test – when the model gives no output
 for 3 minutes during a case (**OVERVÅGNING (ingen svar)** – no answer), or when an error line
 shows up in the log such as an HTTP error, an unknown tool, an invalid reply, a timeout or a
-call with 0 output tokens (**OVERVÅGNING (fejl)** – error). A planner answers in one call
+call with 0 output tokens (**OVERVÅGNING (fejl)** – error). The 3 minutes are counted from the
+model's last output, and only while the worker is running – not while it waits for the GPU,
+the test or the judge. A planner answers in one call
 without streaming, so the "no answer" rule is only used for worker tests; planner tests use
 the error rule alone. A warning is a line in the log and a push to your phone; if
 DeepSeek answers, it also adds a short plain-language explanation. The same kind of warning
@@ -51,14 +53,15 @@ fires at most once every 2 minutes per case.
    browser remembers the choice. For worker tests the same row has a dropdown **Testsæt v2
    (W4–W6)** / **Gamle v1 (W1–W3, lette)**; results from before v2 count as v1. Cloud results
    are grouped by provider and model. Each row shows the points and how
-   many tasks were tested, time per task, tokens/s,
-   points per minute and cost. It sorts by points by default (with equal points the faster
+   many tasks were tested, the worker's time per task, the average wait for the first answer
+   (⏳), the writing speed (⚡ tok/s), points per minute and cost. It sorts by points by default (with equal points the faster
    model ranks first); **Sortér efter** (sort by) above the columns switches to **Tokens pr.
    sekund** (tokens per second) or **Tid pr. opgave** (time per task), and the browser
    remembers the choice. Tap a model to
    see the score per task, the judge's reasoning, and the plan itself or the worker's result.
    Hover a badge on a result for a short explanation of what it means (visible and hidden
-   test, code quality, extra files, tool calls, guard, time, tok/s, cost and score). Tap 🗑 on a single result twice to delete it.
+   test, code quality, extra files, tool calls, guard, time, wait for the first answer, tok/s,
+   cost and score). Tap 🗑 on a single result twice to delete it.
    Tap ↻ on a model to queue a full test
    again, with the queue's time limit per task. Model names are shown in a readable form,
    e.g. *Qwen4 35B · 64k*.
@@ -81,8 +84,8 @@ Under **☑ Sæt flere i kø** (put several in the queue) in the card you can ti
 and the time limit per task in minutes (1–30, default 5). The models are tested one after
 another. Each task gets the time limit anew, so a full test is not cut off because an
 earlier task was slow. If a model goes over its time limit on one task, it is stopped and
-the next one starts; that result is shown with ⏱ and *Tidsgrænse nået (N min på én opgave)*
-(time limit reached on one task) instead of the usual ✔. The list
+the next one starts; that result is saved as stopped (⏹ stoppet) with the reason and a dash
+instead of a score, and it is left out of the average. The list
 shows what is waiting; **🗑 Ryd køen** (clear the queue) empties the waiting list without
 stopping the test that is running. The same model is not put in the queue twice.
 
@@ -161,6 +164,16 @@ change.
   the model doesn't answer (e.g. an HTTP error), the result is marked **⛔ nede, ikke målt**
   (down, not measured) and left out of the leaderboard's average instead of counting as 0
   points. The score per task shows the reason.
+- **Speed and time.** Time per task is only the worker's time, without the judge and without
+  waiting for the GPU. The speed is the pure writing speed measured while the model writes,
+  and the wait for the first answer (⏳) is shown separately.
+- **Old results.** Results from before the new measurement are marked *(gammel måling)* (old
+  measurement), since waiting and tools were included. For local models the old number was
+  wrong from the second task or attempt on, so it is hidden.
+- **Stopped and down tests.** A stopped test and a test where the model was down both stay
+  out of the average on the leaderboard; a stopped one is shown with ⏹.
+- **The model test's own settings.** The project's cloud model pool and extra worker rules do
+  not reach the model test, so the model under test and the task stay the same.
 - **Where things live.** Results in `bench\results.jsonl`, status in `bench\status.json`,
   logs and the temporary projects in `bench\runs\`. The `bench\` folder is not in git.
 
