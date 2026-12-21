@@ -97,7 +97,11 @@ tilbage til workeren én gang. Slås fra med `ORCH_REVIEW_TESTS=0`.
 ### Milepæls-review
 Når milepælens sidste opgave består, reviewes hele milepælens diff. Fundene vises før "planlæg
 næste?", gemmes i `.orch\logs\review-M<n>.md`, kommer med i dokumentationen, og de vigtige går
-til planlæggeren, så næste milepæl starter med at rette dem. Slås fra med `ORCH_REVIEW_MILESTONE=0`.
+til planlæggeren, så næste milepæl starter med at rette dem. Fund i produktkoden kommer først
+("ret disse først"). Fund, der kun handler om tests, rapporter eller dokumentation, sendes med
+for sig: planlæggeren må lave højst én opgave til dem alle sammen, i en milepæl der flytter
+det samlede mål frem, og aldrig en milepæl kun for dem – de må ikke holde den fra at sætte
+målet som færdigt. Slås fra med `ORCH_REVIEW_MILESTONE=0`.
 
 ### Reviews af fejlede tests
 Når en test fejler – en, workeren bad om via [testbroen](Sandbox-Test-Bridge-and-Image-Tool-da),

@@ -101,7 +101,11 @@ Important findings send the task back to the worker once. Off with `ORCH_REVIEW_
 When the milestone's last task passes, the whole milestone diff is reviewed. Findings are
 shown before "plan next?", saved in `.orch\logs\review-M<n>.md`, included in the
 documentation, and the important ones go to the planner so the next milestone starts by
-fixing them. Off with `ORCH_REVIEW_MILESTONE=0`.
+fixing them. Findings in product code come first ("fix these first"). Findings that are only
+about tests, reports or documentation are passed on separately: the planner may make at most
+one task for all of them together, in a milestone that moves the overall goal forward, and
+never a milestone just for them – they must not keep it from setting the goal as complete.
+Off with `ORCH_REVIEW_MILESTONE=0`.
 
 ### Reviews of failed tests
 When a test fails – one the worker asked for via the [test bridge](Sandbox-Test-Bridge-and-Image-Tool),
