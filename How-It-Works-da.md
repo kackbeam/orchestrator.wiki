@@ -90,7 +90,7 @@ får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
 |---|---|
 | Testen fejler | Workeren får et nyt forsøg med testoutputtet. Før det ser DeepSeek på fejlen og sender sit bud på årsagen med ([fejl-reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
 | Den lokale model har fejlet to gange | Cloud-workeren tager over (op til 2 forsøg) og bygger videre på de ucommittede ændringer. Se [Cloud-worker](Cloud-Worker-and-Reviews). |
-| Fejler stadig | Planlæggeren afgør: prøv igen, del opgaven op, spring den over eller spørg dig. Ucommittede ændringer fra en opgave, der opgives, gemmes med `git stash`. |
+| Fejler stadig | Planlæggeren afgør: prøv igen, del opgaven op, spring den over eller spørg dig. Når den spørger dig, forklarer den først med almindelige ord, hvorfor workeren er kørt fast, og anbefaler én vej frem; det ser du i spørgsmålet og i push-beskeden. Ucommittede ændringer fra en opgave, der opgives, gemmes med `git stash`. |
 | Test-reviewet finder vigtige problemer | Opgaven går tilbage til workeren én gang med fundene. |
 | Testen består allerede uden opgavens ændringer (`ORCH_RED_TEST=1`) | Testen viser ikke, at opgaven virker; opgaven går tilbage til workeren én gang med outputtet. |
 | Den lokale model fejler stadig, Claude Code er installeret | Med dsh-workeren kører næste forsøg efter `ORCH_CLAUDE_ESCALATE_AFTER` fejlede forsøg (standard 3) på Claude Code (`claude -p`, dit abonnement) i stedet. `0` slår det fra; indstillingen ligger under ⚙ (0, 2–5). |
