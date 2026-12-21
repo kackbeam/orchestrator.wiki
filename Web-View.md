@@ -241,8 +241,9 @@ question type (approve new milestone, milestone done, stuck, suspicious change �
   for a milestone means corrections to the plan.
 - The sheet can be minimised to a pill and answered later. The tab title gets a ❓.
 
-- On a suspicious change, **🔬 Send til Claude for analyse** asks Claude for a recommendation
-  first; if Claude suggests sending it back, **📨 Send Claudes besked til workeren** appears.
+- On a suspicious change, **🔬 Send til Claude for analyse** asks the chosen planner for a
+  recommendation first (Claude is the fallback); if it suggests sending it back, **📨 Send
+  Claudes besked til workeren** appears.
   See [Safety and the Cheat Guard](Safety-and-the-Cheat-Guard#your-answer).
 
 The answer goes the same way as the `svar` command. You can also answer straight from the

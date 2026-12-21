@@ -36,15 +36,16 @@ egne scripts, og `TEMP DIAG` m.fl. fanges overalt.
 | `c` | Commit alligevel |
 | `r` | Send tilbage til workeren med en forklaring |
 | `q` | Stop; ændringerne forbliver ucommittede (`git diff --cached` viser dem) |
-| `a` | Bed Claude om en analyse |
+| `a` | Bed den valgte planlægger om en analyse (Claude som reserve) |
 | hvilken som helst tekst | Din egen besked til workeren |
 
-Med **`a`** læser Claude opgaven, vagtens fund og hele ændringen og anbefaler commit, send
-tilbage eller stop med en kort begrundelse. Spørgsmålet kommer tilbage med anbefalingen; du
-bestemmer stadig. Foreslår Claude at sende tilbage, sender `m` Claudes besked til workeren.
-Analysen bruger den valgte Claude-model (`ORCH_CLAUDE_MODEL`) via Claude Code (dit
-Claude-abonnement; log ind én gang med `claude` → `/login`) eller ellers `ANTHROPIC_API_KEY`.
-Claude Code startes uden nøglen, så den bruger abonnementet.
+Med **`a`** læser den valgte planlægger opgaven, vagtens fund og hele ændringen og anbefaler
+commit, sende tilbage eller stop med en kort begrundelse. Spørgsmålet kommer tilbage med
+anbefalingen, mærket med den planlægger, der vurderede; du bestemmer stadig. Foreslår den at
+sende tilbage, sender `m` analysens besked til workeren. Kan den valgte planlægger ikke nås,
+eller er ingen valgt, bruges Claude som reserve: den valgte Claude-model (`ORCH_CLAUDE_MODEL`)
+via Claude Code (dit Claude-abonnement; log ind én gang med `claude` → `/login`) eller ellers
+`ANTHROPIC_API_KEY`. Claude Code startes uden nøglen, så den bruger abonnementet.
 
 På [websiden](Web-View-da) er de samme valg knapper, med diffen et tryk væk.
 

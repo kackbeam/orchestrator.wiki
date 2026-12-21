@@ -36,15 +36,17 @@ to the test command's own scripts, and `TEMP DIAG` etc. are caught everywhere.
 | `c` | Commit anyway |
 | `r` | Send back to the worker with an explanation |
 | `q` | Stop; the changes stay uncommitted (`git diff --cached` shows them) |
-| `a` | Ask Claude to analyse |
+| `a` | Ask the chosen planner to analyse (Claude as fallback) |
 | any text | Your own message to the worker |
 
-With **`a`**, Claude reads the task, the guard's findings and the whole change, and recommends
-commit, send back or stop with a short reason. The question comes back with the
-recommendation; you still decide. If Claude suggests sending back, `m` sends Claude's
-message to the worker. The analysis uses the selected Claude model (`ORCH_CLAUDE_MODEL`) via
-Claude Code (your Claude subscription; sign in once with `claude` → `/login`) or else
-`ANTHROPIC_API_KEY`. Claude Code is started without the key, so it uses the subscription.
+With **`a`**, the chosen planner reads the task, the guard's findings and the whole change,
+and recommends commit, send back or stop with a short reason. The question comes back with
+the recommendation, labelled with the planner that assessed it; you still decide. If it
+suggests sending back, `m` sends the analysis's message to the worker. If the chosen planner
+can't be reached, or none is chosen, Claude is used as fallback: the selected Claude model
+(`ORCH_CLAUDE_MODEL`) via Claude Code (your Claude subscription; sign in once with `claude`
+→ `/login`) or else `ANTHROPIC_API_KEY`. Claude Code is started without the key, so it uses
+the subscription.
 
 On the [web view](Web-View#questions) the same choices are buttons, with the diff one tap away.
 

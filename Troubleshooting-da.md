@@ -41,7 +41,7 @@ kan kompileres). Se [Sådan virker det](How-It-Works-da).
 
 **Snydevagten stopper ved noget harmløst.**
 Fx ordet `fake` om bevidst forkerte testdata. Svar `c` for at committe alligevel, eller `a` for
-en analyse hos Claude. Se [Sikkerhed og snydevagten](Safety-and-the-Cheat-Guard-da).
+en analyse hos den valgte planlægger (Claude som reserve). Se [Sikkerhed og snydevagten](Safety-and-the-Cheat-Guard-da).
 
 **Jeg vil stoppe pænt.** `python orchestrator.py pause <project>` eller ⏸ på websiden.
 

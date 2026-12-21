@@ -41,7 +41,7 @@ See [How It Works](How-It-Works#new-code-without-a-restart).
 
 **The cheat guard stops on something harmless.**
 E.g. the word `fake` for deliberately wrong test data. Answer `c` to commit anyway, or `a` for
-a Claude analysis. See [Safety and the Cheat Guard](Safety-and-the-Cheat-Guard).
+an analysis by the chosen planner (Claude as fallback). See [Safety and the Cheat Guard](Safety-and-the-Cheat-Guard).
 
 **I want to stop cleanly.** `python orchestrator.py pause <project>` or ⏸ on the web page.
 

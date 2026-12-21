@@ -234,8 +234,9 @@ spørgsmålets type (godkend ny milepæl, milepæl færdig, fastlåst, mistænke
   betyder rettelser til planen.
 - Arket kan minimeres til en lille knap og besvares senere. Fanens titel får et ❓.
 
-- Ved en mistænkelig ændring beder **🔬 Send til Claude for analyse** først Claude om en
-  anbefaling; foreslår Claude at sende den tilbage, vises **📨 Send Claudes besked til workeren**.
+- Ved en mistænkelig ændring beder **🔬 Send til Claude for analyse** først den valgte
+  planlægger om en anbefaling (Claude er reserven); foreslår den at sende den tilbage, vises
+  **📨 Send Claudes besked til workeren**.
   Se [Sikkerhed og snydevagten](Safety-and-the-Cheat-Guard-da).
 
 Svaret går samme vej som `svar`-kommandoen. Du kan også svare direkte fra push-beskeden – se
