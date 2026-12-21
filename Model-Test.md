@@ -26,8 +26,12 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 4. Follow the progress bar and the last log lines. The progress card names the model with where
    it runs: **🖥 Lokal**, **☁ NVIDIA** or **🟠 Claude**. While the test runs, the model's output
    and reasoning are shown in a big window (60 % of the screen) with the newest content of the
-   `*.live.txt` for the running case; it scrolls along by itself. The header shows the file's
-   name and, if it has not been updated for over 30 seconds, how long ago. The log follows the newest line, and if you
+   `*.live.txt` for the running case; it scrolls along by itself. While the model is still
+   reading the prompt, the newest file holds only its header; the window then shows the end of
+   the previous case first, then a separator (`──── ny opgave: … ────` – new case) and the new
+   case, and the header says **⏳ modellen læser prompten, første ord er ikke kommet endnu** (the
+   model is reading the prompt, the first word hasn't come yet). The header also shows the
+   file's name and, if it has not been updated for over 30 seconds, how long ago. The log follows the newest line, and if you
    scroll up to read something it stays there until you scroll back down. The page keeps its
    scroll position when the card redraws. **⛔ Stop testen**
    (tap twice) stops it.

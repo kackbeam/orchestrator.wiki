@@ -25,8 +25,11 @@ modeller, du har testet før. Alle modeller får præcis de samme opgaver, så p
 4. Følg statuslinjen og de sidste loglinjer. Statuskortet nævner modellen og hvor den kører:
    **🖥 Lokal**, **☁ NVIDIA** eller **🟠 Claude**. Mens testen kører, vises modellens output og
    reasoning i et stort vindue (60 % af skærmen) med det nyeste indhold af den `*.live.txt`, der
-   hører til opgaven; det ruller selv med. Overskriften viser filens navn og, hvis den ikke er
-   opdateret i over 30 sek., hvor længe siden det var. Loggen følger den nyeste linje, og ruller du op
+   hører til opgaven; det ruller selv med. Mens modellen stadig læser prompten, indeholder den
+   nyeste fil kun sin overskrift; vinduet viser så slutningen af den forrige opgave først,
+   derefter en skillelinje (`──── ny opgave: … ────`) og den nye opgave, og overskriften siger
+   **⏳ modellen læser prompten, første ord er ikke kommet endnu**. Overskriften viser også
+   filens navn og, hvis den ikke er opdateret i over 30 sek., hvor længe siden det var. Loggen følger den nyeste linje, og ruller du op
    for at læse noget, bliver den der, til du ruller ned igen. Siden beholder sin rulleposition,
    når kortet tegnes igen. **⛔ Stop testen** (tryk to gange) stopper den.
 
