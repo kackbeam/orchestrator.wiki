@@ -34,7 +34,7 @@ Den retter aldrig i koden.
 |---|---|---|---|
 | DeepSeek | `--planner deepseek` (standard) | `DEEPSEEK_API_KEY` | Bruger `deepseek-flash`; et planlægningskald koster som regel under en cent. Skift model med `ORCH_DEEPSEEK_MODEL`. |
 | NVIDIA NIM | `--planner nvidia` | `NVIDIA_API_KEY` | Bruger som standard Nemotron 3.5 Super 120B; skift model med `ORCH_NVIDIA_PLANNER_MODEL`. Reviews bruger stadig DeepSeek. Et planlægningskald giver op efter 5 minutter, fordi NVIDIAs gratis endpoints kan hænge. |
-| Claude | `--planner claude` | Claude Code CLI logget ind (abonnement), eller `ANTHROPIC_API_KEY` med kredit som reserve | Prøver Claude Code CLI først (på dit abonnement – den ser aldrig `ANTHROPIC_API_KEY`); fejler det, bruges API-nøglen. Under ⚙ kan du vælge modellen (`ORCH_CLAUDE_MODEL`): Opus, Sonnet eller Haiku; tom = Claude Codes egen standard. API-kald viser deres pris efter hvert kald. |
+| Claude | `--planner claude` | Claude Code CLI logget ind (abonnement), eller `ANTHROPIC_API_KEY` med kredit som reserve | Prøver Claude Code CLI først (på dit abonnement – den ser aldrig `ANTHROPIC_API_KEY`); fejler det, bruges API-nøglen. I planlægger-knappen øverst kan du vælge modellen (`ORCH_CLAUDE_MODEL`): Opus, Sonnet eller Haiku; tom = Claude Codes egen standard. API-kald viser deres pris efter hvert kald. |
 | Lokal | `--planner local` | Ollama | Gratis, men dårligere til at dele svært arbejde op. Model: `ORCH_LOCAL_MODEL`. |
 
 ```powershell

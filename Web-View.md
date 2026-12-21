@@ -121,7 +121,8 @@ text rather than raw JSON.
 - Paths are shown relative to the project, file names in bold; long tool lines fill the row
   and end in "…".
 - **🧾 Task details**: the commit diff, the last test output, the review and the worker's
-  reply. On a computer they open in a column to the right of the log.
+  reply. On a computer they open in a column to the right of the log; the column is as tall
+  as the visible log and scrolls on its own.
 
 ![Log on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-log.png)
 
@@ -169,18 +170,19 @@ opgaver** (split into smaller tasks).
 The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run), **🧪 Modeller og
 test** (models and test) and **🖥 System**, plus **Alle** (all); the page remembers the choice.
 
-Choose planner, worker, cloud worker (on / off / cloud only) and its provider, local
-models for dsh and Hermes, the cloud models for the planner and the cloud worker, cloud
-thinking level, max ☁ tasks per milestone, reviews, worker timeout and when a long task
-pushes. Then press **Gem** (save).
+The planner and the worker (with their models) are chosen with the two pills at the top of
+the page; they are not repeated here. Under ⚙ you pick the cloud worker (on / off / cloud
+only) and its provider, the local model for Hermes, the cloud worker's model, the planner
+model for DeepSeek and for a local model, cloud thinking level, max ☁ tasks per milestone,
+reviews, worker timeout and when a long task pushes. Then press **Gem** (save).
 
 The cloud worker's provider is DeepSeek or NVIDIA NIM. The planner has its own choice
-(DeepSeek, NVIDIA, Claude or local); with NVIDIA the planner model comes from the NVIDIA
-models and defaults to Nemotron 3.5 Super 120B. With Claude you can pick Opus, Sonnet or
-Haiku, or leave it empty for Claude Code's own default (it runs via the Claude Code CLI on
-your subscription). The reviews always use DeepSeek. Under ⚙ you can also choose after how
-many failed attempts (0, 2–5; default 3) Claude Code takes over as worker; it uses the Claude
-model from the planner setting. The cloud
+in the planner pill at the top (DeepSeek, NVIDIA, Claude or local); with NVIDIA the planner
+model comes from the NVIDIA models and defaults to Nemotron 3.5 Super 120B. With Claude you
+can pick Opus, Sonnet or Haiku, or leave it empty for Claude Code's own default (it runs via
+the Claude Code CLI on your subscription). The reviews always use DeepSeek. Under ⚙ you can
+also choose after how many failed attempts (0, 2–5; default 3) Claude Code takes over as
+worker; it uses the Claude model chosen for the planner. The cloud
 model list follows the chosen provider (NVIDIA: 9 models, including GLM 5.3 Flash,
 Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B), and the
 default follows it
