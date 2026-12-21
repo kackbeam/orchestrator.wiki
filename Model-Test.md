@@ -150,6 +150,9 @@ change.
   doesn't fit the GPU.
 - **The GPU.** A local test waits while a project is running a task on a local model, so they
   don't fight over the GPU and spoil each other's speed. Cloud-only projects don't count.
+- **Memory after a local test.** When a local test ends – also when it is stopped or fails –
+  the orchestrator asks Ollama to release the model from memory (`keep_alive` 0), so the
+  graphics card is free for the next job. If that fails, it is only logged.
 - **Cost.** Planner tests with DeepSeek cost a few cents; local tests are free apart from the
   judge. Planner tests on NVIDIA NIM need `NVIDIA_API_KEY`, use the same NVIDIA planner as
   `--planner nvidia` (Nemotron 3.5 Super 120B by default), and as with the NVIDIA cloud worker

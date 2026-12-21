@@ -140,6 +140,9 @@ ren ændring.
   tæt 27B-model, der ikke kan være på GPU'en.
 - **GPU'en.** En lokal test venter, mens et projekt kører en opgave på en lokal model, så de
   ikke slås om GPU'en og ødelægger hinandens hastighed. Projekter, der kun bruger skyen, tæller ikke.
+- **Hukommelse efter en lokal test.** Når en lokal test slutter – også når den stoppes eller
+  fejler – beder orchestratoren Ollama frigive modellen fra hukommelsen (`keep_alive` 0), så
+  grafikkortet er frit til det næste job. Fejler det, bliver det kun logget.
 - **Pris.** Planlægger-tests med DeepSeek koster nogle få cent; lokale tests er gratis bortset
   fra dommeren. Planlægger-tests på NVIDIA NIM kræver `NVIDIA_API_KEY`, bruger samme
   NVIDIA-planlægger som `--planner nvidia` (Nemotron 3.5 Super 120B som standard), og som med
