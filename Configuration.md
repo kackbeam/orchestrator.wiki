@@ -73,6 +73,9 @@ Settings come from three places, strongest first:
 | `ORCH_CLOUD_EFFORT` | `high` | Thinking: `off`, `low`, `high`, `max`. Only sent to DeepSeek; other cloud providers decide their own thinking |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Context dsh plans for |
 | `ORCH_CLOUD_PRICES` | DeepSeek's prices | Override or add prices as JSON: `{"flash": [cache hit, cache miss, output], ...}` in USD per 1M tokens; the model name is matched by substring, `flash` and `pro` are the fallbacks. DeepSeek's built-in prices apply only to DeepSeek; no price is estimated for other providers (cost shows as $0.00) |
+| `ORCH_CLOUD_POOL` | | Cloud model pool as JSON: a list of `{"provider", "model"}` with provider `deepseek` or `nvidia` (also set on the Orchestrator tab; at most 20 models). Empty = the selected cloud model |
+| `ORCH_POOL_DOWN_MIN` | 30 | Minutes the pool skips a cloud model that failed |
+| `ORCH_POOL_MIN_TPS` | 8 | Cloud models measured slower than this (tokens/s) are used last by the pool |
 
 ## Reviews
 

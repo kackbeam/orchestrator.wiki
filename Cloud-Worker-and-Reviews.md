@@ -40,6 +40,22 @@ If the cloud worker is set to NVIDIA and NVIDIA refuses a probe (e.g. a DEGRADED
 two attempts in a row fail to get going, the cloud worker switches to DeepSeek for the rest of
 the run and sends a push. The saved settings are not changed. `ORCH_NO_FALLBACK=1` turns it off.
 
+### Cloud model pool
+
+Under **Cloud-modelpulje** on the Orchestrator tab you can put cloud models (NVIDIA NIM and
+DeepSeek) in a pool. For each cloud attempt the orchestrator picks the best usable model in
+it: models that are not down first, by their score from the model test rounded to the
+nearest 5 points, and a slow model last. At equal score the free NVIDIA model beats paid
+DeepSeek; an untested model ranks lowest. A model that fails (or fails a probe) is skipped
+for 30 minutes (`ORCH_POOL_DOWN_MIN`), and a model measured slower than 8 tokens/s
+(`ORCH_POOL_MIN_TPS`) counts as slow. Switching to another model makes a new proxy and
+patch, as the automatic fallback does. An empty pool, or one where every model is down,
+keeps the old behaviour: the selected cloud model.
+
+The list shows each model's test score, speed and state – **klar**, **langsom** or **nede**
+(ready, slow or down) – and lets you move, remove or add models (at most 20). The state is
+saved in `.orch/cloud_health.json`.
+
 ## Cloud worker
 
 Two kinds of tasks run on the cloud model (DeepSeek `deepseek-flash` by default, thinking on),

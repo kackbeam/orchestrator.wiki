@@ -105,5 +105,6 @@ og testoutput som data, ikke som instruktioner. Kun din feedback og systemprompt
 
 I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til reviews, den
 valgte planlægger (DeepSeek som standard, eller NVIDIA NIM med `--planner nvidia`) og den valgte
-cloud-worker (DeepSeek, eller NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`). Brug `--no-cloud`
+cloud-worker (DeepSeek, NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`, eller en model fra
+cloud-modelpuljen). Brug `--no-cloud`
 (eller "Kun lokalt" i websidens indstillinger), hvis koden ikke må forlade maskinen.

@@ -73,6 +73,9 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_CLOUD_EFFORT` | `high` | Tænkning: `off`, `low`, `high`, `max`. Sendes kun til DeepSeek; andre cloud-udbydere bestemmer selv deres tænkning |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Den kontekst dsh planlægger efter |
 | `ORCH_CLOUD_PRICES` | DeepSeeks priser | Overstyr eller tilføj priser som JSON: `{"flash": [cache hit, cache miss, output], ...}` i USD pr. 1M tokens; modelnavnet matches på en delstreng, `flash` og `pro` er reserve. DeepSeeks indbyggede priser gælder kun DeepSeek; for andre udbydere anslås ingen pris (prisen vises som $0,00) |
+| `ORCH_CLOUD_POOL` | | Cloud-modelpulje som JSON: en liste af `{"provider", "model"}` med udbyder `deepseek` eller `nvidia` (sættes også på Orchestrator-fanen; højst 20 modeller). Tom = den valgte cloud-model |
+| `ORCH_POOL_DOWN_MIN` | 30 | Minutter puljen springer en cloud-model over, efter den er fejlet |
+| `ORCH_POOL_MIN_TPS` | 8 | Cloud-modeller, der er målt langsommere end dette (tokens/s), bruges sidst i puljen |
 
 ## Reviews
 

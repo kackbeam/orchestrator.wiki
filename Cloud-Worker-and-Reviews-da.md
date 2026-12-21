@@ -39,6 +39,22 @@ eller kommer to forsøg i træk ikke i gang, skifter cloud-workeren til DeepSeek
 kørslen og sender en push-besked. De gemte indstillinger ændres ikke. `ORCH_NO_FALLBACK=1`
 slår det fra.
 
+### Cloud-modelpulje
+
+Under **Cloud-modelpulje** på Orchestrator-fanen kan du lægge cloud-modeller (NVIDIA NIM og
+DeepSeek) i en pulje. For hvert cloud-forsøg vælger orchestratoren den bedste brugbare model
+i den: modeller, der ikke er nede, først, efter deres point fra modeltesten afrundet til
+nærmeste 5, og en langsom model sidst. Ved lige point vinder den gratis NVIDIA-model over
+betalt DeepSeek; en model, der ikke er testet, står lavest. En model, der fejler (eller
+fejler et prøvekald), springes over i 30 min. (`ORCH_POOL_DOWN_MIN`), og en model, der er
+målt langsommere end 8 tokens/s (`ORCH_POOL_MIN_TPS`), tæller som langsom. Skift til en
+anden model laver en ny proxy og patch, som det automatiske skift også gør. En tom pulje,
+eller en hvor alle modeller er nede, giver den gamle adfærd: den valgte cloud-model.
+
+Listen viser hver models test-point, hastighed og tilstand – **klar**, **langsom** eller
+**nede** – og lader dig flytte, fjerne eller tilføje modeller (højst 20). Tilstanden gemmes
+i `.orch/cloud_health.json`.
+
 ## Cloud-worker
 
 To slags opgaver kører på cloud-modellen (DeepSeek `deepseek-flash` som standard, med
