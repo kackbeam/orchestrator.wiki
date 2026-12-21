@@ -52,8 +52,8 @@ python reverse.py create "C:\path\to\program.exe" "How is the checksum calculate
 ## How the answers are checked
 
 Every claim in a report must point to evidence, and `tests\check_report.py` checks that the
-evidence exists in the program: a line of the decompiled source, or an address, text or
-instruction found by Ghidra. It cannot tell whether the explanation itself is right.
+evidence exists in the program: a line of the decompiled source, or a constant, text,
+import or call that Ghidra found in the function. It cannot tell whether the explanation itself is right.
 
 ## Good to know
 

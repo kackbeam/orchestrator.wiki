@@ -52,8 +52,8 @@ python reverse.py create "C:\path\to\program.exe" "How is the checksum calculate
 ## Sådan tjekkes svarene
 
 Hver påstand i en rapport skal pege på et bevis, og `tests\check_report.py` tjekker, at beviset
-findes i programmet: en linje i den oversatte kildekode eller en adresse, tekst eller
-instruktion, som Ghidra har fundet. Det kan ikke afgøre, om selve forklaringen er rigtig.
+findes i programmet: en linje i den oversatte kildekode eller en konstant, tekst,
+import eller et kald, som Ghidra har fundet i funktionen. Det kan ikke afgøre, om selve forklaringen er rigtig.
 
 ## Godt at vide
 
