@@ -162,7 +162,7 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
 Viser, hvad workeren får besked om:
 
 - **Ekstra regler til workeren** – dine egne regler, gemt med indstillingerne (`worker_extra_rules`, højst 4000 tegn) og sat sidst i prompten til hvert worker-forsøg fra det næste forsøg. Et forsøg, der kører nu, bruger de gamle regler.
-- **Kørsel og budget** – **Worker-timeout (minutter)**: hvor længe en worker må køre på ét forsøg, før det stoppes (5–600; standard 150 min for dsh og 90 min for Hermes). **Dagsbudget for DeepSeek ($)**: dagligt budget til DeepSeek (0–1000; tomt = intet loft); når det er brugt, kører resten af døgnet lokalt, og det tæller alle projekter. **Gem kørsel** gemmer begge, og de bruges fra næste opgave.
+- **Kørsel og budget** – **Worker-timeout (minutter)**: hvor længe en worker må køre på ét forsøg, før det stoppes (5–600; standard 150 min for dsh og 90 min for Hermes). **Dagsbudget for DeepSeek ($)**: dagligt budget til DeepSeek (0–1000; tomt = intet loft); når det er brugt, kører resten af døgnet lokalt, og det tæller alle projekter. **Review af milepæl** og **Review af tests**: Til eller Fra (standard Standard = Til). **Højst ☁-opgaver pr. milepæl**: 0–50; standard 4. **Gem kørsel** gemmer dem alle, og de bruges fra næste opgave.
 - **Workerens faste regler** – sådan står reglerne i koden. `{CTX}` er workerens kontekstvindue, `{USABLE}` ca. 70 % af det; orchestratoren indsætter de rigtige tal.
 - **Prompt for et worker-forsøg** – de seneste gemte worker-prompts, én pr. forsøg (hvert forsøg starter med ny, tom kontekst). Tryk på et for at se den præcise prompt, det fik.
 
