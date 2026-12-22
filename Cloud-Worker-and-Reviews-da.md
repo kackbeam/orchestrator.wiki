@@ -128,6 +128,10 @@ af dem et brugbart svar, regnes karakteren ud fra fakta: opgaver, forsøg, fejle
 gentagne værktøjskald og værktøjsfejl. Et projekt, der kun kører lokalt, sender intet til
 skyen og får den beregnede karakter. `ORCH_WORKER_SCORE=0` slår det fra.
 
+Modellens gennemsnit på tværs af alle projekter vises i worker-listerne (⭐ gennemsnit og antal
+milepæle); en beregnet karakter tæller kun for en model, ingen dommer har bedømt, da de to ikke
+er på samme skala.
+
 ## Pris
 
 Grove tal med `deepseek-flash`:

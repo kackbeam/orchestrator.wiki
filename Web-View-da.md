@@ -83,7 +83,9 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   hastighedstest. Hver model viser også et konteksttal, fx **256k** eller **1M**: hvor mange
   tokens modellen kan rumme. For en lokal planlægger er det altid 64k, som er det, den kører
   med; en cloud-worker bruger højst 256k af modellens kontekst. Lokale modellers tal kommer fra
-  dsh-profilen.
+  dsh-profilen. En worker med en worker-karakter viser også sit gennemsnit på tværs af alle
+  projekter, fx **⭐ 7,5 (4)**: gennemsnittet og antal milepæle i parentes. En karakter regnet ud
+  fra tallene tæller kun for en model, ingen dommer har bedømt.
 - **☀️ Skærm** ved siden af projektnavnet holder telefonens skærm tændt, mens siden er åben.
   Det kræver https (Tailscale-adressen) og husker dit valg.
 - **📝 Tip** sender en besked til workeren. Den føjes til workerens næste modelkald, mens den

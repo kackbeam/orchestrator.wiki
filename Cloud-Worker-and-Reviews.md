@@ -133,6 +133,10 @@ gives a usable answer, the score is calculated from the facts: tasks, attempts, 
 tests, repeated tool calls and tool errors. A project that keeps everything local sends
 nothing to the cloud and gets the calculated score. `ORCH_WORKER_SCORE=0` turns it off.
 
+The model's average across all projects is shown in the worker lists (⭐ average and number of
+milestones); a calculated score only counts for a model no judge has graded, since the two are
+not on the same scale.
+
 ## Cost
 
 Rough numbers with `deepseek-flash`:
