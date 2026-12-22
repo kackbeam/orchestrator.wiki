@@ -90,6 +90,10 @@ readable form, e.g. **Qwen4 35B · 64k**.
   for the next planning, planned in M*n*, done, or deferred with the planner's reason. Waiting
   and deferred wishes can be edited, retried or deleted; done ones can be removed. A badge shows
   how many are waiting. A planned wish is written into the project's goal.
+  **✨ Gør ønsket mere præcist** asks the planner (the one chosen in the header) to turn the wish into
+  a precise order first. The proposal also lists what the planner chose itself and what you should
+  decide. **Brug forslaget** puts it in the text field, where you can change it before you send it;
+  **Kassér** drops it. The proposal is kept in `.orch/WISHES_DRAFT.json`, which is not committed.
 - **⏸** stops *after this task*, *after this milestone* or *at a set time* (no new task starts
   after it). The button shows what's set.
 - **⛔ Nødstop** (emergency stop) appears while the orchestrator runs. Tap it twice: the run
@@ -156,18 +160,28 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 ![Live view on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
 
 ### Plan
-- A road map of milestones (M1…Mn) and the project's goal. With more than 14 milestones the
-  ones in between fold into **··· N ···**, so M1 and the last 11 stay visible.
-- The current milestone: progress ring, time used, estimated time left and finish time,
-  attempts and the cloud cost (labelled **sky** – cloud), shown as compact key figures, a bar
-  where each segment's width is a task's duration (tap to jump),
-  ☁ tasks and review findings, and "why this milestone".
-- The task timeline: done tasks folded with their duration, the current task with a live
-  "now" line, test command, "done when", files and result.
-- A task the planner split into smaller tasks shows as **↳** with grey stripes and counts as
-done in the progress instead of showing as failed. Its details say **↳ delt op i mindre
-opgaver** (split into smaller tasks).
-- **↺ Start forfra** (start over) on the current milestone card resets it: every task goes back
+- **The tree on the left:** every milestone with the newest first, its status and how many tasks
+  are done. The chosen milestone is unfolded to its tasks (**✓** passed, **✕** failed, **↷**
+  skipped, **↳** split into smaller tasks, **▶** in progress). Click it again to fold it. With
+  more than five milestones there is a field that finds a milestone or task.
+- **The info window on the right** explains what you choose. Until you choose something else it
+  follows the current milestone. On a phone you see the tree first; tap a milestone to read it
+  and **‹ Milepæle** to go back.
+- **A milestone:** a short text about how it is going or how it went, with key figures for tasks,
+  working time, estimated time left, attempts and what the cloud cost. Below that:
+  - **💡 Hvorfor denne milepæl?** (why this milestone): the planner's reason.
+  - **📋 Opgaver** (tasks): what each task gave, or its goal if it is not done. The current task
+    has a live line. Click a task to read more.
+  - **🙋 Dine ønsker** (your wishes): those that are part of the milestone and those put off.
+  - **🧐 Gennemgang af milepælen** (review): the reviewer's summary and findings.
+  - **🕒 Tidslinje** (timeline): every attempt on a time axis, coloured local / cloud / failed.
+- **A task:** its status in one sentence, its goal, what came out of it and the review findings.
+  **🛠 Tekniske detaljer** (technical details) holds the changes, the test output, the test
+  command, the files and the message the worker got.
+- **🗺️ Overblik over projektet** (project overview): the project's goal, totals, and **📈
+  Milepælene side om side**: one bar per milestone, as long as the worker's time, coloured by
+  attempts per task (amber from 1.5, red from 2.5). Click a bar to open the milestone.
+- **↺ Start forfra** (start over) on the current milestone resets it: every task goes back
 to pending with 0 attempts, and the plan stays the same. The sheet offers two choices:
   - **⏪ Rul filerne tilbage** (roll the files back): the project's files return to how they were
     before the milestone. It is done with a new git commit, so history is not rewritten and the
@@ -181,12 +195,6 @@ to pending with 0 attempts, and the plan stays the same. The sheet offers two ch
   Review, doc gate and finish time are cleared. A restart needs a second tap, and a chip on the
   milestone shows **↺ startet forfra** (restarted) and how many times. The button is not shown
   before the milestone is approved.
-- **🕒 Timeline**: every attempt of every task on a time axis, coloured local / cloud / failed.
-- **📈 Alle milepæle** (all milestones): a foldable timeline over the milestones – one bar per
-  milestone, as long as the worker's time, coloured by attempts per task (amber above 1.5, red
-  above 2.5), with attempts, cost and failed tasks. Shown when at least two milestones have
-  work.
-- Earlier milestones as foldable cards.
 
 ### Orchestrator
 Shows how the worker is instructed. On a wide screen the cards stand side by side – two columns from 900 px and three from 1600 px – and each setting has its name and help text on the left and the field on the right:

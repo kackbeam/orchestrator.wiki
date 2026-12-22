@@ -85,6 +85,10 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   planlagt i M*n*, udført, eller udskudt med planlæggerens begrundelse. Ventende og udskudte
   ønsker kan rettes, prøves igen eller slettes; udførte kan fjernes. Et mærke viser, hvor mange
   der venter. Et planlagt ønske skrives ind i projektets mål.
+  **✨ Gør ønsket mere præcist** beder først planlæggeren (den, du valgte i topbjælken) om at skrive
+  ønsket om til en præcis bestilling. Forslaget viser også, hvad planlæggeren selv har valgt, og hvad
+  du bør tage stilling til. **Brug forslaget** lægger det i tekstfeltet, hvor du kan rette det, før du
+  sender det; **Kassér** fjerner det. Forslaget ligger i `.orch/WISHES_DRAFT.json`, som ikke committes.
 - **⏸** stopper *efter denne opgave*, *efter denne milepæl* eller *på et bestemt tidspunkt*
   (ingen ny opgave starter efter det). Knappen viser, hvad der er valgt.
 - **⛔ Nødstop** vises, mens orchestratoren kører. Tryk to gange: kørslen dræbes med det samme,
@@ -149,18 +153,28 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
 ![Live-visning på en computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
 
 ### Plan
-- Et vejkort over milepælene (M1…Mn) og projektets mål. Med mere end 14 milepæle foldes dem
-  imellem sammen til **··· N ···**, så M1 og de sidste 11 forbliver synlige.
-- Den aktuelle milepæl: statusring, brugt tid, anslået resterende tid og sluttidspunkt, forsøg og
-  prisen i skyen (mærket **sky**), vist som kompakte nøgletal, en bjælke hvor hvert stykkes bredde
-  er en opgaves varighed (tryk for at hoppe dertil), ☁-opgaver og review-fund, og "hvorfor denne
-  milepæl".
-- Opgavernes tidslinje: færdige opgaver foldet sammen med deres varighed, den aktuelle opgave med
-  en levende "nu"-linje, testkommando, "færdig når", filer og resultat.
-- En opgave, planlæggeren har delt i mindre opgaver, vises som **↳** med grå striber og tæller som
-  færdig i fremskridtet i stedet for at vises som fejlet. Dens detaljer siger **↳ delt op i mindre
-  opgaver**.
-- **↺ Start forfra** på kortet for den aktuelle milepæl nulstiller den: alle opgaver sættes
+- **Træet til venstre:** alle milepæle med den nyeste først, deres status og hvor mange opgaver
+  der er færdige. Den valgte milepæl er foldet ud til sine opgaver (**✓** bestået, **✕** fejlet,
+  **↷** sprunget over, **↳** delt op i mindre opgaver, **▶** i gang). Klik på den igen for at
+  folde den sammen. Ved mere end fem milepæle er der et felt, som finder en milepæl eller opgave.
+- **Infovinduet til højre** forklarer det, du vælger. Indtil du vælger noget andet, følger det
+  den aktuelle milepæl. På telefonen ser du træet først; tryk på en milepæl for at læse om den,
+  og på **‹ Milepæle** for at komme tilbage.
+- **En milepæl:** en kort tekst om, hvordan det går eller gik, med nøgletal for opgaver,
+  arbejdstid, anslået resterende tid, forsøg og prisen i skyen. Derunder:
+  - **💡 Hvorfor denne milepæl?**: planlæggerens begrundelse.
+  - **📋 Opgaver**: hvad hver opgave gav, eller dens mål, hvis den ikke er færdig. Den aktuelle
+    opgave har en levende linje. Klik på en opgave for at læse mere.
+  - **🙋 Dine ønsker**: dem, der er med i milepælen, og dem, der er udsat.
+  - **🧐 Gennemgang af milepælen**: reviewerens opsummering og fund.
+  - **🕒 Tidslinje**: alle forsøg på en tidsakse, farvet lokal / sky / fejlet.
+- **En opgave:** dens status i én sætning, dens mål, hvad der kom ud af den, og fund fra
+  gennemgangen. **🛠 Tekniske detaljer** har ændringerne, testens udskrift, testkommandoen,
+  filerne og den besked, workeren fik.
+- **🗺️ Overblik over projektet**: projektets mål, samlede tal og **📈 Milepælene side om side**:
+  én bjælke pr. milepæl, så lang som workerens tid, farvet efter forsøg pr. opgave (gul fra 1,5,
+  rød fra 2,5). Klik på en bjælke for at åbne milepælen.
+- **↺ Start forfra** på den aktuelle milepæl nulstiller den: alle opgaver sættes
   tilbage som ventende med 0 forsøg, og planen er den samme. Arket giver to valg:
   - **⏪ Rul filerne tilbage**: projektets filer bliver, som de var før milepælen. Det sker med
     et nyt git-commit, så historikken skrives ikke om, og det gamle arbejde ligger stadig i git;
@@ -174,11 +188,6 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
   worker. Review, doc-gate og sluttidspunkt ryddes. En genstart kræver et tryk mere, og et mærke
   på milepælen viser **↺ startet forfra** og hvor mange gange. Knappen vises ikke, før
   milepælen er godkendt.
-- **🕒 Tidslinje**: alle forsøg på alle opgaver på en tidsakse, farvet lokal / sky / fejlet.
-- **📈 Alle milepæle**: en sammenfoldelig tidslinje over milepælene – én bjælke pr. milepæl, så
-  lang som workerens tid, farvet efter forsøg pr. opgave (rav over 1,5, rød over 2,5), med forsøg,
-  pris og fejlede opgaver. Vises, når mindst to milepæle har arbejde.
-- Tidligere milepæle som sammenfoldelige kort.
 
 ### Orchestrator
 Viser, hvad workeren får besked om. På en bred skærm står kortene ved siden af hinanden – to kolonner fra 900 px og tre fra 1600 px -, og hver indstilling har navn og hjælpetekst til venstre og feltet til højre:
