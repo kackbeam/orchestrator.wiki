@@ -114,6 +114,16 @@ With `ORCH_TEST_ALLOW` set (e.g. `python,node`), a test that starts another prog
 refused – both the orchestrator's own test run and the test bridge. Empty = all programs
 allowed.
 
+## Craft Anything for the worker
+
+With [Craft Anything](https://github.com/storytold/craft-anything) installed and
+`ORCH_CRAFT_ANYTHING=1`, the worker (dsh or Claude, not Hermes) can get 13 of its reading
+tools for finished programs. An MCP server runs outside the worker's sandbox, so
+`craft_proxy.py` only passes those tools through, and only for files inside the project
+folder. The tools add about 4,300 tokens to every model call. Off by default; on in new
+reverse engineering projects. Switch it under **Craft Anything til workeren** on the
+Orchestrator tab (`ORCH_CRAFT_ANYTHING`).
+
 ## Project files are data
 
 The planner, the reviewers, the review of failed tests and the guard's judge are told to treat

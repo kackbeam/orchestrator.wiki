@@ -114,6 +114,16 @@ Workerens regler forbyder også mocks og nødløsninger, der kun er lavet for at
 Med `ORCH_TEST_ALLOW` sat (fx `python,node`) afvises en test, der starter et andet program –
 både orchestratorens egen testkørsel og testbroen. Tom = alle programmer tilladt.
 
+## Craft Anything til workeren
+
+Når [Craft Anything](https://github.com/storytold/craft-anything) er installeret, og
+`ORCH_CRAFT_ANYTHING=1`, kan workeren (dsh eller Claude, ikke Hermes) få 13 af dets
+læseværktøjer til færdige programmer. En MCP-server kører uden for workerens sandkasse, så
+`craft_proxy.py` lader kun de værktøjer slippe igennem, og kun for filer i projektmappen.
+Værktøjerne lægger ca. 4.300 tokens til hvert modelkald. Fra som standard; til i nye reverse
+engineering-projekter. Skift det under **Craft Anything til workeren** på Orchestrator-fanen
+(`ORCH_CRAFT_ANYTHING`).
+
 ## Projektets filer er data
 
 Planlæggeren, reviewerne, reviewet af fejlede tests og dommeren i vagten får besked på at

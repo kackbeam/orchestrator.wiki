@@ -262,6 +262,8 @@ Viser, hvad workeren får besked om. På en bred skærm står kortene ved siden 
 - **Workerens faste regler** – sådan står reglerne i koden. `{CTX}` er workerens kontekstvindue, `{USABLE}` ca. 70 % af det; orchestratoren indsætter de rigtige tal.
 - **Prompt for et worker-forsøg** – de seneste gemte worker-prompts, én pr. forsøg (hvert forsøg starter med ny, tom kontekst). Hvert forsøg viser også hvilken worker og model det fik, og et mærke **⇄ model skiftet**, hvis modellen er skiftet siden sidste forsøg. Tryk på et for at se den præcise prompt, det fik, og oplysningerne om forsøget: worker, model, kontekststørrelse, ny tom kontekst, om det er efter en fejl, og hvad modellen er skiftet fra. På en bred skærm åbner prompten ved siden af listen.
 
+- **Craft Anything til workeren** – Til eller Fra (standard: Fra, men Til i nye reverse engineering-projekter): giver workeren (dsh eller Claude, ikke Hermes) Craft Anythings læseværktøjer til færdige programmer, kun filer i projektmappen; lægger ca. 4.300 tokens til hvert modelkald.
+
 ### Dokumentation
 Et filtræ til venstre og en læsevisning til højre. Træet viser dokumentationsfilerne i det viste projekt, dets wiki-kopi i `.wiki-cache`, orchestratorens egen dokumentation og dens wiki-kopi: Markdown (`.md`, `.markdown`) og reStructuredText samt `README`, `LICENSE`, `CHANGELOG`, `HANDOVER` og lignende (også som `.txt`). Filer, git ignorerer, mapper som `node_modules` samt skjulte filer er udeladt.
 
@@ -412,7 +414,7 @@ skifter til det projekt. En kørsel startet i en anden browser ændrer ikke, hvi
 den her browser viser.
 
 Øverst i projektvælgeren står **🔬 Reverse engineer et program**. Den åbner et ark, hvor du
-vælger en programfil, skriver hvad du vil vide, eventuelt giver projektet et navn, vælger en
+vælger én eller flere programfiler (op til 20; Ctrl+klik; de skal være af samme slags), skriver hvad du vil vide, eventuelt giver projektet et navn, vælger en
 arbejdsmappe under **Arbejdsmappe** (hver analyse får sin egen undermappe i den), vælger
 planlæggeren under **Planlægger** (DeepSeek, Claude med Opus, Sonnet eller Haiku, en
 NVIDIA-model eller den lokale model), vælger workeren under **Worker** (DeepSeek Flash, Claude
@@ -420,8 +422,8 @@ med Opus eller Haiku, en NVIDIA-model eller en lokal model) og sætter flueben v
 den lokale model, så intet af koden sendes til skyen**; det låser planlæggeren til den lokale
 model og viser kun lokale modeller til workeren. Filtypen vælger
 værktøjerne, og et manglende værktøj har en **⬇ Hent**-knap; **📂 Browse** åbner filvinduet på
-selve pc'en, mens en filbrowser åbner i selve siden fra en anden enhed, eller du vælger en fil
-fra enhedens eget lager, som sendes i stykker på 4 MB med statuslinje. Programmet læses kun,
+selve pc'en, mens en filbrowser åbner i selve siden fra en anden enhed, eller du vælger én eller flere filer
+fra enhedens eget lager, som sendes én efter én i stykker på 4 MB med statuslinje. Programmerne læses kun,
 startes eller installeres aldrig. Jobbet kører i baggrunden på pc'en, så du kan lukke arket; når det er
 færdigt, starter du analysen fra arket. Se [Reverse engineering](Reverse-Engineering-da).
 

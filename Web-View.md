@@ -268,6 +268,8 @@ Shows how the worker is instructed. On a wide screen the cards stand side by sid
 - **Workerens faste regler** (the worker's fixed rules) – the rules as they are written in the code. `{CTX}` is the worker's context window, `{USABLE}` about 70 % of it; the orchestrator inserts the real numbers.
 - **Prompt for et worker-forsøg** (prompt of a worker attempt) – the latest saved worker prompts, one per attempt (each attempt starts with a fresh, empty context). Each attempt also shows which worker and model it got, and a **⇄ model skiftet** (model switched) tag if the model changed since the previous attempt. Tap one to see the exact prompt it got and the details of the attempt: worker, model, context size, fresh empty context, whether it follows a failure, and what the model switched from. On a wide screen the prompt opens beside the list.
 
+- **Craft Anything til workeren** – Til or Fra (default: Fra, but Til in new reverse engineering projects): gives the worker (dsh or Claude, not Hermes) Craft Anything's reading tools for finished programs, only files in the project folder; adds about 4,300 tokens to every model call.
+
 ### Dokumentation
 A file tree on the left and a reader on the right. The tree lists the documentation files of the shown project, its wiki copy in `.wiki-cache`, the orchestrator's own documentation and its wiki copy: Markdown (`.md`, `.markdown`) and reStructuredText, plus `README`, `LICENSE`, `CHANGELOG`, `HANDOVER` and the like (also as `.txt`). Git-ignored files, folders such as `node_modules` and hidden files are left out.
 
@@ -416,7 +418,8 @@ for your answer), with **👁 Vis** (show). One tap switches to that project. A 
 another browser does not change which project this browser shows.
 
 At the top of the project picker is **🔬 Reverse engineer et program** (reverse engineer a
-program). It opens a sheet where you pick a program file, write what you want to know,
+program). It opens a sheet where you pick one or more program files (up to 20; Ctrl+click;
+they must be of the same kind), write what you want to know,
 optionally name the project, pick a working folder under **Arbejdsmappe** (each analysis gets
 its own subfolder there), choose the planner under **Planlægger** (DeepSeek, Claude with Opus,
 Sonnet or Haiku, an NVIDIA model or the local model), choose the worker under **Worker**
@@ -425,8 +428,8 @@ Sonnet or Haiku, an NVIDIA model or the local model), choose the worker under **
 locks the planner to the local model and lists only local models for the worker). The file
 type decides the tools, and a missing tool has a
 **⬇ Hent** (fetch) button; **📂 Browse** opens the file dialog on the PC itself, while from
-another device a file browser opens in the page, or you pick a file from the device's own
-storage and it is sent in pieces of 4 MB with a progress bar. The program is only read, never started or installed. The
+another device a file browser opens in the page, or you pick one or more files from the device's own
+storage and they are sent one after another in pieces of 4 MB with a progress bar. The programs are only read, never started or installed. The
 job runs in the background on the PC, so you can close the sheet; when it is done, start the
 analysis from the sheet. See [Reverse Engineering](Reverse-Engineering).
 

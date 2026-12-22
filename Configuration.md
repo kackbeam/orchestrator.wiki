@@ -41,6 +41,7 @@ Settings come from three places, strongest first:
 | `ORCH_CLAUDE_WORKER_MODEL` | `opus` | The Claude Code model when Claude is the worker for every task (`--worker claude`): `opus` or `haiku` |
 | `ORCH_LOOP_ABORT` | 8 | Stops the worker when it calls the same tool with the same arguments this many times in a row; the attempt counts as failed. A tip from the guard first gets a few calls to work; twice the limit always stops. `0` = never |
 | `ORCH_WORKER_EXTRA_RULES` | | Your own extra rules, added at the end of every worker prompt from the next attempt (also set on the Orchestrator tab) |
+| `ORCH_CRAFT_ANYTHING` | 0 | `1` gives the worker Craft Anything's reading tools for programs (dsh and Claude, not Hermes; only files in the project folder; requires Craft Anything installed). On in new reverse engineering projects |
 | `ORCH_WORKER_CONTEXT_K` | 256 (dsh) / 64 (hermes) | Worker context in k tokens, as told in the prompts |
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Max minutes per model call from dsh to Ollama (via the live proxy) |
 | `ORCH_NO_LIVE` | | `1` turns the live proxy off |
