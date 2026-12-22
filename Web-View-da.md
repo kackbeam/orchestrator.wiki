@@ -168,8 +168,8 @@ Modellen, mens den arbejder, delt i tre:
 - **📋 To-do** (højre side) – workerens egen to-do-liste, hvis den har lavet en, ellers planen og
   trinnene trukket ud af dens tænkning.
 
-På telefonen står 📋 To-do ved siden af 🛠 Handlinger i Live, og 💭 Overvejelser har sin egen fane
-(**💭 Overvejelser**). På en computer står de tre ruder side om side som lige brede, faste
+På telefonen viser Live kun 🛠 Handlinger, og 📋 To-do har sin egen fane; 💭 Overvejelser vises
+ikke. På en computer står de tre ruder side om side som lige brede, faste
 kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
 
 ![Live-visning på en computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
