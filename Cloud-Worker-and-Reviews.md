@@ -161,18 +161,28 @@ review per milestone.
 
 ### Learned rules
 
-When the same kind of weakness shows up in the worker model's review in at least two
-milestones (across your projects), a judge – Claude or DeepSeek, as for the worker score –
-may suggest a short rule against it. The suggestion waits under **🎓 Lærte regler** on the
+The best source is the test review. When it keeps sending the model's tasks back for the
+same kind of fault – at least three tasks from two milestones, across your projects – a
+judge sorts the findings into general kinds of fault and suggests a short rule against the
+most common kind. A rule may sharpen one of the worker's fixed rules (quoted word for word),
+but never loosen one; a rule that names a file, an identifier or a milestone from a single
+project is refused. A task also counts as sent back when the worker got the findings while
+still on the task and fixed them. Otherwise, when the same kind of weakness shows up in the
+worker model's review in at least two milestones, a judge may suggest a short rule against
+it. The judge is Claude or DeepSeek, as for the worker score.
+
+The suggestion waits under **🎓 Lærte regler** on the
 Orchestrator tab; a badge on the tab and the question when a milestone is done (and its push
 message) say how many wait. You approve it with **✔ Brug**, edit it, or reject it with
 **✕ Afvis**; a rejected rule is not suggested again, and you can still choose **↩ Brug
 alligevel**. An approved rule is added to the worker's prompt from the next attempt, for that
-model in every project, and the rule shows the model's average score before and after,
-comparing only milestones of the same kind (with or without a review). The
+model in every project. A rule from the test reviews shows how many tasks were sent back
+before and after it was approved (a task under way then counts on neither side); the other
+kind shows the model's average score before and after, comparing only milestones of the same
+kind (with or without a review). The
 context size in a local model's name does not matter (`qwen4-35b-64k` and `qwen4-35b-128k`
 share rules), and a model never gets another model's rules. At most 8 approved rules per model
-and 3 waiting. It requires the worker score; `ORCH_WORKER_LESSONS=0` (or ⚙ → Kontrol) turns
+and 3 waiting. It requires the test review or the worker score; `ORCH_WORKER_LESSONS=0` (or ⚙ → Kontrol) turns
 suggestions off and stops using the rules in this project. The model test never uses them.
 
 The rules are kept in `worker-lessons.json` in the orchestrator folder (not in git).
