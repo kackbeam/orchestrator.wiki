@@ -173,6 +173,15 @@ Viser, hvad workeren får besked om. På en bred skærm står kortene ved siden 
 - **Workerens faste regler** – sådan står reglerne i koden. `{CTX}` er workerens kontekstvindue, `{USABLE}` ca. 70 % af det; orchestratoren indsætter de rigtige tal.
 - **Prompt for et worker-forsøg** – de seneste gemte worker-prompts, én pr. forsøg (hvert forsøg starter med ny, tom kontekst). Hvert forsøg viser også hvilken worker og model det fik, og et mærke **⇄ model skiftet**, hvis modellen er skiftet siden sidste forsøg. Tryk på et for at se den præcise prompt, det fik, og oplysningerne om forsøget: worker, model, kontekststørrelse, ny tom kontekst, om det er efter en fejl, og hvad modellen er skiftet fra. På en bred skærm åbner prompten ved siden af listen.
 
+### Dokumentation
+Et filtræ til venstre og en læsevisning til højre. Træet viser dokumentationsfilerne i det viste projekt, dets wiki-kopi i `.wiki-cache`, orchestratorens egen dokumentation og dens wiki-kopi: Markdown (`.md`, `.markdown`) og reStructuredText samt `README`, `LICENSE`, `CHANGELOG`, `HANDOVER` og lignende (også som `.txt`). Filer, git ignorerer, mapper som `node_modules` samt skjulte filer er udeladt.
+
+- Feltet **Find en fil …** filtrerer efter sti, og **⇕** folder eller åbner alle mapper.
+- Vælg en fil for at læse den: Markdown vises formateret med overskrifter, lister, tabeller, kodeblokke, opgavelister og billeder; andre dokumentfiler som ren tekst. Et link til et andet dokument på listen åbner det, et overskriftslink hopper ned på siden, og eksterne links åbnes i en ny fane. Overskriften viser filens ændringstid og størrelse.
+- Fanen husker den sidste fil, du åbnede. Første gang vælger den `README.da.md`, `README.md` eller `HANDOVER.md` fra projektet, hvis en findes, ellers den første fil på listen.
+- På telefonen skiftes træet og læsevisningen; **‹ Filer** går tilbage til træet.
+- Kun de viste dokumentfiler kan læses – ikke kildekode, indstillinger eller nøgler. Et dokument over 2 MB vises afkortet fra begyndelsen med en note, og billeder over 15 MB vises ikke.
+
 ### Indstillinger
 ⚙-fanen. Øverst deler tre grupper indstillingerne: **⚙ Kørsel**, **🧪 Modeller og test** og
 **🖥 System**, plus **Alle**; siden husker valget.

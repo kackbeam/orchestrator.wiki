@@ -181,6 +181,15 @@ Shows how the worker is instructed. On a wide screen the cards stand side by sid
 - **Workerens faste regler** (the worker's fixed rules) – the rules as they are written in the code. `{CTX}` is the worker's context window, `{USABLE}` about 70 % of it; the orchestrator inserts the real numbers.
 - **Prompt for et worker-forsøg** (prompt of a worker attempt) – the latest saved worker prompts, one per attempt (each attempt starts with a fresh, empty context). Each attempt also shows which worker and model it got, and a **⇄ model skiftet** (model switched) tag if the model changed since the previous attempt. Tap one to see the exact prompt it got and the details of the attempt: worker, model, context size, fresh empty context, whether it follows a failure, and what the model switched from. On a wide screen the prompt opens beside the list.
 
+### Dokumentation
+A file tree on the left and a reader on the right. The tree lists the documentation files of the shown project, its wiki copy in `.wiki-cache`, the orchestrator's own documentation and its wiki copy: Markdown (`.md`, `.markdown`) and reStructuredText, plus `README`, `LICENSE`, `CHANGELOG`, `HANDOVER` and the like (also as `.txt`). Git-ignored files, folders such as `node_modules` and hidden files are left out.
+
+- The field **Find en fil …** (find a file) filters by path, and **⇕** folds or unfolds all folders.
+- Pick a file to read it: Markdown is shown formatted with headings, lists, tables, code blocks, task lists and images; other doc files as plain text. A link to another listed document opens it, a heading link jumps down the page, and external links open in a new tab. The header shows the file's modified time and size.
+- The tab remembers the last file you opened. The first time, it picks `README.da.md`, `README.md` or `HANDOVER.md` from the project if one exists, otherwise the first listed file.
+- On the phone the tree and the reader take turns; **‹ Filer** (files) goes back to the tree.
+- Only the listed documentation files can be read – not source code, settings or keys. A document over 2 MB is shown cut at the start with a note, and images over 15 MB are not shown.
+
 ### Settings
 The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run), **🧪 Modeller og
 test** (models and test) and **🖥 System**, plus **Alle** (all); the page remembers the choice.
