@@ -80,7 +80,10 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   model på listen viser sin fart fra den seneste hastighedstest, fx **⚡ 42 tok/s** (ravfarvet
   under 15 tok/s, og "svarede ikke", "nede" eller "fejlede" i rødt, når testen fejlede), med
   datoen tilføjet, når den ikke er målt i dag. Overskriften siger, at ⚡ er farten i den seneste
-  hastighedstest.
+  hastighedstest. Hver model viser også et konteksttal, fx **256k** eller **1M**: hvor mange
+  tokens modellen kan rumme. For en lokal planlægger er det altid 64k, som er det, den kører
+  med; en cloud-worker bruger højst 256k af modellens kontekst. Lokale modellers tal kommer fra
+  dsh-profilen.
 - **☀️ Skærm** ved siden af projektnavnet holder telefonens skærm tændt, mens siden er åben.
   Det kræver https (Tailscale-adressen) og husker dit valg.
 - **📝 Tip** sender en besked til workeren. Den føjes til workerens næste modelkald, mens den

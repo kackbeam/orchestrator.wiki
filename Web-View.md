@@ -85,6 +85,9 @@ readable form, e.g. **Qwen4 35B · 64k**.
   its speed from the latest speed test, e.g. **⚡ 42 tok/s** (amber when under 15 tok/s, and
   "svarede ikke", "nede" or "fejlede" in red when the test failed), with the date added when
   it was not measured today. The header notes that ⚡ is the speed from the latest speed test.
+  Each model also shows a context number, e.g. **256k** or **1M**: how many tokens the model
+  can hold. For a local planner it is always 64k, which is what it runs with; a cloud worker
+  uses at most 256k of the model's context. Local models' numbers come from the dsh profile.
 - **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
   open. It needs https (the Tailscale address) and remembers your choice.
 - **📝 Tip** sends a message to the worker. It is added to the worker's next model call while
