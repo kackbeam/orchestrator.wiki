@@ -179,8 +179,8 @@ change.
   wrong from the second task or attempt on, so it is hidden.
 - **Stopped and down tests.** A stopped test and a test where the model was down both stay
   out of the average on the leaderboard; a stopped one is shown with ⏹.
-- **The model test's own settings.** The project's cloud model pool and extra worker rules do
-  not reach the model test, so the model under test and the task stay the same.
+- **The model test's own settings.** The project's cloud model pool, extra worker rules and
+  learned rules do not reach the model test, so the model under test and the task stay the same.
 - **Where things live.** Results in `bench\results.jsonl`, status in `bench\status.json`,
   logs and the temporary projects in `bench\runs\`. The `bench\` folder is not in git.
 

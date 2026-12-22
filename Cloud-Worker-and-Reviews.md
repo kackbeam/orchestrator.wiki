@@ -155,6 +155,23 @@ milestones); a calculated score only counts for a model no judge has graded, sin
 not on the same scale. Under ⚙ the card **modeller i praksis** (models in practice) shows each
 model's ⭐ score and a foldable list of the score and review per milestone.
 
+### Learned rules
+
+When the same kind of weakness shows up in the worker model's review in at least two
+milestones (across your projects), a judge – Claude or DeepSeek, as for the worker score –
+may suggest a short rule against it. The suggestion waits under **🎓 Lærte regler** on the
+Orchestrator tab; a badge on the tab and the question when a milestone is done (and its push
+message) say how many wait. You approve it with **✔ Brug**, edit it, or reject it with
+**✕ Afvis**; a rejected rule is not suggested again, and you can still choose **↩ Brug
+alligevel**. An approved rule is added to the worker's prompt from the next attempt, for that
+model in every project, and the rule shows the model's average score before and after. The
+context size in a local model's name does not matter (`qwen4-35b-64k` and `qwen4-35b-128k`
+share rules), and a model never gets another model's rules. At most 8 approved rules per model
+and 3 waiting. It requires the worker score; `ORCH_WORKER_LESSONS=0` (or ⚙ → Kontrol) turns
+suggestions off and stops using the rules in this project. The model test never uses them.
+
+The rules are kept in `worker-lessons.json` in the orchestrator folder (not in git).
+
 ## Cost
 
 Rough numbers with `deepseek-flash`:

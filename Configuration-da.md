@@ -91,6 +91,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews af fejlede tests pr. forsøg |
 | `ORCH_LOOP_REVIEWS` | 2 | Reviews, når workeren går i ring, pr. forsøg |
 | `ORCH_WORKER_SCORE` | `claude` | Hvem der giver worker-modellen karakter efter hver milepæl: `claude`, `deepseek` eller `0` (fra). Kan dommeren ikke svare, regnes karakteren ud fra de talte fakta |
+| `ORCH_WORKER_LESSONS` | | `0` slår lærte regler fra: ingen forslag, og godkendte regler føjes ikke til workerens prompt i dette projekt |
 
 ## Testbro og billedværktøj
 
@@ -122,6 +123,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `projects.json` | Projekter, der vises i projektvælgeren |
 | `model-mem.json` | Målt hukommelsesforbrug pr. model (til GPU-estimatet) |
 | `report.json` | Morgenrapport til/fra og tidspunkt |
+| `worker-lessons.json` | Lærte regler pr. worker-model: godkendte, ventende og afviste, fælles for alle projekter |
 | `bench\` | Resultater, status, logs og midlertidige projekter fra [modeltesten](Model-Test-da) og hastighedstesten |
 | `reverse-job.json` | Det seneste [reverse engineering](Reverse-Engineering-da)-job til websiden |
 | `re-tools\` | Hentede værktøjer til [reverse engineering](Reverse-Engineering-da) |

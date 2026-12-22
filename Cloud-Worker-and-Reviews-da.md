@@ -149,6 +149,23 @@ milepæle); en beregnet karakter tæller kun for en model, ingen dommer har bed�
 er på samme skala. Under ⚙ viser kortet **modeller i praksis** hver models ⭐-karakter og en
 liste, der kan foldes ud, med karakteren og reviewet pr. milepæl.
 
+### Lærte regler
+
+Går den samme slags svaghed igen i worker-modellens review i mindst to milepæle (på tværs af
+dine projekter), kan en dommer – Claude eller DeepSeek, som for worker-karakteren – foreslå en
+kort regel mod den. Forslaget venter under **🎓 Lærte regler** på Orchestrator-fanen; et mærke
+på fanen og spørgsmålet, når en milepæl er færdig (og dets push-besked), siger, hvor mange der
+venter. Du godkender det med **✔ Brug**, retter det eller afviser det med **✕ Afvis**; en afvist
+regel foreslås ikke igen, og du kan stadig vælge **↩ Brug alligevel**. En godkendt regel føjes
+til workerens prompt fra næste forsøg, for den model i alle projekter, og reglen viser
+modellens gennemsnitskarakter før og efter. Kontekststørrelsen i en lokal models navn betyder
+ikke noget (`qwen4-35b-64k` og `qwen4-35b-128k` deler regler), og en model får aldrig en anden
+models regler. Højst 8 godkendte regler pr. model og 3, der venter. Det kræver karakter til
+workeren; `ORCH_WORKER_LESSONS=0` (eller ⚙ → Kontrol) slår forslag fra og holder op med at
+bruge reglerne i dette projekt. Modeltesten bruger dem aldrig.
+
+Reglerne gemmes i `worker-lessons.json` i orchestrator-mappen (ikke i git).
+
 ## Pris
 
 Grove tal med `deepseek-flash`:

@@ -91,6 +91,7 @@ Settings come from three places, strongest first:
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews of failed tests per attempt |
 | `ORCH_LOOP_REVIEWS` | 2 | Reviews when the worker goes in circles, per attempt |
 | `ORCH_WORKER_SCORE` | `claude` | Who grades the worker model after each milestone: `claude`, `deepseek` or `0` (off). Without a usable answer from the judge, the score is calculated from the counted facts |
+| `ORCH_WORKER_LESSONS` | | `0` turns learned rules off: no suggestions, and approved rules are not added to the worker's prompt in this project |
 
 ## Test bridge and image tool
 
@@ -122,6 +123,7 @@ Settings come from three places, strongest first:
 | `projects.json` | Projects shown in the project picker |
 | `model-mem.json` | Measured model memory use (for the GPU-fit estimate) |
 | `report.json` | Morning report on/off and time |
+| `worker-lessons.json` | Learned rules per worker model: approved, waiting and rejected, shared by all projects |
 | `bench\` | [Model test](Model-Test) and speed test results, status, logs and temporary projects |
 | `reverse-job.json` | The latest [reverse engineering](Reverse-Engineering) job for the web view |
 | `re-tools\` | Downloaded tools for [reverse engineering](Reverse-Engineering) |

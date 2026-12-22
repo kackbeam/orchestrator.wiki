@@ -190,7 +190,7 @@ continue from the uncommitted changes.
 ## New code without a restart
 
 `run` starts the orchestrator itself as a child process. Between tasks (and before planning
-a new milestone) it checks whether `orchestrator.py`, `liveproxy.py`, `worker_score.py` or
+a new milestone) it checks whether `orchestrator.py`, `liveproxy.py`, `worker_score.py`, `worker_lessons.py` or
 `orch_common.py` changed. If so, and
 the new code compiles, it saves its state and restarts on the new code ("↻ Ny
 orchestrator-kode fundet"). The running task is always finished first; new code with a
