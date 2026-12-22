@@ -100,8 +100,7 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
 - **📝 Tip** sender en besked til workeren. Den føjes til workerens næste modelkald, mens den
   arbejder (via live-proxyen), og til alle senere forsøg på opgaven.
   Det samme vindue kan bede planlæggeren (den, du valgte i topbjælken) om ét konkret tip til projektet,
-  med et valgfrit spørgsmål. Svaret viser en kort forklaring og en foreslået besked; **Brug som besked til workeren**
-  lægger den i beskedfeltet, hvor du kan redigere den, før du sender den.
+  med et valgfrit spørgsmål. Svaret viser en kort forklaring, den præcise tekst der sendes til workeren, og to knapper: **📨 Send planlæggerens tip til workeren** sender den med det samme, og kortet ryddes, når den er sendt; **✏️ Rediger først** lægger teksten i beskedfeltet, hvor du kan ændre den, før du sender.
   Planlæggeren kører i baggrunden, og svaret gemmes i `.orch/PLANNER_TIP.json`, som ikke committes.
   Beder du om et nyt tip, skjules det forrige straks, så dets send-knap ikke kan sende det gamle tip.
   Er svaret ikke kommet efter 15 minutter, vises det som fejlet.
