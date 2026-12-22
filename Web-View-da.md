@@ -89,8 +89,9 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   tokens modellen kan rumme. For en lokal planlægger er det altid 64k, som er det, den kører
   med; en cloud-worker bruger højst 256k af modellens kontekst. Lokale modellers tal kommer fra
   dsh-profilen. En worker med en worker-karakter viser også sit gennemsnit på tværs af alle
-  projekter, fx **⭐ 7,5 (4)**: gennemsnittet og antal milepæle i parentes. En karakter regnet ud
-  fra tallene tæller kun for en model, ingen dommer har bedømt.
+  projekter, fx **⭐ 7,5 (4)**: gennemsnittet og antal milepæle i parentes. Kun den bedste slags
+  karakter, en model har, tæller: fra en dommer med review, fra en dommer uden review eller
+  regnet ud fra tallene.
 - **☀️ Skærm** ved siden af projektnavnet holder telefonens skærm tændt, mens siden er åben.
   Det kræver https (Tailscale-adressen) og husker dit valg.
 - **📝 Tip** sender en besked til workeren. Den føjes til workerens næste modelkald, mens den
@@ -202,7 +203,7 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
   - **📋 Opgaver**: hvad hver opgave gav, eller dens mål, hvis den ikke er færdig. Den aktuelle
     opgave har en levende linje. Klik på en opgave for at læse mere.
   - **🙋 Dine ønsker**: dem, der er med i milepælen, og dem, der er udsat.
-  - **⭐ Workerens karakter**: efter milepælen får hver model, der arbejdede i den, en karakter fra 1 til 10 med et par sætninger om, hvordan det gik, og hvad der kostede ekstra forsøg, plus op til tre plus- og minuspunkter. En linje nedenunder summerer de talte fakta: opgaver, forsøg, fejlede tests, gentagne værktøjskald og værktøjsfejl. En lille tekst siger, hvem der bedømte (*bedømt af Claude* eller *bedømt af DeepSeek*), eller at den er *regnet ud fra tallene*. Slås fra med `ORCH_WORKER_SCORE=0`.
+  - **⭐ Workerens karakter**: efter milepælen får hver model, der arbejdede i den, en karakter fra 1 til 10 med et par sætninger om, hvordan det gik, og hvad der kostede ekstra forsøg, plus op til tre plus- og minuspunkter. En linje nedenunder summerer de talte fakta: opgaver, forsøg, fejlede tests, gentagne værktøjskald og værktøjsfejl. En lille tekst siger, hvem der bedømte (*bedømt af Claude* eller *bedømt af DeepSeek*), eller at den er *regnet ud fra tallene*; har ingen reviewet milepælens arbejde, står der *· ingen review af arbejdet*. Slås fra med `ORCH_WORKER_SCORE=0`.
   - **🧐 Gennemgang af milepælen**: reviewerens opsummering og fund.
   - **🕒 Tidslinje**: alle forsøg på en tidsakse, farvet lokal / sky / Claude / fejlet.
 - **En opgave:** dens status i én sætning, dens mål, hvad der kom ud af den, og fund fra

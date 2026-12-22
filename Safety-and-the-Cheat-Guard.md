@@ -19,8 +19,14 @@ After a passing test, before committing, the orchestrator inspects the changes. 
 asks you if:
 
 - **a test file was changed, deleted or renamed** without being listed in the task's files.
-  Test files are the test command's script, `test_*`, `selftest_*`, `check_*` and `tests/`.
+  Test files are the test command's script, `test_*`, `selftest_*`, `check_*`, `tests/`,
+  `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go`, `*_spec.rb` and class names like
+  `FooTest.cs` (but not `latest.cs` or `contest.py`).
   (Reports in `findings/`, e.g. `findings/test_build.txt`, are not test files.)
+- **a test is turned off or checks nothing:** e.g. `pytest.skip`, `xfail`, `@unittest.skip`,
+  `skipTest`, `it.skip`, `xit`, `@Disabled`, `t.Skip()`, `[Fact(Skip = …)]`, `assert True`,
+  `assertTrue(true)` or `expect(true)`. A skip with a condition (`skipif`, `skipUnless`) is
+  ordinary.
 - **a new line looks like a temporary hack:** `TEMP DIAG`, `DEBUG-MIDLERTIDIG`, `mock`, `fake`,
   `MemReg`, or "midlertidig" (temporary) together with words like diagnosis, debug, hack, fix,
   code, patch. Markdown files, `.orch`, very long minified lines and phrases like "no mocks"
@@ -72,7 +78,10 @@ On the [web view](Web-View#questions) the same choices are buttons, with the dif
 - **Commits made outside the orchestrator** while a task runs (by you or another session)
   are not the worker's work. The cheat guard and the test review compare the staged changes
   with HEAD, not with the commit the task started from, and such commits are named in the
-  log ("ℹ … lavet uden om orkestratoren") so you can see them.
+  log ("ℹ … lavet uden om orkestratoren") so you can see them. Commits the worker makes
+  itself, although it is told not to, are recognised from its log (the hash in git's answer
+  or the commit message), named in the log with ⚠, and checked by the guard and test review
+  too.
 
 ## Sandbox
 

@@ -94,8 +94,8 @@ readable form, e.g. **Qwen4 35B · 64k**.
   can hold. For a local planner it is always 64k, which is what it runs with; a cloud worker
   uses at most 256k of the model's context. Local models' numbers come from the dsh profile.
   A worker with a worker score also shows its average across all projects, e.g. **⭐ 7,5 (4)**:
-  the average and the number of milestones in parentheses. A calculated score only counts for a
-  model no judge has graded.
+  the average and the number of milestones in parentheses. Only the best kind of score a
+  model has counts: from a judge with a review, from a judge without one, or calculated.
 - **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
   open. It needs https (the Tailscale address) and remembers your choice.
 - **📝 Tip** sends a message to the worker. It is added to the worker's next model call while
@@ -208,7 +208,7 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
   - **📋 Opgaver** (tasks): what each task gave, or its goal if it is not done. The current task
     has a live line. Click a task to read more.
   - **🙋 Dine ønsker** (your wishes): those that are part of the milestone and those put off.
-  - **⭐ Workerens karakter** (the worker's score): after the milestone, each model that worked in it gets a 1–10 score with a few sentences on how it went and what cost extra tries, plus up to three plus and minus points. A line below sums up the counted facts: tasks, attempts, failed tests, repeated tool calls and tool errors. A small label says who judged it (*bedømt af Claude* or *bedømt af DeepSeek*) or that it was calculated from the numbers (*regnet ud fra tallene*). Off with `ORCH_WORKER_SCORE=0`.
+  - **⭐ Workerens karakter** (the worker's score): after the milestone, each model that worked in it gets a 1–10 score with a few sentences on how it went and what cost extra tries, plus up to three plus and minus points. A line below sums up the counted facts: tasks, attempts, failed tests, repeated tool calls and tool errors. A small label says who judged it (*bedømt af Claude* or *bedømt af DeepSeek*) or that it was calculated from the numbers (*regnet ud fra tallene*); when nobody reviewed the milestone's work it adds *· ingen review af arbejdet* (no review of the work). Off with `ORCH_WORKER_SCORE=0`.
   - **🧐 Gennemgang af milepælen** (review): the reviewer's summary and findings.
   - **🕒 Tidslinje** (timeline): every attempt on a time axis, coloured local / cloud / Claude / failed.
 - **A task:** its status in one sentence, its goal, what came out of it and the review findings.

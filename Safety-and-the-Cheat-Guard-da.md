@@ -19,8 +19,13 @@ Efter en bestået test, før commit, gennemgår orchestratoren ændringerne. Den
 dig, hvis:
 
 - **en testfil er ændret, slettet eller omdøbt** uden at stå i opgavens filer. Testfiler er
-  testkommandoens script, `test_*`, `selftest_*`, `check_*` og `tests/`. (Rapporter i
-  `findings/`, fx `findings/test_build.txt`, er ikke testfiler.)
+  testkommandoens script, `test_*`, `selftest_*`, `check_*`, `tests/`, `__tests__/`, `*.test.*`,
+  `*.spec.*`, `*_test.go`, `*_spec.rb` og klassenavne som `FooTest.cs` (men ikke `latest.cs`
+  eller `contest.py`). (Rapporter i `findings/`, fx `findings/test_build.txt`, er ikke testfiler.)
+- **en test er slået fra eller tjekker intet:** fx `pytest.skip`, `xfail`, `@unittest.skip`,
+  `skipTest`, `it.skip`, `xit`, `@Disabled`, `t.Skip()`, `[Fact(Skip = …)]`, `assert True`,
+  `assertTrue(true)` eller `expect(true)`. Et skip med en betingelse (`skipif`, `skipUnless`) er
+  almindeligt.
 - **en ny linje ligner et midlertidigt hack:** `TEMP DIAG`, `DEBUG-MIDLERTIDIG`, `mock`, `fake`,
   `MemReg`, eller "midlertidig" sammen med ord som diagnose, debug, hack, fix, kode, patch.
   Markdown-filer, `.orch`, meget lange minificerede linjer og vendinger som "ingen mocks"
@@ -71,7 +76,9 @@ På [websiden](Web-View-da) er de samme valg knapper, med diffen et tryk væk.
 - **Commits lavet uden om orchestratoren**, mens en opgave kører (af dig eller en anden
   session), er ikke workerens arbejde. Snydevagten og test-reviewet sammenligner de stagede
   ændringer med HEAD, ikke med den commit, opgaven startede fra, og sådanne commits nævnes i
-  loggen ("ℹ … lavet uden om orkestratoren"), så du kan se dem.
+  loggen ("ℹ … lavet uden om orkestratoren"), så du kan se dem. Commits, workeren selv laver,
+  selvom den ikke må, findes ud fra dens log (hashen i gits svar eller commit-beskeden), nævnes
+  i loggen med ⚠ og tjekkes også af vagten og test-reviewet.
 
 ## Sandkasse
 

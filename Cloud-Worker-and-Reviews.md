@@ -99,7 +99,8 @@ and a local model also works with `--no-cloud`.
 
 ### Test review
 If a task writes or changes a test (the test command's script, or `test_*`, `selftest_*`,
-`check_*`, `tests/`), the test is reviewed as soon as it passes, while the worker is still on
+`check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go` or a class like
+`FooTest.cs`), the test is reviewed as soon as it passes, while the worker is still on
 the task: does it really test "done when"? Could it pass while the code doesn't work? Is it
 flaky? Are there leftovers of diagnostics? Important findings about the program go straight to
 the worker in the same session (the test bridge then exits with code 4), so it can fix the
@@ -139,8 +140,9 @@ attempt; the model test never gets this help.
 After each milestone the worker models that worked in it get a short review and a 1–10 score,
 saved on the milestone in `plan.json` and shown in the Plan tab, in the question when the
 milestone is done, and in the worker list under ⚙. The judge gets the counted
-facts, the worker's summaries, the output of failed tests and the milestone review's
-important findings. Claude judges by default and uses a little of your Claude subscription;
+facts, the worker's whole summary, the output of failed tests and the milestone review's
+important findings, and is told when nobody reviewed the work: then missing findings mean
+nothing, and 9 or 10 is only given for reviewed work. Claude judges by default and uses a little of your Claude subscription;
 with `ORCH_WORKER_SCORE=deepseek`, or when Claude can't answer, DeepSeek judges. If neither
 gives a usable answer, the score is calculated from the facts: tasks, attempts, failed
 tests, repeated tool calls and tool errors. A project that keeps everything local sends
@@ -151,9 +153,11 @@ of `{"title", "score"}` – are saved on the done milestones that have no score 
 file is removed afterwards.
 
 The model's average across all projects is shown in the worker lists (⭐ average and number of
-milestones); a calculated score only counts for a model no judge has graded, since the two are
-not on the same scale. Under ⚙ the card **modeller i praksis** (models in practice) shows each
-model's ⭐ score and a foldable list of the score and review per milestone.
+milestones). Scores are on three scales – from a judge with a review, from a judge without
+one, and calculated – and only the best kind a model has counts; a score without a review is
+marked *· ingen review af arbejdet* (no review of the work). Under ⚙ the card **modeller i
+praksis** (models in practice) shows each model's ⭐ score and a foldable list of the score and
+review per milestone.
 
 ### Learned rules
 
@@ -164,7 +168,8 @@ Orchestrator tab; a badge on the tab and the question when a milestone is done (
 message) say how many wait. You approve it with **✔ Brug**, edit it, or reject it with
 **✕ Afvis**; a rejected rule is not suggested again, and you can still choose **↩ Brug
 alligevel**. An approved rule is added to the worker's prompt from the next attempt, for that
-model in every project, and the rule shows the model's average score before and after. The
+model in every project, and the rule shows the model's average score before and after,
+comparing only milestones of the same kind (with or without a review). The
 context size in a local model's name does not matter (`qwen4-35b-64k` and `qwen4-35b-128k`
 share rules), and a model never gets another model's rules. At most 8 approved rules per model
 and 3 waiting. It requires the worker score; `ORCH_WORKER_LESSONS=0` (or ⚙ → Kontrol) turns

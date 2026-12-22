@@ -95,7 +95,8 @@ og en lokal model virker også med `--no-cloud`.
 
 ### Test-review
 Skriver eller ændrer en opgave en test (testkommandoens script, eller `test_*`, `selftest_*`,
-`check_*`, `tests/`), reviewes testen, så snart den består, mens workeren stadig er på opgaven:
+`check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go` eller en klasse som
+`FooTest.cs`), reviewes testen, så snart den består, mens workeren stadig er på opgaven:
 tester den virkelig "færdig når"? Kan den bestå, mens koden ikke virker? Er den ustabil? Er der
 rester af diagnose? Vigtige fund om programmet går direkte til workeren i samme session
 (testbroen afslutter så med kode 4), så den kan rette testen og køre igen. Ved opgavens
@@ -133,8 +134,9 @@ modeltesten får aldrig denne hjælp.
 Efter hver milepæl får de worker-modeller, der arbejdede i den, et kort review og en karakter
 fra 1 til 10, gemt på milepælen i `plan.json` og vist på Plan-fanen, i spørgsmålet når
 milepælen er færdig, og i workerlisten under ⚙. Dommeren får de talte
-fakta, workerens opsummeringer, udskriften fra fejlede tests og milepæls-reviewets vigtige
-fund. Claude bedømmer som standard og bruger lidt af dit Claude-abonnement; med
+fakta, hele workerens opsummering, udskriften fra fejlede tests og milepæls-reviewets vigtige
+fund, og får at vide, når ingen har reviewet arbejdet: så betyder manglende fund ingenting, og
+9 eller 10 gives kun for reviewet arbejde. Claude bedømmer som standard og bruger lidt af dit Claude-abonnement; med
 `ORCH_WORKER_SCORE=deepseek`, eller når Claude ikke kan svare, bedømmer DeepSeek. Giver ingen
 af dem et brugbart svar, regnes karakteren ud fra fakta: opgaver, forsøg, fejlede tests,
 gentagne værktøjskald og værktøjsfejl. Et projekt, der kun kører lokalt, sender intet til
@@ -145,9 +147,10 @@ liste af `{"title", "score"}` – gemt på de færdige milepæle, der endnu ikke
 og filen fjernes bagefter.
 
 Modellens gennemsnit på tværs af alle projekter vises i worker-listerne (⭐ gennemsnit og antal
-milepæle); en beregnet karakter tæller kun for en model, ingen dommer har bedømt, da de to ikke
-er på samme skala. Under ⚙ viser kortet **modeller i praksis** hver models ⭐-karakter og en
-liste, der kan foldes ud, med karakteren og reviewet pr. milepæl.
+milepæle). Karakterer er på tre skalaer – fra en dommer med et review, fra en dommer uden og
+regnet ud – og kun den bedste slags, en model har, tæller; en karakter uden review står med
+*· ingen review af arbejdet*. Under ⚙ viser kortet **modeller i praksis** hver models
+⭐-karakter og en liste, der kan foldes ud, med karakteren og reviewet pr. milepæl.
 
 ### Lærte regler
 
@@ -158,7 +161,8 @@ på fanen og spørgsmålet, når en milepæl er færdig (og dets push-besked), s
 venter. Du godkender det med **✔ Brug**, retter det eller afviser det med **✕ Afvis**; en afvist
 regel foreslås ikke igen, og du kan stadig vælge **↩ Brug alligevel**. En godkendt regel føjes
 til workerens prompt fra næste forsøg, for den model i alle projekter, og reglen viser
-modellens gennemsnitskarakter før og efter. Kontekststørrelsen i en lokal models navn betyder
+modellens gennemsnitskarakter før og efter, kun blandt milepæle af samme slags (med eller uden
+review). Kontekststørrelsen i en lokal models navn betyder
 ikke noget (`qwen4-35b-64k` og `qwen4-35b-128k` deler regler), og en model får aldrig en anden
 models regler. Højst 8 godkendte regler pr. model og 3, der venter. Det kræver karakter til
 workeren; `ORCH_WORKER_LESSONS=0` (eller ⚙ → Kontrol) slår forslag fra og holder op med at

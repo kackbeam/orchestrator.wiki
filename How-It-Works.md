@@ -60,8 +60,10 @@ flowchart TD
 ### The milestone review and commits made outside the orchestrator
 
 The orchestrator only commits its own task commits (`<task id>: …`) and the closing
-documentation commit. Every other commit made while the milestone ran – by you, by another
-session, or "Manuelle ændringer før orchestrator-opgave" – is not the milestone's work:
+documentation commit. Commits the worker makes itself, although it is told not to, are
+recognised from its log and count as the milestone's work. Every other commit made while the
+milestone ran – by you, by another session, or "Manuelle ændringer før orchestrator-opgave" –
+is not the milestone's work:
 
 - files that only those commits changed are left out of the review diff;
 - files they share with the milestone are marked in the diff, so only the milestone's part

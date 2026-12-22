@@ -59,8 +59,10 @@ flowchart TD
 ### Milepæls-reviewet og commits lavet uden om orchestratoren
 
 Orchestratoren committer kun sine egne opgave-commits (`<task id>: …`) og det afsluttende
-dokumentations-commit. Alle andre commits lavet, mens milepælen kørte – af dig, af en anden
-session eller "Manuelle ændringer før orchestrator-opgave" – er ikke milepælens arbejde:
+dokumentations-commit. Commits, workeren selv laver, selvom den ikke må, findes ud fra dens
+log og tæller som milepælens arbejde. Alle andre commits lavet, mens milepælen kørte – af dig,
+af en anden session eller "Manuelle ændringer før orchestrator-opgave" – er ikke milepælens
+arbejde:
 
 - filer, som kun de commits har ændret, er udeladt af review-diffen;
 - filer, de deler med milepælen, er markeret i diffen, så kun milepælens del gennemgås;
