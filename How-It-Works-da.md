@@ -178,8 +178,8 @@ fortsætte fra de ucommittede ændringer.
 ## Ny kode uden genstart
 
 `run` starter selve orchestratoren som en underproces. Mellem opgaverne (og før en ny
-milepæl planlægges) tjekker den, om `orchestrator.py`, `liveproxy.py` eller `worker_score.py`
-er ændret. Er de det,
+milepæl planlægges) tjekker den, om `orchestrator.py`, `liveproxy.py`, `worker_score.py`
+eller `orch_common.py` er ændret. Er de det,
 og kan den nye kode kompilere, gemmer den sin tilstand og genstarter på den nye kode ("↻ Ny
 orchestrator-kode fundet"). Den kørende opgave gøres altid færdig først; ny kode med en
 syntaksfejl ignoreres (med én advarsel). Samme mekanisme bruges til indstillinger gemt på
