@@ -297,6 +297,12 @@ show the average per day. While another test runs you can see it and test this m
 is done; the model list shows each model's latest result, and the same speed is shown next to
 the model in the planner and worker picker at the top of the page.
 
+A checkbox in the card tests all the free NVIDIA models every 8 hours while the web page runs.
+It is off from the start, and under the checkbox it says when the next test starts. The test
+takes 5–20 minutes and needs the PC to be on. A full test you start yourself counts too, so
+the next automatic test is 8 hours later. If a model test or another speed test is running,
+it waits. Turning the checkbox off keeps the time it last tested.
+
 The **⚡ Hastighedstest af flere modeller** (speed test of several models) card below measures
 how fast models write. Tick the cloud models (DeepSeek Flash and the NVIDIA models) and/or pick a
 local Ollama model, choose 1, 2, 3 or 5 runs per model and press **⚡ Start hastighedstest**

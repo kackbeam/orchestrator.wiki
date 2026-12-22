@@ -293,6 +293,12 @@ test, kan du se den og teste denne model, når den er færdig; listen over model
 models seneste resultat, og samme fart vises ved modellen i planlægger- og worker-listen øverst
 på siden.
 
+Et flueben i kortet tester alle de gratis NVIDIA-modeller hver 8. time, mens websiden kører.
+Det er slået fra fra start, og under fluebenet står, hvornår næste test starter. Testen tager
+5–20 minutter og kræver, at pc'en er tændt. En fuld test, du selv starter, tæller også, så
+næste automatiske test først er 8 timer efter. Er en modeltest eller en anden hastighedstest
+i gang, venter den. Slår du fluebenet fra, husker den, hvornår den sidst testede.
+
 Kortet **⚡ Hastighedstest af flere modeller** nedenfor måler, hvor hurtigt
 modeller skriver. Sæt flueben ved cloud-modellerne (DeepSeek Flash og NVIDIA-modellerne) og/eller
 vælg en lokal Ollama-model, vælg 1, 2, 3 eller 5 kørsler pr. model og tryk **⚡ Start
