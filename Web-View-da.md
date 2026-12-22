@@ -108,17 +108,20 @@ den også er nem at læse på en ultrabred skærm.
 
 ### Log
 Alt det, konsollen skriver, som læsbare rækker: tid, et ikon pr. slags linje, tekst. Hver opgave
-er et sammenfoldeligt afsnit med mærker (kører / bestået / fejlet / sendt tilbage / stoppet,
-forsøg, værktøjskald, varighed, model). Færdige afsnit folder sig selv sammen. Værktøjskald får
+er et kort, der kan foldes sammen, med statusfarve og mærker (kører / bestået / fejlet / sendt tilbage / stoppet,
+forsøg, værktøjskald, varighed, model). Færdige kort folder sig selv sammen.
+Tiden vises én gang pr. minut; hold musen over en række for at se dens egen. Værktøjskald får
 et farvet mærke efter slags – læs, ret eller kør – og rækker lyser op, når musen er over dem.
 Kontekstandelen vises kun, når den flytter sig (mindst 3 procentpoint, eller ved eller over
 70 %), så en række ens procenter ikke roder loggen til. Workerens resultat (» RESULTAT) vises
 som dens opsummeringstekst i stedet for rå JSON.
 
-- Filtrene **Alle / Vigtige / Fejl**; ⚠️/❌-tælleren hopper til fejlene.
+- Filtrene **Alle / Vigtige / Fejl**; **Fejl** viser antallet af advarsler (gul) og fejl (rød) i den
+  viste log.
+- **⇕** folder alle opgaver sammen, eller ud, når alle er foldet sammen.
 - 🔍-søgning skjuler rækker, der ikke passer.
 - Stier vises i forhold til projektet, filnavne med fed; lange værktøjslinjer fylder rækken og
-  ender med "…".
+  ender med "…"; klik på rækken for at se hele kommandoen.
 - **🧾 Opgavedetaljer**: commit-diffen, det sidste testoutput, reviewet og workerens svar. På en
   computer åbner de i en kolonne til højre for loggen; kolonnen er lige så høj som den synlige
   log og scroller selv.

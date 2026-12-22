@@ -114,17 +114,20 @@ column (max 1240 px; the Orchestrator tab up to 2000 px on a very wide screen), 
 
 ### Log
 Everything the console prints, as readable rows: time, an icon per kind of line, text. Each
-task is a foldable section with chips (running / passed / failed / sent back / stopped,
-attempt, tool calls, duration, model). Finished sections fold themselves. Tool calls get a
+task is a foldable card with its status colour and chips (running / passed / failed / sent back / stopped,
+attempt, tool calls, duration, model). Finished cards fold themselves. The time is shown once a
+minute; hover over a row to see its own. Tool calls get a
 coloured chip by kind – read, edit or run – and rows highlight on hover. The context share is
 only shown when it moves (at least 3 points, or at or above 70 %), so a run of identical
 percentages doesn't clutter the log. The worker's result (» RESULTAT) is shown as its summary
 text rather than raw JSON.
 
-- Filters **Alle / Vigtige / Fejl** (all / important / errors); the ⚠️/❌ counter jumps to errors.
+- Filters **Alle / Vigtige / Fejl** (all / important / errors); **Fejl** shows the number of warnings
+  (yellow) and errors (red) in the shown log.
+- **⇕** folds all tasks, or unfolds them when all are folded.
 - 🔍 search hides non-matching rows.
 - Paths are shown relative to the project, file names in bold; long tool lines fill the row
-  and end in "…".
+  and end in "…"; click the row to see the whole command.
 - **🧾 Task details**: the commit diff, the last test output, the review and the worker's
   reply. On a computer they open in a column to the right of the log; the column is as tall
   as the visible log and scrolls on its own.
