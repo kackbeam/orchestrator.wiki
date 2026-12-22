@@ -63,6 +63,7 @@ import eller et kald, som Ghidra har fundet i funktionen. Det kan ikke afgøre, 
 
 ## Godt at vide
 
+- **Test-review:** et nyt reverse engineering-projekt starter med test-review slået til; se [Test-review](Cloud-Worker-and-Reviews-da#test-review).
 - **I Log og Live:** et opslag i Ghidra vises som 🐉 ghidra med kommandoens argumenter (fx decompile 0x401a20), og læsning af REA's overblik som 🧬 rea. Statuskortet siger *Slår op i Ghidra* eller *Læser REA's overblik*.
 - **Sky:** dele af den oversatte kode sendes til den valgte planlægger i skyen (DeepSeek, Claude eller NVIDIA), medmindre du sætter kryds i **Brug kun den lokale model**.
 - **Licens:** tjek, at du må analysere programmet, og del ikke oversat kode, du ikke har ret til at dele.
