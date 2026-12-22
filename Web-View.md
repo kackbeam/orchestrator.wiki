@@ -175,6 +175,13 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 - **The info window on the right** explains what you choose. Until you choose something else it
   follows the current milestone. On a phone you see the tree first; tap a milestone to read it
   and **‹ Milepæle** to go back.
+- **While the planner works**, its output is shown live at the top of the info window: the
+  heading says whether it is reading the task, thinking or writing, and when the answer is
+  done, along with the model and how long since the last output; a local model may take a
+  few minutes to load before the first word. It is the same live file the Live tab reads, and
+  it disappears when the tasks take over.
+- **Before the first milestone exists**, the Plan tab says whether the planner is already at
+  work on it, or that **▶ Start** makes the first.
 - **A milestone:** a short text about how it is going or how it went, with key figures for tasks,
   working time, estimated time left, attempts and what the cloud cost. Below that:
   - **💡 Hvorfor denne milepæl?** (why this milestone): the planner's reason.

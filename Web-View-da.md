@@ -169,6 +169,13 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
 - **Infovinduet til højre** forklarer det, du vælger. Indtil du vælger noget andet, følger det
   den aktuelle milepæl. På telefonen ser du træet først; tryk på en milepæl for at læse om den,
   og på **‹ Milepæle** for at komme tilbage.
+- **Mens planlæggeren arbejder**, vises dens output live øverst i infovinduet: overskriften
+  siger, om den læser opgaven, tænker eller skriver, og når svaret er færdigt, sammen med
+  modellen og hvor længe siden der sidst kom nyt; en lokal model kan være et par minutter om
+  at indlæse, før det første ord kommer. Det er den samme live-fil, som Live-fanen læser, og
+  den forsvinder, når opgaverne tager over.
+- **Før den første milepæl findes**, siger Plan-fanen, om planlæggeren allerede er i gang med
+  den, eller at **▶ Start** laver den første.
 - **En milepæl:** en kort tekst om, hvordan det går eller gik, med nøgletal for opgaver,
   arbejdstid, anslået resterende tid, forsøg og prisen i skyen. Derunder:
   - **💡 Hvorfor denne milepæl?**: planlæggerens begrundelse.
