@@ -86,6 +86,7 @@ Settings come from three places, strongest first:
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` turns milestone review off |
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews of failed tests per attempt |
 | `ORCH_LOOP_REVIEWS` | 2 | Reviews when the worker goes in circles, per attempt |
+| `ORCH_WORKER_SCORE` | `claude` | Who grades the worker model after each milestone: `claude`, `deepseek` or `0` (off). Without a usable answer from the judge, the score is calculated from the counted facts |
 
 ## Test bridge and image tool
 

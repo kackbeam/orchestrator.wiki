@@ -118,6 +118,16 @@ live-proxyen ser den samme tekst igen), ser DeepSeek på opgaven, de seneste tri
 klar, får workeren et fast tip med det samme. Højst `ORCH_LOOP_REVIEWS` (2) pr. forsøg;
 modeltesten får aldrig denne hjælp.
 
+### Worker-karakter
+Efter hver milepæl får de worker-modeller, der arbejdede i den, et kort review og en karakter
+fra 1 til 10, gemt på milepælen i `plan.json` og vist på Plan-fanen. Dommeren får de talte
+fakta, workerens opsummeringer, udskriften fra fejlede tests og milepæls-reviewets vigtige
+fund. Claude bedømmer som standard og bruger lidt af dit Claude-abonnement; med
+`ORCH_WORKER_SCORE=deepseek`, eller når Claude ikke kan svare, bedømmer DeepSeek. Giver ingen
+af dem et brugbart svar, regnes karakteren ud fra fakta: opgaver, forsøg, fejlede tests,
+gentagne værktøjskald og værktøjsfejl. Et projekt, der kun kører lokalt, sender intet til
+skyen og får den beregnede karakter. `ORCH_WORKER_SCORE=0` slår det fra.
+
 ## Pris
 
 Grove tal med `deepseek-flash`:

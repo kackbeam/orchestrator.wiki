@@ -86,6 +86,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` slår milepæls-review fra |
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews af fejlede tests pr. forsøg |
 | `ORCH_LOOP_REVIEWS` | 2 | Reviews, når workeren går i ring, pr. forsøg |
+| `ORCH_WORKER_SCORE` | `claude` | Hvem der giver worker-modellen karakter efter hver milepæl: `claude`, `deepseek` eller `0` (fra). Kan dommeren ikke svare, regnes karakteren ud fra de talte fakta |
 
 ## Testbro og billedværktøj
 

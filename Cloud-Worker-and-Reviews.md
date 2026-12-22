@@ -123,6 +123,16 @@ changes so far, and sends a concrete way forward into the running attempt. Befor
 answer arrives, the worker gets a fixed tip at once. At most `ORCH_LOOP_REVIEWS` (2) per
 attempt; the model test never gets this help.
 
+### Worker score
+After each milestone the worker models that worked in it get a short review and a 1–10 score,
+saved on the milestone in `plan.json` and shown in the Plan tab. The judge gets the counted
+facts, the worker's summaries, the output of failed tests and the milestone review's
+important findings. Claude judges by default and uses a little of your Claude subscription;
+with `ORCH_WORKER_SCORE=deepseek`, or when Claude can't answer, DeepSeek judges. If neither
+gives a usable answer, the score is calculated from the facts: tasks, attempts, failed
+tests, repeated tool calls and tool errors. A project that keeps everything local sends
+nothing to the cloud and gets the calculated score. `ORCH_WORKER_SCORE=0` turns it off.
+
 ## Cost
 
 Rough numbers with `deepseek-flash`:
