@@ -344,7 +344,8 @@ another browser does not change which project this browser shows.
 
 At the top of the project picker is **🔬 Reverse engineer et program** (reverse engineer a
 program). It opens a sheet where you pick a program file, write what you want to know,
-optionally name the project and tick **Brug kun den lokale model** (use the local model only,
+optionally name the project, pick a working folder under **Arbejdsmappe** (each analysis gets
+its own subfolder there) and tick **Brug kun den lokale model** (use the local model only,
 so no code goes to the cloud). The file type decides the tools, and a missing tool has a
 **⬇ Hent** (fetch) button; **📂 Browse** opens the file dialog on the PC itself, while from
 another device you type the path. The program is only read, never started or installed. The

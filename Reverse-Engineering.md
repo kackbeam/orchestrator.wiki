@@ -10,8 +10,9 @@ The program is only read. It is never started, installed or changed.
 1. Open the project picker and press **🔬 Reverse engineer et program** (reverse engineer a program), or press **Vælg et program** (choose a program) on the card at the top of the Orchestrator tab.
 2. Press **📂 Browse** and pick the file. Browse only works on the PC itself; from another device you type the path.
 3. Write your question. A precise question gives a better and cheaper answer than "how does it work".
-4. Press **🔬 Gør klar til analyse** (prepare for analysis). It runs in the background, one job at a time.
-5. Press **▶ Start analysen** (start the analysis) and approve the plan as usual.
+4. Under **Arbejdsmappe** (working folder) you choose where the analysis project goes; each analysis gets its own subfolder in it. Leave it empty to put it next to the orchestrator. Type a full path, or press **📂 Browse** to pick a folder on the PC; folders used before are suggested. A folder that does not exist is created, and the folder must not lie inside a project.
+5. Press **🔬 Gør klar til analyse** (prepare for analysis). It runs in the background, one job at a time.
+6. Press **▶ Start analysen** (start the analysis) and approve the plan as usual.
 
 The answer ends up in `findings\svar.md` in the new project.
 

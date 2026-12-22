@@ -338,7 +338,8 @@ skifter til det projekt. En kørsel startet i en anden browser ændrer ikke, hvi
 den her browser viser.
 
 Øverst i projektvælgeren står **🔬 Reverse engineer et program**. Den åbner et ark, hvor du
-vælger en programfil, skriver hvad du vil vide, eventuelt giver projektet et navn og sætter
+vælger en programfil, skriver hvad du vil vide, eventuelt giver projektet et navn, vælger en
+arbejdsmappe under **Arbejdsmappe** (hver analyse får sin egen undermappe i den) og sætter
 flueben ved **Brug kun den lokale model, så intet af koden sendes til skyen**. Filtypen vælger
 værktøjerne, og et manglende værktøj har en **⬇ Hent**-knap; **📂 Browse** åbner filvinduet på
 selve pc'en, mens du fra en anden enhed skriver stien. Programmet læses kun, startes eller
