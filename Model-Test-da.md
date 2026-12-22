@@ -196,6 +196,8 @@ Resultaterne kommer også på websidens resultattavle.
 
 ## Hastighedstest
 
-Adskilt fra modeltesten måler kortet **⚡ Hastighedstest** under ⚙, hvor hurtigt modeller skriver
-(tokens pr. sekund), med samme tekstopgave og uden bedømmelse. Se [Websiden](Web-View-da) og
+Adskilt fra modeltesten måler hastighedstesten under ⚙, hvor hurtigt modeller skriver
+(tokens pr. sekund), med samme tekstopgave og uden bedømmelse: **⚡ Hvor hurtig er modellen nu?**
+tester én valgt model lige nu og sammenligner med, hvad modellen plejer at give, og
+**⚡ Hastighedstest af flere modeller** tester flere på én gang. Se [Websiden](Web-View-da) og
 [Kommandoer](Commands-da).

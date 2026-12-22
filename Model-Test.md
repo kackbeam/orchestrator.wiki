@@ -207,6 +207,8 @@ The results appear on the web view's leaderboard as well.
 
 ## Speed test
 
-Separate from the model test, the **⚡ Hastighedstest** card under ⚙ measures how fast models
-write (tokens per second) with the same text task and no grading. See
+Separate from the model test, the speed test under ⚙ measures how fast models write (tokens
+per second) with the same text task and no grading: **⚡ Hvor hurtig er modellen nu?** tests
+one chosen model right now and compares it with what the model usually does, and
+**⚡ Hastighedstest af flere modeller** tests several at once. See
 [Web View](Web-View#speed-test) and [Commands](Commands#speed_testpy-speed-test).

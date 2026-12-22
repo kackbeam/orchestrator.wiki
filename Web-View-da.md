@@ -266,7 +266,19 @@ standarden følger også med; en DeepSeek-model, der er gemt før et skift, brug
 
 ### Hastighedstest
 
-Under ⚙, under modeltesten, måler kortet **⚡ Hastighedstest (tokens pr. sekund)**, hvor hurtigt
+Under ⚙, under modeltesten, står kortet **⚡ Hvor hurtig er modellen nu?**. Vælg en model
+(gratis NVIDIA eller betalt DeepSeek) og tryk **⚡ Test nu**: den sender den samme tekstopgave
+3 gange og måler tokens pr. sekund. Mens testen kører, viser kortet et snurrende hjul, uret og
+modellens navn, og hvilken kørsel den er på; **⛔ Stop** stopper den. Svarer modellen ikke inden
+for 90 sekunder, stopper testen selv. Resultatet viser tokens/s, hvor lang tid det første ord
+tog, og hver kørsel – og om det er hurtigere (▲ fra 15 %) eller langsommere (▼) end normalt,
+dvs. gennemsnittet af modellens op til 20 gode kørsler før denne test. En fejl vises i
+almindelige ord, fx *Svarer ikke (ventede 90 sekunder)* eller *For mange kald lige nu (429)*.
+Er modellen målt på flere dage, viser et par bjælker gennemsnittet pr. dag. Kører en anden
+test, kan du se den og teste denne model, når den er færdig; listen over modeller viser hver
+models seneste resultat.
+
+Kortet **⚡ Hastighedstest af flere modeller** nedenfor måler, hvor hurtigt
 modeller skriver. Sæt flueben ved cloud-modellerne (DeepSeek Flash og NVIDIA-modellerne) og/eller
 vælg en lokal Ollama-model, vælg 1, 2, 3 eller 5 kørsler pr. model og tryk **⚡ Start
 hastighedstest**. Hver model får samme tekstopgave uden værktøjer og uden bedømmelse.

@@ -270,8 +270,21 @@ before a switch is not used.
 
 ### Speed test
 
-Under ⚙, below the model test, the **⚡ Hastighedstest (tokens pr. sekund)** card measures how
-fast models write. Tick the cloud models (DeepSeek Flash and the NVIDIA models) and/or pick a
+Under ⚙, below the model test, the **⚡ Hvor hurtig er modellen nu?** (how fast is the model
+right now?) card tests one model right now. Pick a model (free NVIDIA or paid DeepSeek) and
+press **⚡ Test nu** (test now): it sends the same text task 3 times and measures tokens per
+second. While the test runs the card shows a spinning wheel, the clock and the model's name,
+and which run it is on; **⛔ Stop** stops it. If the model gives no answer within 90 seconds
+the test stops by itself. The result shows tokens/s, how long the first word took and each
+run – and whether it is faster (▲ from 15 %) or slower (▼) than usual, i.e. the average of
+the model's up to 20 good runs before this test. An error is shown in plain words, e.g.
+*Svarer ikke (ventede 90 sekunder)* (no answer, waited 90 s) or *For mange kald lige nu
+(429)* (too many calls right now). If the model has been measured on several days, a few bars
+show the average per day. While another test runs you can see it and test this model when it
+is done; the model list shows each model's latest result.
+
+The **⚡ Hastighedstest af flere modeller** (speed test of several models) card below measures
+how fast models write. Tick the cloud models (DeepSeek Flash and the NVIDIA models) and/or pick a
 local Ollama model, choose 1, 2, 3 or 5 runs per model and press **⚡ Start hastighedstest**
 (start speed test). Each model gets the same text task with no tools and no grading. The
 result list shows the average tokens/s and reply time per model (the last 20 runs each) with
