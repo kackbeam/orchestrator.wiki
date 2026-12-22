@@ -220,26 +220,29 @@ The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run),
 test** (models and test) and **🖥 System**, plus **Alle** (all); the page remembers the choice.
 
 The planner and the worker (with their models) are chosen with the two pills at the top of
-the page; the worker is also set under ⚙. Under ⚙ you pick the worker (dsh, Hermes or Claude,
+the page; both are also set under ⚙. Under ⚙ you pick the planner (DeepSeek, Claude, NVIDIA or
+local) and the Claude model for the planner (Opus, Sonnet or Haiku; default is the model Claude
+Code uses itself), the worker (dsh, Hermes or Claude,
 and for Claude Opus or Haiku), the cloud worker (on / off / cloud only) and its provider, the
 local model for Hermes, the cloud worker's model, the planner model for DeepSeek and for a
 local model, cloud thinking level, max ☁ tasks per milestone, reviews, worker timeout and
 when a long task pushes. Then press **Gem** (save).
 
 The cloud worker's provider is DeepSeek or NVIDIA NIM. The planner has its own choice
-in the planner pill at the top (DeepSeek, NVIDIA, Claude or local); with NVIDIA the planner
-model comes from the NVIDIA models and defaults to Nemotron 3.5 Super 120B. With Claude you
-can pick Opus, Sonnet or Haiku, or leave it empty for Claude Code's own default (it runs via
-the Claude Code CLI on your subscription). With Claude as the worker for every task, DeepSeek is only used for reviews. The reviews always use DeepSeek. Under ⚙ you can
+(DeepSeek, NVIDIA, Claude or local), both under ⚙ and in the planner pill at the top while a
+project runs. With NVIDIA the planner model comes from the NVIDIA models (Nemotron 3.5 Super
+120B by default). With Claude it runs via the Claude Code CLI on your subscription, and you can
+pick Opus, Sonnet or Haiku under **Claude-model som planlægger** (default: the model Claude Code
+uses itself). With Claude as the worker for every task, DeepSeek is only used for reviews. The reviews always use DeepSeek. Under ⚙ you can
 also choose after how many failed attempts (0, 2–5; default 3) Claude Code takes over as
-worker; it uses the Claude model chosen for the planner. The cloud
+worker; it uses the model chosen under **Claude-model som planlægger**. The cloud
 model list follows the chosen provider (NVIDIA: 9 models, including GLM 5.3 Flash,
 Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B), and the
 default follows it
 too; a DeepSeek model saved
 before a switch is not used.
 
-- Presets: **Kun lokalt** (local only), **Standard**, **Maks kvalitet** (max quality).
+- Presets: **Kun lokalt** (local only), **Standard**, **Maks kvalitet** (max quality). They also set the planner.
 - The model picker shows context size, parameters, size on disk, whether the model is in
   memory, an estimate of how much of it fits on the GPU, and measured pass rate and speed.
   Model names are shown in a readable form, e.g. **Qwen4 35B · 64k**; hover to see the raw name.
