@@ -58,7 +58,10 @@ gang hvert 2. minut pr. opgave.
    forklaring (synlig og skjult test, kodekvalitet, ekstra filer, værktøjskald, vagt, tid,
    ventetid på første svar, tok/s, pris og point). Tryk to gange på 🗑 ved et enkelt resultat for at slette det. Tryk på
    ↻ ved en model for at sætte en fuld test i køen igen, med køens tidsgrænse pr. opgave.
-   Modelnavne vises i en læsbar form, fx *Qwen4 35B · 64k*.
+   Er testen allerede bestilt, står det på modellens kort: **🧪 testes nu**, **⏳ venter på
+   grafikkortet** eller **⏳ nr. N i køen**; trykker du på ↻, siger den, at testen allerede er
+   bestilt. En ny worker-test er altid hele v2-sættet; vises v1, siger beskeden, at resultatet
+   kommer under Testsæt v2 (W4–W6). Modelnavne vises i en læsbar form, fx *Qwen4 35B · 64k*.
 
 ### Sammenlign alle testede modeller
 
@@ -75,7 +78,8 @@ Kun én test kører ad gangen. Resultattavlen bruger det nyeste resultat for hve
 Under **☑ Sæt flere i kø** i kortet kan du sætte flueben ved modeller og trykke **➕ Sæt valgte i
 kø**. Vælg **Hurtig test** eller **Fuld test** og tidsgrænsen pr. opgave i minutter (1–30,
 standard 5). Modellerne testes efter hinanden. Hver opgave får tidsgrænsen forfra, så en fuld
-test ikke afbrydes, fordi en tidligere opgave var langsom. Går en model over tidsgrænsen på én
+test ikke afbrydes, fordi en tidligere opgave var langsom. Ventetid på grafikkortet tæller
+ikke med i tidsgrænsen. Går en model over tidsgrænsen på én
 opgave, stoppes den, og den næste starter; det resultat gemmes som stoppet (⏹ stoppet) med
 årsagen og en streg i stedet for point, og det tæller ikke med i gennemsnittet. Listen viser, hvad der venter; **🗑 Ryd køen**
 tømmer ventelisten uden at stoppe den test, der kører. Den samme model sættes ikke i køen to gange.
@@ -142,7 +146,8 @@ ren ændring.
   modeller tager længere tid: nogle få minutter for en hurtig MoE-model, 20+ minutter for en
   tæt 27B-model, der ikke kan være på GPU'en.
 - **GPU'en.** En lokal test venter, mens et projekt kører en opgave på en lokal model, så de
-  ikke slås om GPU'en og ødelægger hinandens hastighed. Projekter, der kun bruger skyen, tæller ikke.
+  ikke slås om GPU'en og ødelægger hinandens hastighed. Ventetiden tæller ikke med i køens
+  tidsgrænse. Projekter, der kun bruger skyen, tæller ikke.
 - **Hukommelse efter en lokal test.** Når en lokal test slutter – også når den stoppes eller
   fejler – beder orchestratoren Ollama frigive modellen fra hukommelsen (`keep_alive` 0), så
   grafikkortet er frit til det næste job. Fejler det, bliver det kun logget.

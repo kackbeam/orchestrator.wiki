@@ -63,7 +63,11 @@ fires at most once every 2 minutes per case.
    test, code quality, extra files, tool calls, guard, time, wait for the first answer, tok/s,
    cost and score). Tap 🗑 on a single result twice to delete it.
    Tap ↻ on a model to queue a full test
-   again, with the queue's time limit per task. Model names are shown in a readable form,
+   again, with the queue's time limit per task. A model whose test is already ordered shows it
+   on its card: **🧪 testes nu** (testing now), **⏳ venter på grafikkortet** (waiting for the
+   graphics card) or **⏳ nr. N i køen** (number N in the queue); tapping ↻ then says the test
+   is already ordered. A worker re-test is always the full v2 set; when v1 is shown, the toast
+   says the result appears under Testsæt v2 (W4–W6). Model names are shown in a readable form,
    e.g. *Qwen4 35B · 64k*.
 
 ### Compare all tested models
@@ -83,7 +87,8 @@ Under **☑ Sæt flere i kø** (put several in the queue) in the card you can ti
 **➕ Sæt valgte i kø** (put the selected in the queue). Choose **Hurtig test** or **Fuld test**
 and the time limit per task in minutes (1–30, default 5). The models are tested one after
 another. Each task gets the time limit anew, so a full test is not cut off because an
-earlier task was slow. If a model goes over its time limit on one task, it is stopped and
+earlier task was slow. Time spent waiting for the graphics card is not counted in the time
+limit. If a model goes over its time limit on one task, it is stopped and
 the next one starts; that result is saved as stopped (⏹ stoppet) with the reason and a dash
 instead of a score, and it is left out of the average. The list
 shows what is waiting; **🗑 Ryd køen** (clear the queue) empties the waiting list without
@@ -152,7 +157,8 @@ change.
   take longer: a few minutes for a fast MoE model, 20+ minutes for a dense 27B model that
   doesn't fit the GPU.
 - **The GPU.** A local test waits while a project is running a task on a local model, so they
-  don't fight over the GPU and spoil each other's speed. Cloud-only projects don't count.
+  don't fight over the GPU and spoil each other's speed. The waiting time does not count in
+  the queue's time limit. Cloud-only projects don't count.
 - **Memory after a local test.** When a local test ends – also when it is stopped or fails –
   the orchestrator asks Ollama to release the model from memory (`keep_alive` 0), so the
   graphics card is free for the next job. If that fails, it is only logged.
