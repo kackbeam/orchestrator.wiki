@@ -168,14 +168,14 @@ Unpacks or decompiles a program and creates a new project for analysing it. See
 
 ```powershell
 python reverse.py create FILE "QUESTION" [--name NAME] [--root FOLDER] [--planner KIND[:MODEL]]
-                  [--worker KIND[:MODEL]] [--local]
+                  [--worker KIND[:MODEL]] [--rules TEXT] [--local]
 python reverse.py install TOOL
 python reverse.py tools
 ```
 
 | Command | Does |
 |---|---|
-| `create` | Unpacks or decompiles the program into a new project. `--name` sets the project name (default `re-<file name>`); `--root` sets the working folder as a full path (e.g. `C:\Analyser`), where the project gets its own subfolder, and empty puts it next to the orchestrator; `--planner` picks the planner that starts the analysis: `deepseek`, `claude` (with `:opus`, `:sonnet` or `:haiku`), `nvidia` (with `:model`) or `local` (with an optional `:model`); `--worker` picks the worker that does the tasks: `deepseek`, `claude` (with `:opus` or `:haiku`; default `opus`), `nvidia:model` or `local` (with an optional `:model`); `--local` uses only the local model, so no code goes to the cloud, and wins over `--planner` and `--worker` (a local model chosen with `--planner local:model` or `--worker local:model` is kept). |
+| `create` | Unpacks or decompiles the program into a new project. `--name` sets the project name (default `re-<file name>`); `--root` sets the working folder as a full path (e.g. `C:\Analyser`), where the project gets its own subfolder, and empty puts it next to the orchestrator; `--planner` picks the planner that starts the analysis: `deepseek`, `claude` (with `:opus`, `:sonnet` or `:haiku`), `nvidia` (with `:model`) or `local` (with an optional `:model`); `--worker` picks the worker that does the tasks: `deepseek`, `claude` (with `:opus` or `:haiku`; default `opus`), `nvidia:model` or `local` (with an optional `:model`); `--rules` gives your own rules for the worker (at most 4000 characters), saved as `worker_extra_rules` in the new project; `--local` uses only the local model, so no code goes to the cloud, and wins over `--planner` and `--worker` (a local model chosen with `--planner local:model` or `--worker local:model` is kept). |
 | `install` | Fetches one of the tools: `7zip`, `ilspy`, `jadx`, `ghidra`, `jdk` or `rea`. |
 | `tools` | Lists the tools with what they do, where they come from and whether they are present. |
 

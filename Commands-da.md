@@ -165,14 +165,14 @@ Pakker et program ud eller oversætter det og laver et nyt projekt til at analys
 [Reverse engineering](Reverse-Engineering-da).
 
 ```powershell
-python reverse.py create FIL "SPØRGSMÅL" [--name NAVN] [--root MAPPE] [--planner ART[:MODEL]] [--local]
+python reverse.py create FIL "SPØRGSMÅL" [--name NAVN] [--root MAPPE] [--planner ART[:MODEL]] [--worker ART[:MODEL]] [--rules TEKST] [--local]
 python reverse.py install VÆRKTØJ
 python reverse.py tools
 ```
 
 | Kommando | Gør |
 |---|---|
-| `create` | Pakker eller oversætter programmet ind i et nyt projekt. `--name` sætter projektnavnet (standard `re-<filnavn>`); `--root` sætter arbejdsmappen som en hel sti (fx `C:\Analyser`), hvor projektet får sin egen undermappe, og tom lægger det ved siden af orchestratoren; `--planner` vælger planlæggeren, der starter analysen: `deepseek`, `claude` (med `:opus`, `:sonnet` eller `:haiku`), `nvidia` (med `:model`) eller `local` (med en valgfri `:model`); `--worker` vælger workeren, der løser opgaverne: `deepseek`, `claude` (med `:opus` eller `:haiku`; standard `opus`), `nvidia:model` eller `local` (med en valgfri `:model`); `--local` bruger kun den lokale model, så intet af koden sendes til skyen, og vinder over `--planner` og `--worker` (en lokal model valgt med `--planner local:model` eller `--worker local:model` beholdes). |
+| `create` | Pakker eller oversætter programmet ind i et nyt projekt. `--name` sætter projektnavnet (standard `re-<filnavn>`); `--root` sætter arbejdsmappen som en hel sti (fx `C:\Analyser`), hvor projektet får sin egen undermappe, og tom lægger det ved siden af orchestratoren; `--planner` vælger planlæggeren, der starter analysen: `deepseek`, `claude` (med `:opus`, `:sonnet` eller `:haiku`), `nvidia` (med `:model`) eller `local` (med en valgfri `:model`); `--worker` vælger workeren, der løser opgaverne: `deepseek`, `claude` (med `:opus` eller `:haiku`; standard `opus`), `nvidia:model` eller `local` (med en valgfri `:model`); `--rules` giver dine egne regler til workeren (højst 4000 tegn), gemt som `worker_extra_rules` i det nye projekt; `--local` bruger kun den lokale model, så intet af koden sendes til skyen, og vinder over `--planner` og `--worker` (en lokal model valgt med `--planner local:model` eller `--worker local:model` beholdes). |
 | `install` | Henter et af værktøjerne: `7zip`, `ilspy`, `jadx`, `ghidra`, `jdk` eller `rea`. |
 | `tools` | Viser værktøjerne med hvad de gør, hvor de kommer fra, og om de findes. |
 

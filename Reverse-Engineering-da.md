@@ -12,8 +12,9 @@ Programmet bliver kun læst. Det bliver aldrig startet, installeret eller ændre
 3. Skriv dit spørgsmål. Et præcist spørgsmål giver et bedre og billigere svar end "hvordan virker det".
 4. Under **Arbejdsmappe** vælger du, hvor analyseprojektet lægges; hver analyse får sin egen undermappe i den. Lad feltet stå tomt for at lægge det ved siden af orchestratoren. Skriv en hel sti, eller tryk **📂 Browse** for at vælge en mappe: Windows' eget vindue på selve pc'en, eller sidens egen filbrowser fra en anden enhed, hvor du går til mappen og trykker **✔ Vælg denne mappe**. I sidens filbrowser åbner **➕ Ny mappe** et felt, hvor du skriver et navn og trykker **Opret**; mappen bliver oprettet og åbnet. Mapper, du har brugt før, foreslås. Findes mappen ikke, bliver den oprettet, og den må ikke ligge inde i et projekt.
 5. Under **Planlægger** vælger du, hvilken planlægger der starter analysen: DeepSeek, Claude (Opus, Sonnet eller Haiku), en NVIDIA-model eller en lokal model (du kan vælge hvilken). Under **Worker** vælger du den worker, der løser opgaverne: DeepSeek Flash, Claude (Opus eller Haiku), en NVIDIA-model eller en lokal model. Begge kan skiftes senere under ⚙ → Kørsel. Er **Brug kun den lokale model** sat, viser begge lister kun lokale modeller, fordi intet må sendes til skyen. Siden husker dine valg.
-6. Tryk **🔬 Gør klar til analyse**. Det kører i baggrunden, ét job ad gangen.
-7. Tryk **▶ Start analysen**, og godkend planen som normalt.
+6. Under **Ekstra regler til workeren (valgfrit)** kan du skrive dine egne regler til workeren, højst 4000 tegn. De sættes ind i hver opgave sammen med workerens faste regler, som står lige under feltet. Reglerne gemmes i det nye projekt som `worker_extra_rules`, så du kan rette dem senere på Orchestrator-fanen; de beholdes også, når **Brug kun den lokale model** er sat. Siden husker, hvad du skrev.
+7. Tryk **🔬 Gør klar til analyse**. Det kører i baggrunden, ét job ad gangen.
+8. Tryk **▶ Start analysen**, og godkend planen som normalt.
 
 Svaret ender i `findings\svar.md` i det nye projekt.
 
@@ -49,7 +50,7 @@ python reverse.py install jadx
 python reverse.py create "C:\path\to\program.exe" "How is the checksum calculated?" --name my-analysis
 ```
 
-`--planner` vælger planlæggeren, der starter analysen: `deepseek`, `claude` (med `:opus`, `:sonnet` eller `:haiku`), `nvidia` (med `:model`) eller `local` (med en valgfri `:model`). `--worker` vælger workeren, der løser opgaverne: `deepseek`, `claude` (med `:opus` eller `:haiku`; standard `opus`), `nvidia:model` eller `local` (med en valgfri `:model`). `--local` bruger kun den lokale model og vinder over `--planner` og `--worker` (en lokal model valgt med `--planner local:model` eller `--worker local:model` beholdes).
+`--planner` vælger planlæggeren, der starter analysen: `deepseek`, `claude` (med `:opus`, `:sonnet` eller `:haiku`), `nvidia` (med `:model`) eller `local` (med en valgfri `:model`). `--worker` vælger workeren, der løser opgaverne: `deepseek`, `claude` (med `:opus` eller `:haiku`; standard `opus`), `nvidia:model` eller `local` (med en valgfri `:model`). `--rules` giver dine egne regler til workeren (højst 4000 tegn), gemt som `worker_extra_rules` i det nye projekt. `--local` bruger kun den lokale model og vinder over `--planner` og `--worker` (en lokal model valgt med `--planner local:model` eller `--worker local:model` beholdes).
 
 ## Sådan tjekkes svarene
 
