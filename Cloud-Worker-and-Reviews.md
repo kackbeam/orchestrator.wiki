@@ -133,6 +133,10 @@ gives a usable answer, the score is calculated from the facts: tasks, attempts, 
 tests, repeated tool calls and tool errors. A project that keeps everything local sends
 nothing to the cloud and gets the calculated score. `ORCH_WORKER_SCORE=0` turns it off.
 
+While the project runs, scores given from outside in `.orch/logs/worker_scores.json` – a list
+of `{"title", "score"}` – are saved on the done milestones that have no score yet, and the
+file is removed afterwards.
+
 The model's average across all projects is shown in the worker lists (⭐ average and number of
 milestones); a calculated score only counts for a model no judge has graded, since the two are
 not on the same scale.
