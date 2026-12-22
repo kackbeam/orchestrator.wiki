@@ -177,8 +177,8 @@ Modellen, mens den arbejder, delt i tre:
   (fx et review eller en plan) vises som rolig kode med feltnavnene fremhævet, ét fund pr. linje.
 - **📋 To-do** (højre side) – workerens egen to-do-liste, hvis den har lavet en, ellers planen og
   trinnene trukket ud af dens tænkning. Det aktuelle punkt står øverst, så de ventende, så de
-  færdige; en ren nummereret plan beholder sin rækkefølge. Skridt-loggen viser det nyeste
-  skridt øverst.
+  færdige; en ren nummereret plan beholder sin rækkefølge. Skridt-loggen står øverst, over
+  planen fra overvejelserne, med det nyeste skridt øverst.
 
 På telefonen viser Live kun 🛠 Handlinger, og 📋 To-do har sin egen fane; 💭 Overvejelser vises
 ikke. På en computer står de tre ruder side om side som lige brede, faste
