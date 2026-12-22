@@ -430,6 +430,7 @@ genstarter det program, lukker Windows også websiden og den kørsel, den har st
 
 ## Godt at vide
 
+- **Stryg til siden** – på telefonen skifter et stryg til venstre til næste fane og til højre til den forrige; den første og sidste fane er enderne. Kodeblokke og tabeller, der selv kan rulles sidelæns, tekstfelter, markeret tekst og skærmens kanter skifter ikke fane.
 - **🎤 Diktering** – hvert felt til fri tekst på siden har en mikrofon: tryk på 🎤, tal dansk, og tryk på ■ for at stoppe. Den bruger browserens egen talegenkendelse (Chrome, Edge eller Safari; kræver https eller localhost), og browseren kan sende lyden til sin producent. Teksten sættes ind, hvor markøren står, og dikteringen stopper af sig selv, når feltet sendes, ændres eller skjules. Afviser browseren mikrofonen, vises en kort forklaring.
 - Siden genindlæser sig selv, når `webview.py` ændres (den venter, hvis du skriver eller har
   ugemte indstillinger), og bliver på den fane, du var på.

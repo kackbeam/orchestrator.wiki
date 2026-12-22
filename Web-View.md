@@ -435,6 +435,7 @@ it stopped.
 
 ## Good to know
 
+- **Swipe sideways** – on the phone, a swipe left switches to the next tab and right to the previous one; the first and last tab are the ends. Code blocks and tables that scroll sideways themselves, text fields, selected text and the screen's edges do not switch tabs.
 - **🎤 Dictation** – every free text field on the page has a microphone: press 🎤, speak Danish, and press ■ to stop. It uses the browser's own speech recognition (Chrome, Edge or Safari; needs https or localhost), and the browser may send the sound to its maker. The text is inserted at the cursor, and dictation stops by itself when the field is sent, changed or hidden. If the browser refuses the microphone, a short explanation is shown.
 - The page reloads itself when `webview.py` changes (it waits if you're typing or have
   unsaved settings) and keeps the tab you were on.
