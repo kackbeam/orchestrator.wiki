@@ -346,9 +346,11 @@ At the top of the project picker is **🔬 Reverse engineer et program** (revers
 program). It opens a sheet where you pick a program file, write what you want to know,
 optionally name the project, pick a working folder under **Arbejdsmappe** (each analysis gets
 its own subfolder there), choose the planner under **Planlægger** (DeepSeek, Claude with Opus,
-Sonnet or Haiku, an NVIDIA model or the local model) and tick **Brug kun den lokale model**
-(use the local model only, so no code goes to the cloud; it locks the planner to the local
-model). The file type decides the tools, and a missing tool has a
+Sonnet or Haiku, an NVIDIA model or the local model), choose the worker under **Worker**
+(DeepSeek Flash, Claude with Opus or Haiku, an NVIDIA model or a local model) and tick
+**Brug kun den lokale model** (use the local model only, so no code goes to the cloud; it
+locks the planner to the local model and lists only local models for the worker). The file
+type decides the tools, and a missing tool has a
 **⬇ Hent** (fetch) button; **📂 Browse** opens the file dialog on the PC itself, while from
 another device you type the path. The program is only read, never started or installed. The
 job runs in the background on the PC, so you can close the sheet; when it is done, start the

@@ -11,7 +11,7 @@ The program is only read. It is never started, installed or changed.
 2. Press **📂 Browse** and pick the file. On the PC itself it opens Windows' own file dialog; from another device (phone, Tailscale) a file browser opens in the page. It lists folders and program files only (exe, dll, msi, apk, jar, zip, 7z, rar, cab, so), leaves hidden and system folders out, and has shortcuts to **Skrivebord** (desktop), **Overførsler** (downloads), **Dokumenter** (documents) and the drives. You can still type the path.
 3. Write your question. A precise question gives a better and cheaper answer than "how does it work".
 4. Under **Arbejdsmappe** (working folder) you choose where the analysis project goes; each analysis gets its own subfolder in it. Leave it empty to put it next to the orchestrator. Type a full path, or press **📂 Browse** to pick a folder: Windows' own dialog on the PC itself, or the page's own file browser from another device, where you go to the folder and press **✔ Vælg denne mappe** (choose this folder). In the page's file browser, **➕ Ny mappe** (new folder) opens a field where you type a name and press **Opret** (create); the folder is created and opened. Folders used before are suggested. A folder that does not exist is created, and the folder must not lie inside a project.
-5. Under **Planlægger** (planner) you choose the planner that starts the analysis: DeepSeek, Claude (Opus, Sonnet or Haiku), an NVIDIA model or the local model. You can change it later under ⚙ → Kørsel. With **Brug kun den lokale model** (use the local model only) ticked, the choice is locked to the local model, because nothing may leave the PC. The page remembers your choice.
+5. Under **Planlægger** (planner) you choose the planner that starts the analysis: DeepSeek, Claude (Opus, Sonnet or Haiku), an NVIDIA model or the local model. Under **Worker** you choose the worker that does the tasks: DeepSeek Flash, Claude (Opus or Haiku), an NVIDIA model or a local model. Both can be changed later under ⚙ → Kørsel. With **Brug kun den lokale model** (use the local model only) ticked, the planner is locked to the local model and the worker list shows only local models, because nothing may leave the PC. The page remembers your choices.
 6. Press **🔬 Gør klar til analyse** (prepare for analysis). It runs in the background, one job at a time.
 7. Press **▶ Start analysen** (start the analysis) and approve the plan as usual.
 
@@ -49,7 +49,7 @@ python reverse.py install jadx
 python reverse.py create "C:\path\to\program.exe" "How is the checksum calculated?" --name my-analysis
 ```
 
-`--planner` picks the planner that starts the analysis: `deepseek`, `claude` (with `:opus`, `:sonnet` or `:haiku`), `nvidia` (with `:model`) or `local`. `--local` uses the local model only and wins over `--planner`.
+`--planner` picks the planner that starts the analysis: `deepseek`, `claude` (with `:opus`, `:sonnet` or `:haiku`), `nvidia` (with `:model`) or `local`. `--worker` picks the worker that does the tasks: `deepseek`, `claude` (with `:opus` or `:haiku`; default `opus`), `nvidia:model` or `local` (with an optional `:model`). `--local` uses the local model only and wins over `--planner` and `--worker` (a local model chosen with `--worker local:model` is kept).
 
 ## How the answers are checked
 

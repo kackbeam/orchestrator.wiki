@@ -341,8 +341,10 @@ den her browser viser.
 vælger en programfil, skriver hvad du vil vide, eventuelt giver projektet et navn, vælger en
 arbejdsmappe under **Arbejdsmappe** (hver analyse får sin egen undermappe i den), vælger
 planlæggeren under **Planlægger** (DeepSeek, Claude med Opus, Sonnet eller Haiku, en
-NVIDIA-model eller den lokale model) og sætter flueben ved **Brug kun den lokale model, så
-intet af koden sendes til skyen**; det låser planlæggeren til den lokale model. Filtypen vælger
+NVIDIA-model eller den lokale model), vælger workeren under **Worker** (DeepSeek Flash, Claude
+med Opus eller Haiku, en NVIDIA-model eller en lokal model) og sætter flueben ved **Brug kun
+den lokale model, så intet af koden sendes til skyen**; det låser planlæggeren til den lokale
+model og viser kun lokale modeller til workeren. Filtypen vælger
 værktøjerne, og et manglende værktøj har en **⬇ Hent**-knap; **📂 Browse** åbner filvinduet på
 selve pc'en, mens du fra en anden enhed skriver stien. Programmet læses kun, startes eller
 installeres aldrig. Jobbet kører i baggrunden på pc'en, så du kan lukke arket; når det er
