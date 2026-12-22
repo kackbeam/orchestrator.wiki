@@ -112,7 +112,7 @@ readable form, e.g. **Qwen4 35B · 64k**.
 
 The page is built phone-first, but on a wide screen everything – the top card, the log
 filters, the tabs' content, the question sheet and the project picker – shares one centred
-column (max 1240 px; the Orchestrator tab up to 2000 px on a very wide screen), so it reads well on an ultrawide monitor too.
+column (max 1240 px; the Plan tab up to 1500 px with the tree beside the info window, and the Orchestrator tab up to 2000 px on a very wide screen), so it reads well on an ultrawide monitor too.
 
 ## Tabs
 
@@ -192,9 +192,8 @@ to pending with 0 attempts, and the plan stays the same. The sheet offers two ch
   A running run is stopped at once and started again; if another project is running, the
   milestone is reset and you press ▶ Start when that one finishes. A task that was split runs
   again as its parent, and a task escalated to the cloud starts on the local worker again.
-  Review, doc gate and finish time are cleared. A restart needs a second tap, and a chip on the
-  milestone shows **↺ startet forfra** (restarted) and how many times. The button is not shown
-  before the milestone is approved.
+  Review, doc gate and finish time are cleared. A restart needs a second tap. The button is
+  not shown before the milestone is approved.
 
 ### Orchestrator
 Shows how the worker is instructed. On a wide screen the cards stand side by side – two columns from 900 px and three from 1600 px – and each setting has its name and help text on the left and the field on the right:

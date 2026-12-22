@@ -105,8 +105,9 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
 ## På en computer
 
 Siden er bygget til telefonen først, men på en bred skærm deler alt – topkortet, logfiltrene,
-fanernes indhold, spørgsmålsarket og projektvælgeren – én centreret kolonne (højst 1240 px), så
-den også er nem at læse på en ultrabred skærm.
+fanernes indhold, spørgsmålsarket og projektvælgeren – én centreret kolonne (højst 1240 px;
+Plan-fanen op til 1500 px med træet ved siden af infovinduet, og Orchestrator-fanen op til
+2000 px på en meget bred skærm), så den også er nem at læse på en ultrabred skærm.
 
 ## Faner
 
@@ -185,9 +186,8 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
   Kører en kørsel, stoppes den med det samme og startes igen; kører et andet projekt, nulstilles
   milepælen, og du trykker ▶ Start, når det er færdigt. En opgave, der blev delt op, kører igen
   som sin forælder, og en opgave, der blev eskaleret til skyen, starter igen på den lokale
-  worker. Review, doc-gate og sluttidspunkt ryddes. En genstart kræver et tryk mere, og et mærke
-  på milepælen viser **↺ startet forfra** og hvor mange gange. Knappen vises ikke, før
-  milepælen er godkendt.
+  worker. Review, doc-gate og sluttidspunkt ryddes. En genstart kræver et tryk mere. Knappen
+  vises ikke, før milepælen er godkendt.
 
 ### Orchestrator
 Viser, hvad workeren får besked om. På en bred skærm står kortene ved siden af hinanden – to kolonner fra 900 px og tre fra 1600 px -, og hver indstilling har navn og hjælpetekst til venstre og feltet til højre:
