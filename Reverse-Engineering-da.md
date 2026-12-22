@@ -8,9 +8,9 @@ Programmet bliver kun læst. Det bliver aldrig startet, installeret eller ændre
 ## Fra websiden
 
 1. Åbn projektvælgeren, og tryk **🔬 Reverse engineer et program**, eller tryk **Vælg et program** på kortet øverst på Orchestrator-fanen.
-2. Tryk **📂 Browse**, og vælg filen. Browse virker kun på selve pc'en; fra en anden enhed skriver du stien.
+2. Tryk **📂 Browse**, og vælg filen. På selve pc'en åbner Windows' eget filvindue; fra en anden enhed (telefon, Tailscale) åbnes en filbrowser i selve siden. Den viser kun mapper og programfiler (exe, dll, msi, apk, jar, zip, 7z, rar, cab, so), udelader skjulte og systemmapper og har genveje til Skrivebord, Overførsler, Dokumenter og drevne. Du kan stadig skrive stien.
 3. Skriv dit spørgsmål. Et præcist spørgsmål giver et bedre og billigere svar end "hvordan virker det".
-4. Under **Arbejdsmappe** vælger du, hvor analyseprojektet lægges; hver analyse får sin egen undermappe i den. Lad feltet stå tomt for at lægge det ved siden af orchestratoren. Skriv en hel sti, eller tryk **📂 Browse** for at vælge en mappe på pc'en; mapper, du har brugt før, foreslås. Findes mappen ikke, bliver den oprettet, og den må ikke ligge inde i et projekt.
+4. Under **Arbejdsmappe** vælger du, hvor analyseprojektet lægges; hver analyse får sin egen undermappe i den. Lad feltet stå tomt for at lægge det ved siden af orchestratoren. Skriv en hel sti, eller tryk **📂 Browse** for at vælge en mappe: Windows' eget vindue på selve pc'en, eller sidens egen filbrowser fra en anden enhed, hvor du går til mappen og kan skrive et nyt undermappenavn i **Ny undermappe (valgfrit)**, før du trykker **✔ Vælg denne mappe**. Mapper, du har brugt før, foreslås. Findes mappen ikke, bliver den oprettet, og den må ikke ligge inde i et projekt.
 5. Tryk **🔬 Gør klar til analyse**. Det kører i baggrunden, ét job ad gangen.
 6. Tryk **▶ Start analysen**, og godkend planen som normalt.
 

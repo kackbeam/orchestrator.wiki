@@ -8,9 +8,9 @@ The program is only read. It is never started, installed or changed.
 ## From the web view
 
 1. Open the project picker and press **🔬 Reverse engineer et program** (reverse engineer a program), or press **Vælg et program** (choose a program) on the card at the top of the Orchestrator tab.
-2. Press **📂 Browse** and pick the file. Browse only works on the PC itself; from another device you type the path.
+2. Press **📂 Browse** and pick the file. On the PC itself it opens Windows' own file dialog; from another device (phone, Tailscale) a file browser opens in the page. It lists folders and program files only (exe, dll, msi, apk, jar, zip, 7z, rar, cab, so), leaves hidden and system folders out, and has shortcuts to **Skrivebord** (desktop), **Overførsler** (downloads), **Dokumenter** (documents) and the drives. You can still type the path.
 3. Write your question. A precise question gives a better and cheaper answer than "how does it work".
-4. Under **Arbejdsmappe** (working folder) you choose where the analysis project goes; each analysis gets its own subfolder in it. Leave it empty to put it next to the orchestrator. Type a full path, or press **📂 Browse** to pick a folder on the PC; folders used before are suggested. A folder that does not exist is created, and the folder must not lie inside a project.
+4. Under **Arbejdsmappe** (working folder) you choose where the analysis project goes; each analysis gets its own subfolder in it. Leave it empty to put it next to the orchestrator. Type a full path, or press **📂 Browse** to pick a folder: Windows' own dialog on the PC itself, or the page's own file browser from another device, where you go to the folder and can type a new subfolder name in **Ny undermappe (valgfrit)** (new subfolder, optional) before pressing **✔ Vælg denne mappe** (choose this folder). Folders used before are suggested. A folder that does not exist is created, and the folder must not lie inside a project.
 5. Press **🔬 Gør klar til analyse** (prepare for analysis). It runs in the background, one job at a time.
 6. Press **▶ Start analysen** (start the analysis) and approve the plan as usual.
 
