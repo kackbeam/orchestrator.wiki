@@ -125,4 +125,4 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `bench\` | Resultater, status, logs og midlertidige projekter fra [modeltesten](Model-Test-da) og hastighedstesten |
 | `reverse-job.json` | Det seneste [reverse engineering](Reverse-Engineering-da)-job til websiden |
 | `re-tools\` | Hentede værktøjer til [reverse engineering](Reverse-Engineering-da) |
-| `re-uploads\` | Programmer sendt fra en anden enhed til [reverse engineering](Reverse-Engineering-da), indtil projektet har sin egen kopi; rester ryddes efter et døgn |
+| `re-uploads\` | Programmer sendt fra en anden enhed til [reverse engineering](Reverse-Engineering-da), indtil projektet har sin egen kopi; rester på over et døgn ryddes, næste gang du sender en fil |

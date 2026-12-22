@@ -125,4 +125,4 @@ Settings come from three places, strongest first:
 | `bench\` | [Model test](Model-Test) and speed test results, status, logs and temporary projects |
 | `reverse-job.json` | The latest [reverse engineering](Reverse-Engineering) job for the web view |
 | `re-tools\` | Downloaded tools for [reverse engineering](Reverse-Engineering) |
-| `re-uploads\` | Programs sent from another device to [reverse engineering](Reverse-Engineering), until the project has its own copy; leftovers are cleared after a day |
+| `re-uploads\` | Programs sent from another device to [reverse engineering](Reverse-Engineering), until the project has its own copy; leftovers more than a day old are cleared the next time you send a file |
