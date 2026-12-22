@@ -84,7 +84,8 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | Variabel | Standard | Betydning |
 |---|---|---|
 | `ORCH_REVIEW_TESTS` | 1 | `0` slår test-review fra |
-| `ORCH_TEST_REVIEWER` | `deepseek` | Hvem der laver test-reviewet: `deepseek`, `nvidia` eller `local` (en lokal model virker også med `--no-cloud`) |
+| `ORCH_REVIEW_REPORTS` | 0 | `1` gennemgår analyserapporterne i reverse engineering-projekter mod koden (til i nye reverse engineering-projekter, der må bruge skyen) |
+| `ORCH_TEST_REVIEWER` | `deepseek` | Hvem der laver test- og rapport-review: `deepseek`, `nvidia` eller `local` (en lokal model virker også med `--no-cloud`) |
 | `ORCH_TEST_REVIEW_NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Modellen, når NVIDIA laver test-reviewet |
 | `ORCH_TEST_REVIEW_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Ollama-modellen, når en lokal model laver test-reviewet |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` slår milepæls-review fra |

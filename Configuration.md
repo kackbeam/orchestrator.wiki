@@ -84,7 +84,8 @@ Settings come from three places, strongest first:
 | Variable | Default | Meaning |
 |---|---|---|
 | `ORCH_REVIEW_TESTS` | 1 | `0` turns test review off |
-| `ORCH_TEST_REVIEWER` | `deepseek` | Who reviews the tests: `deepseek`, `nvidia` or `local` (a local model also works with `--no-cloud`) |
+| `ORCH_REVIEW_REPORTS` | 0 | `1` reviews the analysis reports in reverse engineering projects against the code (on in new reverse engineering projects that may use the cloud) |
+| `ORCH_TEST_REVIEWER` | `deepseek` | Who reviews the tests and reports: `deepseek`, `nvidia` or `local` (a local model also works with `--no-cloud`) |
 | `ORCH_TEST_REVIEW_NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | The model when NVIDIA reviews the tests |
 | `ORCH_TEST_REVIEW_LOCAL_MODEL` | `qwen4-35b-64k:latest` | The Ollama model when a local model reviews the tests |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` turns milestone review off |

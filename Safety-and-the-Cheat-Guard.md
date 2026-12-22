@@ -133,7 +133,7 @@ system prompt are instructions.
 ## Cloud means sharing
 
 In cloud tasks and reviews, the project's code is sent to the cloud API: DeepSeek for
-milestone and failure reviews, the chosen test reviewer (DeepSeek, NVIDIA or a local model),
+milestone and failure reviews, the chosen test reviewer (DeepSeek, NVIDIA or a local model; in reverse engineering projects where report review is on, this also sends the report and the methods it names),
 the chosen planner (DeepSeek by default, or NVIDIA NIM with `--planner nvidia`) and the chosen
 cloud worker (DeepSeek, NVIDIA NIM with
 `ORCH_CLOUD_PROVIDER=nvidia`, or a model from the cloud model pool). When the cheat guard

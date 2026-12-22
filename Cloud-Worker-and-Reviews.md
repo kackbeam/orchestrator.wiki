@@ -112,6 +112,22 @@ DeepSeek does it by default. Under ⚙ → Kontrol, or with `ORCH_TEST_REVIEWER`
 `ORCH_NO_FALLBACK` is set; `local` works also with `--no-cloud`). Waiting for the review does
 not count in the worker's time limit.
 
+### Report review
+In a reverse engineering project whose program is analysed as source code, the analysis
+reports are reviewed too when `ORCH_REVIEW_REPORTS=1`. The project's `tests/check_report.py`
+only proves that a quoted piece of code exists, not that the explanation is right: here the
+report and the methods it names are sent to the same reviewer as the test review, which
+checks whether a statement contradicts the code shown, is unsupported, or leaves out a point
+the task asks for. Only files under `work/source` are sent. A report with no code to compare
+with is not sent, and at most 3 reports per task are reviewed.
+
+Important findings go straight to the worker in the same session (the test bridge exits with
+code 4), and the task is sent back once at most. The worker may stand by a sentence in the
+report: if the code shows the report is right, it leaves the sentence and writes why in its
+result. A finding whose quoted code is not in what was sent is only noted. Off by default; a
+new reverse engineering project that may use the cloud turns it on (`review_reports` in its
+settings), and **Brug kun den lokale model** (only the local model) keeps it off.
+
 ### Milestone review
 When the milestone's last task passes, the whole milestone diff is reviewed. Findings are
 shown before "plan next?", saved in `.orch\logs\review-M<n>.md`, included in the
@@ -161,10 +177,10 @@ review per milestone.
 
 ### Learned rules
 
-The best source is the test review. When it keeps sending the model's tasks back for the
+The best source is the test review; in reverse engineering projects the report review counts the same way. When it keeps sending the model's tasks back for the
 same kind of fault – at least three tasks from two milestones, across your projects – a
 judge sorts the findings into general kinds of fault and suggests a short rule against the
-most common kind. A rule may sharpen one of the worker's fixed rules (quoted word for word),
+most common kind. A rule against faults in reports starts with "I rapporter:". A rule may sharpen one of the worker's fixed rules (quoted word for word),
 but never loosen one; a rule that names a file, an identifier or a milestone from a single
 project is refused. A task also counts as sent back when the worker got the findings while
 still on the task and fixed them. Otherwise, when the same kind of weakness shows up in the
@@ -195,6 +211,7 @@ Rough numbers with `deepseek-flash`:
 |---|---|
 | Planning call | under a cent |
 | Review | about a cent |
+| Report review (reverse engineering) | 1–3 cents |
 | Failed-test review | about half a cent |
 | Cloud task | a few cents |
 | A whole milestone, everything in the cloud | $0.20 – $1 |

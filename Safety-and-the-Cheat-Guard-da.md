@@ -133,7 +133,7 @@ systemprompten er instruktioner.
 ## Sky betyder deling
 
 I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til milepæls- og
-fejl-reviews, den valgte test-reviewer (DeepSeek, NVIDIA eller en lokal model), den valgte
+fejl-reviews, den valgte test-reviewer (DeepSeek, NVIDIA eller en lokal model; i reverse engineering-projekter, hvor rapport-reviewet er slået til, sender det også rapporten og de metoder, den nævner), den valgte
 planlægger (DeepSeek som standard, eller NVIDIA NIM med `--planner nvidia`) og den valgte
 cloud-worker (DeepSeek, NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`, eller en model fra
 cloud-modelpuljen). Når snyd-vagten markerer en ændring, læser dens dommer også ændringen:

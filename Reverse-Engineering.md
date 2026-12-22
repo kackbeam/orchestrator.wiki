@@ -59,11 +59,19 @@ python reverse.py create "C:\path\to\program.exe" "How is the checksum calculate
 
 Every claim in a report must point to evidence, and `tests\check_report.py` checks that the
 evidence exists in the program: a line of the decompiled source, or a constant, text,
-import or call that Ghidra found in the function. It cannot tell whether the explanation itself is right.
+import or call that Ghidra found in the function. In C# and Java the quoted code must come
+from the method the claim names; field lines and class lines may be cited freely. It cannot
+tell whether the explanation itself is right.
+
+In a new project the report review is also on: when the test passes, the report and the
+methods it names are compared with the code by the reviewer, and findings that contradict the
+code go to the worker once. Turn it off under ⚙ → Kontrol → **Review af rapporter**
+(`ORCH_REVIEW_REPORTS=0`); it is off too when **Brug kun den lokale model** is ticked. See
+[Report review](Cloud-Worker-and-Reviews#report-review).
 
 ## Good to know
 
-- **Test review:** a new reverse engineering project starts with test review on; see [Test review](Cloud-Worker-and-Reviews#test-review).
+- **Test review:** a new reverse engineering project starts with test and report review on (the report review not with **Brug kun den lokale model**); see [Test review](Cloud-Worker-and-Reviews#test-review) and [Report review](Cloud-Worker-and-Reviews#report-review).
 - **In Log and Live:** Ghidra calls show as 🐉 ghidra with the command's arguments (e.g. decompile 0x401a20), and reading REA's overview as 🧬 rea. The status card says *Slår op i Ghidra* (looking something up in Ghidra) or *Læser REA's overblik* (reading REA's overview).
 - **Cloud:** parts of the decompiled code are sent to the chosen planner in the cloud (DeepSeek, Claude or NVIDIA) unless you tick **Brug kun den lokale model** (use the local model only).
 - **Licence:** check that you may analyse the program, and do not share decompiled code you have no right to share.

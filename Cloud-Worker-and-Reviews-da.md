@@ -108,6 +108,11 @@ DeepSeek laver det som standard. Under ⚙ → Kontrol, eller med `ORCH_TEST_REV
 mindre `ORCH_NO_FALLBACK` er sat; `local` virker også med `--no-cloud`). Ventetiden på reviewet
 tæller ikke med i workerens tidsgrænse.
 
+### Rapport-review
+I et reverse engineering-projekt, hvis program analyseres som kildekode, bliver analyserapporterne også gennemgået, når `ORCH_REVIEW_REPORTS=1`. Projektets `tests/check_report.py` beviser kun, at et citeret stykke kode findes, ikke at forklaringen er rigtig: her sendes rapporten og de metoder, den nævner, til den samme reviewer som test-reviewet, som tjekker, om en sætning modsiger den viste kode, er uden støtte i den, eller udelader et punkt, opgaven beder om. Kun filer under `work/source` sendes. En rapport uden kode at sammenligne med sendes ikke, og højst 3 rapporter pr. opgave gennemgås.
+
+Vigtige fund går direkte til workeren i samme session (testbroen afslutter med kode 4), og opgaven sendes højst tilbage én gang. Workeren må stå fast på en sætning i rapporten: viser koden, at rapporten har ret, lader den sætningen stå og skriver hvorfor i RESULTAT. Et fund, hvis citerede kode ikke findes i det, der blev sendt, noteres kun. Fra som standard; et nyt reverse engineering-projekt, der må bruge skyen, slår det til (`review_reports` i dets indstillinger), og **Brug kun den lokale model** holder det fra.
+
 ### Milepæls-review
 Når milepælens sidste opgave består, reviewes hele milepælens diff. Fundene vises før "planlæg
 næste?", gemmes i `.orch\logs\review-M<n>.md`, kommer med i dokumentationen, og de vigtige går
@@ -154,10 +159,10 @@ regnet ud – og kun den bedste slags, en model har, tæller; en karakter uden r
 
 ### Lærte regler
 
-Den bedste kilde er test-reviewet. Når det bliver ved med at sende modellens opgaver tilbage
+Den bedste kilde er test-reviewet; i reverse engineering-projekter tæller rapport-reviewet med på samme måde. Når det bliver ved med at sende modellens opgaver tilbage
 for den samme slags fejl – mindst tre opgaver fra to milepæle, på tværs af dine projekter –
 sorterer en dommer fundene i generelle slags fejl og foreslår en kort regel mod den mest
-udbredte slags. En regel må skærpe en af workerens faste regler (citeret ord for ord), men
+udbredte slags. En regel mod fejl i rapporter starter med "I rapporter:". En regel må skærpe en af workerens faste regler (citeret ord for ord), men
 aldrig lempe en; en regel, der nævner en fil, et navn eller en milepæl fra et enkelt projekt,
 afvises. En opgave tæller også som sendt tilbage, når workeren fik fundene, mens den stadig
 var på opgaven, og rettede dem. Ellers kan en dommer foreslå en kort regel, når den samme slags
@@ -188,6 +193,7 @@ Grove tal med `deepseek-flash`:
 |---|---|
 | Planlægningskald | under en cent |
 | Review | ca. en cent |
+| Rapport-review (reverse engineering) | 1–3 cent |
 | Review af fejlet test | ca. en halv cent |
 | Cloud-opgave | nogle få cent |
 | En hel milepæl, alt i skyen | $0,20 – $1 |

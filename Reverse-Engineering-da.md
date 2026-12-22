@@ -59,11 +59,18 @@ python reverse.py create "C:\path\to\program.exe" "How is the checksum calculate
 
 Hver påstand i en rapport skal pege på et bevis, og `tests\check_report.py` tjekker, at beviset
 findes i programmet: en linje i den oversatte kildekode eller en konstant, tekst,
-import eller et kald, som Ghidra har fundet i funktionen. Det kan ikke afgøre, om selve forklaringen er rigtig.
+import eller et kald, som Ghidra har fundet i funktionen. I C# og Java skal det citerede komme
+fra den metode, påstanden nævner; variabel- og klasselinjer må citeres frit. Det kan ikke afgøre, om selve forklaringen er rigtig.
+
+I et nyt projekt er rapport-reviewet også slået til: når testen består, sammenligner revieweren
+rapporten og de metoder, den nævner, med koden, og fund, der modsiger koden, går til workeren
+én gang. Slå det fra under ⚙ → Kontrol → **Review af rapporter** (`ORCH_REVIEW_REPORTS=0`);
+det er også fra, når **Brug kun den lokale model** er sat. Se
+[Rapport-review](Cloud-Worker-and-Reviews-da#rapport-review).
 
 ## Godt at vide
 
-- **Test-review:** et nyt reverse engineering-projekt starter med test-review slået til; se [Test-review](Cloud-Worker-and-Reviews-da#test-review).
+- **Test-review:** et nyt reverse engineering-projekt starter med test- og rapport-review slået til (rapport-review dog ikke med **Brug kun den lokale model**); se [Test-review](Cloud-Worker-and-Reviews-da#test-review) og [Rapport-review](Cloud-Worker-and-Reviews-da#rapport-review).
 - **I Log og Live:** et opslag i Ghidra vises som 🐉 ghidra med kommandoens argumenter (fx decompile 0x401a20), og læsning af REA's overblik som 🧬 rea. Statuskortet siger *Slår op i Ghidra* eller *Læser REA's overblik*.
 - **Sky:** dele af den oversatte kode sendes til den valgte planlægger i skyen (DeepSeek, Claude eller NVIDIA), medmindre du sætter kryds i **Brug kun den lokale model**.
 - **Licens:** tjek, at du må analysere programmet, og del ikke oversat kode, du ikke har ret til at dele.
