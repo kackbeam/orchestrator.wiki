@@ -46,7 +46,11 @@ Altid synligt øverst:
 - **Fem ringe** i højre side af kortet: workerens kontekst, grafikkortets belastning, dets
   hukommelse **VRAM**, systemets **RAM** og grafikkortets **TEMP**. Hver ring fyldes som en
   måler: den fyldte del går grøn → gul → rød langs ringen; TEMP-ringen er fuld ved 100 °C. På
-  telefonen vises kun kontekst- og belastningsringene. Hver ring viser tallet i midten (procent,
+  telefonen vises kun to ringe: workerens kontekst (**WORKER**) og planlæggerens kontekst i
+  dens seneste kald (**PLANNER**). Planlæggerens tal viser, hvor meget af sin kontekst
+  planlæggeren brugte i det seneste kald (hvert kald starter tomt); det gemmes i
+  `.orch/logs/planner-context.json` for alle fire planlæggere, og reviews tæller ikke med.
+  Hver ring viser tallet i midten (procent,
   eller °C for TEMP) og tones ud, når der ikke er tal (kontekstringen, når ingen model kører).
   Hold musen over en ring for kontekstens brugte tokens af det hele og tokens/s, kortets navn,
   brugt VRAM af det hele, temperatur og watt, eller brugt RAM af det hele – inklusive hvor meget

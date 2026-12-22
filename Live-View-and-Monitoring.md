@@ -99,6 +99,7 @@ Everything is in `<project>\.orch\logs\` (not in git):
 | `<task>-<attempt>.context.json` | The attempt's worker, model and context size, and whether the model changed since the last attempt |
 | `last-worker.json` | The last worker and model, so the next attempt can see whether the model changed |
 | `planner-*.live.txt` | Planner calls as they were written |
+| `planner-context.json` | How much of its context the planner used in its latest call, for the planner gauge on the phone (reviews do not count) |
 | `review-M<n>.md` | Milestone review |
 | `cloud-usage.jsonl` | Every cloud call with tokens and estimated cost |
 | `push-log.jsonl` | Every push and whether it was sent |

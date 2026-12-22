@@ -49,7 +49,10 @@ Always visible at the top:
 - **Five rings** on the right of the card: the worker's context, the graphics card's load,
   its memory, **VRAM**, system **RAM** and the graphics card's **TEMP**. Each ring fills like
   a gauge: the filled part runs green → yellow → red along the ring; the TEMP ring is full
-  at 100 °C. On the phone only the context and load rings are shown. Each ring shows the
+  at 100 °C. On the phone only two rings are shown: the worker's context (**WORKER**) and the
+  planner's context in its latest call (**PLANNER**). The planner's figure is how much of its
+  context the planner used in the newest call (each call starts empty); it is saved in
+  `.orch/logs/planner-context.json` for all four planners, and reviews do not count. Each ring shows the
   figure in the middle (percent, or °C for TEMP) and fades out while there are no figures
   (the context ring when no model is running). Hover a ring for the context's tokens used of
   total and tokens/s, the card's name, VRAM used of total, temperature and watts, or RAM used
