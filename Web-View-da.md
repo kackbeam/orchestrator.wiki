@@ -28,8 +28,13 @@ Altid synligt øverst:
 - **Fasen** – læser prompten, tænker, skriver, kalder et værktøj eller kører et værktøj – med
   modelkaldets nummer, antal værktøjskald og et ur, der tikker.
 - **Hvad den laver, i almindelige ord** – fx *Læser projektinformation*, *Retter kode*,
-  *Dokumenterer fund*, *Beder om en testkørsel*, *Bygger firmware med ESPHome*, *Venter på et
-  baggrundsjob*. Hold musen over for at se opgaven og det rå værktøjskald.
+  *Dokumenterer fund*, *Beder om en testkørsel*, *Bygger firmware med ESPHome*, *Kører en
+  kommando*, *Venter på et baggrundsjob*. Hold musen over for at se opgaven og det rå
+  værktøjskald.
+- **🟠 Claude arbejder** – når Claude Code er worker (valgt til alle opgaver eller ved
+  eskalering), kører den uden om live-proxyen. Statuskortet læser da det seneste skridt fra
+  loggen og viser, hvad Claude laver, og hvor længe siden det var, fx *Retter kode · 2 min.
+  siden sidste skridt*.
 - **Et sjovt ord** ved siden af: *drejer på potentiometeret*, *finder gaffatapen frem*,
   *spoler kassettebåndet tilbage* … Det skifter med få sekunders mellemrum.
 - **En ventebjælke**, når workeren venter på et værktøj med en tidsgrænse (`job_output` med en

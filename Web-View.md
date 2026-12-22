@@ -30,8 +30,13 @@ Always visible at the top:
   with the model-call number, the number of tool calls and a ticking clock.
 - **What it is doing, in plain words** – e.g. *Læser projektinformation* (reading project
   info), *Retter kode* (fixing code), *Dokumenterer fund* (documenting findings), *Beder om en
-  testkørsel* (asking for a test run), *Bygger firmware med ESPHome*, *Venter på et
-  baggrundsjob* (waiting on a background job). Hover it to see the task and the raw tool call.
+  testkørsel* (asking for a test run), *Bygger firmware med ESPHome*, *Kører en kommando*
+  (running a command), *Venter på et baggrundsjob* (waiting on a background job). Hover it to
+  see the task and the raw tool call.
+- **🟠 Claude arbejder** (Claude is working) – when Claude Code is the worker (chosen for every
+  task or on escalation), it doesn't run through the live proxy. The status card then reads
+  the newest step from the log and shows what Claude is doing and how long since, e.g.
+  *Retter kode · 2 min. siden sidste skridt* (fixing code · 2 min. since the last step).
 - **A playful word** next to it, in the spirit of "noodling…": *drejer på potentiometeret*,
   *finder gaffatapen frem*, *spoler kassettebåndet tilbage* … It changes every few seconds.
 - **A wait bar** when the worker waits on a tool with a time limit (`job_output` with a
