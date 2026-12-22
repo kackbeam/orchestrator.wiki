@@ -206,19 +206,31 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
   eller `repair`; for ældre milepæle afgør titlen. En milepæl, der mest er reparation, står med
   **🔧 reparation** i træet, og når to i træk var det, advarer godkendelsesspørgsmålet, hvis den
   næste også er det.
-- **↺ Start forfra** på den aktuelle milepæl nulstiller den: alle opgaver sættes
-  tilbage som ventende med 0 forsøg, og planen er den samme. Arket giver to valg:
-  - **⏪ Rul filerne tilbage**: projektets filer bliver, som de var før milepælen. Det sker med
-    et nyt git-commit, så historikken skrives ikke om, og det gamle arbejde ligger stadig i git;
-    ændringer, der ikke er committet, gemmes med `git stash`. Arket viser hvor mange filer, og
-    advarer, hvis commits orchestratoren ikke selv har lavet, også fjernes (de står på listen).
-    Kan ikke bruges, når milepælens startpunkt ikke findes i git.
-  - **📁 Behold filerne**: opgaverne køres igen oven på det, der allerede er lavet.
-  Kører en kørsel, stoppes den med det samme og startes igen; kører et andet projekt, nulstilles
-  milepælen, og du trykker ▶ Start, når det er færdigt. En opgave, der blev delt op, kører igen
-  som sin forælder, og en opgave, der blev eskaleret til skyen, starter igen på den lokale
-  worker. Review, karakter, doc-gate og sluttidspunkt ryddes. En genstart kræver et tryk mere. Knappen
-  vises ikke, før milepælen er godkendt.
+- **↺ Start forfra** på den aktuelle milepæl nulstiller den: milepælens opgaver er de samme,
+  og planen er den samme. På en ældre milepæl bringer **⏪ Rul tilbage hertil** projektet tilbage
+  til før den; milepælene efter den går ud af planen, fordi de bygger på den. Det gamle arbejde
+  bliver i git, og en kopi af planen gemmes i `.orch/logs/`. Arket giver disse valg:
+  - **⏪ Rul filerne tilbage**, og kør milepælen igen: projektets filer bliver, som de var før
+    milepælen. Det sker med et nyt git-commit, så historikken skrives ikke om; ændringer, der
+    ikke er committet, gemmes med `git stash`. Arket viser hvor mange filer, og advarer, hvis
+    commits orchestratoren ikke selv har lavet, også fjernes (de står på listen). Kan ikke
+    bruges, når milepælens startpunkt ikke findes i git.
+  - **🧠 Rul tilbage, og planlæg på ny**: planlæggeren foreslår en ny milepæl, som du godkender.
+    På den aktuelle milepæl går den også ud af planen.
+  - **📁 Behold filerne**: opgaverne køres igen oven på det, der allerede er lavet. Kun på den
+    aktuelle milepæl.
+  Når milepæle går ud af planen, venter deres ønsker igen på planlæggeren, og linjer i målet
+  mærket med dem tages ud; med **planlæg på ny** venter den valgte milepæls ønsker også igen, og
+  når den køres igen, bliver dens udførte ønsker planlagt på ny. Kører en kørsel, stoppes den med
+  det samme og startes igen; kører et andet projekt, nulstilles milepælen, og du trykker ▶ Start,
+  når det er færdigt. En opgave, der blev delt op, kører igen som sin forælder, og en opgave, der
+  blev eskaleret til skyen, starter igen på den lokale worker. Review, karakter, doc-gate og
+  sluttidspunkt ryddes. En genstart kræver et tryk mere. Knappen vises ikke, før milepælen er
+  godkendt.
+- **🗑 Slet opgave** fjerner en opgave, der ikke er begyndt, fra den aktuelle milepæl. Kører
+  projektet, fjernes opgaven, før workeren går i gang med næste opgave, og opgaven står med
+  **🗑 slettes**. Milepælens eneste opgave kan ikke slettes; brug **⏪** for at få milepælen
+  planlagt på ny. Det kræver et tryk mere.
 
 ### Orchestrator
 Viser, hvad workeren får besked om. På en bred skærm står kortene ved siden af hinanden – to kolonner fra 900 px og tre fra 1600 px -, og hver indstilling har navn og hjælpetekst til venstre og feltet til højre:
@@ -365,6 +377,13 @@ Tryk på projektnavnet øverst ("MitProjekt ▾"):
 - **⏸ Pause / ▶ Fortryd pause** – sæt det valgte projekt på pause eller fortryd pausen.
 - **➕ Kø** – sæt et stoppet projekt i kø; det starter selv, når det kørende stopper. **⬆** flytter
   det op, **✕ Ud af køen** tager det ud. Køen vises under navnet.
+- **🗑 Slet** – på et stoppet projekt, der ikke er i kø: fjern det fra listen, eller læg også
+  mappen i Papirkurven. Filerne bliver liggende, når det kun fjernes fra listen, og projektet
+  kommer på listen igen, næste gang det køres. Før mappen slettes, viser arket dens sti, antal
+  filer og størrelse og advarer om ændringer uden commit, commits der ikke er pushet, og at der
+  ikke er en kopi i gits remotes. En mappe, der indeholder orchestratoren, din brugerprofil, en
+  af Windows' egne mapper eller et andet projekt, slettes aldrig herfra. Sletning af mappen
+  kræver et tryk mere.
 
 Kører et andet projekt end det viste, eller venter det på svar, står det i en bjælke over
 fanerne, fx **🟢 <navn> kører** eller **❓ <navn> venter på dit svar**, med **👁 Vis**. Ét tryk

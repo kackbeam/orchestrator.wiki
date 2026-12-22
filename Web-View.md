@@ -212,19 +212,32 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
   as `product` or `repair`; for older milestones the title decides. A milestone that is mostly
   repairs is marked **🔧 reparation** in the tree, and when two in a row were, the approval
   question warns if the next one is too.
-- **↺ Start forfra** (start over) on the current milestone resets it: every task goes back
-to pending with 0 attempts, and the plan stays the same. The sheet offers two choices:
-  - **⏪ Rul filerne tilbage** (roll the files back): the project's files return to how they were
-    before the milestone. It is done with a new git commit, so history is not rewritten and the
-    old work stays in git; uncommitted changes are saved with `git stash`. The sheet shows how
-    many files, and warns if commits the orchestrator did not make are removed too (they are
-    listed). It cannot be used when the milestone's start point is not in git.
+- **↺ Start forfra** (start over) on the current milestone resets it: the milestone's tasks
+are the same, and the plan stays. On an older milestone, **⏪ Rul tilbage hertil** (roll back
+to here) takes the project back to before it; the milestones after it leave the plan, because
+they were built on it. The old work stays in git, and a copy of the plan is saved in
+`.orch/logs/`. The sheet offers these choices:
+  - **⏪ Rul filerne tilbage** (roll the files back), and run the milestone again: the project's
+    files return to how they were before the milestone. It is done with a new git commit, so
+    history is not rewritten; uncommitted changes are saved with `git stash`. The sheet shows
+    how many files, and warns if commits the orchestrator did not make are removed too (they
+    are listed). It cannot be used when the milestone's start point is not in git.
+  - **🧠 Rul tilbage, og planlæg på ny** (roll back and plan again): the planner proposes a new
+    milestone, which you approve. On the current milestone it leaves the plan too.
   - **📁 Behold filerne** (keep the files): the tasks run again on top of what is already made.
-  A running run is stopped at once and started again; if another project is running, the
-  milestone is reset and you press ▶ Start when that one finishes. A task that was split runs
-  again as its parent, and a task escalated to the cloud starts on the local worker again.
-  Review, worker score, doc gate and finish time are cleared. A restart needs a second tap. The button is
-  not shown before the milestone is approved.
+    Only on the current milestone.
+  When milestones leave the plan, their wishes go back to waiting for the planner, and lines in
+  the goal marked with them are taken out; with **planlæg på ny** the chosen milestone's wishes
+  go back too, and when it runs again its done wishes are planned again. A running run is
+  stopped at once and started again; if another project is running, the milestone is reset and
+  you press ▶ Start when that one finishes. A task that was split runs again as its parent, and
+  a task escalated to the cloud starts on the local worker again. Review, worker score, doc
+  gate and finish time are cleared. A restart needs a second tap. The button is not shown
+  before the milestone is approved.
+- **🗑 Slet opgave** (delete task) removes a task that has not begun from the current
+  milestone. While the project runs, the task is removed before the worker starts the next
+  task, and the task is marked **🗑 slettes** (will be deleted). The milestone's only task
+  cannot be deleted; use **⏪** to have the milestone planned again. It needs a second tap.
 
 ### Orchestrator
 Shows how the worker is instructed. On a wide screen the cards stand side by side – two columns from 900 px and three from 1600 px – and each setting has its name and help text on the left and the field on the right:
@@ -369,6 +382,13 @@ Tap the project name at the top ("MyProject ▾"):
 - **⏸ Pause / ▶ Fortryd pause** – pause or un-pause the selected project.
 - **➕ Kø** (queue) – put a stopped project in line; it starts by itself when the running one
   stops. **⬆** moves it up, **✕ Ud af køen** takes it out. The queue is shown under the name.
+- **🗑 Slet** (delete) – on a stopped project that is not queued: remove it from the list, or
+  also move its folder to the Recycle Bin. Removing it from the list leaves the files; the
+  project comes back the next time it is run. Before the folder is deleted the sheet shows its
+  path, file count and size, and warns about uncommitted changes, unpushed commits and no copy
+  in git's remotes. A folder that holds the orchestrator, the user profile, one of Windows' own
+  folders or another project is never deleted from here. Deleting the folder needs a second
+  tap.
 
 If another project than the one shown is running or waiting for an answer, a bar above the
 tabs says so, e.g. **🟢 <name> kører** (running) or **❓ <name> venter på dit svar** (waiting
