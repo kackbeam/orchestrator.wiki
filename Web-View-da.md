@@ -103,6 +103,7 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   med et valgfrit spørgsmål. Svaret viser en kort forklaring og en foreslået besked; **Brug som besked til workeren**
   lægger den i beskedfeltet, hvor du kan redigere den, før du sender den.
   Planlæggeren kører i baggrunden, og svaret gemmes i `.orch/PLANNER_TIP.json`, som ikke committes.
+  Beder du om et nyt tip, skjules det forrige straks, så dets send-knap ikke kan sende det gamle tip.
   Er svaret ikke kommet efter 15 minutter, vises det som fejlet.
 - **💡 Ønske** beder planlæggeren om en ny funktion, som den tager med i næste milepæl med kode,
   test og dokumentation. Arket viser dine ønsker med status: venter på næste planlægning,

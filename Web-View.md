@@ -106,6 +106,7 @@ readable form, e.g. **Qwen4 35B · 64k**.
   The same sheet can ask the planner (the one chosen in the header) for one concrete tip about the
   project, with an optional question. The answer shows a short explanation, the exact text that will be sent to the worker, and two buttons: **📨 Send planlæggerens tip til workeren** (send the planner's tip to the worker) sends it at once, and the card is cleared when it has been sent; **✏️ Rediger først** (edit first) puts the text into the message field, where you can change it before sending.
   The planner runs in the background, and the answer is kept in `.orch/PLANNER_TIP.json`, which is not committed.
+  Asking for a new tip hides the previous one at once, so its send button cannot send the old tip.
   If no answer has come after 15 minutes, it is shown as failed.
 - **💡 Ønske** (wish) asks for a new feature for the planner, which takes it into the next
   milestone with code, test and documentation. The sheet shows your wishes with status: waiting
