@@ -375,6 +375,7 @@ it stopped.
 
 ## Good to know
 
+- **🎤 Dictation** – every free text field on the page has a microphone: press 🎤, speak Danish, and press ■ to stop. It uses the browser's own speech recognition (Chrome, Edge or Safari; needs https or localhost), and the browser may send the sound to its maker. The text is inserted at the cursor, and dictation stops by itself when the field is sent, changed or hidden. If the browser refuses the microphone, a short explanation is shown.
 - The page reloads itself when `webview.py` changes (it waits if you're typing or have
   unsaved settings) and keeps the tab you were on.
 - `ORCH_WEB=0` turns the page off, `ORCH_WEB_PORT` changes the port, and
