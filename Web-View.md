@@ -181,7 +181,9 @@ The model while it works, split in three:
   answer in JSON (e.g. a review or a plan) is shown as quiet code with the field names
   highlighted, one finding per line.
 - **📋 To-do** (right side) – the worker's own to-do list if it made one, otherwise the plan
-  and steps extracted from its thinking.
+  and steps extracted from its thinking. The current item comes first, then the pending ones,
+  then the done ones; a plain numbered plan keeps its order. The step log shows the newest
+  step at the top.
 
 On the phone, Live shows 🛠 Handlinger only and 📋 To-do has a tab of its own; 💭 Overvejelser is
 not shown. On a computer the three panes stand side by side as equal, fixed
