@@ -277,7 +277,8 @@ before a switch is not used.
 - **🧭 Stående instrukser** (standing instructions) – your own rules for the planner, e.g. "use only the standard library" or "keep task texts short". They are included in the planner's context at every new milestone. Saved in `<project>/.orch/USER_NOTE.txt` (not in git); empty = none.
 - Cards for **system** (GPU, VRAM, RAM, loaded models, and with DeepSeek the account balance),
   **models in
-  practice** (pass rate, tokens/s, cost per task – counted from the logs), **🧪 model test**
+  practice** (pass rate, tokens/s, cost per task – counted from the logs, and each model's ⭐
+  worker score with a foldable list of its scores and reviews per milestone), **🧪 model test**
   (test a model on fixed tasks, queue several models and compare them on a leaderboard – see
   [Model Test](Model-Test)), **⚡ speed test** (see [Speed test](#speed-test)),
   **DeepSeek spend** (today, month, per milestone, per project) and **push** choices.
@@ -324,6 +325,8 @@ When the orchestrator needs you, a sheet slides up with a header that depends on
 question type (approve new milestone, milestone done, stuck, suspicious change …):
 
 - One button per answer, each with a line explaining what it will do. Stop needs two taps.
+- When the question is that a milestone is done, the full worker score card for it (score,
+  review and plus/minus) is shown above the answer field.
 - "📋 Hvad skete der" (what happened) – the log lines before the question.
 - "🧾 Ændringer" (changes) – the git diff in question.
 - A text field for your own answer (with suggestions, recent answers and dictation), which

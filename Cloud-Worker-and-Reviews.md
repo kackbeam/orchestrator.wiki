@@ -125,7 +125,8 @@ attempt; the model test never gets this help.
 
 ### Worker score
 After each milestone the worker models that worked in it get a short review and a 1–10 score,
-saved on the milestone in `plan.json` and shown in the Plan tab. The judge gets the counted
+saved on the milestone in `plan.json` and shown in the Plan tab, in the question when the
+milestone is done, and in the worker list under ⚙. The judge gets the counted
 facts, the worker's summaries, the output of failed tests and the milestone review's
 important findings. Claude judges by default and uses a little of your Claude subscription;
 with `ORCH_WORKER_SCORE=deepseek`, or when Claude can't answer, DeepSeek judges. If neither
@@ -139,7 +140,8 @@ file is removed afterwards.
 
 The model's average across all projects is shown in the worker lists (⭐ average and number of
 milestones); a calculated score only counts for a model no judge has graded, since the two are
-not on the same scale.
+not on the same scale. Under ⚙ the card **modeller i praksis** (models in practice) shows each
+model's ⭐ score and a foldable list of the score and review per milestone.
 
 ## Cost
 

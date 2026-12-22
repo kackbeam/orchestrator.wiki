@@ -120,7 +120,8 @@ modeltesten får aldrig denne hjælp.
 
 ### Worker-karakter
 Efter hver milepæl får de worker-modeller, der arbejdede i den, et kort review og en karakter
-fra 1 til 10, gemt på milepælen i `plan.json` og vist på Plan-fanen. Dommeren får de talte
+fra 1 til 10, gemt på milepælen i `plan.json` og vist på Plan-fanen, i spørgsmålet når
+milepælen er færdig, og i workerlisten under ⚙. Dommeren får de talte
 fakta, workerens opsummeringer, udskriften fra fejlede tests og milepæls-reviewets vigtige
 fund. Claude bedømmer som standard og bruger lidt af dit Claude-abonnement; med
 `ORCH_WORKER_SCORE=deepseek`, eller når Claude ikke kan svare, bedømmer DeepSeek. Giver ingen
@@ -134,7 +135,8 @@ og filen fjernes bagefter.
 
 Modellens gennemsnit på tværs af alle projekter vises i worker-listerne (⭐ gennemsnit og antal
 milepæle); en beregnet karakter tæller kun for en model, ingen dommer har bedømt, da de to ikke
-er på samme skala.
+er på samme skala. Under ⚙ viser kortet **modeller i praksis** hver models ⭐-karakter og en
+liste, der kan foldes ud, med karakteren og reviewet pr. milepæl.
 
 ## Pris
 

@@ -271,7 +271,9 @@ standarden følger også med; en DeepSeek-model, der er gemt før et skift, brug
   eller "hold opgavetekster korte". De kommer med i planlæggerens kontekst ved hver ny milepæl.
   Gemmes i `<project>/.orch/USER_NOTE.txt` (ikke i git); tom = ingen.
 - Kort for **system** (GPU, VRAM, RAM, indlæste modeller, og med DeepSeek kontoens saldo),
-  **modeller i praksis** (beståelsesrate, tokens/s, pris pr. opgave – talt op fra loggene),
+  **modeller i praksis** (beståelsesrate, tokens/s, pris pr. opgave – talt op fra loggene – og
+  hver models ⭐-karakter med en liste, der kan foldes ud, med karakterer og reviews pr.
+  milepæl),
   **🧪 modeltest** (test en model på faste opgaver, sæt flere modeller i kø og sammenlign dem på
   en resultattavle – se [Modeltest](Model-Test-da)), **⚡ hastighedstest** (se
   [Hastighedstest](#hastighedstest)), **DeepSeek-forbrug** (i dag, måned, pr. milepæl, pr.
@@ -319,6 +321,8 @@ Når orchestratoren har brug for dig, glider et ark op med en overskrift, der af
 spørgsmålets type (godkend ny milepæl, milepæl færdig, fastlåst, mistænkelig ændring …):
 
 - Én knap pr. svar, hver med en linje, der forklarer, hvad den gør. Stop kræver to tryk.
+- Når spørgsmålet er, at en milepæl er færdig, vises det fulde karakter-kort for den (karakter,
+  review og plus/minus) over svarfeltet.
 - "📋 Hvad skete der" – loglinjerne før spørgsmålet.
 - "🧾 Ændringer" – den git-diff, det drejer sig om.
 - Et tekstfelt til dit eget svar (med forslag, seneste svar og diktering), som for en milepæl
