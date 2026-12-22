@@ -104,8 +104,7 @@ readable form, e.g. **Qwen4 35B · 64k**.
 - **📝 Tip** sends a message to the worker. It is added to the worker's next model call while
   it works (via the live proxy) and to every later attempt at the task.
   The same sheet can ask the planner (the one chosen in the header) for one concrete tip about the
-  project, with an optional question. The answer shows a short explanation and a suggested message;
-  **Brug som besked til workeren** (the button label stays in Danish) puts it into the message field, where you can edit it before sending.
+  project, with an optional question. The answer shows a short explanation, the exact text that will be sent to the worker, and two buttons: **📨 Send planlæggerens tip til workeren** (send the planner's tip to the worker) sends it at once, and the card is cleared when it has been sent; **✏️ Rediger først** (edit first) puts the text into the message field, where you can change it before sending.
   The planner runs in the background, and the answer is kept in `.orch/PLANNER_TIP.json`, which is not committed.
   If no answer has come after 15 minutes, it is shown as failed.
 - **💡 Ønske** (wish) asks for a new feature for the planner, which takes it into the next

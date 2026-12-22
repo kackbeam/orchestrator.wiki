@@ -89,7 +89,7 @@ wishes with their status.
 Asks the planner for one concrete tip about the project or about how the orchestrator runs,
 based on the project's current state and the latest log. The answer is saved in
 `.orch\PLANNER_TIP.json` (not in git) and shown in the **📝 Tip** sheet on the
-[web view](Web-View), where **Brug som besked til workeren** puts it into the message field.
+[web view](Web-View), where **📨 Send planlæggerens tip til workeren** sends it to the worker at once and **✏️ Rediger først** puts it into the message field.
 The tip comes with a short reason and a suggested message to the worker.
 
 | Option | Meaning |

@@ -89,7 +89,7 @@ med deres status.
 Beder planlæggeren om ét konkret tip til projektet eller til måden orchestratoren kører på,
 ud fra projektets nuværende tilstand og den seneste log. Svaret gemmes i
 `.orch\PLANNER_TIP.json` (ikke i git) og vises i **📝 Tip**-vinduet på
-[websiden](Web-View-da), hvor **Brug som besked til workeren** lægger det i beskedfeltet.
+[websiden](Web-View-da), hvor **📨 Send planlæggerens tip til workeren** sender det til workeren med det samme, og **✏️ Rediger først** lægger det i beskedfeltet.
 Tippet kommer med en kort forklaring og en foreslået besked til workeren.
 
 | Valg | Betydning |
