@@ -31,8 +31,10 @@ Always visible at the top:
 - **What it is doing, in plain words** – e.g. *Læser projektinformation* (reading project
   info), *Retter kode* (fixing code), *Dokumenterer fund* (documenting findings), *Beder om en
   testkørsel* (asking for a test run), *Bygger firmware med ESPHome*, *Kører en kommando*
-  (running a command), *Venter på et baggrundsjob* (waiting on a background job). Hover it to
-  see the task and the raw tool call.
+  (running a command), *Venter på et baggrundsjob* (waiting on a background job). A lookup in
+  Ghidra shows as *Slår op i Ghidra* (looking something up in Ghidra), and reading REA's
+  overview as *Læser REA's overblik* (reading REA's overview). Hover it to see the task and the
+  raw tool call.
 - **🟠 Claude arbejder** (Claude is working) – when Claude Code is the worker (chosen for every
   task or on escalation), it doesn't run through the live proxy. The status card then reads
   the newest step from the log and shows what Claude is doing and how long since, e.g.
@@ -138,7 +140,8 @@ Everything the console prints, as readable rows: time, an icon per kind of line,
 task is a foldable card with its status colour and chips (running / passed / failed / sent back / stopped,
 attempt, tool calls, duration, model). Finished cards fold themselves. The time is shown once a
 minute; hover over a row to see its own. Tool calls get a
-coloured chip by kind – read, edit or run – and rows highlight on hover. The context share is
+coloured chip by kind – read, edit or run; Ghidra and REA have their own (🐉 ghidra and 🧬 rea)
+– and rows highlight on hover. The context share is
 only shown when it moves (at least 3 points, or at or above 70 %), so a run of identical
 percentages doesn't clutter the log. The worker's result (» RESULTAT) is shown as its summary
 text rather than raw JSON.
@@ -164,7 +167,9 @@ The model while it works, split in three:
   shows a short preview of the first thought.
 - **🛠 Handlinger** (actions) – each model call is a card with its tool calls: files read,
   edits shown as a small diff, files written, commands run (with the description and the full
-  command when opened). Tool calls have coloured chips by kind (read, edit, run). A model
+  command when opened). Tool calls have coloured chips by kind (read, edit, run); a Ghidra
+  call shows as 🐉 ghidra with the command's arguments (e.g. decompile 0x401a20), and reading
+  REA's overview as 🧬 rea. A model
   answer in JSON (e.g. a review or a plan) is shown as quiet code with the field names
   highlighted, one finding per line.
 - **📋 To-do** (right side) – the worker's own to-do list if it made one, otherwise the plan

@@ -29,8 +29,9 @@ Altid synligt øverst:
   modelkaldets nummer, antal værktøjskald og et ur, der tikker.
 - **Hvad den laver, i almindelige ord** – fx *Læser projektinformation*, *Retter kode*,
   *Dokumenterer fund*, *Beder om en testkørsel*, *Bygger firmware med ESPHome*, *Kører en
-  kommando*, *Venter på et baggrundsjob*. Hold musen over for at se opgaven og det rå
-  værktøjskald.
+  kommando*, *Venter på et baggrundsjob*. Et opslag i Ghidra står som *Slår op i Ghidra*, og
+  læsning af REA's overblik som *Læser REA's overblik*. Hold musen over for at se opgaven og det
+  rå værktøjskald.
 - **🟠 Claude arbejder** – når Claude Code er worker (valgt til alle opgaver eller ved
   eskalering), kører den uden om live-proxyen. Statuskortet læser da det seneste skridt fra
   loggen og viser, hvad Claude laver, og hvor længe siden det var, fx *Retter kode · 2 min.
@@ -133,7 +134,8 @@ Alt det, konsollen skriver, som læsbare rækker: tid, et ikon pr. slags linje, 
 er et kort, der kan foldes sammen, med statusfarve og mærker (kører / bestået / fejlet / sendt tilbage / stoppet,
 forsøg, værktøjskald, varighed, model). Færdige kort folder sig selv sammen.
 Tiden vises én gang pr. minut; hold musen over en række for at se dens egen. Værktøjskald får
-et farvet mærke efter slags – læs, ret eller kør – og rækker lyser op, når musen er over dem.
+et farvet mærke efter slags – læs, ret eller kør – og Ghidra og REA har deres egne (🐉 ghidra og
+🧬 rea). Rækker lyser op, når musen er over dem.
 Kontekstandelen vises kun, når den flytter sig (mindst 3 procentpoint, eller ved eller over
 70 %), så en række ens procenter ikke roder loggen til. Workerens resultat (» RESULTAT) vises
 som dens opsummeringstekst i stedet for rå JSON.
@@ -159,7 +161,9 @@ Modellen, mens den arbejder, delt i tre:
   forsmag på den første tanke.
 - **🛠 Handlinger** – hvert modelkald er et kort med dets værktøjskald: læste filer, rettelser vist
   som en lille diff, skrevne filer, kørte kommandoer (med beskrivelsen og hele kommandoen, når
-  den åbnes). Værktøjskald har farvede mærker efter slags (læs, ret, kør). Et modelsvar i JSON
+  den åbnes). Værktøjskald har farvede mærker efter slags (læs, ret, kør); et Ghidra-kald
+  vises som 🐉 ghidra med kommandoens argumenter (fx decompile 0x401a20), og læsning af REA's
+  overblik som 🧬 rea. Et modelsvar i JSON
   (fx et review eller en plan) vises som rolig kode med feltnavnene fremhævet, ét fund pr. linje.
 - **📋 To-do** (højre side) – workerens egen to-do-liste, hvis den har lavet en, ellers planen og
   trinnene trukket ud af dens tænkning.
