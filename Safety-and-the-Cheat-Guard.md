@@ -52,7 +52,8 @@ On the [web view](Web-View#questions) the same choices are buttons, with the dif
 
 ## Other checks
 
-- **No changes, but the test passes** → not committed by itself; you're asked.
+- **No changes, but the test passes** → not committed by itself; you're asked. You can write a
+  message to the worker, which then tries again with it.
 - **Flaky test** → re-run after a pass that followed a failure; a failed repeat counts as failed.
 - **Red test** (with `ORCH_RED_TEST=1`) → when a task adds or changes test files, the test is
   run on the project as it was before the task's changes, with the new test files copied in.

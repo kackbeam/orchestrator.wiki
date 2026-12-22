@@ -282,6 +282,12 @@ question type (approve new milestone, milestone done, stuck, suspicious change �
 - A text field for your own answer (with suggestions, recent answers and dictation), which
   for a milestone means corrections to the plan.
 - The sheet can be minimised to a pill and answered later. The tab title gets a ❓.
+- **🧭 Spørg planlæggeren, hvad du skal svare** (ask the planner what to answer) sends the
+  question, the task, the log and the latest changes to the planner. It explains what the
+  question is about, recommends an answer and marks that button with 🧭 anbefalet
+  (recommended); a written answer it suggests can be put into the answer field. It never
+  answers for you. Anything you typed in the answer field is included. For a task that passed
+  without changes you can also write a message to the worker, which then tries again with it.
 
 - On a suspicious change, **🔬 Send til Claude for analyse** asks the chosen planner for a
   recommendation first (Claude is the fallback); if it suggests sending it back, **📨 Send

@@ -51,7 +51,8 @@ På [websiden](Web-View-da) er de samme valg knapper, med diffen et tryk væk.
 
 ## Andre tjek
 
-- **Ingen ændringer, men testen består** → committes ikke af sig selv; du bliver spurgt.
+- **Ingen ændringer, men testen består** → committes ikke af sig selv; du bliver spurgt. Du kan
+  skrive en besked til workeren, som så prøver igen med den.
 - **Ustabil test** → køres igen efter en bestået kørsel, der fulgte efter en fejl; fejler
   gentagelsen, tæller det som fejlet.
 - **Rød test** (med `ORCH_RED_TEST=1`) → når en opgave tilføjer eller ændrer testfiler, køres

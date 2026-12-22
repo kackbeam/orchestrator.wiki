@@ -140,6 +140,7 @@ fortsætte fra de ucommittede ændringer.
   hver bestået test, `never` slår det fra.
 - **Ingen ændringer.** Består testen, men workeren har ikke ændret nogen filer (ud over `.orch`),
   bliver opgaven ikke committet af sig selv. Du vælger: prøv igen, godkend som færdig eller stop.
+  Du kan også skrive en besked til workeren, som så prøver igen med den.
 - **Infrastrukturfejl.** Fejler workeren med noget som "SERVER: 502", "Ollama
   not available" eller slet intet svar, og har den intet ændret, tæller forsøget ikke, og
   testen køres ikke. Er Ollama nede, venter orchestratoren (ét push) og prøver så igen – højst

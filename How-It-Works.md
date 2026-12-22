@@ -140,7 +140,8 @@ continue from the uncommitted changes.
   worker and planner know it is timing-dependent. `ORCH_TEST_RECHECK=always` re-runs after
   every pass, `never` turns it off.
 - **No changes.** If the test passes but the worker changed no files (besides `.orch`), the
-  task is not committed by itself. You choose: try again, accept as done, or stop.
+  task is not committed by itself. You choose: try again, accept as done, stop, or write a
+  message to the worker, which then tries again with your message.
 - **Infrastructure errors.** If the worker fails with something like "SERVER: 502", "Ollama
   not available" or no answer at all, and changed nothing, the attempt doesn't count and the
   test isn't run. If Ollama is down, the orchestrator waits (one push), then retries – at most

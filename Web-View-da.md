@@ -278,6 +278,12 @@ spørgsmålets type (godkend ny milepæl, milepæl færdig, fastlåst, mistænke
 - Et tekstfelt til dit eget svar (med forslag, seneste svar og diktering), som for en milepæl
   betyder rettelser til planen.
 - Arket kan minimeres til en lille knap og besvares senere. Fanens titel får et ❓.
+- **🧭 Spørg planlæggeren, hvad du skal svare** sender spørgsmålet, opgaven, loggen og de
+  seneste ændringer til planlæggeren. Den forklarer, hvad spørgsmålet handler om, anbefaler et
+  svar og markerer den knap med 🧭 anbefalet; et skrevet svar, den foreslår, kan sættes i
+  svarfeltet. Den svarer aldrig selv. Står der noget i svarfeltet, får planlæggeren det med.
+  Ved en opgave, der bestod uden ændringer, kan du også skrive en besked til workeren, som så
+  prøver igen med den.
 
 - Ved en mistænkelig ændring beder **🔬 Send til Claude for analyse** først den valgte
   planlægger om en anbefaling (Claude er reserven); foreslår den at sende den tilbage, vises
