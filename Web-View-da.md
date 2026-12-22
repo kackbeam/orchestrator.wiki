@@ -153,6 +153,9 @@ som dens opsummeringstekst i stedet for rå JSON.
 - **🧾 Opgavedetaljer**: commit-diffen, det sidste testoutput, reviewet og workerens svar. På en
   computer åbner de i en kolonne til højre for loggen; kolonnen er lige så høj som den synlige
   log og scroller selv.
+- På telefonen står den åbne opgaves overskrift som én lav linje med id, titel og 🧾, og bliver
+  stående lige under bjælken, mens loggen ruller – også når telefonens skrift er sat større.
+  Foldede opgaver viser stadig status og model.
 
 ![Log på en computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-log.png)
 
@@ -257,7 +260,7 @@ Et filtræ til venstre og en læsevisning til højre. Træet viser dokumentation
 - Feltet **Find en fil …** filtrerer efter sti, og **⇕** folder eller åbner alle mapper.
 - Vælg en fil for at læse den: Markdown vises formateret med overskrifter, lister, tabeller, kodeblokke, opgavelister og billeder; andre dokumentfiler som ren tekst. Et link til et andet dokument på listen åbner det, et overskriftslink hopper ned på siden, og eksterne links åbnes i en ny fane. Overskriften viser filens ændringstid og størrelse.
 - Fanen husker den sidste fil, du åbnede. Første gang vælger den `README.da.md`, `README.md` eller `HANDOVER.md` fra projektet, hvis en findes, ellers den første fil på listen.
-- På telefonen skiftes træet og læsevisningen; **‹ Filer** går tilbage til træet.
+- Fanen vises kun på pc'en, ikke på telefonen.
 - Kun de viste dokumentfiler kan læses – ikke kildekode, indstillinger eller nøgler. Et dokument over 2 MB vises afkortet fra begyndelsen med en note, og billeder over 15 MB vises ikke.
 
 ### Indstillinger

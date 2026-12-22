@@ -158,6 +158,9 @@ text rather than raw JSON.
 - **🧾 Task details**: the commit diff, the last test output, the review and the worker's
   reply. On a computer they open in a column to the right of the log; the column is as tall
   as the visible log and scrolls on its own.
+- On the phone the open task's header is one low line with id, title and 🧾, and stays just
+  below the bar while the log scrolls – also when the phone's font is set larger. Folded
+  tasks still show status and model.
 
 ![Log on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-log.png)
 
@@ -264,7 +267,7 @@ A file tree on the left and a reader on the right. The tree lists the documentat
 - The field **Find en fil …** (find a file) filters by path, and **⇕** folds or unfolds all folders.
 - Pick a file to read it: Markdown is shown formatted with headings, lists, tables, code blocks, task lists and images; other doc files as plain text. A link to another listed document opens it, a heading link jumps down the page, and external links open in a new tab. The header shows the file's modified time and size.
 - The tab remembers the last file you opened. The first time, it picks `README.da.md`, `README.md` or `HANDOVER.md` from the project if one exists, otherwise the first listed file.
-- On the phone the tree and the reader take turns; **‹ Filer** (files) goes back to the tree.
+- The tab is shown only on the computer, not on the phone.
 - Only the listed documentation files can be read – not source code, settings or keys. A document over 2 MB is shown cut at the start with a note, and images over 15 MB are not shown.
 
 ### Settings
