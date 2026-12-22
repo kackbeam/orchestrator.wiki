@@ -405,7 +405,8 @@ Sonnet or Haiku, an NVIDIA model or the local model), choose the worker under **
 locks the planner to the local model and lists only local models for the worker). The file
 type decides the tools, and a missing tool has a
 **⬇ Hent** (fetch) button; **📂 Browse** opens the file dialog on the PC itself, while from
-another device you type the path. The program is only read, never started or installed. The
+another device a file browser opens in the page, or you pick a file from the device's own
+storage and it is sent in pieces of 4 MB with a progress bar. The program is only read, never started or installed. The
 job runs in the background on the PC, so you can close the sheet; when it is done, start the
 analysis from the sheet. See [Reverse Engineering](Reverse-Engineering).
 

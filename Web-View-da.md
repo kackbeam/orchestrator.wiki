@@ -399,8 +399,9 @@ med Opus eller Haiku, en NVIDIA-model eller en lokal model) og sætter flueben v
 den lokale model, så intet af koden sendes til skyen**; det låser planlæggeren til den lokale
 model og viser kun lokale modeller til workeren. Filtypen vælger
 værktøjerne, og et manglende værktøj har en **⬇ Hent**-knap; **📂 Browse** åbner filvinduet på
-selve pc'en, mens du fra en anden enhed skriver stien. Programmet læses kun, startes eller
-installeres aldrig. Jobbet kører i baggrunden på pc'en, så du kan lukke arket; når det er
+selve pc'en, mens en filbrowser åbner i selve siden fra en anden enhed, eller du vælger en fil
+fra enhedens eget lager, som sendes i stykker på 4 MB med statuslinje. Programmet læses kun,
+startes eller installeres aldrig. Jobbet kører i baggrunden på pc'en, så du kan lukke arket; når det er
 færdigt, starter du analysen fra arket. Se [Reverse engineering](Reverse-Engineering-da).
 
 Overskriften viser altid det projekt, du ser på; skifter det kørende projekt, genindlæser siden
