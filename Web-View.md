@@ -81,7 +81,10 @@ readable form, e.g. **Qwen4 35B · 64k**.
   choices grouped by Claude Code, cloud, NVIDIA and local (for the worker: Claude Opus or
   Haiku for every task, all tasks in the cloud, a local model, or a local model with the
   cloud as fallback). The choice is saved at once and used
-  from the next task; the task that is running is finished first.
+  from the next task; the task that is running is finished first. Each model in the list shows
+  its speed from the latest speed test, e.g. **⚡ 42 tok/s** (amber when under 15 tok/s, and
+  "svarede ikke", "nede" or "fejlede" in red when the test failed), with the date added when
+  it was not measured today. The header notes that ⚡ is the speed from the latest speed test.
 - **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
   open. It needs https (the Tailscale address) and remembers your choice.
 - **📝 Tip** sends a message to the worker. It is added to the worker's next model call while
@@ -288,7 +291,8 @@ the model's up to 20 good runs before this test. An error is shown in plain word
 *Svarer ikke (ventede 90 sekunder)* (no answer, waited 90 s) or *For mange kald lige nu
 (429)* (too many calls right now). If the model has been measured on several days, a few bars
 show the average per day. While another test runs you can see it and test this model when it
-is done; the model list shows each model's latest result.
+is done; the model list shows each model's latest result, and the same speed is shown next to
+the model in the planner and worker picker at the top of the page.
 
 The **⚡ Hastighedstest af flere modeller** (speed test of several models) card below measures
 how fast models write. Tick the cloud models (DeepSeek Flash and the NVIDIA models) and/or pick a

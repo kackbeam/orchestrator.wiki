@@ -76,7 +76,11 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   skifte: en liste åbner med valgene grupperet efter Claude Code, sky, NVIDIA og lokal (for
   workeren: Claude Opus eller Haiku til alle opgaver, alle opgaver i skyen, en lokal model,
   eller en lokal model med skyen som reserve). Valget gemmes
-  med det samme og bruges fra næste opgave; den opgave, der kører, gøres færdig først.
+  med det samme og bruges fra næste opgave; den opgave, der kører, gøres færdig først. Hver
+  model på listen viser sin fart fra den seneste hastighedstest, fx **⚡ 42 tok/s** (ravfarvet
+  under 15 tok/s, og "svarede ikke", "nede" eller "fejlede" i rødt, når testen fejlede), med
+  datoen tilføjet, når den ikke er målt i dag. Overskriften siger, at ⚡ er farten i den seneste
+  hastighedstest.
 - **☀️ Skærm** ved siden af projektnavnet holder telefonens skærm tændt, mens siden er åben.
   Det kræver https (Tailscale-adressen) og husker dit valg.
 - **📝 Tip** sender en besked til workeren. Den føjes til workerens næste modelkald, mens den
@@ -283,7 +287,8 @@ dvs. gennemsnittet af modellens op til 20 gode kørsler før denne test. En fejl
 almindelige ord, fx *Svarer ikke (ventede 90 sekunder)* eller *For mange kald lige nu (429)*.
 Er modellen målt på flere dage, viser et par bjælker gennemsnittet pr. dag. Kører en anden
 test, kan du se den og teste denne model, når den er færdig; listen over modeller viser hver
-models seneste resultat.
+models seneste resultat, og samme fart vises ved modellen i planlægger- og worker-listen øverst
+på siden.
 
 Kortet **⚡ Hastighedstest af flere modeller** nedenfor måler, hvor hurtigt
 modeller skriver. Sæt flueben ved cloud-modellerne (DeepSeek Flash og NVIDIA-modellerne) og/eller
