@@ -33,23 +33,29 @@ flowchart TD
 ```
 
 1. **Planning.** The planner proposes **one milestone at a time** with 2–8 small tasks. Each
-   task has a prompt, the files it may touch, a test command and a "done when". Up to
-   `ORCH_CLOUD_MAX` (4) of the hardest tasks are marked ☁ for the cloud worker. Feature wishes
+   task has a prompt, the files it may touch, a test command, a "done when" and a kind
+   (`product` or `repair`). Up to
+   `ORCH_CLOUD_MAX` (4) of the hardest tasks are marked ☁ for the cloud worker. From
+   `HANDOVER.md` and `analyse.md` it reads the newest milestones, status and next steps, not
+   just the start of the files. Feature wishes
    you sent with the **💡 Ønske** button or the `ønske` command are included: the planner plans
    tasks for each, or defers it with a reason. Planned wishes are written into the goal.
    Your standing instructions are included at every planning: **🧭 Stående instrukser**
    under ⚙ › Kørsel on the [web page](Web-View), saved in `<project>/.orch/USER_NOTE.txt`,
    and `"user_note"` in `plan.json` (both count; a copy of the same text is used once).
+   After two milestones in a row that mostly repaired earlier work, the planner is told to
+   move the overall goal forward in the next one.
 2. **Approval.** You answer yes, stop or write corrections; the planner re-plans with them.
 3. **Execution.** Each task runs in a new worker session.
 4. **Test.** The orchestrator runs the task's test itself. The worker's own claims don't count.
-5. **Review and guard.** New or changed tests are reviewed by a cloud model; the
-   [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. Then `git commit`.
+5. **Review and guard.** New or changed tests are reviewed as soon as they pass, by DeepSeek,
+   NVIDIA or a local model; the [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. Then
+   `git commit`.
 6. **Milestone end.** The whole milestone diff is reviewed (see below). The planner writes the
-   milestone's section in `analyse.md` and a new `HANDOVER.md`, findings included, the
-   milestone's whole gate runs again. The worker models then get a short review and a 1–10
-   score, shown in the Plan tab (see [Web View](Web-View#plan)), and it asks before the next
-   milestone.
+   milestone's section in `analyse.md` and only what changed in `HANDOVER.md`, findings
+   included, the milestone's whole gate runs again. The worker models then get a short review
+   and a 1–10 score, shown in the Plan tab (see [Web View](Web-View#plan)), and it asks before
+   the next milestone.
 
 ### The milestone review and commits made outside the orchestrator
 
@@ -74,10 +80,12 @@ the milestone.
   task – instead of being appended. Older copies are removed, so running the step again gives
   no duplicate. The planner sees the existing section and is asked to keep its facts and the
   wording of its key terms.
-- **Other milestones stay as they were.** In the new `HANDOVER.md` every other milestone's
-  section (`## M33 – …`) is put back word for word. The planner is also told to copy the
-  introduction and sections you wrote unchanged unless a fact is no longer true, and never to
-  reword text to get around a test's forbidden words.
+- **Only what changed is written.** The planner does not write the whole `HANDOVER.md`: it
+  writes the milestone's section (replacing the one already there), general sections that are
+  no longer true (a section it has read in full, not another milestone's) and the next steps
+  under `## Næste 3 skridt`, which end up last in the file. Other milestones' sections, the
+  introduction and sections you wrote stay word for word. It is told never to reword text to
+  get around a test's forbidden words.
 - **The whole gate runs again.** The milestone's gate passed before this step, so the tests
   of all its done tasks run once more – those that wrote `analyse.md` or `HANDOVER.md` first,
   the last task's test (usually the combined gate with older milestones' regression gates)
@@ -94,7 +102,7 @@ the milestone.
 | Test fails | The worker gets a new attempt with the test output. Before that, DeepSeek looks at the failure and sends its guess at the cause along ([fail reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
 | Local model failed twice | The cloud worker takes over (up to 2 attempts) and builds on the uncommitted changes. See [Cloud Worker](Cloud-Worker-and-Reviews). |
 | Still failing | The planner decides: retry, split the task, skip it, or ask you. When it asks you, it first explains in plain words why the worker is stuck and recommends one way forward; you see this in the question and in the push message. Uncommitted changes from a task that is given up are saved with `git stash`. A task that is split into smaller tasks is shown as **↳ delt op** (split) in the web view instead of failed. |
-| Test review finds important problems | The task goes back to the worker once with the findings. |
+| Test review finds important problems | The test is reviewed as soon as it passes and the worker gets the findings at once (the test bridge exits with code 4); the task is sent back once at most. |
 | Test already passes without the task's changes (`ORCH_RED_TEST=1`) | The test doesn't show that the task works; the task goes back to the worker once with the output. |
 | Local model still failing, Claude Code installed | With the dsh worker, after `ORCH_CLAUDE_ESCALATE_AFTER` failed attempts (default 3) the next attempt runs on Claude Code (`claude -p`, your subscription) instead. `0` turns it off; the setting is under ⚙ (0, 2–5). |
 

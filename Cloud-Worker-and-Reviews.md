@@ -4,14 +4,17 @@
 
 Most tasks can run on a local model. The hardest ones – and reviews – go to a cloud API.
 With Claude Code as the worker for every task (`--worker claude`), the cloud worker is off:
-the reviews use DeepSeek only (if `DEEPSEEK_API_KEY` is set and reviews are on).
+the milestone and failure reviews use DeepSeek (if `DEEPSEEK_API_KEY` is set and reviews are
+on); the test review can use NVIDIA or a local model instead.
 
 ## Cloud provider
 
 The cloud worker speaks an OpenAI-compatible API. DeepSeek is the default; the cloud worker
 can run on NVIDIA NIM instead (`https://integrate.api.nvidia.com/v1`, key in
-`NVIDIA_API_KEY`), chosen with `ORCH_CLOUD_PROVIDER=nvidia` or under ⚙ in the web view. The
-reviews always stay on DeepSeek; the planner can also run on NVIDIA NIM (`--planner nvidia`).
+`NVIDIA_API_KEY`), chosen with `ORCH_CLOUD_PROVIDER=nvidia` or under ⚙ in the web view.
+Milestone and failure reviews stay on DeepSeek; the test review can use NVIDIA or a local
+model (see [Test review](#test-review)). The planner can also run on NVIDIA NIM
+(`--planner nvidia`).
 An unknown provider needs an explicit
 `ORCH_CLOUD_BASE_URL` and `ORCH_CLOUD_API_KEY_ENV`.
 
@@ -91,13 +94,22 @@ All of these can also be set under ⚙ in the [web view](Web-View#settings).
 ## Reviews
 
 When the cloud worker is enabled, DeepSeek also reviews. These are plain API calls – a review
-can't change anything in the project.
+can't change anything in the project. The test review can use NVIDIA or a local model instead,
+and a local model also works with `--no-cloud`.
 
 ### Test review
 If a task writes or changes a test (the test command's script, or `test_*`, `selftest_*`,
-`check_*`, `tests/`), the test is reviewed before commit: does it really test "done when"?
-Could it pass while the code doesn't work? Is it flaky? Are there leftovers of diagnostics?
-Important findings send the task back to the worker once. Off with `ORCH_REVIEW_TESTS=0`.
+`check_*`, `tests/`), the test is reviewed as soon as it passes, while the worker is still on
+the task: does it really test "done when"? Could it pass while the code doesn't work? Is it
+flaky? Are there leftovers of diagnostics? Important findings about the program go straight to
+the worker in the same session (the test bridge then exits with code 4), so it can fix the
+test and run again. At the end of the task it is sent back once at most. Findings about how
+documentation is tested are only noted. Off with `ORCH_REVIEW_TESTS=0`.
+
+DeepSeek does it by default. Under ⚙ → Kontrol, or with `ORCH_TEST_REVIEWER`, you pick
+`nvidia` or `local` instead (`nvidia` falls back to DeepSeek when NVIDIA is down, unless
+`ORCH_NO_FALLBACK` is set; `local` works also with `--no-cloud`). Waiting for the review does
+not count in the worker's time limit.
 
 ### Milestone review
 When the milestone's last task passes, the whole milestone diff is reviewed. Findings are

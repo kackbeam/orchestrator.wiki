@@ -44,8 +44,8 @@ Du kan svare i terminalen eller med knapperne på websiden.
 
 For hver opgave starter orchestratoren en worker med en tom kontekst, venter, kører selv
 opgavens test, reviewer nye tests, tjekker for snyd og committer. Når milepælen er færdig,
-reviewer den hele diffen, skriver et afsnit i `analyse.md` og en ny `HANDOVER.md`, og spørger,
-før den planlægger næste milepæl. Detaljer: [Sådan virker det](How-It-Works-da).
+reviewer den hele diffen, skriver et afsnit i `analyse.md` og det ændrede i `HANDOVER.md`, og
+spørger, før den planlægger næste milepæl. Detaljer: [Sådan virker det](How-It-Works-da).
 
 Følg med på [websiden](Web-View-da) eller i terminalen ([Live-visning og overvågning](Live-View-and-Monitoring-da)).
 Sæt [push-beskeder](Push-Notifications-da) op, så telefonen siger til, når den har brug for dig.

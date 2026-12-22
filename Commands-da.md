@@ -187,6 +187,7 @@ Websiden starter de samme kommandoer i baggrunden.
 | `node kontekst.mjs <project> [--watch]` | Model, brugt kontekst, trin og komprimeringer i den nyeste dsh-session. |
 | `python speed_test.py` | Hastighedstest: samme prompt, 3 kørsler pr. model, ingen værktøjer; gennemsnit i tokens/s. |
 | `python docs_sync.py --install` | Lægger en post-commit-hook i `.git/hooks`, der opdaterer README og wikien efter hver commit med DeepSeek; en eksisterende hook gemmes som `post-commit.before-docs-sync.bak`. `--uninstall` fjerner den igen, `--dry-run` viser rettelserne uden at skrive eller hente wikien. |
+| `python check.py` | Tjekker Python-syntaks, sidens JavaScript og alle tests parallelt. `--install` kører det før hvert commit som git-hook; `--uninstall` fjerner hooken igen. |
 
 Spring én commit over med `ORCH_DOCS_SYNC=0`, eller slå det fra for altid med en tom fil
 `.docs-sync-off` i orchestrator-mappen.

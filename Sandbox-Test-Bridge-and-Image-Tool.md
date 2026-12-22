@@ -26,6 +26,9 @@ python .orch\logs\bridge\koer_test.py
 - At most `ORCH_BRIDGE_MAX_RUNS` (20) runs per attempt. The helper waits
   `ORCH_BRIDGE_WAIT_S` (540 s); if the test takes longer it exits with code 3 and prints a
   `--vent` (wait) command to pick up the result.
+- If the test passes, the test review runs at once while the worker is still on the task; if it
+  finds important problems, the helper exits with code 4 and prints them, so the worker can fix
+  the test and run again.
 - If a bridge run fails, a cloud model may add its guess at the cause
   ([fail reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)).
 - Logs: `.orch\logs\<task>-<attempt>.bridge<N>.txt`.

@@ -190,5 +190,6 @@ The web view starts the same commands in the background.
 | `node kontekst.mjs <project> [--watch]` | Model, context used, steps and compactions of the newest dsh session. |
 | `python speed_test.py` | Speed test: the same prompt, 3 runs per model, no tools; average in tokens/s. |
 | `python docs_sync.py --install` | Puts a post-commit hook in `.git/hooks` that updates README and the wiki after each commit with DeepSeek; an existing hook is kept as `post-commit.before-docs-sync.bak`. `--uninstall` removes it again, `--dry-run` shows the edits without writing or fetching the wiki. |
+| `python check.py` | Checks Python syntax, the page's JavaScript and all tests, in parallel. `--install` runs it before every commit as a git hook; `--uninstall` removes the hook again. |
 
 Skip one commit with `ORCH_DOCS_SYNC=0`, or turn it off for good with an empty file `.docs-sync-off` in the orchestrator folder.

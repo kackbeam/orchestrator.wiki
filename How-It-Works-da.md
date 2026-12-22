@@ -33,22 +33,28 @@ flowchart TD
 ```
 
 1. **Planlægning.** Planlæggeren foreslår **én milepæl ad gangen** med 2–8 små opgaver. Hver
-   opgave har en prompt, de filer den må røre, en testkommando og et "færdig når". Op til
-   `ORCH_CLOUD_MAX` (4) af de sværeste opgaver mærkes ☁ til cloud-workeren. Ønsker om nye
+   opgave har en prompt, de filer den må røre, en testkommando, et "færdig når" og en slags
+   (`product` eller `repair`). Op til
+   `ORCH_CLOUD_MAX` (4) af de sværeste opgaver mærkes ☁ til cloud-workeren. Fra `HANDOVER.md`
+   og `analyse.md` læser den de nyeste milepæle, status og næste skridt, ikke kun filernes
+   begyndelse. Ønsker om nye
    funktioner, du har sendt med knappen **💡 Ønske** eller kommandoen `ønske`, kommer med:
    planlæggeren planlægger opgaver til hvert ønske eller udskyder det med en begrundelse.
    Planlagte ønsker skrives ind i målet.
    Dine stående instrukser kommer med ved hver planlægning: **🧭 Stående instrukser**
    under ⚙ › Kørsel på [websiden](Web-View), gemt i `<project>/.orch/USER_NOTE.txt`,
    og `"user_note"` i `plan.json` (begge tæller; en kopi af samme tekst bruges én gang).
+   Efter to milepæle i træk, der mest reparerede tidligere arbejde, får planlæggeren besked om
+   at flytte det samlede mål frem i den næste.
 2. **Godkendelse.** Du svarer ja, stop eller skriver rettelser; planlæggeren planlægger igen med dem.
 3. **Udførelse.** Hver opgave kører i en ny worker-session.
 4. **Test.** Orchestratoren kører selv opgavens test. Workerens egne påstande tæller ikke.
-5. **Review og vagt.** Nye eller ændrede tests bliver gennemgået af en cloud-model;
-   [snyd-vagten](Safety-and-the-Cheat-Guard) tjekker diffen. Derefter `git commit`.
+5. **Review og vagt.** Nye eller ændrede tests bliver gennemgået, så snart de består, af
+   DeepSeek, NVIDIA eller en lokal model; [snyd-vagten](Safety-and-the-Cheat-Guard) tjekker
+   diffen. Derefter `git commit`.
 6. **Milepælens afslutning.** Hele milepælens diff bliver gennemgået (se nedenfor).
-   Planlæggeren skriver milepælens afsnit i `analyse.md` og en ny `HANDOVER.md` med fundene,
-   hele milepælens gate køres igen, og den spørger før næste milepæl.
+   Planlæggeren skriver milepælens afsnit i `analyse.md` og kun det ændrede i `HANDOVER.md`,
+   med fundene, hele milepælens gate køres igen, og den spørger før næste milepæl.
 
 ### Milepæls-reviewet og commits lavet uden om orchestratoren
 
@@ -71,10 +77,12 @@ får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
   stedet for at blive føjet til. Ældre kopier fjernes, så en genkørsel af trinnet ikke giver
   dubletter. Planlæggeren ser det eksisterende afsnit og bliver bedt om at bevare dets fakta
   og ordlyden af dets nøgleord.
-- **Andre milepæle forbliver som de var.** I den nye `HANDOVER.md` lægges alle andre milepæles
-  afsnit (`## M33 – …`) tilbage ord for ord. Planlæggeren bliver også bedt om at kopiere
-  indledningen og afsnit, du selv har skrevet, uændret, medmindre en oplysning ikke længere
-  passer, og aldrig at omformulere tekst for at komme uden om en tests forbudte ord.
+- **Kun det ændrede skrives.** Planlæggeren skriver ikke hele `HANDOVER.md`: den skriver
+  milepælens afsnit (det erstatter det, der allerede står), generelle afsnit, der ikke længere
+  passer (et afsnit, den har læst i sin helhed, og ikke et andet milepæls afsnit) og de næste
+  skridt under `## Næste 3 skridt`, som ender sidst i filen. Andre milepæles afsnit,
+  indledningen og afsnit, du selv har skrevet, bliver ord for ord. Den må aldrig omformulere
+  tekst for at komme uden om en tests forbudte ord.
 - **Hele gaten køres igen.** Milepælens gate bestod før dette trin, så testene fra alle dens
   færdige opgaver køres én gang til – dem, der skrev `analyse.md` eller `HANDOVER.md`, først,
   den sidste opgaves test (som regel den samlede gate med ældre milepæles regressions-gates)
@@ -91,7 +99,7 @@ får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
 | Testen fejler | Workeren får et nyt forsøg med testoutputtet. Før det ser DeepSeek på fejlen og sender sit bud på årsagen med ([fejl-reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
 | Den lokale model har fejlet to gange | Cloud-workeren tager over (op til 2 forsøg) og bygger videre på de ucommittede ændringer. Se [Cloud-worker](Cloud-Worker-and-Reviews). |
 | Fejler stadig | Planlæggeren afgør: prøv igen, del opgaven op, spring den over eller spørg dig. Når den spørger dig, forklarer den først med almindelige ord, hvorfor workeren er kørt fast, og anbefaler én vej frem; det ser du i spørgsmålet og i push-beskeden. Ucommittede ændringer fra en opgave, der opgives, gemmes med `git stash`. |
-| Test-reviewet finder vigtige problemer | Opgaven går tilbage til workeren én gang med fundene. |
+| Test-reviewet finder vigtige problemer | Testen reviewes, så snart den består, og workeren får fundene med det samme (testbroen afslutter med kode 4); opgaven sendes højst tilbage én gang. |
 | Testen består allerede uden opgavens ændringer (`ORCH_RED_TEST=1`) | Testen viser ikke, at opgaven virker; opgaven går tilbage til workeren én gang med outputtet. |
 | Den lokale model fejler stadig, Claude Code er installeret | Med dsh-workeren kører næste forsøg efter `ORCH_CLAUDE_ESCALATE_AFTER` fejlede forsøg (standard 3) på Claude Code (`claude -p`, dit abonnement) i stedet. `0` slår det fra; indstillingen ligger under ⚙ (0, 2–5). |
 

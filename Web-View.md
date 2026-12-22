@@ -206,6 +206,12 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 - **🗺️ Overblik over projektet** (project overview): the project's goal, totals, and **📈
   Milepælene side om side**: one bar per milestone, as long as the worker's time, coloured by
   attempts per task (amber from 1.5, red from 2.5). Click a bar to open the milestone.
+- **🔧 Nyt eller reparation?** (new work or repairs): a bar showing how much of the time went
+  to new work and how much to repairing earlier work (tests, documentation and review
+  findings), with a warning after two repair milestones in a row. The planner marks each task
+  as `product` or `repair`; for older milestones the title decides. A milestone that is mostly
+  repairs is marked **🔧 reparation** in the tree, and when two in a row were, the approval
+  question warns if the next one is too.
 - **↺ Start forfra** (start over) on the current milestone resets it: every task goes back
 to pending with 0 attempts, and the plan stays the same. The sheet offers two choices:
   - **⏪ Rul filerne tilbage** (roll the files back): the project's files return to how they were
@@ -257,7 +263,7 @@ The cloud worker's provider is DeepSeek or NVIDIA NIM. The planner has its own c
 project runs. With NVIDIA the planner model comes from the NVIDIA models (Nemotron 3.5 Super
 120B by default). With Claude it runs via the Claude Code CLI on your subscription, and you can
 pick Opus, Sonnet or Haiku under **Claude-model som planlægger** (default: the model Claude Code
-uses itself). With Claude as the worker for every task, DeepSeek is only used for reviews. The reviews always use DeepSeek. Under ⚙ you can
+uses itself). With Claude as the worker for every task, DeepSeek is only used for reviews. Milestone and failure reviews use DeepSeek; under **Hvem laver test-reviewet** you can choose NVIDIA or a local model instead, and a local one also works with `--no-cloud`. Under ⚙ you can
 also choose after how many failed attempts (0, 2–5; default 3) Claude Code takes over as
 worker; it uses the model chosen under **Claude-model som planlægger**. The cloud
 model list follows the chosen provider (NVIDIA: 9 models, including GLM 5.3 Flash,

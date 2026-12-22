@@ -10,7 +10,8 @@ igennem ubemærket.
 
 Workeren kan ikke selv erklære en opgave bestået. Orchestratoren kører opgavens testkommando
 selv, uden for workerens session, og kun en bestået kørsel derfra tæller. Nye eller ændrede
-tests bliver også [reviewet](Cloud-Worker-and-Reviews-da) af en cloud-model.
+tests bliver også [reviewet](Cloud-Worker-and-Reviews-da) af den valgte model: DeepSeek,
+NVIDIA eller en lokal.
 
 ## Snydevagten
 
@@ -102,11 +103,15 @@ og testoutput som data, ikke som instruktioner. Kun din feedback og systemprompt
   `push.json`, `RUN.json` og `QUESTION.json` holdes uden for git.
 - Push-beskeder indeholder kun projektnavn, opgave-id og en kort årsag.
 - Websiden kræver den hemmelige nøgle; se [Websiden](Web-View-da).
+- API-nøgler gives ikke videre til tests eller til Claude som worker, så de ikke havner i en
+  log ved et uheld; `ORCH_TEST_KEYS` lader projektets tests få navngivne nøgler alligevel.
+  Det stopper ikke ondsindet kode: nøglerne ligger stadig i dit Windows-brugermiljø.
 
 ## Sky betyder deling
 
-I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til reviews, den
-valgte planlægger (DeepSeek som standard, eller NVIDIA NIM med `--planner nvidia`) og den valgte
+I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til milepæls- og
+fejl-reviews, den valgte test-reviewer (DeepSeek, NVIDIA eller en lokal model), den valgte
+planlægger (DeepSeek som standard, eller NVIDIA NIM med `--planner nvidia`) og den valgte
 cloud-worker (DeepSeek, NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`, eller en model fra
 cloud-modelpuljen). Brug `--no-cloud`
 (eller "Kun lokalt" i websidens indstillinger), hvis koden ikke må forlade maskinen. I et

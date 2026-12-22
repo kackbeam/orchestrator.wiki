@@ -25,6 +25,9 @@ python .orch\logs\bridge\koer_test.py
 - Højst `ORCH_BRIDGE_MAX_RUNS` (20) kørsler pr. forsøg. Hjælpescriptet venter
   `ORCH_BRIDGE_WAIT_S` (540 s); tager testen længere tid, afslutter det med kode 3 og skriver en
   `--vent`-kommando, der henter resultatet.
+- Består testen, bliver test-reviewet kørt med det samme, mens workeren stadig er på opgaven;
+  finder det vigtige problemer, afslutter hjælpescriptet med kode 4 og skriver dem, så workeren
+  kan rette testen og køre igen.
 - Fejler en kørsel via broen, kan en cloud-model tilføje sit gæt på årsagen
   ([reviews af fejlede tests](Cloud-Worker-and-Reviews-da)).
 - Logs: `.orch\logs\<task>-<attempt>.bridge<N>.txt`.

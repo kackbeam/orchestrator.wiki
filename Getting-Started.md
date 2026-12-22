@@ -45,8 +45,8 @@ You can answer in the terminal or with the buttons on the web page.
 
 For each task the orchestrator starts a worker with an empty context, waits, runs the task's
 test itself, reviews new tests, checks for cheating and commits. When the milestone is done,
-it reviews the whole diff, writes a section in `analyse.md` and a new `HANDOVER.md`, and asks
-before planning the next milestone. Details: [How It Works](How-It-Works).
+it reviews the whole diff, writes a section in `analyse.md` and the changed parts of
+`HANDOVER.md`, and asks before planning the next milestone. Details: [How It Works](How-It-Works).
 
 Follow along on the [web view](Web-View) or in the terminal ([Live View and Monitoring](Live-View-and-Monitoring)).
 Set up [push notifications](Push-Notifications) so your phone buzzes when it needs you.

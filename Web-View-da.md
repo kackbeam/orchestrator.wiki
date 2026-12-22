@@ -200,6 +200,12 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
 - **🗺️ Overblik over projektet**: projektets mål, samlede tal og **📈 Milepælene side om side**:
   én bjælke pr. milepæl, så lang som workerens tid, farvet efter forsøg pr. opgave (gul fra 1,5,
   rød fra 2,5). Klik på en bjælke for at åbne milepælen.
+- **🔧 Nyt eller reparation?** viser en bjælke over, hvor meget af tiden der gik til nyt arbejde,
+  og hvor meget til at reparere tidligere arbejde (tests, dokumentation og review-fund), med en
+  advarsel efter to reparationsmilepæle i træk. Planlæggeren mærker hver opgave som `product`
+  eller `repair`; for ældre milepæle afgør titlen. En milepæl, der mest er reparation, står med
+  **🔧 reparation** i træet, og når to i træk var det, advarer godkendelsesspørgsmålet, hvis den
+  næste også er det.
 - **↺ Start forfra** på den aktuelle milepæl nulstiller den: alle opgaver sættes
   tilbage som ventende med 0 forsøg, og planen er den samme. Arket giver to valg:
   - **⏪ Rul filerne tilbage**: projektets filer bliver, som de var før milepælen. Det sker med
@@ -252,7 +258,7 @@ projekt kører. Med NVIDIA kommer planlæggerens model fra NVIDIA-modellerne, me
 Super 120B som standard. Med Claude kører den via Claude Code CLI på dit abonnement, og du
 kan vælge Opus, Sonnet eller Haiku under **Claude-model som planlægger** (standard: den model,
 Claude Code selv står til). Med Claude som worker til alle opgaver bruges DeepSeek kun til
-reviews. Reviews bruger altid DeepSeek. Under ⚙ kan du også vælge, efter hvor mange fejlede
+reviews. Milepæls- og fejl-reviews bruger DeepSeek; under **Hvem laver test-reviewet** kan du vælge NVIDIA eller en lokal model i stedet, og en lokal virker også med `--no-cloud`. Under ⚙ kan du også vælge, efter hvor mange fejlede
 forsøg (0, 2–5; standard 3) Claude Code tager over som worker; den bruger modellen, der er
 valgt under **Claude-model som planlægger**. Listen over cloud-modeller følger den valgte udbyder (NVIDIA: 9
 modeller, bl.a. GLM 5.3 Flash, Nemotron 3.5 Super 120B og Nemotron 3 Ultra 550B A55B), og

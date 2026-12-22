@@ -10,7 +10,8 @@ through unnoticed.
 
 The worker can't declare a task passed. The orchestrator runs the task's test command
 itself, outside the worker's session, and only a pass from that run counts. New or changed
-tests are also [reviewed](Cloud-Worker-and-Reviews#test-review) by a cloud model.
+tests are also [reviewed](Cloud-Worker-and-Reviews#test-review) by the chosen model:
+DeepSeek, NVIDIA or a local one.
 
 ## The cheat guard
 
@@ -103,12 +104,16 @@ are instructions.
   `settings.json`, `push.json`, `RUN.json` and `QUESTION.json` are kept out of git.
 - Push messages contain only the project name, task id and a short reason.
 - The web view needs the secret key; see [Web View](Web-View#first-visit-and-access).
+- API keys are not passed to tests or to Claude as the worker, so they don't end up in a log
+  by accident; `ORCH_TEST_KEYS` lets the project's tests have named keys anyway. This does
+  not stop hostile code: the keys are still in your Windows user environment.
 
 ## Cloud means sharing
 
-In cloud tasks and reviews, the project's code is sent to the cloud API: DeepSeek for the
-reviews, the chosen planner (DeepSeek by default, or NVIDIA NIM with `--planner nvidia`) and
-the chosen cloud worker (DeepSeek, NVIDIA NIM with
+In cloud tasks and reviews, the project's code is sent to the cloud API: DeepSeek for
+milestone and failure reviews, the chosen test reviewer (DeepSeek, NVIDIA or a local model),
+the chosen planner (DeepSeek by default, or NVIDIA NIM with `--planner nvidia`) and the chosen
+cloud worker (DeepSeek, NVIDIA NIM with
 `ORCH_CLOUD_PROVIDER=nvidia`, or a model from the cloud model pool). Use `--no-cloud` (or
 "Kun lokalt" in the web settings) if the code must not leave the machine. In a
 [reverse engineering](Reverse-Engineering) project the decompiled code goes to the cloud too

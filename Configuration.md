@@ -57,12 +57,13 @@ Settings come from three places, strongest first:
 | `ORCH_POWERSHELL` | `powershell` | PowerShell program used to run tests |
 | `ORCH_RED_TEST` | | `1`: when a task adds or changes test files, run the test on the state before the task's changes; if it already passes there, the task goes back to the worker once |
 | `ORCH_TEST_REUSE` | 1 | `0` turns off reuse of the worker's last passing bridge run as the final test (only used when nothing in the project changed since) |
+| `ORCH_TEST_KEYS` | | Names of API keys the project's tests may have anyway, separated by commas |
 
 ## Cloud
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek` or `nvidia` (NVIDIA NIM). The planner is chosen separately, and reviews always use DeepSeek |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek` or `nvidia` (NVIDIA NIM). The planner is chosen separately, and milestone and failure reviews use DeepSeek, while the test review can use NVIDIA or a local model |
 | `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA to DeepSeek when NVIDIA is down |
 | `ORCH_CLOUD_BASE_URL` | by provider | The cloud API's base URL, no trailing `/` |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
@@ -83,6 +84,9 @@ Settings come from three places, strongest first:
 | Variable | Default | Meaning |
 |---|---|---|
 | `ORCH_REVIEW_TESTS` | 1 | `0` turns test review off |
+| `ORCH_TEST_REVIEWER` | `deepseek` | Who reviews the tests: `deepseek`, `nvidia` or `local` (a local model also works with `--no-cloud`) |
+| `ORCH_TEST_REVIEW_NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | The model when NVIDIA reviews the tests |
+| `ORCH_TEST_REVIEW_LOCAL_MODEL` | `qwen4-35b-64k:latest` | The Ollama model when a local model reviews the tests |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` turns milestone review off |
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews of failed tests per attempt |
 | `ORCH_LOOP_REVIEWS` | 2 | Reviews when the worker goes in circles, per attempt |

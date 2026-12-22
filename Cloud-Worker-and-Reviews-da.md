@@ -4,14 +4,16 @@
 
 De fleste opgaver kan køre på en lokal model. De sværeste – og reviews – går til et cloud-API.
 Med Claude Code som worker til alle opgaver (`--worker claude`) er cloud-workeren slået fra:
-DeepSeek bruges så kun til reviews (hvis `DEEPSEEK_API_KEY` er sat, og reviews er slået til).
+DeepSeek bruges så kun til reviews (hvis `DEEPSEEK_API_KEY` er sat, og reviews er slået til);
+test-reviewet kan i stedet bruge NVIDIA eller en lokal model.
 
 ## Cloud-udbyder
 
 Cloud-workeren taler et OpenAI-kompatibelt API. DeepSeek er standard; cloud-workeren kan i
 stedet køre på NVIDIA NIM (`https://integrate.api.nvidia.com/v1`, nøgle i `NVIDIA_API_KEY`),
-valgt med `ORCH_CLOUD_PROVIDER=nvidia` eller under ⚙ på websiden. Reviews bliver altid på
-DeepSeek; planlæggeren kan også køre på NVIDIA NIM (`--planner nvidia`). En ukendt udbyder
+valgt med `ORCH_CLOUD_PROVIDER=nvidia` eller under ⚙ på websiden. Milepæls- og fejl-reviews
+bliver på DeepSeek; test-reviewet kan bruge NVIDIA eller en lokal model (se
+[Test-review](#test-review)). Planlæggeren kan også køre på NVIDIA NIM (`--planner nvidia`). En ukendt udbyder
 kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
 
 | Variabel | Standard | Betydning |
@@ -88,13 +90,22 @@ Alle disse kan også sættes under ⚙ på [websiden](Web-View-da).
 ## Reviews
 
 Når cloud-workeren er slået til, reviewer DeepSeek også. Det er almindelige API-kald – et review
-kan ikke ændre noget i projektet.
+kan ikke ændre noget i projektet. Test-reviewet kan i stedet bruge NVIDIA eller en lokal model,
+og en lokal model virker også med `--no-cloud`.
 
 ### Test-review
 Skriver eller ændrer en opgave en test (testkommandoens script, eller `test_*`, `selftest_*`,
-`check_*`, `tests/`), reviewes testen før commit: tester den virkelig "færdig når"? Kan den bestå,
-mens koden ikke virker? Er den ustabil? Er der rester af diagnose? Vigtige fund sender opgaven
-tilbage til workeren én gang. Slås fra med `ORCH_REVIEW_TESTS=0`.
+`check_*`, `tests/`), reviewes testen, så snart den består, mens workeren stadig er på opgaven:
+tester den virkelig "færdig når"? Kan den bestå, mens koden ikke virker? Er den ustabil? Er der
+rester af diagnose? Vigtige fund om programmet går direkte til workeren i samme session
+(testbroen afslutter så med kode 4), så den kan rette testen og køre igen. Ved opgavens
+slutning sendes opgaven højst tilbage én gang. Fund om, hvordan dokumentation testes, noteres
+kun. Slås fra med `ORCH_REVIEW_TESTS=0`.
+
+DeepSeek laver det som standard. Under ⚙ → Kontrol, eller med `ORCH_TEST_REVIEWER`, vælger du
+`nvidia` eller `local` i stedet (`nvidia` falder tilbage til DeepSeek, når NVIDIA er nede, med
+mindre `ORCH_NO_FALLBACK` er sat; `local` virker også med `--no-cloud`). Ventetiden på reviewet
+tæller ikke med i workerens tidsgrænse.
 
 ### Milepæls-review
 Når milepælens sidste opgave består, reviewes hele milepælens diff. Fundene vises før "planlæg

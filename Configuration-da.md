@@ -57,12 +57,13 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_POWERSHELL` | `powershell` | PowerShell-program, der bruges til at køre tests |
 | `ORCH_RED_TEST` | | `1`: når en opgave tilføjer eller ændrer testfiler, køres testen på tilstanden før opgavens ændringer; består den allerede der, går opgaven én gang tilbage til workeren |
 | `ORCH_TEST_REUSE` | 1 | `0` slår genbrug af workerens sidste beståede kørsel via broen som sluttest fra (bruges kun, når intet i projektet er ændret siden) |
+| `ORCH_TEST_KEYS` | | Navne på API-nøgler, som projektets tests gerne må få alligevel, adskilt af komma |
 
 ## Sky
 
 | Variabel | Standard | Betydning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek` eller `nvidia` (NVIDIA NIM). Planlæggeren vælges for sig, og reviews bruger altid DeepSeek |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek` eller `nvidia` (NVIDIA NIM). Planlæggeren vælges for sig, og milepæls- og fejl-reviews bruger DeepSeek, mens test-reviewet kan bruge NVIDIA eller en lokal model |
 | `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA til DeepSeek, når NVIDIA er nede |
 | `ORCH_CLOUD_BASE_URL` | efter udbyder | Cloud-API'ets basis-URL, uden `/` til sidst |
 | `ORCH_CLOUD_API_KEY` | | Nøglen direkte, i stedet for miljøvariablen |
@@ -83,6 +84,9 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | Variabel | Standard | Betydning |
 |---|---|---|
 | `ORCH_REVIEW_TESTS` | 1 | `0` slår test-review fra |
+| `ORCH_TEST_REVIEWER` | `deepseek` | Hvem der laver test-reviewet: `deepseek`, `nvidia` eller `local` (en lokal model virker også med `--no-cloud`) |
+| `ORCH_TEST_REVIEW_NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Modellen, når NVIDIA laver test-reviewet |
+| `ORCH_TEST_REVIEW_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Ollama-modellen, når en lokal model laver test-reviewet |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` slår milepæls-review fra |
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews af fejlede tests pr. forsøg |
 | `ORCH_LOOP_REVIEWS` | 2 | Reviews, når workeren går i ring, pr. forsøg |
