@@ -72,7 +72,7 @@ code go to the worker once. Turn it off under ⚙ → Kontrol → **Review af ra
 ## Good to know
 
 - **Test review:** a new reverse engineering project starts with test and report review on (the report review not with **Brug kun den lokale model**); see [Test review](Cloud-Worker-and-Reviews#test-review) and [Report review](Cloud-Worker-and-Reviews#report-review).
-- **In Log and Live:** Ghidra calls show as 🐉 ghidra with the command's arguments (e.g. decompile 0x401a20), and reading REA's overview as 🧬 rea. The status card says *Slår op i Ghidra* (looking something up in Ghidra) or *Læser REA's overblik* (reading REA's overview).
+- **In Log, Live and the status card:** Ghidra calls show as 🐉 ghidra with the command's arguments (e.g. decompile 0x401a20), and reading REA's overview as 🧬 rea. When there is no tool call to show, the status card says *Slår op i Ghidra* (looking something up in Ghidra) or *Læser REA's overblik* (reading REA's overview).
 - **Cloud:** parts of the decompiled code are sent to the chosen planner in the cloud (DeepSeek, Claude or NVIDIA) unless you tick **Brug kun den lokale model** (use the local model only).
 - **Licence:** check that you may analyse the program, and do not share decompiled code you have no right to share.
 - **Limits:** packed, protected or very large programs take longer and give less certain answers.

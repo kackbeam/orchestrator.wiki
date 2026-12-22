@@ -71,7 +71,7 @@ det er også fra, når **Brug kun den lokale model** er sat. Se
 ## Godt at vide
 
 - **Test-review:** et nyt reverse engineering-projekt starter med test- og rapport-review slået til (rapport-review dog ikke med **Brug kun den lokale model**); se [Test-review](Cloud-Worker-and-Reviews-da#test-review) og [Rapport-review](Cloud-Worker-and-Reviews-da#rapport-review).
-- **I Log og Live:** et opslag i Ghidra vises som 🐉 ghidra med kommandoens argumenter (fx decompile 0x401a20), og læsning af REA's overblik som 🧬 rea. Statuskortet siger *Slår op i Ghidra* eller *Læser REA's overblik*.
+- **I Log, Live og statuskortet:** et opslag i Ghidra vises som 🐉 ghidra med kommandoens argumenter (fx decompile 0x401a20), og læsning af REA's overblik som 🧬 rea. Når der ikke er et værktøjskald at vise, siger statuskortet *Slår op i Ghidra* eller *Læser REA's overblik*.
 - **Sky:** dele af den oversatte kode sendes til den valgte planlægger i skyen (DeepSeek, Claude eller NVIDIA), medmindre du sætter kryds i **Brug kun den lokale model**.
 - **Licens:** tjek, at du må analysere programmet, og del ikke oversat kode, du ikke har ret til at dele.
 - **Grænser:** pakkede, beskyttede eller meget store programmer tager længere tid og giver mere usikre svar.

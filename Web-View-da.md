@@ -27,7 +27,10 @@ Altid synligt øverst:
 
 - **Fasen** – læser prompten, tænker, skriver, kalder et værktøj eller kører et værktøj – med
   modelkaldets nummer, antal værktøjskald og et ur, der tikker.
-- **Hvad den laver, i almindelige ord** – fx *Læser projektinformation*, *Retter kode*,
+- **Hvad den laver** – workerens seneste værktøjskald med samme mærke og farver som rækkerne
+  i Live: filen og hvor mange linjer der er lagt til eller fjernet, eller kommandoen. Det vises
+  på tværs af faser, når der er et værktøjskald i den aktuelle tur. Ellers står der i almindelige
+  ord, hvad workeren laver, fx *Læser projektinformation*, *Retter kode*,
   *Dokumenterer fund*, *Beder om en testkørsel*, *Bygger firmware med ESPHome*, *Kører en
   kommando*, *Venter på et baggrundsjob*. Et opslag i Ghidra står som *Slår op i Ghidra*, og
   læsning af REA's overblik som *Læser REA's overblik*. Hold musen over for at se opgaven og det

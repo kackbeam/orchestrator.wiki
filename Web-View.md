@@ -28,7 +28,10 @@ Always visible at the top:
 
 - **The phase** – reading the prompt, thinking, writing, calling a tool or running a tool –
   with the model-call number, the number of tool calls and a ticking clock.
-- **What it is doing, in plain words** – e.g. *Læser projektinformation* (reading project
+- **What it is doing** – the worker's latest tool call with the same chip and colours as the
+  rows in Live: the file and how many lines were added or removed, or the command. It shows
+  across phases while there is a tool call in the current turn. Otherwise it says in plain
+  words what the worker is doing, e.g. *Læser projektinformation* (reading project
   info), *Retter kode* (fixing code), *Dokumenterer fund* (documenting findings), *Beder om en
   testkørsel* (asking for a test run), *Bygger firmware med ESPHome*, *Kører en kommando*
   (running a command), *Venter på et baggrundsjob* (waiting on a background job). A lookup in
