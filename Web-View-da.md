@@ -102,8 +102,10 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   tryk bliver knappen rød og siger *⚠ Tryk igen for at stoppe*; andet tryk skal komme 1–5
   sekunder senere – et hurtigt dobbelttryk tæller ikke. **⏸ Pause** gør opgaven færdig først.
 - Når det viste projekt er stoppet, bliver samme knap grøn og hedder **▶ Start**. Den starter
-  projektet; kører et andet projekt, bliver du spurgt, om det skal på pause først, og dette
-  starter så, når den kørende opgave er committet.
+  projektet; kører et andet projekt, vælger du, om de skal køre samtidig, eller om det andet
+  skal på pause først, og det nye starter så, når den kørende opgave er committet. Arket advarer,
+  hvis begge kan bruge den lokale model eller Claude som worker, og om at deres tests kører på
+  samme pc.
 - **🌅 Morgenkort** – efter en nats kørsel opsummerer et kort øverst, hvad der skete pr. projekt
   (bestået, fejlet, milepæle, pris, nedbrud). Detaljerne starter sammenfoldet; knappen ▾ åbner
   dem. Se [Push-beskeder](Push-Notifications-da).
@@ -308,9 +310,12 @@ Tryk på projektnavnet øverst ("MitProjekt ▾"):
 - **Status** pr. projekt: 🟢 kører, ❓ venter på dig, ⏸ pause efter opgaven, ⏹ stoppet, plus
   milepæl, fremskridt og hvornår det sidst var aktivt.
 - **👁 Vis** – se det projekt i alle faner. ⚙-indstillinger gælder for det projekt, du ser.
-- **▶ Start** – starter `run` på det projekt i et nyt vindue på pc'en. Kun ét projekt kører ad
-  gangen: kører et andet, tilbyder siden at sætte det på pause først, og det nye starter selv,
-  når den kørende opgave er committet ("⏳ X starter efter Y"; **✕ Fortryd kø** annullerer).
+- **▶ Start** – starter `run` på det projekt i et nyt vindue på pc'en. Kører et andet projekt,
+  vælger du, om de skal køre samtidig, eller om det andet skal på pause først, så det nye starter
+  selv, når den kørende opgave er committet ("⏳ X starter efter Y"; **✕ Fortryd kø** annullerer).
+  Arket advarer, hvis begge kan bruge den lokale model eller Claude som worker – så deles de om
+  grafikkortet eller abonnementets grænse – og om at begge projekters tests kører på pc'en, så
+  programmer med vinduer, browsere eller emulatorer kan forstyrre hinanden.
 - **⏸ Pause / ▶ Fortryd pause** – sæt det valgte projekt på pause eller fortryd pausen.
 - **➕ Kø** – sæt et stoppet projekt i kø; det starter selv, når det kørende stopper. **⬆** flytter
   det op, **✕ Ud af køen** tager det ud. Køen vises under navnet.
