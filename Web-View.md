@@ -155,9 +155,11 @@ text rather than raw JSON.
 - 🔍 search hides non-matching rows.
 - Paths are shown relative to the project, file names in bold; long tool lines fill the row
   and end in "…"; click the row to see the whole command.
-- **🧾 Task details**: the commit diff, the last test output, the review and the worker's
-  reply. On a computer they open in a column to the right of the log; the column is as tall
-  as the visible log and scrolls on its own.
+- **🧾 Task details**: the commit diff, the last test output, the review, the guard's decisions
+  and the worker's reply. **🛡 Vagten** lists each flagged change: what the guard reacted to,
+  whether the guard or you decided, the judge and its confidence, summary, reasons and any
+  message to the worker. On a computer they open in a column to the right of the log; the
+  column is as tall as the visible log and scrolls on its own.
 - On the phone the open task's header is one low line with id, title and 🧾, and stays just
   below the bar while the log scrolls – also when the phone's font is set larger. Folded
   tasks still show status and model.
@@ -213,7 +215,7 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
   - **🕒 Tidslinje** (timeline): every attempt on a time axis, coloured local / cloud / Claude / failed.
 - **A task:** its status in one sentence, its goal, what came out of it and the review findings.
   **🛠 Tekniske detaljer** (technical details) holds the changes, the test output, the test
-  command, the files and the message the worker got.
+  command, the files and the message the worker got. **🛡 Vagten** shows the guard's decisions.
 - **🗺️ Overblik over projektet** (project overview): the project's goal, totals, and **📈
   Milepælene side om side**: one bar per milestone, as long as the worker's time, coloured by
   attempts per task (amber from 1.5, red from 2.5). Click a bar to open the milestone.
@@ -288,7 +290,7 @@ The cloud worker's provider is DeepSeek or NVIDIA NIM. The planner has its own c
 project runs. With NVIDIA the planner model comes from the NVIDIA models (Nemotron 3.5 Super
 120B by default). With Claude it runs via the Claude Code CLI on your subscription, and you can
 pick Opus, Sonnet or Haiku under **Claude-model som planlægger** (default: the model Claude Code
-uses itself). With Claude as the worker for every task, DeepSeek is only used for reviews. Milestone and failure reviews use DeepSeek; under **Hvem laver test-reviewet** you can choose NVIDIA or a local model instead, and a local one also works with `--no-cloud`. Under ⚙ you can
+uses itself). With Claude as the worker for every task, DeepSeek is only used for reviews. Milestone and failure reviews use DeepSeek; under **Hvem laver test-reviewet** you can choose NVIDIA or a local model instead, and a local one also works with `--no-cloud`. Under ⚙ → Kontrol, **Vagten afgør klare sager selv** (the guard settles clear cases itself) is on by default and can be turned off so the guard always asks you. Under ⚙ you can
 also choose after how many failed attempts (0, 2–5; default 3) Claude Code takes over as
 worker; it uses the model chosen under **Claude-model som planlægger**. The cloud
 model list follows the chosen provider (NVIDIA: 9 models, including GLM 5.3 Flash,
@@ -370,9 +372,10 @@ question type (approve new milestone, milestone done, stuck, suspicious change �
   answers for you. Anything you typed in the answer field is included. For a task that passed
   without changes you can also write a message to the worker, which then tries again with it.
 
-- On a suspicious change, **🔬 Send til Claude for analyse** asks the chosen planner for a
-  recommendation first (Claude is the fallback); if it suggests sending it back, **📨 Send
-  Claudes besked til workeren** appears.
+- On a suspicious change, a judge (the planner, or Claude when the planner is local) may
+  already have settled it or given a recommendation. **🔬 Send til Claude for analyse** asks the
+  judge for a recommendation; if it suggests sending it back, **📨 Send Claudes besked til
+  workeren** appears.
   See [Safety and the Cheat Guard](Safety-and-the-Cheat-Guard#your-answer).
 
 The answer goes the same way as the `svar` command. You can also answer straight from the

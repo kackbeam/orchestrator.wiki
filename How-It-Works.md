@@ -25,7 +25,10 @@ flowchart TD
     R --> W
     T -->|passes| V[Test review + cheat guard]
     V -->|ok| C[git commit]
-    V -->|suspicious| A2{You decide}
+    V -->|suspicious| J{Judge}
+    J -->|clear| C
+    J -->|send back| W
+    J -->|in doubt| A2{You decide}
     A2 --> C
     C -->|next task| W
     C -->|milestone done| M[Milestone review,<br/>analyse.md + HANDOVER.md]
@@ -49,8 +52,9 @@ flowchart TD
 3. **Execution.** Each task runs in a new worker session.
 4. **Test.** The orchestrator runs the task's test itself. The worker's own claims don't count.
 5. **Review and guard.** New or changed tests are reviewed as soon as they pass, by DeepSeek,
-   NVIDIA or a local model; the [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. Then
-   `git commit`.
+   NVIDIA or a local model; the [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. If it
+   flags something, a judge (the planner, or Claude when the planner is local) settles clear
+   cases itself and asks you about the rest. Then `git commit`.
 6. **Milestone end.** The whole milestone diff is reviewed (see below). The planner writes the
    milestone's section in `analyse.md` and only what changed in `HANDOVER.md`, findings
    included, the milestone's whole gate runs again. The worker models then get a short review

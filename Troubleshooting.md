@@ -40,8 +40,10 @@ No. Between tasks the running orchestrator restarts itself on new code (if it co
 See [How It Works](How-It-Works#new-code-without-a-restart).
 
 **The cheat guard stops on something harmless.**
-E.g. the word `fake` for deliberately wrong test data. Answer `c` to commit anyway, or `a` for
-an analysis by the chosen planner (Claude as fallback). See [Safety and the Cheat Guard](Safety-and-the-Cheat-Guard).
+E.g. the word `fake` for deliberately wrong test data. A judge (the planner, or Claude when the
+planner is local) may settle the case by itself; if the guard still asks you, answer `c` to
+commit anyway, or `a` for an analysis if no judge has analysed it yet. Turn it off under
+⚙ → Kontrol (`ORCH_GUARD_AUTO=0`). See [Safety and the Cheat Guard](Safety-and-the-Cheat-Guard).
 
 **I want to stop cleanly.** `python orchestrator.py pause <project>` or ⏸ on the web page.
 

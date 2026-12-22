@@ -40,8 +40,10 @@ Nej. Mellem opgaverne genstarter den kørende orchestrator sig selv med den nye 
 kan kompileres). Se [Sådan virker det](How-It-Works-da).
 
 **Snydevagten stopper ved noget harmløst.**
-Fx ordet `fake` om bevidst forkerte testdata. Svar `c` for at committe alligevel, eller `a` for
-en analyse hos den valgte planlægger (Claude som reserve). Se [Sikkerhed og snydevagten](Safety-and-the-Cheat-Guard-da).
+Fx ordet `fake` om bevidst forkerte testdata. En dommer (planlæggeren, eller Claude når
+planlæggeren er lokal) afgør måske sagen selv; bliver du stadig spurgt, så svar `c` for at
+committe alligevel, eller `a` for en analyse, hvis den ikke er analyseret endnu. Slå det fra
+under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`). Se [Sikkerhed og snydevagten](Safety-and-the-Cheat-Guard-da).
 
 **Jeg vil stoppe pænt.** `python orchestrator.py pause <project>` eller ⏸ på websiden.
 

@@ -25,7 +25,10 @@ flowchart TD
     R --> W
     T -->|passes| V[Test review + cheat guard]
     V -->|ok| C[git commit]
-    V -->|suspicious| A2{You decide}
+    V -->|suspicious| J{Judge}
+    J -->|clear| C
+    J -->|send back| W
+    J -->|in doubt| A2{You decide}
     A2 --> C
     C -->|next task| W
     C -->|milestone done| M[Milestone review,<br/>analyse.md + HANDOVER.md]
@@ -51,7 +54,8 @@ flowchart TD
 4. **Test.** Orchestratoren kører selv opgavens test. Workerens egne påstande tæller ikke.
 5. **Review og vagt.** Nye eller ændrede tests bliver gennemgået, så snart de består, af
    DeepSeek, NVIDIA eller en lokal model; [snyd-vagten](Safety-and-the-Cheat-Guard) tjekker
-   diffen. Derefter `git commit`.
+   diffen. Markerer den noget, afgør en dommer (planlæggeren, eller Claude når planlæggeren er
+   lokal) selv de klare sager og spørger dig om resten. Derefter `git commit`.
 6. **Milepælens afslutning.** Hele milepælens diff bliver gennemgået (se nedenfor).
    Planlæggeren skriver milepælens afsnit i `analyse.md` og kun det ændrede i `HANDOVER.md`,
    med fundene, hele milepælens gate køres igen, og den spørger før næste milepæl.

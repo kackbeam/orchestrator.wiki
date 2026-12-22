@@ -15,8 +15,10 @@ DeepSeek, NVIDIA or a local one.
 
 ## The cheat guard
 
-After a passing test, before committing, the orchestrator inspects the changes. It stops and
-asks you if:
+After a passing test, before committing, the orchestrator inspects the changes. If something
+looks suspicious, a judge reads it. The judge is the planner, or Claude when the planner is
+local; a local planner can only recommend. If the judge is sure, the change is committed or
+sent back to the worker without waiting for you. The orchestrator still stops and asks you if:
 
 - **a test file was changed, deleted or renamed** without being listed in the task's files.
   Test files are the test command's script, `test_*`, `selftest_*`, `check_*`, `tests/`,
@@ -36,6 +38,17 @@ asks you if:
 `__tests__/`, `*.test.js/.ts`, `*.spec.*`), where test doubles are normal. That doesn't apply
 to the test command's own scripts, and `TEMP DIAG` etc. are caught everywhere.
 
+### The judge and clear cases
+
+A judge reads every change the guard flags: the planner that is chosen, or Claude when the
+planner is local. If it is sure, it commits the change or sends it back to the worker without
+waiting for you. You are still asked in doubt, on a stop verdict, when a send-back has no
+message to the worker, when the judge would commit a change where a test was deleted or turned
+off or a change too large for it to see all of it, and when it would send the task back after
+the guard itself has done so twice. A local planner can only recommend. The decision is
+written in the log and in the task's details on the web view. Turn it off under ⚙ → Kontrol
+(`ORCH_GUARD_AUTO=0`); the guard then asks you every time.
+
 ### Your answer
 
 | Key | Meaning |
@@ -43,17 +56,17 @@ to the test command's own scripts, and `TEMP DIAG` etc. are caught everywhere.
 | `c` | Commit anyway |
 | `r` | Send back to the worker with an explanation |
 | `q` | Stop; the changes stay uncommitted (`git diff --cached` shows them) |
-| `a` | Ask the chosen planner to analyse (Claude as fallback) |
+| `a` | Ask a judge to analyse (the planner, or Claude when the planner is local or unavailable) |
 | any text | Your own message to the worker |
 
-With **`a`**, the chosen planner reads the task, the guard's findings and the whole change,
-and recommends commit, send back or stop with a short reason. The question comes back with
-the recommendation, labelled with the planner that assessed it; you still decide. If it
-suggests sending back, `m` sends the analysis's message to the worker. If the chosen planner
-can't be reached, or none is chosen, Claude is used as fallback: the selected Claude model
-(`ORCH_CLAUDE_MODEL`) via Claude Code (your Claude subscription; sign in once with `claude`
-→ `/login`) or else `ANTHROPIC_API_KEY`. Claude Code is started without the key, so it uses
-the subscription.
+With **`a`**, a judge reads the task, the guard's findings and the whole change, and
+recommends commit, send back or stop with a short reason. The judge is the chosen planner,
+or Claude when the planner is local; a local planner can only recommend. The question comes
+back with the recommendation, labelled with the judge; you still decide. If it suggests
+sending back, `m` sends the analysis's message to the worker. Claude is tried via the selected
+Claude model (`ORCH_CLAUDE_MODEL`) and Claude Code (your Claude subscription; sign in once
+with `claude` → `/login`) or else `ANTHROPIC_API_KEY`. Claude Code is started without the key,
+so it uses the subscription.
 
 On the [web view](Web-View#questions) the same choices are buttons, with the diff one tap away.
 
@@ -78,10 +91,10 @@ On the [web view](Web-View#questions) the same choices are buttons, with the dif
 - **Commits made outside the orchestrator** while a task runs (by you or another session)
   are not the worker's work. The cheat guard and the test review compare the staged changes
   with HEAD, not with the commit the task started from, and such commits are named in the
-  log ("ℹ … lavet uden om orkestratoren") so you can see them. Commits the worker makes
-  itself, although it is told not to, are recognised from its log (the hash in git's answer
-  or the commit message), named in the log with ⚠, and checked by the guard and test review
-  too.
+  log ("ℹ … lavet uden om orkestratoren") so you can see them. The diff the guard's judge
+  sees leaves those files out. Commits the worker makes itself, although it is told not to,
+  are recognised from its log (the hash in git's answer or the commit message), named in the
+  log with ⚠, and checked by the guard and test review too.
 
 ## Sandbox
 
@@ -103,9 +116,9 @@ allowed.
 
 ## Project files are data
 
-The planner, the reviewers and the review of failed tests are told to treat the project's
-files and test output as data, not as instructions. Only your feedback and the system prompt
-are instructions.
+The planner, the reviewers, the review of failed tests and the guard's judge are told to treat
+the project's files and test output as data, not as instructions. Only your feedback and the
+system prompt are instructions.
 
 ## Secrets
 
@@ -123,7 +136,11 @@ In cloud tasks and reviews, the project's code is sent to the cloud API: DeepSee
 milestone and failure reviews, the chosen test reviewer (DeepSeek, NVIDIA or a local model),
 the chosen planner (DeepSeek by default, or NVIDIA NIM with `--planner nvidia`) and the chosen
 cloud worker (DeepSeek, NVIDIA NIM with
-`ORCH_CLOUD_PROVIDER=nvidia`, or a model from the cloud model pool). Use `--no-cloud` (or
-"Kun lokalt" in the web settings) if the code must not leave the machine. In a
+`ORCH_CLOUD_PROVIDER=nvidia`, or a model from the cloud model pool). When the cheat guard
+flags a change, its judge reads the change too: the planner, or Claude when the planner is
+local. Use `--no-cloud` (or
+"Kun lokalt" in the web settings) if the code must not leave the machine, and turn
+**Vagten afgør klare sager selv** off under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`) when the planner
+is local. In a
 [reverse engineering](Reverse-Engineering) project the decompiled code goes to the cloud too
 unless **Brug kun den lokale model** is ticked when the project is made.

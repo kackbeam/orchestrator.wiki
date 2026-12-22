@@ -151,9 +151,11 @@ som dens opsummeringstekst i stedet for rå JSON.
 - 🔍-søgning skjuler rækker, der ikke passer.
 - Stier vises i forhold til projektet, filnavne med fed; lange værktøjslinjer fylder rækken og
   ender med "…"; klik på rækken for at se hele kommandoen.
-- **🧾 Opgavedetaljer**: commit-diffen, det sidste testoutput, reviewet og workerens svar. På en
-  computer åbner de i en kolonne til højre for loggen; kolonnen er lige så høj som den synlige
-  log og scroller selv.
+- **🧾 Opgavedetaljer**: commit-diffen, det sidste testoutput, reviewet, vagtens afgørelser og
+  workerens svar. **🛡 Vagten** viser hver markeret ændring: hvad vagten reagerede på, om
+  vagten eller du afgjorde det, dommeren og dens sikkerhed, opsummering, grunde og en eventuel
+  besked til workeren. På en computer åbner de i en kolonne til højre for loggen; kolonnen er
+  lige så høj som den synlige log og scroller selv.
 - På telefonen står den åbne opgaves overskrift som én lav linje med id, titel og 🧾, og bliver
   stående lige under bjælken, mens loggen ruller – også når telefonens skrift er sat større.
   Foldede opgaver viser stadig status og model.
@@ -208,7 +210,7 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
   - **🕒 Tidslinje**: alle forsøg på en tidsakse, farvet lokal / sky / Claude / fejlet.
 - **En opgave:** dens status i én sætning, dens mål, hvad der kom ud af den, og fund fra
   gennemgangen. **🛠 Tekniske detaljer** har ændringerne, testens udskrift, testkommandoen,
-  filerne og den besked, workeren fik.
+  filerne og den besked, workeren fik. **🛡 Vagten** viser vagtens afgørelser.
 - **🗺️ Overblik over projektet**: projektets mål, samlede tal og **📈 Milepælene side om side**:
   én bjælke pr. milepæl, så lang som workerens tid, farvet efter forsøg pr. opgave (gul fra 1,5,
   rød fra 2,5). Klik på en bjælke for at åbne milepælen.
@@ -283,7 +285,7 @@ projekt kører. Med NVIDIA kommer planlæggerens model fra NVIDIA-modellerne, me
 Super 120B som standard. Med Claude kører den via Claude Code CLI på dit abonnement, og du
 kan vælge Opus, Sonnet eller Haiku under **Claude-model som planlægger** (standard: den model,
 Claude Code selv står til). Med Claude som worker til alle opgaver bruges DeepSeek kun til
-reviews. Milepæls- og fejl-reviews bruger DeepSeek; under **Hvem laver test-reviewet** kan du vælge NVIDIA eller en lokal model i stedet, og en lokal virker også med `--no-cloud`. Under ⚙ kan du også vælge, efter hvor mange fejlede
+reviews. Milepæls- og fejl-reviews bruger DeepSeek; under **Hvem laver test-reviewet** kan du vælge NVIDIA eller en lokal model i stedet, og en lokal virker også med `--no-cloud`. Under ⚙ → Kontrol er **Vagten afgør klare sager selv** slået til som standard og kan slås fra, så vagten altid spørger dig. Under ⚙ kan du også vælge, efter hvor mange fejlede
 forsøg (0, 2–5; standard 3) Claude Code tager over som worker; den bruger modellen, der er
 valgt under **Claude-model som planlægger**. Listen over cloud-modeller følger den valgte udbyder (NVIDIA: 9
 modeller, bl.a. GLM 5.3 Flash, Nemotron 3.5 Super 120B og Nemotron 3 Ultra 550B A55B), og
@@ -366,9 +368,10 @@ spørgsmålets type (godkend ny milepæl, milepæl færdig, fastlåst, mistænke
   Ved en opgave, der bestod uden ændringer, kan du også skrive en besked til workeren, som så
   prøver igen med den.
 
-- Ved en mistænkelig ændring beder **🔬 Send til Claude for analyse** først den valgte
-  planlægger om en anbefaling (Claude er reserven); foreslår den at sende den tilbage, vises
-  **📨 Send Claudes besked til workeren**.
+- Ved en mistænkelig ændring kan en dommer (planlæggeren, eller Claude når planlæggeren er
+  lokal) allerede have afgjort den eller givet en anbefaling. **🔬 Send til Claude for analyse**
+  beder dommeren om en anbefaling; foreslår den at sende den tilbage, vises **📨 Send Claudes
+  besked til workeren**.
   Se [Sikkerhed og snydevagten](Safety-and-the-Cheat-Guard-da).
 
 Svaret går samme vej som `svar`-kommandoen. Du kan også svare direkte fra push-beskeden – se

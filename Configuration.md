@@ -93,6 +93,12 @@ Settings come from three places, strongest first:
 | `ORCH_WORKER_SCORE` | `claude` | Who grades the worker model after each milestone: `claude`, `deepseek` or `0` (off). Without a usable answer from the judge, the score is calculated from the counted facts |
 | `ORCH_WORKER_LESSONS` | | `0` turns learned rules off: no suggestions, and approved rules are not added to the worker's prompt in this project |
 
+## Cheat guard
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ORCH_GUARD_AUTO` | on | `0` turns off the cheat guard settling clear cases itself; it then asks you every time |
+
 ## Test bridge and image tool
 
 | Variable | Default | Meaning |

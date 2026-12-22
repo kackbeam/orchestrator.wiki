@@ -15,8 +15,10 @@ NVIDIA eller en lokal.
 
 ## Snydevagten
 
-Efter en bestået test, før commit, gennemgår orchestratoren ændringerne. Den stopper og spørger
-dig, hvis:
+Efter en bestået test, før commit, gennemgår orchestratoren ændringerne. Ser noget mistænkeligt
+ud, læser en dommer det. Dommeren er planlæggeren, eller Claude når planlæggeren er lokal; en
+lokal planlægger kan kun anbefale. Er dommeren sikker, bliver ændringen committet eller sendt
+tilbage til workeren uden at vente på dig. Orchestratoren stopper stadig og spørger dig, hvis:
 
 - **en testfil er ændret, slettet eller omdøbt** uden at stå i opgavens filer. Testfiler er
   testkommandoens script, `test_*`, `selftest_*`, `check_*`, `tests/`, `__tests__/`, `*.test.*`,
@@ -35,6 +37,17 @@ dig, hvis:
 `*.test.js/.ts`, `*.spec.*`), hvor testdubletter er normale. Det gælder ikke testkommandoens
 egne scripts, og `TEMP DIAG` m.fl. fanges overalt.
 
+### Vagten og de klare sager
+
+En dommer læser hver ændring, vagten markerer: den valgte planlægger, eller Claude når
+planlæggeren er lokal. Er den sikker, bliver ændringen committet eller sendt tilbage til
+workeren uden at vente på dig. Du bliver stadig spurgt ved tvivl, ved et stop, når en
+tilbagesendelse ikke har nogen besked til workeren, når dommeren vil committe en ændring, hvor
+en test er slettet eller slået fra, eller en ændring for stor til, at den så det hele, og når
+den vil sende opgaven tilbage, efter at vagten selv har gjort det to gange. En lokal
+planlægger kan kun anbefale. Afgørelsen står i loggen og i opgavens detaljer på websiden. Slås
+fra under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`); så spørger vagten dig hver gang.
+
 ### Dit svar
 
 | Tast | Betydning |
@@ -42,16 +55,17 @@ egne scripts, og `TEMP DIAG` m.fl. fanges overalt.
 | `c` | Commit alligevel |
 | `r` | Send tilbage til workeren med en forklaring |
 | `q` | Stop; ændringerne forbliver ucommittede (`git diff --cached` viser dem) |
-| `a` | Bed den valgte planlægger om en analyse (Claude som reserve) |
+| `a` | Bed en dommer om en analyse (planlæggeren, eller Claude når planlæggeren er lokal eller ikke kan nås) |
 | hvilken som helst tekst | Din egen besked til workeren |
 
-Med **`a`** læser den valgte planlægger opgaven, vagtens fund og hele ændringen og anbefaler
-commit, sende tilbage eller stop med en kort begrundelse. Spørgsmålet kommer tilbage med
-anbefalingen, mærket med den planlægger, der vurderede; du bestemmer stadig. Foreslår den at
-sende tilbage, sender `m` analysens besked til workeren. Kan den valgte planlægger ikke nås,
-eller er ingen valgt, bruges Claude som reserve: den valgte Claude-model (`ORCH_CLAUDE_MODEL`)
-via Claude Code (dit Claude-abonnement; log ind én gang med `claude` → `/login`) eller ellers
-`ANTHROPIC_API_KEY`. Claude Code startes uden nøglen, så den bruger abonnementet.
+Med **`a`** læser en dommer opgaven, vagtens fund og hele ændringen og anbefaler commit, sende
+ tilbage eller stop med en kort begrundelse. Dommeren er den valgte planlægger, eller Claude
+når planlæggeren er lokal; en lokal planlægger kan kun anbefale. Spørgsmålet kommer tilbage
+med anbefalingen, mærket med dommeren; du bestemmer stadig. Foreslår den at sende tilbage,
+sender `m` analysens besked til workeren. Claude prøves via den valgte Claude-model
+(`ORCH_CLAUDE_MODEL`) og Claude Code (dit Claude-abonnement; log ind én gang med `claude`
+→ `/login`) eller ellers `ANTHROPIC_API_KEY`. Claude Code startes uden nøglen, så den bruger
+abonnementet.
 
 På [websiden](Web-View-da) er de samme valg knapper, med diffen et tryk væk.
 
@@ -76,9 +90,10 @@ På [websiden](Web-View-da) er de samme valg knapper, med diffen et tryk væk.
 - **Commits lavet uden om orchestratoren**, mens en opgave kører (af dig eller en anden
   session), er ikke workerens arbejde. Snydevagten og test-reviewet sammenligner de stagede
   ændringer med HEAD, ikke med den commit, opgaven startede fra, og sådanne commits nævnes i
-  loggen ("ℹ … lavet uden om orkestratoren"), så du kan se dem. Commits, workeren selv laver,
-  selvom den ikke må, findes ud fra dens log (hashen i gits svar eller commit-beskeden), nævnes
-  i loggen med ⚠ og tjekkes også af vagten og test-reviewet.
+  loggen ("ℹ … lavet uden om orkestratoren"), så du kan se dem. Den diff, dommeren i vagten
+  ser, udelader også filer, de commits har ændret. Commits, workeren selv laver, selvom den
+  ikke må, findes ud fra dens log (hashen i gits svar eller commit-beskeden), nævnes i loggen
+  med ⚠ og tjekkes også af vagten og test-reviewet.
 
 ## Sandkasse
 
@@ -101,8 +116,9 @@ både orchestratorens egen testkørsel og testbroen. Tom = alle programmer tilla
 
 ## Projektets filer er data
 
-Planlæggeren, reviewerne og reviewet af fejlede tests får besked på at behandle projektets filer
-og testoutput som data, ikke som instruktioner. Kun din feedback og systemprompten er instruktioner.
+Planlæggeren, reviewerne, reviewet af fejlede tests og dommeren i vagten får besked på at
+behandle projektets filer og testoutput som data, ikke som instruktioner. Kun din feedback og
+systemprompten er instruktioner.
 
 ## Hemmeligheder
 
@@ -120,7 +136,10 @@ I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til
 fejl-reviews, den valgte test-reviewer (DeepSeek, NVIDIA eller en lokal model), den valgte
 planlægger (DeepSeek som standard, eller NVIDIA NIM med `--planner nvidia`) og den valgte
 cloud-worker (DeepSeek, NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`, eller en model fra
-cloud-modelpuljen). Brug `--no-cloud`
-(eller "Kun lokalt" i websidens indstillinger), hvis koden ikke må forlade maskinen. I et
+cloud-modelpuljen). Når snyd-vagten markerer en ændring, læser dens dommer også ændringen:
+planlæggeren, eller Claude når planlæggeren er lokal. Brug `--no-cloud`
+(eller "Kun lokalt" i websidens indstillinger), hvis koden ikke må forlade maskinen, og slå
+**Vagten afgør klare sager selv** fra under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`), når planlæggeren
+er lokal. I et
 [reverse engineering](Reverse-Engineering-da)-projekt går den oversatte kildekode også til
 skyen, medmindre **Brug kun den lokale model** er sat, da projektet bliver lavet.

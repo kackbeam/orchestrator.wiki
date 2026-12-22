@@ -93,6 +93,12 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_WORKER_SCORE` | `claude` | Hvem der giver worker-modellen karakter efter hver milepæl: `claude`, `deepseek` eller `0` (fra). Kan dommeren ikke svare, regnes karakteren ud fra de talte fakta |
 | `ORCH_WORKER_LESSONS` | | `0` slår lærte regler fra: ingen forslag, og godkendte regler føjes ikke til workerens prompt i dette projekt |
 
+## Snydevagt
+
+| Variabel | Standard | Betydning |
+|---|---|---|
+| `ORCH_GUARD_AUTO` | til | `0` slår fra, at snyd-vagten selv afgør klare sager; den spørger så dig hver gang |
+
 ## Testbro og billedværktøj
 
 | Variabel | Standard | Betydning |
