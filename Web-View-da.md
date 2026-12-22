@@ -157,6 +157,20 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
 - En opgave, planlæggeren har delt i mindre opgaver, vises som **↳** med grå striber og tæller som
   færdig i fremskridtet i stedet for at vises som fejlet. Dens detaljer siger **↳ delt op i mindre
   opgaver**.
+- **↺ Start forfra** på kortet for den aktuelle milepæl nulstiller den: alle opgaver sættes
+  tilbage som ventende med 0 forsøg, og planen er den samme. Arket giver to valg:
+  - **⏪ Rul filerne tilbage**: projektets filer bliver, som de var før milepælen. Det sker med
+    et nyt git-commit, så historikken skrives ikke om, og det gamle arbejde ligger stadig i git;
+    ændringer, der ikke er committet, gemmes med `git stash`. Arket viser hvor mange filer, og
+    advarer, hvis commits orchestratoren ikke selv har lavet, også fjernes (de står på listen).
+    Kan ikke bruges, når milepælens startpunkt ikke findes i git.
+  - **📁 Behold filerne**: opgaverne køres igen oven på det, der allerede er lavet.
+  Kører en kørsel, stoppes den med det samme og startes igen; kører et andet projekt, nulstilles
+  milepælen, og du trykker ▶ Start, når det er færdigt. En opgave, der blev delt op, kører igen
+  som sin forælder, og en opgave, der blev eskaleret til skyen, starter igen på den lokale
+  worker. Review, doc-gate og sluttidspunkt ryddes. En genstart kræver et tryk mere, og et mærke
+  på milepælen viser **↺ startet forfra** og hvor mange gange. Knappen vises ikke, før
+  milepælen er godkendt.
 - **🕒 Tidslinje**: alle forsøg på alle opgaver på en tidsakse, farvet lokal / sky / fejlet.
 - **📈 Alle milepæle**: en sammenfoldelig tidslinje over milepælene – én bjælke pr. milepæl, så
   lang som workerens tid, farvet efter forsøg pr. opgave (rav over 1,5, rød over 2,5), med forsøg,

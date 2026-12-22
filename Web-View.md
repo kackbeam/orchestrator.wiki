@@ -164,6 +164,20 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 - A task the planner split into smaller tasks shows as **↳** with grey stripes and counts as
 done in the progress instead of showing as failed. Its details say **↳ delt op i mindre
 opgaver** (split into smaller tasks).
+- **↺ Start forfra** (start over) on the current milestone card resets it: every task goes back
+to pending with 0 attempts, and the plan stays the same. The sheet offers two choices:
+  - **⏪ Rul filerne tilbage** (roll the files back): the project's files return to how they were
+    before the milestone. It is done with a new git commit, so history is not rewritten and the
+    old work stays in git; uncommitted changes are saved with `git stash`. The sheet shows how
+    many files, and warns if commits the orchestrator did not make are removed too (they are
+    listed). It cannot be used when the milestone's start point is not in git.
+  - **📁 Behold filerne** (keep the files): the tasks run again on top of what is already made.
+  A running run is stopped at once and started again; if another project is running, the
+  milestone is reset and you press ▶ Start when that one finishes. A task that was split runs
+  again as its parent, and a task escalated to the cloud starts on the local worker again.
+  Review, doc gate and finish time are cleared. A restart needs a second tap, and a chip on the
+  milestone shows **↺ startet forfra** (restarted) and how many times. The button is not shown
+  before the milestone is approved.
 - **🕒 Timeline**: every attempt of every task on a time axis, coloured local / cloud / failed.
 - **📈 Alle milepæle** (all milestones): a foldable timeline over the milestones – one bar per
   milestone, as long as the worker's time, coloured by attempts per task (amber above 1.5, red
