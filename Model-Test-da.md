@@ -25,7 +25,8 @@ modeller, du har testet før. Alle modeller får præcis de samme opgaver, så p
 4. Følg statuslinjen og de sidste loglinjer. Statuskortet nævner modellen og hvor den kører:
    **🖥 Lokal**, **☁ NVIDIA** eller **🟠 Claude**. Mens testen kører, vises modellens output og
    reasoning i et stort vindue (60 % af skærmen) med det nyeste indhold af den `*.live.txt`, der
-   hører til opgaven; det ruller selv med. Mens modellen stadig læser prompten, indeholder den
+   hører til opgaven; det ruller selv med. Også planlægger-testen streamer,
+   så planlæggerens overvejelser og svar vises i vinduet, mens de kommer. Mens modellen stadig læser prompten, indeholder den
    nyeste fil kun sin overskrift; vinduet viser så slutningen af den forrige opgave først,
    derefter en skillelinje (`──── ny opgave: … ────`) og den nye opgave, og overskriften siger
    **⏳ modellen læser prompten, første ord er ikke kommet endnu**. Overskriften viser også
@@ -38,9 +39,9 @@ output i 3 minutter under en opgave (**OVERVÅGNING (ingen svar)**), eller når 
 fejllinje i loggen, fx en HTTP-fejl, et ukendt værktøj, et ugyldigt svar, en timeout eller et
 kald med 0 output-tokens (**OVERVÅGNING (fejl)**). De 3 minutter regnes fra modellens sidste
 output og kun, mens workeren kører – ikke mens den venter på grafikkortet, testen eller
-dommeren. En planlægger svarer i ét kald uden
-streaming, så "ingen svar"-reglen bruges kun til worker-tests; planlægger-tests bruger kun
-fejlreglen. En advarsel er en linje i loggen og en push-besked til telefonen; svarer DeepSeek,
+dommeren. En planlægger svarer i ét kald og kan
+vente længe på sit første ord, så "ingen svar"-reglen bruges kun til worker-tests;
+planlægger-tests bruger kun fejlreglen. En advarsel er en linje i loggen og en push-besked til telefonen; svarer DeepSeek,
 tilføjer den også en kort forklaring i almindeligt sprog. Samme slags advarsel kommer højst én
 gang hvert 2. minut pr. opgave.
 5. Læs **🏆 Resultattavle**: lokale modeller i venstre kolonne og cloud-modeller i højre, 6 pr.

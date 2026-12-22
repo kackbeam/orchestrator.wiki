@@ -45,7 +45,8 @@ python orchestrator.py live <project>
 
 Kør den i et ekstra PowerShell-vindue. Den følger den nyeste live-fil og skifter selv til næste
 opgave; den viser også planlæggerens kald (planlægning, reviews, dokumentation, vurdering af
-fejlede opgaver), mens DeepSeek skriver dem. Ctrl+C stopper kun visningen.
+fejlede opgaver), mens planlæggeren skriver dem (DeepSeek, NVIDIA, Claude og lokale modeller).
+Ctrl+C stopper kun visningen.
 
 ### Sådan virker det: live-proxyen
 

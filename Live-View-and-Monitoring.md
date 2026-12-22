@@ -47,7 +47,8 @@ python orchestrator.py live <project>
 
 Run it in a second PowerShell window. It follows the newest live file and switches to the
 next task by itself; it also shows the planner's calls (planning, reviews, documentation,
-judging failed tasks) while DeepSeek writes them. Ctrl+C only stops the view.
+judging failed tasks) while the planner writes them (DeepSeek, NVIDIA, Claude and local
+models). Ctrl+C only stops the view.
 
 ### How it works: the live proxy
 

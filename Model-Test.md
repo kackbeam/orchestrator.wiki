@@ -26,7 +26,8 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 4. Follow the progress bar and the last log lines. The progress card names the model with where
    it runs: **🖥 Lokal**, **☁ NVIDIA** or **🟠 Claude**. While the test runs, the model's output
    and reasoning are shown in a big window (60 % of the screen) with the newest content of the
-   `*.live.txt` for the running case; it scrolls along by itself. While the model is still
+   `*.live.txt` for the running case; it scrolls along by itself. A planner test streams too,
+   so the planner's thoughts and answer show in the window as they come. While the model is still
    reading the prompt, the newest file holds only its header; the window then shows the end of
    the previous case first, then a separator (`──── ny opgave: … ────` – new case) and the new
    case, and the header says **⏳ modellen læser prompten, første ord er ikke kommet endnu** (the
@@ -42,8 +43,8 @@ shows up in the log such as an HTTP error, an unknown tool, an invalid reply, a 
 call with 0 output tokens (**OVERVÅGNING (fejl)** – error). The 3 minutes are counted from the
 model's last output, and only while the worker is running – not while it waits for the GPU,
 the test or the judge. A planner answers in one call
-without streaming, so the "no answer" rule is only used for worker tests; planner tests use
-the error rule alone. A warning is a line in the log and a push to your phone; if
+and may wait long for its first word, so the "no answer" rule is only used for worker tests;
+planner tests use the error rule alone. A warning is a line in the log and a push to your phone; if
 DeepSeek answers, it also adds a short plain-language explanation. The same kind of warning
 fires at most once every 2 minutes per case.
 5. Read the **🏆 Resultattavle** (leaderboard): local models in the left column and cloud
