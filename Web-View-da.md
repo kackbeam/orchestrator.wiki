@@ -68,8 +68,9 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   forsvinder, når den er stoppet. Worker-knappen viser også workerens hastighed på dens seneste
   modelkald, fx **⚡ 42 tok/s**. Giver live-proxyens opsummering kun kaldet i hele minutter (en
   ældre proxy), anslås hastigheden ud fra det og vises med **≈** foran. Tryk på en knap for at
-  skifte: en liste åbner med valgene grupperet efter sky, NVIDIA og lokal (for workeren: alle
-  opgaver i skyen, en lokal model, eller en lokal model med skyen som reserve). Valget gemmes
+  skifte: en liste åbner med valgene grupperet efter Claude Code, sky, NVIDIA og lokal (for
+  workeren: Claude Opus eller Haiku til alle opgaver, alle opgaver i skyen, en lokal model,
+  eller en lokal model med skyen som reserve). Valget gemmes
   med det samme og bruges fra næste opgave; den opgave, der kører, gøres færdig først.
 - **☀️ Skærm** ved siden af projektnavnet holder telefonens skærm tændt, mens siden er åben.
   Det kræver https (Tailscale-adressen) og husker dit valg.
@@ -168,7 +169,7 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
     opgave har en levende linje. Klik på en opgave for at læse mere.
   - **🙋 Dine ønsker**: dem, der er med i milepælen, og dem, der er udsat.
   - **🧐 Gennemgang af milepælen**: reviewerens opsummering og fund.
-  - **🕒 Tidslinje**: alle forsøg på en tidsakse, farvet lokal / sky / fejlet.
+  - **🕒 Tidslinje**: alle forsøg på en tidsakse, farvet lokal / sky / Claude / fejlet.
 - **En opgave:** dens status i én sætning, dens mål, hvad der kom ud af den, og fund fra
   gennemgangen. **🛠 Tekniske detaljer** har ændringerne, testens udskrift, testkommandoen,
   filerne og den besked, workeren fik.
@@ -212,8 +213,9 @@ Et filtræ til venstre og en læsevisning til højre. Træet viser dokumentation
 ⚙-fanen. Øverst deler tre grupper indstillingerne: **⚙ Kørsel**, **🧪 Modeller og test** og
 **🖥 System**, plus **Alle**; siden husker valget.
 
-Planlæggeren og workeren (med deres modeller) vælges med de to knapper øverst på siden; de står
-ikke her. Under ⚙ vælger du cloud-workeren (til / fra / kun sky) og dens udbyder, den lokale
+Planlæggeren og workeren (med deres modeller) vælges med de to knapper øverst på siden;
+workeren kan også sættes under ⚙. Under ⚙ vælger du workeren (dsh, Hermes eller Claude, og
+for Claude Opus eller Haiku), cloud-workeren (til / fra / kun sky) og dens udbyder, den lokale
 model til Hermes, cloud-workerens model, planlægger-modellen til DeepSeek og til en lokal
 model, tænkeniveau i skyen, højst antal ☁-opgaver pr. milepæl, reviews, worker-timeout og
 hvornår en lang opgave sender besked. Tryk så **Gem**.
@@ -222,7 +224,8 @@ Cloud-workerens udbyder er DeepSeek eller NVIDIA NIM. Planlæggeren har sit eget
 planlægger-knappen øverst (DeepSeek, NVIDIA, Claude eller lokal); med NVIDIA kommer
 planlæggerens model fra NVIDIA-modellerne, med Nemotron 3.5 Super 120B som standard. Med
 Claude kan du vælge Opus, Sonnet eller Haiku, eller lade feltet være tomt for Claude Codes
-egen standard (den kører via Claude Code CLI på dit abonnement). Reviews bruger altid
+egen standard (den kører via Claude Code CLI på dit abonnement). Med Claude som worker til
+alle opgaver bruges DeepSeek kun til reviews. Reviews bruger altid
 DeepSeek. Under ⚙ kan du også vælge, efter hvor mange fejlede forsøg (0, 2–5; standard 3)
 Claude Code tager over som worker; den bruger Claude-modellen, der er valgt til planlæggeren. Listen over cloud-modeller følger den valgte udbyder (NVIDIA: 9
 modeller, bl.a. GLM 5.3 Flash, Nemotron 3.5 Super 120B og Nemotron 3 Ultra 550B A55B), og

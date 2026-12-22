@@ -9,7 +9,7 @@
 | **Windows 10/11** | Developed and tested on Windows with PowerShell. Most of the code is plain Python, but paths and helper scripts assume Windows. |
 | **Python 3.12+** | Standard library only – nothing to `pip install` for the orchestrator itself. `--planner claude` (and the Claude analysis) need the `anthropic` package: `pip install anthropic`. |
 | **Git** on PATH | Each project must be a git repo (or becomes one on `init`). |
-| **A worker** | DeepSeek Harness (`dsh`) with a `headless` profile (default), or Hermes Agent (`hermes -z`). |
+| **A worker** | DeepSeek Harness (`dsh`) with a `headless` profile (default), Hermes Agent (`hermes -z`), or Claude Code (`claude`, Opus or Haiku). |
 | **A planner** | DeepSeek API (default), NVIDIA NIM, Claude, or a local model in Ollama. |
 
 Optional:
@@ -82,12 +82,15 @@ Hermes uses its own configuration; `ORCH_HERMES_MODEL` overrides the model. In `
 Hermes approves all commands itself, and there is no live view (token use is shown when the
 task ends).
 
-### Claude Code as escalation worker
+### Claude Code as worker
 
-If `claude` (Claude Code) is installed and you use the dsh worker, Claude Code can take over
-as worker after repeated failures (default after 3, chosen under ⚙ or with
-`ORCH_CLAUDE_ESCALATE_AFTER`). It runs on your Claude subscription; see
-[How It Works](How-It-Works#when-a-task-fails).
+If `claude` (Claude Code) is installed, you can choose it as the worker for every task: pick
+**🟠 Claude · Opus** or **🟠 Claude · Haiku** in the worker pill, set it under ⚙, or use
+`--worker claude` (model with `ORCH_CLAUDE_WORKER_MODEL`, default `opus`). It runs on your
+Claude subscription, with no API cost. With the dsh worker, Claude Code can also take over
+after repeated failures (default after 3, chosen under ⚙ or with
+`ORCH_CLAUDE_ESCALATE_AFTER`). See
+[How It Works](How-It-Works#claude-code-as-the-worker-for-every-task).
 
 ## 4. Optional extras
 

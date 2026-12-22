@@ -3,6 +3,8 @@
 # Cloud Worker and Reviews
 
 Most tasks can run on a local model. The hardest ones – and reviews – go to a cloud API.
+With Claude Code as the worker for every task (`--worker claude`), the cloud worker is off:
+the reviews use DeepSeek only (if `DEEPSEEK_API_KEY` is set and reviews are on).
 
 ## Cloud provider
 
@@ -149,7 +151,8 @@ Transient DeepSeek errors (429, 5xx, network) are retried with exponential backo
 ## Daily budget
 
 Under **⚙** or on the Orchestrator tab you can set **Dagsbudget for DeepSeek ($)** (daily budget). When today's spend
-reaches it, the rest of the day runs locally: no ☁ tasks, no escalation and no reviews. In
-cloud-only mode the run stops instead ("run it again tomorrow, or raise the budget"). You
-get one push per day when the budget is hit. Leave it empty for no limit. The budget counts
-cloud spend from every registered project, also those in other folders.
+reaches it, the rest of the day runs locally: no ☁ tasks, no escalation and no reviews. With
+Claude Code as the worker, only the reviews stop for the rest of the day; Claude keeps
+working. In cloud-only mode the run stops instead ("run it again tomorrow, or raise the
+budget"). You get one push per day when the budget is hit. Leave it empty for no limit. The
+budget counts cloud spend from every registered project, also those in other folders.

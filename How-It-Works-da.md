@@ -6,8 +6,8 @@
 
 - **Planlæggeren** – kender hele målet, men skriver ingen kode. Hvert kald starter fra filerne
   (målet, `HANDOVER.md`, `analyse.md`, git-loggen, tidligere forløb), så den løber aldrig tør for kontekst.
-- **Workeren** – en kodeagent (dsh eller Hermes), der får én lille opgave med tom kontekst.
-  Med dsh kan Claude Code tage over som eskalerings-worker efter gentagne fejl.
+- **Workeren** – en kodeagent (dsh, Hermes eller Claude Code), der får én lille opgave med tom kontekst.
+  Med dsh kan Claude Code tage over som eskalerings-worker efter gentagne fejl; Claude Code kan også vælges som worker til alle opgaver.
 - **Orchestrator-scriptet** – kører testene, afgør bestået/fejlet, committer, vogter mod
   snyd, prøver igen og spørger dig.
 - **Dig** – godkender milepæle og afgør, når noget ser mistænkeligt ud.
@@ -108,6 +108,29 @@ Code. Orchestratoren kører stadig testen og committer bagefter.
 Sessionen gemmes: når den starter, viser loggen session-id'et (`🟠 Claude-session: <id> …`, skrives også til live-filen), så du bagefter kan åbne sessionen i projektmappen med `claude --resume <id>`.
 
 Claude Code kører uden `ANTHROPIC_API_KEY` i miljøet, så den altid bruger dit Claude-abonnement og ikke API-kontoen – også når nøglen er sat til planlæggerens API-fallback.
+
+### Claude Code som worker til alle opgaver
+
+Vælg **🟠 Claude · Opus** eller **🟠 Claude · Haiku** i worker-knappen øverst, eller sæt
+`--worker claude` (indstillinger: `worker = claude`, `ORCH_CLAUDE_WORKER_MODEL`; `opus` er
+standard, og Opus får større opgaver end Haiku). Så løser Claude Code alle opgaver, og
+planlæggeren får besked om det: hverken en lokal model eller cloud-workeren bruges. DeepSeek
+bruges kun til reviews, hvis `DEEPSEEK_API_KEY` er sat, og reviews er slået til. Kørslen
+bruger dit Claude-abonnement, så der tælles ingen API-pris i statistikken.
+
+Den kører uden sandkasse og kører selv opgavens test, og den kan se billeder. Den starter
+stadig hver opgave med tom kontekst, laver ingen web-opslag og må ikke committe eller røre
+git-historikken. Loglinjen er mærket 🟠 med modellens navn, fx `🟠 claude-opus`.
+
+- **Grænsen for abonnementet er nået:** kørslen venter, til grænsen åbner igen (det
+  nulstillingstidspunkt Claude Code oplyser, eller en halv time hvis der ikke er noget), og
+  kører så forsøget igen. En pause stopper kørslen, og vælger du en anden worker på websiden,
+  fortsætter den med det samme. Forsøget tæller ikke som fejlet.
+- **Claude er ikke logget ind:** kørslen beder dig logge ind med `claude auth login` i en
+  terminal og derefter prøve igen. Forsøget tæller ikke som fejlet.
+
+Har kørslen allerede ændret filer, da grænsen blev nået, får næste forsøg besked om at
+fortsætte fra de ucommittede ændringer.
 
 ## Særtilfælde
 

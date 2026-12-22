@@ -6,7 +6,7 @@ All commands are run with `python orchestrator.py <command> …`.
 
 ```powershell
 python orchestrator.py init   <project> --goal-file mål.md [--offset N]
-python orchestrator.py run    <project> [--planner deepseek|nvidia|claude|local] [--worker dsh|hermes] [--no-cloud | --cloud-only]
+python orchestrator.py run    <project> [--planner deepseek|nvidia|claude|local] [--worker dsh|hermes|claude] [--no-cloud | --cloud-only]
 python orchestrator.py status <project>
 python orchestrator.py pause  <project>
 python orchestrator.py svar   <project> <text>
@@ -49,6 +49,7 @@ killed process is cleaned up automatically.
 | `--planner local` | Local model in Ollama (`ORCH_LOCAL_MODEL`). |
 | `--worker dsh` | Default. DeepSeek Harness, headless profile. |
 | `--worker hermes` | Hermes Agent (`hermes -z`). |
+| `--worker claude` | Claude Code (`claude -p`, subscription) for every task; model `opus` or `haiku` from `ORCH_CLAUDE_WORKER_MODEL` (default Opus). DeepSeek is then only used for reviews. |
 | `--no-cloud` | Everything runs locally; no cloud worker and no cloud reviews. |
 | `--cloud-only` | Every task runs on the cloud worker. |
 

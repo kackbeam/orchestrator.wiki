@@ -73,8 +73,9 @@ readable form, e.g. **Qwen4 35B · 64k**.
   on its last model call, e.g. **⚡ 42 tok/s**. If the live proxy's summary only gives the call as
   whole minutes (an older proxy), the speed is estimated from that and shown with **≈** in
   front. Tap a pill to switch: a list opens with the
-  choices grouped by cloud, NVIDIA and local (for the worker: all tasks in the cloud, a local
-  model, or a local model with the cloud as fallback). The choice is saved at once and used
+  choices grouped by Claude Code, cloud, NVIDIA and local (for the worker: Claude Opus or
+  Haiku for every task, all tasks in the cloud, a local model, or a local model with the
+  cloud as fallback). The choice is saved at once and used
   from the next task; the task that is running is finished first.
 - **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
   open. It needs https (the Tailscale address) and remembers your choice.
@@ -174,7 +175,7 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
     has a live line. Click a task to read more.
   - **🙋 Dine ønsker** (your wishes): those that are part of the milestone and those put off.
   - **🧐 Gennemgang af milepælen** (review): the reviewer's summary and findings.
-  - **🕒 Tidslinje** (timeline): every attempt on a time axis, coloured local / cloud / failed.
+  - **🕒 Tidslinje** (timeline): every attempt on a time axis, coloured local / cloud / Claude / failed.
 - **A task:** its status in one sentence, its goal, what came out of it and the review findings.
   **🛠 Tekniske detaljer** (technical details) holds the changes, the test output, the test
   command, the files and the message the worker got.
@@ -219,16 +220,17 @@ The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run),
 test** (models and test) and **🖥 System**, plus **Alle** (all); the page remembers the choice.
 
 The planner and the worker (with their models) are chosen with the two pills at the top of
-the page; they are not repeated here. Under ⚙ you pick the cloud worker (on / off / cloud
-only) and its provider, the local model for Hermes, the cloud worker's model, the planner
-model for DeepSeek and for a local model, cloud thinking level, max ☁ tasks per milestone,
-reviews, worker timeout and when a long task pushes. Then press **Gem** (save).
+the page; the worker is also set under ⚙. Under ⚙ you pick the worker (dsh, Hermes or Claude,
+and for Claude Opus or Haiku), the cloud worker (on / off / cloud only) and its provider, the
+local model for Hermes, the cloud worker's model, the planner model for DeepSeek and for a
+local model, cloud thinking level, max ☁ tasks per milestone, reviews, worker timeout and
+when a long task pushes. Then press **Gem** (save).
 
 The cloud worker's provider is DeepSeek or NVIDIA NIM. The planner has its own choice
 in the planner pill at the top (DeepSeek, NVIDIA, Claude or local); with NVIDIA the planner
 model comes from the NVIDIA models and defaults to Nemotron 3.5 Super 120B. With Claude you
 can pick Opus, Sonnet or Haiku, or leave it empty for Claude Code's own default (it runs via
-the Claude Code CLI on your subscription). The reviews always use DeepSeek. Under ⚙ you can
+the Claude Code CLI on your subscription). With Claude as the worker for every task, DeepSeek is only used for reviews. The reviews always use DeepSeek. Under ⚙ you can
 also choose after how many failed attempts (0, 2–5; default 3) Claude Code takes over as
 worker; it uses the Claude model chosen for the planner. The cloud
 model list follows the chosen provider (NVIDIA: 9 models, including GLM 5.3 Flash,

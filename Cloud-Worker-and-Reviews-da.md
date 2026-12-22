@@ -3,6 +3,8 @@
 # Cloud-worker og reviews
 
 De fleste opgaver kan køre på en lokal model. De sværeste – og reviews – går til et cloud-API.
+Med Claude Code som worker til alle opgaver (`--worker claude`) er cloud-workeren slået fra:
+DeepSeek bruges så kun til reviews (hvis `DEEPSEEK_API_KEY` er sat, og reviews er slået til).
 
 ## Cloud-udbyder
 
@@ -144,7 +146,8 @@ fejler med det samme.
 ## Dagsbudget
 
 Under **⚙** eller på Orchestrator-fanen kan du sætte **Dagsbudget for DeepSeek ($)**. Når dagens forbrug når det, kører
-resten af dagen lokalt: ingen ☁-opgaver, ingen eskalering og ingen reviews. I kun-sky-tilstand
+resten af dagen lokalt: ingen ☁-opgaver, ingen eskalering og ingen reviews. Med Claude Code
+som worker stopper kun reviews resten af døgnet; Claude arbejder videre. I kun-sky-tilstand
 stopper kørslen i stedet ("kør den igen i morgen, eller hæv budgettet"). Du får én push-besked
 om dagen, når budgettet er nået. Lad feltet være tomt for ingen grænse. Budgettet tæller
 forbruget i skyen fra alle registrerede projekter, også dem i andre mapper.

@@ -9,7 +9,7 @@
 | **Windows 10/11** | Udviklet og testet på Windows med PowerShell. Det meste af koden er almindelig Python, men stier og hjælpescripts forudsætter Windows. |
 | **Python 3.12+** | Kun standardbiblioteket – intet at `pip install` til selve orchestratoren. `--planner claude` (og Claude-analysen) kræver pakken `anthropic`: `pip install anthropic`. |
 | **Git** i PATH | Hvert projekt skal være et git-repo (eller bliver det ved `init`). |
-| **En worker** | DeepSeek Harness (`dsh`) med en `headless`-profil (standard), eller Hermes Agent (`hermes -z`). |
+| **En worker** | DeepSeek Harness (`dsh`) med en `headless`-profil (standard), Hermes Agent (`hermes -z`), eller Claude Code (`claude`, Opus eller Haiku). |
 | **En planlægger** | DeepSeek API (standard), NVIDIA NIM, Claude eller en lokal model i Ollama. |
 
 Valgfrit:
@@ -81,12 +81,14 @@ Hermes bruger sin egen konfiguration; `ORCH_HERMES_MODEL` overstyrer modellen. I
 godkender Hermes selv alle kommandoer, og der er ingen live-visning (tokenforbruget vises, når
 opgaven slutter).
 
-### Claude Code som eskaleringsworker
+### Claude Code som worker
 
-Er `claude` (Claude Code) installeret, og bruger du dsh-workeren, kan Claude Code tage over som
-worker efter gentagne fejl (standard efter 3, vælges under ⚙ eller med
-`ORCH_CLAUDE_ESCALATE_AFTER`). Den kører på dit Claude-abonnement; se
-[Sådan virker det](How-It-Works-da).
+Er `claude` (Claude Code) installeret, kan du vælge den som worker til alle opgaver: vælg
+**🟠 Claude · Opus** eller **🟠 Claude · Haiku** i worker-knappen, sæt den under ⚙, eller brug
+`--worker claude` (modellen med `ORCH_CLAUDE_WORKER_MODEL`, standard `opus`). Den kører på dit
+Claude-abonnement uden API-pris. Med dsh-workeren kan Claude Code også tage over efter gentagne
+fejl (standard efter 3, vælges under ⚙ eller med `ORCH_CLAUDE_ESCALATE_AFTER`). Se
+[Sådan virker det](How-It-Works-da#claude-code-som-worker-til-alle-opgaver).
 
 ## 4. Valgfrit ekstra
 

@@ -6,8 +6,8 @@
 
 - **Planner** – knows the whole goal but writes no code. Every call starts from the files
   (goal, `HANDOVER.md`, `analyse.md`, git log, earlier runs), so it never runs out of context.
-- **Worker** – a coding agent (dsh or Hermes) that gets one small task with an empty context.
-  With dsh, Claude Code can take over as an escalation worker after repeated failures.
+- **Worker** – a coding agent (dsh, Hermes or Claude Code) that gets one small task with an empty context.
+  With dsh, Claude Code can take over as an escalation worker after repeated failures; Claude Code can also be chosen as the worker for every task.
 - **The orchestrator script** – runs the tests, decides pass/fail, commits, guards against
   cheating, retries and asks you.
 - **You** – approve milestones and decide when something looks suspicious.
@@ -109,6 +109,29 @@ Code. The orchestrator still runs the test and commits afterwards.
 The session is saved: when it starts, the log shows the session id (`🟠 Claude-session: <id> …`, also written to the live file), so you can open the session afterwards in the project folder with `claude --resume <id>`.
 
 Claude Code runs without `ANTHROPIC_API_KEY` in its environment, so it always bills your Claude subscription and not the API account – also when the key is set for the planner's API fallback.
+
+### Claude Code as the worker for every task
+
+Choose **🟠 Claude · Opus** or **🟠 Claude · Haiku** in the worker pill at the top or set
+`--worker claude` (settings: `worker = claude`, `ORCH_CLAUDE_WORKER_MODEL`; `opus` is the
+default, and Opus gets bigger tasks than Haiku). Then Claude Code does every task, and the
+planner is told so: no local model and no cloud worker is used. DeepSeek is only used for
+reviews, if `DEEPSEEK_API_KEY` is set and reviews are on. The run bills your Claude
+subscription, so no API cost is counted in the statistics.
+
+It runs without the sandbox and runs the task's test itself, and it can look at images. It
+still starts every task with an empty context, does no web lookups, and may not commit or
+touch git history. The log line is marked 🟠 with the model name, e.g. `🟠 claude-opus`.
+
+- **The subscription limit is reached:** the run waits until the limit opens again (the
+  reset time Claude Code reports, or half an hour if none is given) and then runs the
+  attempt again. A pause stops the run, and choosing another worker on the web page continues
+  at once. The attempt doesn't count as failed.
+- **Claude isn't signed in:** the run asks you to sign in with `claude auth login` in a
+  terminal, and then retry. The attempt doesn't count as failed.
+
+If the run has already changed files when the limit is hit, the next attempt is told to
+continue from the uncommitted changes.
 
 ## Special cases
 

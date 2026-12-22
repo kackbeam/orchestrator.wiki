@@ -79,7 +79,8 @@ programmer med vinduer og browsere kan ikke starte). Den eneste vej ud er
 [testbroen](Sandbox-Test-Bridge-and-Image-Tool-da), som kører præcis planlæggerens
 testkommando – intet, workeren selv vælger.
 
-Claude Code som eskaleringsworker startes uden sandkasse og må selv køre opgavens test. Den får
+Claude Code som worker (ved eskalering eller valgt til alle opgaver) startes uden sandkasse og
+må selv køre opgavens test og se billeder. Den får
 besked på ikke at committe eller røre git-historikken (commit, push, reset, rebase og checkout
 er ikke tilladt), og hentning og søgning på nettet er slået fra. Orchestratoren kører stadig
 testen og committer bagefter.
