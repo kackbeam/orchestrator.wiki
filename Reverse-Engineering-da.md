@@ -11,8 +11,9 @@ Programmet bliver kun læst. Det bliver aldrig startet, installeret eller ændre
 2. Tryk **📂 Browse**, og vælg filen. På selve pc'en åbner Windows' eget filvindue; fra en anden enhed (telefon, Tailscale) åbnes en filbrowser i selve siden. Den viser kun mapper og programfiler (exe, dll, msi, apk, jar, zip, 7z, rar, cab, so), udelader skjulte og systemmapper og har genveje til Skrivebord, Overførsler, Dokumenter og drevne. Du kan stadig skrive stien.
 3. Skriv dit spørgsmål. Et præcist spørgsmål giver et bedre og billigere svar end "hvordan virker det".
 4. Under **Arbejdsmappe** vælger du, hvor analyseprojektet lægges; hver analyse får sin egen undermappe i den. Lad feltet stå tomt for at lægge det ved siden af orchestratoren. Skriv en hel sti, eller tryk **📂 Browse** for at vælge en mappe: Windows' eget vindue på selve pc'en, eller sidens egen filbrowser fra en anden enhed, hvor du går til mappen og trykker **✔ Vælg denne mappe**. I sidens filbrowser åbner **➕ Ny mappe** et felt, hvor du skriver et navn og trykker **Opret**; mappen bliver oprettet og åbnet. Mapper, du har brugt før, foreslås. Findes mappen ikke, bliver den oprettet, og den må ikke ligge inde i et projekt.
-5. Tryk **🔬 Gør klar til analyse**. Det kører i baggrunden, ét job ad gangen.
-6. Tryk **▶ Start analysen**, og godkend planen som normalt.
+5. Under **Planlægger** vælger du, hvilken planlægger der starter analysen: DeepSeek, Claude (Opus, Sonnet eller Haiku), en NVIDIA-model eller den lokale model. Du kan skifte den senere under ⚙ → Kørsel. Er **Brug kun den lokale model** sat, er valget låst til den lokale model, fordi intet må sendes til skyen. Siden husker dit valg.
+6. Tryk **🔬 Gør klar til analyse**. Det kører i baggrunden, ét job ad gangen.
+7. Tryk **▶ Start analysen**, og godkend planen som normalt.
 
 Svaret ender i `findings\svar.md` i det nye projekt.
 
@@ -48,7 +49,7 @@ python reverse.py install jadx
 python reverse.py create "C:\path\to\program.exe" "How is the checksum calculated?" --name my-analysis
 ```
 
-`--local` bruger kun den lokale model.
+`--planner` vælger planlæggeren, der starter analysen: `deepseek`, `claude` (med `:opus`, `:sonnet` eller `:haiku`), `nvidia` (med `:model`) eller `local`. `--local` bruger kun den lokale model og vinder over `--planner`.
 
 ## Sådan tjekkes svarene
 
@@ -58,6 +59,6 @@ import eller et kald, som Ghidra har fundet i funktionen. Det kan ikke afgøre, 
 
 ## Godt at vide
 
-- **Sky:** dele af den oversatte kode sendes til DeepSeek, medmindre du sætter kryds i **Brug kun den lokale model**.
+- **Sky:** dele af den oversatte kode sendes til den valgte planlægger i skyen (DeepSeek, Claude eller NVIDIA), medmindre du sætter kryds i **Brug kun den lokale model**.
 - **Licens:** tjek, at du må analysere programmet, og del ikke oversat kode, du ikke har ret til at dele.
 - **Grænser:** pakkede, beskyttede eller meget store programmer tager længere tid og giver mere usikre svar.
