@@ -158,7 +158,8 @@ and the chosen planner writes the explanation in plain Danish:
 - **📍 Lige nu** (right now): a status (**Kører**, **Prøver igen**, **Venter på dig** or
   **Stoppet**), the attempt and how long the task has run, what the task is about, what is
   done and what is missing, and what the worker is struggling with. Done points come only from
-  what a test run, a review or a tool answer in the log has shown.
+  what a test run, a review or a tool answer in the log has shown. The planner also gets the
+  latest test run's output, so it can say why a test failed.
 - **🗺️ Det store billede** (the big picture): what you can do when the milestone is done, the
   latest events, and the next tasks.
 - **👤 Skal du gøre noget?** (do you need to do anything?): yes if a question waits for you,

@@ -154,7 +154,8 @@ valgte planlægger skriver forklaringen i almindeligt dansk:
 - **📍 Lige nu**: et statusmærke (**Kører**, **Prøver igen**, **Venter på dig** eller
   **Stoppet**), forsøget og hvor længe opgaven har kørt, hvad opgaven går ud på, hvad der er
   gjort, og hvad der mangler, og hvad workeren døjer med. Punkterne under Gjort kommer kun
-  fra det, en testkørsel, et review eller et værktøjssvar i loggen har vist.
+  fra det, en testkørsel, et review eller et værktøjssvar i loggen har vist. Planlæggeren får
+  også den seneste testkørsels output, så den kan sige, hvorfor en test fejlede.
 - **🗺️ Det store billede**: hvad du kan, når milepælen er færdig, de seneste hændelser og de
   næste opgaver.
 - **👤 Skal du gøre noget?**: ja, hvis et spørgsmål venter på dig, ellers nej – eller at
