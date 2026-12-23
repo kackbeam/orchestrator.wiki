@@ -100,11 +100,6 @@ Tippet kommer med en kort forklaring og en foreslået besked til workeren.
 Det valgfrie spørgsmål sættes i miljøvariablen `ORCH_TIP_QUESTION`; tom = det vigtigste tip lige
 nu. På websiden skriver du spørgsmålet i vinduet.
 
-Med en lokal planlægger går tippet først til OpenCodes gratis model (hvis OpenCode er
-installeret) og derefter til en gratis Gemini-model (hvis `GEMINI_API_KEY` er sat); den lokale
-model er kun den sidste udvej, så tippet ikke venter på workeren og grafikkortet. En
-cloud-planlægger svarer direkte. Svaret viser, hvem der gav tippet.
-
 ## live
 
 Viser det nyeste modeloutput i terminalen, mens det skrives – workerens tænkning, tekst og

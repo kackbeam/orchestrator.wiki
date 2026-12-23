@@ -103,7 +103,6 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   med et valgfrit spørgsmål. Svaret viser en kort forklaring, den præcise tekst der sendes til workeren, og to knapper: **📨 Send planlæggerens tip til workeren** sender den med det samme, og kortet ryddes, når den er sendt; **✏️ Rediger først** lægger teksten i beskedfeltet, hvor du kan ændre den, før du sender.
   Planlæggeren kører i baggrunden, og svaret gemmes i `.orch/PLANNER_TIP.json`, som ikke committes.
   Beder du om et nyt tip, skjules det forrige straks, så dets send-knap ikke kan sende det gamle tip.
-  Med en lokal planlægger går tippet først til OpenCodes gratis model (hvis OpenCode er installeret) og derefter til en gratis Gemini-model (hvis en Gemini-nøgle er sat), så det ikke venter på grafikkortet; den lokale model er sidste udvej. Svaret viser, hvem der gav det.
   Er svaret ikke kommet efter 15 minutter, vises det som fejlet.
 - **💡 Ønske** beder planlæggeren om en ny funktion, som den tager med i næste milepæl med kode,
   test og dokumentation. Arket viser dine ønsker med status: venter på næste planlægning,
