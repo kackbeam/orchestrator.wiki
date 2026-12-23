@@ -54,7 +54,8 @@ der sker og ændrer sig over tid (lyden kan den ikke høre).
 
 | | |
 |---|---|
-| Model | Qwen4 35B (`qwen4-35b-64k`) i Ollama. Skift med `ORCH_VISION_MODEL`. |
+| Model | Vælges på Orchestrator-fanen under **👁 Billeder og video** (for alle projekter, fra næste opslag): Qwen4 35B (`qwen4-35b-64k`, standard) eller Qwen 2.5 VL 7B (`qwen2.5vl:7b`). `ORCH_VISION_MODEL` overstyrer valget. En model, Ollama ikke har hentet, kan ikke vælges. |
+| Lille model | Qwen 2.5 VL 7B er lille nok til at ligge ved siden af workerens model: den kører på grafikkortet, når det er frit, ellers på CPU'en; med cloud-workeren og ingen indlæst Strata-model holder den grafikkortet frit til workeren. |
 | Allerede indlæst | Har Ollama allerede en Qwen4-variant (fx workerens egen), svarer den som den er. |
 | Strata | Er ingen Qwen4 indlæst, og har Strata grafikkortet, slipper Strata det mens modellen svarer og starter igen bagefter. Skriver Strata stadig, siger værktøjet, at modellen ikke kan indlæses nu, og at du skal prøve igen om lidt. |
 | Video | mp4, webm, mov, avi og mkv læses som `ORCH_VIDEO_FRAMES` (8) enkeltbilleder fordelt over videoen, første og sidste med, uden lyd. Kræver OpenCV (`pip install opencv-python-headless`). |

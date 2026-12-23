@@ -113,7 +113,7 @@ Settings come from three places, strongest first:
 |---|---|---|
 | `ORCH_BRIDGE_MAX_RUNS` | 20 | Test runs outside the sandbox per attempt |
 | `ORCH_BRIDGE_WAIT_S` | 540 | Seconds the helper waits for a bridge run |
-| `ORCH_VISION_MODEL` | `qwen4-35b-64k` | Vision model for the image tool (Qwen4 35B) |
+| `ORCH_VISION_MODEL` | the choice on the Orchestrator tab | Vision model for the image tool. Empty = the model chosen under **👁 Billeder og video** (Qwen4 35B by default; Qwen 2.5 VL 7B is the small one) |
 | `ORCH_VISION_MAX` | 15 | Files per attempt (images or videos) |
 | `ORCH_VIDEO_FRAMES` | 8 | Frames a video is sent as |
 
@@ -139,6 +139,7 @@ Settings come from three places, strongest first:
 | `model-mem.json` | Measured model memory use (for the GPU-fit estimate) |
 | `report.json` | Morning report on/off and time |
 | `worker-lessons.json` | Learned rules per worker model: approved, waiting and rejected, shared by all projects |
+| `vision-model.txt` | The vision model chosen on the Orchestrator tab, shared by all projects |
 | `bench\` | [Model test](Model-Test) and speed test results, status, logs and temporary projects |
 | `reverse-job.json` | The latest [reverse engineering](Reverse-Engineering) job for the web view |
 | `re-tools\` | Downloaded tools for [reverse engineering](Reverse-Engineering) |

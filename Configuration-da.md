@@ -113,7 +113,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 |---|---|---|
 | `ORCH_BRIDGE_MAX_RUNS` | 20 | Testkørsler uden for sandkassen pr. forsøg |
 | `ORCH_BRIDGE_WAIT_S` | 540 | Sekunder hjælpescriptet venter på en kørsel via broen |
-| `ORCH_VISION_MODEL` | `qwen4-35b-64k` | Vision-model til billedværktøjet (Qwen4 35B) |
+| `ORCH_VISION_MODEL` | valget på Orchestrator-fanen | Vision-model til billedværktøjet. Tom = modellen valgt under **👁 Billeder og video** (Qwen4 35B som standard; Qwen 2.5 VL 7B er den lille) |
 | `ORCH_VISION_MAX` | 15 | Filer pr. forsøg (billeder eller videoer) |
 | `ORCH_VIDEO_FRAMES` | 8 | Enkeltbilleder, en video sendes som |
 
@@ -139,6 +139,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `model-mem.json` | Målt hukommelsesforbrug pr. model (til GPU-estimatet) |
 | `report.json` | Morgenrapport til/fra og tidspunkt |
 | `worker-lessons.json` | Lærte regler pr. worker-model: godkendte, ventende og afviste, fælles for alle projekter |
+| `vision-model.txt` | Billedmodellen valgt på Orchestrator-fanen, fælles for alle projekter |
 | `bench\` | Resultater, status, logs og midlertidige projekter fra [modeltesten](Model-Test-da) og hastighedstesten |
 | `reverse-job.json` | Det seneste [reverse engineering](Reverse-Engineering-da)-job til websiden |
 | `re-tools\` | Hentede værktøjer til [reverse engineering](Reverse-Engineering-da) |
