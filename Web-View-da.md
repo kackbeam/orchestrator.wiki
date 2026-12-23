@@ -14,7 +14,7 @@ Brugerfladen er på dansk. Den er bygget til telefonen først, men virker også 
 
 - Ved start skriver `run` links med en hemmelig nøgle (`?k=…`). Åbn et af dem **én gang** på
   telefonen; browseren husker så nøglen i en cookie, og adressen uden nøgle virker.
-- Vælg "Føj til startskærm" i browserens menu for at få et app-ikon.
+- Vælg "Føj til startskærm" i browserens menu for at få et app-ikon. I den installerede app passer siden til den skærm, Android viser, så knapperne i bunden bliver synlige.
 - Nøglen ligger i `web-token.txt` i orchestrator-mappen. Slet filen for at lave en ny
   (telefonen skal så have det nye link).
 - Uden nøglen får du kun "Ingen adgang". Ændringer (svar, pause, indstillinger) kræver også

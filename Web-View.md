@@ -15,7 +15,7 @@ works on a big screen too.
 
 - At start, `run` prints links with a secret key (`?k=…`). Open one **once** on the phone;
   the browser then remembers the key in a cookie, and the address without the key works.
-- Choose "Add to Home screen" in the browser menu to get an app icon.
+- Choose "Add to Home screen" in the browser menu to get an app icon. In the installed app the page fits the screen Android shows, so the buttons in the bottom bar stay visible.
 - The key lives in `web-token.txt` in the orchestrator folder. Delete the file to make a new
   one (the phone then needs the new link).
 - Without the key you only get "Ingen adgang" (no access). Changes (answers, pause, settings)
