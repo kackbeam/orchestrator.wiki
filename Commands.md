@@ -18,7 +18,7 @@ python orchestrator.py notify
 python orchestrator.py doctor [<project>]
 
 python bench.py planner --kind deepseek|claude|nvidia|gemini|local [--model M] [--cases quick|full]
-python bench.py worker  --kind cloud|nvidia|gemini|local|opencode [--model M] [--cases quick|full]
+python bench.py worker  --kind cloud|nvidia|gemini|local [--model M] [--cases quick|full]
 
 python speed_test.py [--runs N] [--models a,b] [--local] [--local-model M]
 ```
@@ -140,8 +140,8 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | Option | Meaning |
 |---|---|
 | `planner` / `worker` | What to test. |
-| `--kind` | Planner: `deepseek`, `claude`, `nvidia`, `gemini` or `local`. Worker: `cloud`, `nvidia`, `gemini`, `local` or `opencode`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM; `gemini` uses Google Gemini; `opencode` tests one of OpenCode's free models through OpenCode itself, without the sandbox, as a worker only (`--model` is required). |
-| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` or `thinkingmachines/inkling-2-small`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), the Gemini model (for `gemini`, required for both planner and worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` or `gemini-3.1-flash-lite`), or a specific DeepSeek model; with `--kind claude` it picks `opus`, `sonnet` or `haiku` (empty = Claude Code's default), or with `--kind opencode` one of OpenCode's free models, e.g. `deepseek-v4.1-flash-free`; names may contain `/` and `@`. |
+| `--kind` | Planner: `deepseek`, `claude`, `nvidia`, `gemini` or `local`. Worker: `cloud`, `nvidia`, `gemini` or `local`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM; `gemini` uses Google Gemini. |
+| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` or `thinkingmachines/inkling-2-small`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), the Gemini model (for `gemini`, required for both planner and worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` or `gemini-3.1-flash-lite`), or a specific DeepSeek model; with `--kind claude` it picks `opus`, `sonnet` or `haiku` (empty = Claude Code's default); names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
 ## speed_test.py (speed test)

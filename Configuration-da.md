@@ -41,8 +41,6 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Højst antal minutter pr. worker-forsøg |
 | `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | Efter så mange fejlede forsøg på én opgave (dsh-worker) kører næste forsøg på Claude Code (`claude -p`, abonnement), hvis `claude` er installeret. `0` = aldrig |
 | `ORCH_CLAUDE_WORKER_MODEL` | `opus` | Claude Code-modellen når Claude er worker til alle opgaver (`--worker claude`): `opus` eller `haiku` |
-| `ORCH_OPENCODE_MODEL` | `deepseek-v4.1-flash-free` | Den gratis model når `--worker opencode`. En model, der ikke er på listen over gratis modeller, ignoreres, så en betalt aldrig bruges |
-| `ORCH_OPENCODE_CMD` | | Stien til OpenCodes kommandolinjeprogram, hvis det ikke findes af sig selv |
 | `ORCH_LOOP_ABORT` | 8 | Stopper workeren, når den kalder samme værktøj med samme argumenter så mange gange i træk; forsøget tæller som fejlet. Et tip fra vagten får først nogle kald til at virke; det dobbelte af grænsen stopper altid. `0` = aldrig |
 | `ORCH_WORKER_EXTRA_RULES` | | Dine egne ekstra regler, sat sidst i hver worker-prompt fra næste forsøg (sættes også på Orchestrator-fanen) |
 | `ORCH_CRAFT_ANYTHING` | 0 | `1` giver workeren Craft Anythings læseværktøjer til programmer (dsh og Claude, ikke Hermes; kun filer i projektmappen; kræver, at Craft Anything er installeret). Til i nye reverse engineering-projekter |

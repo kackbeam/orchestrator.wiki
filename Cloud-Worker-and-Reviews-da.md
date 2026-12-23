@@ -7,18 +7,6 @@ Med Claude Code som worker til alle opgaver (`--worker claude`) er cloud-workere
 DeepSeek bruges så kun til reviews (hvis `DEEPSEEK_API_KEY` er sat, og reviews er slået til);
 test-reviewet kan i stedet bruge NVIDIA, Gemini eller en lokal model.
 
-## OpenCodes gratis modeller som worker
-Vælg OpenCode som worker (i toppen, under ⚙ eller med `--worker opencode`), og vælg en af ti gratis modeller;
-DeepSeek V4.1 Flash er standard. Modellerne må kun bruges gennem OpenCode selv, så OpenCode skal være installeret.
-
-- **Skift:** afviser modellen, når den en grænse, eller holder den op med at svare, tager den normale worker (den lokale model
-  eller skyen, som projektet er sat op til) over. Forsøget tæller ikke med, og OpenCode prøves igen efter den tid, den oplyser for grænsen, ellers efter mindst en time.
-- **Efter to fejlede tests** flyttes opgaven til cloud-workeren, hvis den er slået til.
-- **Ingen sandkasse:** web-opslag, OpenCodes egne filværktøjer uden for projektmappen og de git-kommandoer, der ændrer
-  historikken, er spærret. Et program, den selv starter, bliver ikke holdt tilbage.
-- **Dine data:** siden viser for hver model, om data gemmes eller bruges til træning.
-- **Betalte modeller** kan ikke vælges.
-
 ## Cloud-udbyder
 
 Cloud-workeren taler et OpenAI-kompatibelt API. DeepSeek er standard; cloud-workeren kan i
