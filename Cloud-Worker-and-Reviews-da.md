@@ -34,7 +34,8 @@ kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
 Værdier, der kun findes i Windows' brugermiljø, læses fra registreringsdatabasen og kopieres ind
 i miljøet, så dsh-processen også får nøglen. En DeepSeek-nøgle skal starte med `sk-`. Gemte
 modelnavne fra en anden udbyder (fx `deepseek-flash` eller `gemini-helium`) ignoreres efter
-skift – vælg den nye model under ⚙; for NVIDIA tilbyder siden 9 modeller: GLM 5.3 Flash
+skift: kørslen skriver en advarsel i loggen og bruger udbyderens standardmodel – vælg den nye
+model under ⚙; for NVIDIA tilbyder siden 9 modeller: GLM 5.3 Flash
 (`z-ai/glm-5.3-flash`), Nemotron 3.5 Super 120B (`nvidia/nemotron-3.5-super-vl-120b-a12b`;
 standard), Nemotron 3 Ultra 550B A55B (`nvidia/nemotron-3-ultra-550b-a55b`),
 `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`,

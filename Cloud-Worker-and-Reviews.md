@@ -35,7 +35,8 @@ An unknown provider needs an explicit
 Values that only exist in the Windows user environment are read from the registry and copied
 into the environment, so the dsh child gets the key too. A DeepSeek key must start with `sk-`.
 Saved model names from another provider (e.g. `deepseek-flash` or `gemini-helium`) are
-ignored after a switch – pick the new model under ⚙; for NVIDIA the page offers 9 models:
+ignored after a switch: the run logs a warning and uses the provider's default model – pick
+the new model under ⚙; for NVIDIA the page offers 9 models:
 GLM 5.3 Flash (`z-ai/glm-5.3-flash`), Nemotron 3.5 Super 120B
 (`nvidia/nemotron-3.5-super-vl-120b-a12b`; the default), Nemotron 3 Ultra 550B A55B
 (`nvidia/nemotron-3-ultra-550b-a55b`), `poolside/laguna-xs-2.1`,
