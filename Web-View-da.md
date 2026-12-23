@@ -28,7 +28,7 @@ Altid synligt øverst:
 - **Fasen** – læser prompten, tænker, skriver, kalder et værktøj eller kører et værktøj – med
   modelkaldets nummer, antal værktøjskald og et ur, der tikker.
 - **Hvad den laver** – workerens seneste værktøjskald med samme mærke og farver som rækkerne
-  i Live: filen og hvor mange linjer der er lagt til eller fjernet, eller kommandoen. En lang
+  i Live: filen og hvor mange linjer der er lagt til eller fjernet, eller kommandoen. En venten på `wait_agent` vises som ⏳ venter og står som *Holder pause og venter*, fordi workeren også bruger den til en almindelig pause. En lang
   kommando skæres af med "…" i stedet for at løbe ud af kortet. Det vises
   på tværs af faser, når der er et værktøjskald i den aktuelle tur. Ellers står der i almindelige
   ord, hvad workeren laver, fx *Læser projektinformation*, *Retter kode*,
@@ -71,7 +71,7 @@ Altid synligt øverst:
   Fejl vises med rødt. Årsagen læses fra `.orch/STOPPED.json` eller findes i loggen, når
   kørslen blev sat på pause; kendes ingen, står der *ingen årsag registreret*.
 
-Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **✅ 2/5 · ⏳ ≈ 12 min**, derefter tid på opgaven og forsøg, plus **📝 Tip** og **⏸ Pause**. På telefonen kan mærkerne fylde to rækker, så ingen af dem skjules.
+Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **✅ 2/5 · ⏳ ≈ 12 min**, derefter tid på opgaven og forsøg, plus **📝 Tip** og **⏸ Pause**. På telefonen står knapperne samlet og får deres egen linje, når der ikke er plads ved siden af tallene.
 
 - **Vigtige beskeder** – fejl, at dagsbudgettet er brugt op, at modellen går i ring, og at en opgave kører for længe, vises stort i bunden i 12 timer, nyeste først, uanset om push er sat op. Beskeden viser klokkeslættet og hvor mange der er flere; tryk på den for at skjule den og ældre beskeder.
 

@@ -29,7 +29,7 @@ Always visible at the top:
 - **The phase** – reading the prompt, thinking, writing, calling a tool or running a tool –
   with the model-call number, the number of tool calls and a ticking clock.
 - **What it is doing** – the worker's latest tool call with the same chip and colours as the
-  rows in Live: the file and how many lines were added or removed, or the command. A long
+  rows in Live: the file and how many lines were added or removed, or the command. A wait on `wait_agent` shows as ⏳ venter (waiting) and reads *Holder pause og venter* (taking a pause and waiting), since the worker also uses it as a plain pause. A long
   command is cut off with "…" instead of running out of the card. It shows
   across phases while there is a tool call in the current turn. Otherwise it says in plain
   words what the worker is doing, e.g. *Læser projektinformation* (reading project
@@ -75,7 +75,7 @@ Always visible at the top:
   `.orch/STOPPED.json`, or found in the log when the run was paused; if none is known, it
   says *ingen årsag registreret* (no reason registered).
 
-The footer first shows the milestone's passed tasks and estimated time left, e.g. **✅ 2/5 · ⏳ ≈ 12 min**, then the time on the task and the attempt, plus **📝 Tip** and **⏸ Pause**. On the phone the chips may take two rows, so none of them is hidden.
+The footer first shows the milestone's passed tasks and estimated time left, e.g. **✅ 2/5 · ⏳ ≈ 12 min**, then the time on the task and the attempt, plus **📝 Tip** and **⏸ Pause**. On the phone the buttons stand together and get a line of their own when there is no room beside the numbers.
 
 - **Important messages** – errors, the daily budget being used up, the model going in circles and a task running too long are shown large in the footer for 12 hours, newest first, whether or not push is set up. The message shows the time and how many more there are; tap it to hide it and older messages.
 
