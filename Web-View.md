@@ -31,7 +31,10 @@ Always visible at the top:
 - **What it is doing** – the worker's latest tool call with the same chip and colours as the
   rows in Live: the file and how many lines were added or removed, or the command. A wait on `wait_agent` shows as ⏳ venter (waiting) and reads *Holder pause og venter* (taking a pause and waiting), since the worker also uses it as a plain pause. A long
   command is cut off with "…" instead of running out of the card. It shows
-  across phases while there is a tool call in the current turn. Otherwise it says in plain
+  across phases while there is a tool call in the current turn. When the worker's newest step
+  is a wait (`wait_agent`, `job_output` or a pause), the card says what it waits for instead:
+  *Venter på sin subagent* (waiting for its subagent) or *Venter på et baggrundsjob* (waiting
+  on a background job); a wait that is over is not shown while the model thinks. Otherwise it says in plain
   words what the worker is doing, e.g. *Læser projektinformation* (reading project
   info), *Retter kode* (fixing code), *Dokumenterer fund* (documenting findings), *Beder om en
   testkørsel* (asking for a test run), *Bygger firmware med ESPHome*, *Kører en kommando*
@@ -64,10 +67,12 @@ Always visible at the top:
 - **A slim segmented progress bar** for the milestone. While a test runs
   outside the sandbox – the worker asking via the
   [test bridge](Sandbox-Test-Bridge-and-Image-Tool), or the orchestrator's own test after the
-  worker is done – the top of the status card shows **🧪** with the test's label and a clock
-  counting from the request (e.g. **🧪 … · ⏱ 2:05**), the activity line says **Kører uden
-  sandkasse** (running outside the sandbox), and the active segment of the progress bar turns
-  amber-striped. The status card is shared by all tabs.
+  worker is done – the top of the status card shows **🧪 Tester** (testing) with a clock
+  counting from the request (e.g. **🧪 Tester · ⏱ 2:05**); the test's name is on hover. The
+  activity line says **Kører opgavens test** (running the task's test), or **Workeren venter
+  på testen** (the worker waits for the test) when the worker ordered the test and still
+  waits for it – also while it calls `job_output` or `wait_agent` meanwhile. The active
+  segment of the progress bar turns amber-striped. The status card is shared by all tabs.
 - **When it has stopped**, the card says why and when, e.g. *kl. 22:14 · Du satte pause efter
   opgaven* (you paused after the task). The reason is what actually stopped the run: you
   (pause, Ctrl+C, stopping at a question), the planner finding the goal reached, the daily

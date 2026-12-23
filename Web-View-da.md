@@ -28,7 +28,7 @@ Altid synligt øverst:
 - **Fasen** – læser prompten, tænker, skriver, kalder et værktøj eller kører et værktøj – med
   modelkaldets nummer, antal værktøjskald og et ur, der tikker.
 - **Hvad den laver** – workerens seneste værktøjskald med samme mærke og farver som rækkerne
-  i Live: filen og hvor mange linjer der er lagt til eller fjernet, eller kommandoen. En venten på `wait_agent` vises som ⏳ venter og står som *Holder pause og venter*, fordi workeren også bruger den til en almindelig pause. En lang
+  i Live: filen og hvor mange linjer der er lagt til eller fjernet, eller kommandoen. En venten på `wait_agent` vises som ⏳ venter og står som *Holder pause og venter*, fordi workeren også bruger den til en almindelig pause. Er workerens nyeste skridt en venten (`wait_agent`, `job_output` eller en pause), siger kortet i stedet, hvad den venter på: *Venter på sin subagent* eller *Venter på et baggrundsjob*; en venten, der er slut, bliver ikke stående, mens modellen tænker. En lang
   kommando skæres af med "…" i stedet for at løbe ud af kortet. Det vises
   på tværs af faser, når der er et værktøjskald i den aktuelle tur. Ellers står der i almindelige
   ord, hvad workeren laver, fx *Læser projektinformation*, *Retter kode*,
@@ -61,9 +61,11 @@ Altid synligt øverst:
   af den indlæste model der ikke kunne være i VRAM.
 - **En smal opdelt statuslinje** for milepælen. Mens en test kører uden for sandkassen –
   workeren der beder om det via [testbroen](Sandbox-Test-Bridge-and-Image-Tool-da), eller
-  orchestratorens egen test, når workeren er færdig – viser toppen af statuskortet **🧪** med
-  testens navn og et ur, der tæller fra anmodningen (fx **🧪 … · ⏱ 2:05**), aktivitetslinjen
-  siger **Kører uden sandkasse**, og det aktive stykke af statuslinjen bliver ravfarvet og
+  orchestratorens egen test, når workeren er færdig – viser toppen af statuskortet **🧪 Tester**
+  med et ur, der tæller fra anmodningen (fx **🧪 Tester · ⏱ 2:05**); testens navn står, når
+  musen er over. Aktivitetslinjen siger **Kører opgavens test**, eller **Workeren venter på
+  testen**, når workeren bestilte testen og stadig venter på den – også mens den kalder
+  `job_output` eller `wait_agent` imens. Det aktive stykke af statuslinjen bliver ravfarvet og
   stribet. Statuskortet er fælles for alle faner.
 - **Når den er stoppet**, siger kortet hvorfor og hvornår, fx *kl. 22:14 · Du satte pause efter
   opgaven*. Årsagen er det, der faktisk stoppede kørslen: dig (pause, Ctrl+C, stop ved et
