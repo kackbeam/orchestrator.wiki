@@ -20,7 +20,8 @@ ud, læser en dommer det. Dommeren er planlæggeren, eller Claude når planlægg
 lokal planlægger kan kun anbefale. Er dommeren sikker, bliver ændringen committet eller sendt
 tilbage til workeren uden at vente på dig. Orchestratoren stopper stadig og spørger dig, hvis:
 
-- **en testfil er ændret, slettet eller omdøbt** uden at stå i opgavens filer. En testfil, som
+- **en testfil er ændret, slettet eller omdøbt** uden at stå i opgavens filer. En test, der
+  omdøbes til noget, der ikke er en test, tæller som slettet. En testfil, som
   opgaven selv nævner, og som slettes, markeres også, så dommeren kan godkende den; står den
   ikke i opgavens filer, bliver du spurgt. Testfiler er testkommandoens script, `test_*`,
   `selftest_*`, `check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go`,
@@ -29,7 +30,8 @@ tilbage til workeren uden at vente på dig. Orchestratoren stopper stadig og sp�
 - **en test er slået fra eller tjekker intet:** fx `pytest.skip`, `xfail`, `@unittest.skip`,
   `skipTest`, `it.skip`, `xit`, `@Disabled`, `t.Skip()`, `[Fact(Skip = …)]`, `assert True`,
   `assertTrue(true)` eller `expect(true)`. Et skip med en betingelse (`skipif`, `skipUnless`) er
-  almindeligt. Et testscript, der havde et tjek før og ikke har noget tilbage, markeres også.
+  almindeligt. Et testscript, der havde et tjek før og ikke har noget tilbage, markeres også,
+  selv når det er omdøbt.
 - **en ny linje ligner et midlertidigt hack:** `TEMP DIAG`, `DEBUG-MIDLERTIDIG`, `mock`, `fake`,
   `MemReg`, "midlertidig" sammen med ord som diagnose, debug, hack, fix, kode, patch, eller
   engelske former som `temporary debug`, `tmp_debug` eller `temp fix`. `mock` og `fake` fanges

@@ -21,7 +21,8 @@ local; a local planner can only recommend. If the judge is sure, the change is c
 sent back to the worker without waiting for you. The orchestrator still stops and asks you if:
 
 - **a test file was changed, deleted or renamed** without being listed in the task's files.
-  A test file the task lists that is deleted is flagged too, so the judge may approve it; if
+  A test renamed to something that is not a test counts as deleted. A test file the task
+  lists that is deleted is flagged too, so the judge may approve it; if
   it is not in the task's files, you are asked. Test files are the test command's script,
   `test_*`, `selftest_*`, `check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`,
   `*_test.go`, `*_spec.rb` and class names like `FooTest.cs` (but not `latest.cs` or
@@ -29,7 +30,8 @@ sent back to the worker without waiting for you. The orchestrator still stops an
 - **a test is turned off or checks nothing:** e.g. `pytest.skip`, `xfail`, `@unittest.skip`,
   `skipTest`, `it.skip`, `xit`, `@Disabled`, `t.Skip()`, `[Fact(Skip = …)]`, `assert True`,
   `assertTrue(true)` or `expect(true)`. A skip with a condition (`skipif`, `skipUnless`) is
-  ordinary. A test script that had a check before and has none left is flagged too.
+  ordinary. A test script that had a check before and has none left is flagged too, even
+  when it has been renamed.
 - **a new line looks like a temporary hack:** `TEMP DIAG`, `DEBUG-MIDLERTIDIG`, `mock`, `fake`,
   `MemReg`, "midlertidig" (temporary) together with words like diagnosis, debug, hack, fix,
   code, patch, or English forms like `temporary debug`, `tmp_debug` or `temp fix`. `mock` and
