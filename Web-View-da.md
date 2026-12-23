@@ -94,7 +94,9 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   hastighedstest. Hver model viser også et konteksttal, fx **256k** eller **1M**: hvor mange
   tokens modellen kan rumme. For en lokal planlægger er det altid 64k, som er det, den kører
   med; en cloud-worker bruger højst 256k af modellens kontekst. Lokale modellers tal kommer fra
-  dsh-profilen; Strata's kommer fra dens egen model. En worker med en worker-karakter viser også sit gennemsnit på tværs af alle
+  dsh-profilen; Strata's kommer fra dens egen model. For planlæggere viser et **💭**-mærke, hvilke
+  tænkeniveauer modellen kan sættes til, fx **💭 lav · høj · maks**; hold musen over for at se
+  modellens egen standard. En worker med en worker-karakter viser også sit gennemsnit på tværs af alle
   projekter, fx **⭐ 7,5 (4)**: gennemsnittet og antal milepæle i parentes. Kun den bedste slags
   karakter, en model har, tæller: fra en dommer med review, fra en dommer uden review eller
   regnet ud fra tallene.
@@ -222,6 +224,11 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
 - **🗺️ Overblik over projektet**: projektets mål, samlede tal og **📈 Milepælene side om side**:
   én bjælke pr. milepæl, så lang som workerens tid, farvet efter forsøg pr. opgave (gul fra 1,5,
   rød fra 2,5). Klik på en bjælke for at åbne milepælen.
+- **🎯 Projektets mål** har knappen **✏️ Ret eller tilføj**: den åbner hele målet i et tekstfelt,
+  så du kan rette det eller skrive nye punkter nederst. Det kan kun gemmes, mens projektet er
+  stoppet. Rettelsen gælder fra den næste milepæl, der bliver planlagt; milepæle, der allerede er
+  i planen, ændres ikke. Er målet blevet ændret et andet sted imens, bliver det ikke overskrevet,
+  og du kan kopiere din tekst. En rettelse, der ikke er gemt, huskes, hvis vinduet lukkes.
 - **🔧 Nyt eller reparation?** viser en bjælke over, hvor meget af tiden der gik til nyt arbejde,
   og hvor meget til at reparere tidligere arbejde (tests, dokumentation og review-fund), med en
   advarsel efter to reparationsmilepæle i træk. Planlæggeren mærker hver opgave som `product`
@@ -290,7 +297,7 @@ Gemini eller lokal) og Claude-modellen til planlæggeren (Opus, Sonnet eller Hai
 Claude Code selv står til), workeren (dsh, Hermes eller Claude, og
 for Claude Opus eller Haiku), cloud-workeren (til / fra / kun sky) og dens udbyder, den lokale
 model til Hermes, cloud-workerens model, planlægger-modellen til DeepSeek og til en lokal
-model, tænkeniveau i skyen, højst antal ☁-opgaver pr. milepæl, reviews, worker-timeout og
+model, planlægger-tænkning, tænkeniveau i skyen, højst antal ☁-opgaver pr. milepæl, reviews, worker-timeout og
 hvornår en lang opgave sender besked. Tryk så **Gem**.
 
 Cloud-workerens udbyder er DeepSeek, NVIDIA NIM eller Google Gemini. Planlæggeren har sit
@@ -313,10 +320,17 @@ bl.a. GLM 5.3 Flash, Nemotron 3.5 Super 120B og Nemotron 3 Ultra 550B A55B; Gemi
 modeller), og standarden følger også med; en model, der er gemt fra en anden udbyder før et
 skift, bruges ikke.
 
-- Forvalg: **Kun lokalt**, **Standard**, **Maks kvalitet**. De sætter også planlæggeren.
+**Planlægger-tænkning** vælger, hvor meget planlæggeren tænker, når den planlægger en milepæl:
+Fra, Lav, Mellem, Høj eller Maks (standard: modellens egen standard). Det virker med DeepSeek,
+Claude, NVIDIA, Gemini og lokale modeller. Mangler modellen niveauet, bruges det nærmeste, og
+afviser udbyderen det, planlægges der med modellens egen standard. 💭 på modellisten viser, hvad
+hver model kan sættes til.
+
+- Forvalg: **Kun lokalt**, **Standard**, **Maks kvalitet**. De sætter også planlæggeren; **Maks kvalitet** sætter også Planlægger-tænkning til Maks.
 - Modelvælgeren viser kontekststørrelse, parametre, størrelse på disken, om modellen er i
   hukommelsen, et skøn over hvor meget af den der kan være på GPU'en, og målt beståelsesrate og
-  hastighed. Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**; hold musen over for at se
+  hastighed. For planlægger-modeller viser et **💭**-mærke, hvad modellens tænkning kan sættes til.
+  Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**; hold musen over for at se
   det rå navn. Er Strata installeret, står dens model i worker-listen med mærket **⚡ egen server ·
   hurtigst på dette grafikkort**.
 - Gemmes i `<project>/.orch/settings.json` (ikke i git). Orchestratoren opdager ændringen mellem

@@ -30,6 +30,7 @@ Settings come from three places, strongest first:
 | `ORCH_DEEPSEEK_MAX_TOKENS` | 131072 | Max output tokens per planner call |
 | `ORCH_DEEPSEEK_RETRIES` | 4 | Retries on transient DeepSeek errors (429/5xx/network), with exponential backoff; 400/401 fail at once |
 | `ORCH_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Model for `--planner local` |
+| `ORCH_PLANNER_EFFORT` | | How much the planner thinks when it plans a milestone: `off`, `low`, `medium`, `high`, `max` (⚙ → Planlægger-tænkning). Works with DeepSeek, Claude, NVIDIA, Gemini and local models. A model without the level gets the nearest one, and if the provider refuses it, the model's own default is used. Empty = the model's own default |
 
 ## Worker
 

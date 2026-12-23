@@ -30,6 +30,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_DEEPSEEK_MAX_TOKENS` | 131072 | Højst antal output-tokens pr. planlægningskald |
 | `ORCH_DEEPSEEK_RETRIES` | 4 | Nye forsøg ved forbigående DeepSeek-fejl (429/5xx/netværk), med stigende ventetid; 400/401 fejler med det samme |
 | `ORCH_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Model til `--planner local` |
+| `ORCH_PLANNER_EFFORT` | | Hvor meget planlæggeren tænker, når den planlægger en milepæl: `off`, `low`, `medium`, `high`, `max` (⚙ → Planlægger-tænkning). Virker med DeepSeek, Claude, NVIDIA, Gemini og lokale modeller. En model uden niveauet bruger sit nærmeste, og afviser udbyderen det, planlægges der med modellens egen standard. Tom = modellens egen standard |
 
 ## Worker
 

@@ -99,7 +99,8 @@ readable form, e.g. **Qwen4 35B · 64k**.
   Each model also shows a context number, e.g. **256k** or **1M**: how many tokens the model
   can hold. For a local planner it is always 64k, which is what it runs with; a cloud worker
   uses at most 256k of the model's context. Local models' numbers come from the dsh profile;
-  Strata's comes from its own model.
+  Strata's comes from its own model. For planners a **💭** badge shows the thinking levels the
+  model can be set to, e.g. **💭 lav · høj · maks**; hover it to see the model's own default.
   A worker with a worker score also shows its average across all projects, e.g. **⭐ 7,5 (4)**:
   the average and the number of milestones in parentheses. Only the best kind of score a
   model has counts: from a judge with a review, from a judge without one, or calculated.
@@ -228,6 +229,12 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 - **🗺️ Overblik over projektet** (project overview): the project's goal, totals, and **📈
   Milepælene side om side**: one bar per milestone, as long as the worker's time, coloured by
   attempts per task (amber from 1.5, red from 2.5). Click a bar to open the milestone.
+- **🎯 Projektets mål** (the project's goal) has a **✏️ Ret eller tilføj** (edit or add) button
+  that opens the whole goal in a text field, so you can change it or write new points at the
+  end. It can only be saved while the project is stopped. The change applies from the next
+  milestone that is planned; milestones already in the plan are not changed. If the goal was
+  changed elsewhere meanwhile, it is not overwritten, and you can copy your text. An unsaved
+  change is remembered if the sheet is closed.
 - **🔧 Nyt eller reparation?** (new work or repairs): a bar showing how much of the time went
   to new work and how much to repairing earlier work (tests, documentation and review
   findings), with a warning after two repair milestones in a row. The planner marks each task
@@ -297,7 +304,7 @@ Gemini or local) and the Claude model for the planner (Opus, Sonnet or Haiku; de
 Code uses itself), the worker (dsh, Hermes or Claude,
 and for Claude Opus or Haiku), the cloud worker (on / off / cloud only) and its provider, the
 local model for Hermes, the cloud worker's model, the planner model for DeepSeek and for a
-local model, cloud thinking level, max ☁ tasks per milestone, reviews, worker timeout and
+local model, planner thinking, cloud thinking level, max ☁ tasks per milestone, reviews, worker timeout and
 when a long task pushes. Then press **Gem** (save).
 
 The cloud worker's provider is DeepSeek, NVIDIA NIM or Google Gemini. The planner has its own
@@ -320,10 +327,17 @@ GLM 5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B; Gemini: 6
 and the default follows it too; a model saved from another provider before a switch is not
 used.
 
-- Presets: **Kun lokalt** (local only), **Standard**, **Maks kvalitet** (max quality). They also set the planner.
+**Planlægger-tænkning** (planner thinking) chooses how much the planner thinks when it plans a
+milestone: Fra, Lav, Mellem, Høj or Maks (standard: the model's own default). It works with
+DeepSeek, Claude, NVIDIA, Gemini and local models. A model without the level gets the nearest
+one, and if the provider refuses it, the model's own default is used. 💭 on the model list shows
+what each model can be set to.
+
+- Presets: **Kun lokalt** (local only), **Standard**, **Maks kvalitet** (max quality). They also set the planner; **Maks kvalitet** also sets Planner thinking to Maks (max).
 - The model picker shows context size, parameters, size on disk, whether the model is in
   memory, an estimate of how much of it fits on the GPU, and measured pass rate and speed.
   Model names are shown in a readable form, e.g. **Qwen4 35B · 64k**; hover to see the raw name.
+  For planner models a **💭** badge shows what the model's thinking can be set to.
   If Strata is installed, its model is in the worker list with the label **⚡ egen server ·
   hurtigst på dette grafikkort** (own server · fastest on this graphics card).
 - Saved in `<project>/.orch/settings.json` (not in git). The orchestrator notices the change
