@@ -12,7 +12,7 @@ Choose OpenCode as the worker (in the header, under ⚙ or with `--worker openco
 DeepSeek V4.1 Flash is the default. The models may only be used through OpenCode itself, so OpenCode must be installed.
 
 - **Takeover:** if the model refuses, reaches a limit or stops answering, the normal worker (the local model or the cloud,
-  as set in the project) takes over. The attempt does not count, and OpenCode is tried again after at least an hour.
+  as set in the project) takes over. The attempt does not count, and OpenCode is tried again after the time it gives for the limit opening, or after at least an hour.
 - **After two failed tests** the task moves to the cloud worker, when that is on.
 - **No sandbox:** web lookups, OpenCode's own file tools outside the project folder and the git commands that change history
   are blocked. A program it starts is not held back.

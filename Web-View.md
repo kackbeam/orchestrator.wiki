@@ -108,6 +108,7 @@ readable form, e.g. **Qwen4 35B · 64k**.
   The planner runs in the background, and the answer is kept in `.orch/PLANNER_TIP.json`, which is not committed.
   Asking for a new tip hides the previous one at once, so its send button cannot send the old tip.
   If no answer has come after 15 minutes, it is shown as failed.
+  With a local planner the tip first goes to OpenCode's free model (if OpenCode is installed) and then a free Gemini model (if a Gemini key is set), so it does not wait for the graphics card; the local model is the last way out. The answer shows who gave it.
 - **💡 Ønske** (wish) asks for a new feature for the planner, which takes it into the next
   milestone with code, test and documentation. The sheet shows your wishes with status: waiting
   for the next planning, planned in M*n*, done, or deferred with the planner's reason. Waiting

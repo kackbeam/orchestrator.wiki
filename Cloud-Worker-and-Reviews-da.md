@@ -12,7 +12,7 @@ Vælg OpenCode som worker (i toppen, under ⚙ eller med `--worker opencode`), o
 DeepSeek V4.1 Flash er standard. Modellerne må kun bruges gennem OpenCode selv, så OpenCode skal være installeret.
 
 - **Skift:** afviser modellen, når den en grænse, eller holder den op med at svare, tager den normale worker (den lokale model
-  eller skyen, som projektet er sat op til) over. Forsøget tæller ikke med, og OpenCode prøves igen efter mindst en time.
+  eller skyen, som projektet er sat op til) over. Forsøget tæller ikke med, og OpenCode prøves igen efter den tid, den oplyser for grænsen, ellers efter mindst en time.
 - **Efter to fejlede tests** flyttes opgaven til cloud-workeren, hvis den er slået til.
 - **Ingen sandkasse:** web-opslag, OpenCodes egne filværktøjer uden for projektmappen og de git-kommandoer, der ændrer
   historikken, er spærret. Et program, den selv starter, bliver ikke holdt tilbage.

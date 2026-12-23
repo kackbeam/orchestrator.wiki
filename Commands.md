@@ -100,6 +100,11 @@ The tip comes with a short reason and a suggested message to the worker.
 The optional question is set in the environment variable `ORCH_TIP_QUESTION`; empty gives the
 most important tip now. On the web view you write the question in the sheet.
 
+With a local planner, a tip is first asked through OpenCode's free model (if OpenCode is
+installed) and then a free Gemini model (if `GEMINI_API_KEY` is set); the local model is only
+the last way out, so the tip does not wait for the worker and the graphics card. A cloud
+planner answers directly. The answer says who gave the tip.
+
 ## live
 
 Shows the newest model output in the terminal while it is being written – the worker's
