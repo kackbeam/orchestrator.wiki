@@ -317,6 +317,9 @@ Shows how the worker is instructed. On a wide screen the cards stand side by sid
 
 - **Craft Anything til workeren** – Til or Fra (default: Fra, but Til in new reverse engineering projects): gives the worker (dsh or Claude, not Hermes) Craft Anything's reading tools for finished programs, only files in the project folder; adds about 4,300 tokens to every model call.
 
+### Reviews
+The **⭐ Reviews** tab lists the worker models' scores across all projects. At the top, one button per model shows its average (green from 8, amber from 5, red below) and how many times it was judged; tap one to see only that model's reviews. A dropdown filters by project, and **Kun under 6** (only under 6) shows the low scores alone. Below, every review is listed newest first with its score out of 10, model, project, milestone and date, the review text, up to four plus and minus points, and the counted facts behind it. The average at the top uses only the best-backed score a model has: judged with a review, otherwise judged, otherwise calculated.
+
 ### Dokumentation
 A file tree on the left and a reader on the right. The tree lists the documentation files of the shown project, its wiki copy in `.wiki-cache`, the orchestrator's own documentation and its wiki copy: Markdown (`.md`, `.markdown`) and reStructuredText, plus `README`, `LICENSE`, `CHANGELOG`, `HANDOVER` and the like (also as `.txt`). Git-ignored files, folders such as `node_modules` and hidden files are left out.
 

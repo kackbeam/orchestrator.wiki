@@ -182,7 +182,8 @@ liste af `{"title", "score"}` – gemt på de færdige milepæle, der endnu ikke
 og filen fjernes bagefter.
 
 Modellens gennemsnit på tværs af alle projekter vises i worker-listerne (⭐ gennemsnit og antal
-milepæle). Karakterer er på tre skalaer – fra en dommer med et review, fra en dommer uden og
+milepæle). Fanen **⭐ Reviews** viser hvert review på tværs af alle projekter, nyeste først; tryk
+på en model for kun at se dens reviews, og filtrer efter projekt eller karakterer under 6. Karakterer er på tre skalaer – fra en dommer med et review, fra en dommer uden og
 regnet ud – og kun den bedste slags, en model har, tæller; en karakter uden review står med
 *· ingen review af arbejdet*. Under ⚙ viser kortet **modeller i praksis** hver models
 ⭐-karakter og en liste, der kan foldes ud, med karakteren og reviewet pr. milepæl.

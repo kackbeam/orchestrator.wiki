@@ -200,7 +200,8 @@ of `{"title", "score"}` – are saved on the done milestones that have no score 
 file is removed afterwards.
 
 The model's average across all projects is shown in the worker lists (⭐ average and number of
-milestones). Scores are on three scales – from a judge with a review, from a judge without
+milestones). The **⭐ Reviews** tab lists every review across all projects, newest first; tap a
+model to see only its reviews, and filter by project or by scores under 6. Scores are on three scales – from a judge with a review, from a judge without
 one, and calculated – and only the best kind a model has counts; a score without a review is
 marked *· ingen review af arbejdet* (no review of the work). Under ⚙ the card **modeller i
 praksis** (models in practice) shows each model's ⭐ score and a foldable list of the score and

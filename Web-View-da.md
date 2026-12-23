@@ -311,6 +311,9 @@ Viser, hvad workeren får besked om. På en bred skærm står kortene ved siden 
 
 - **Craft Anything til workeren** – Til eller Fra (standard: Fra, men Til i nye reverse engineering-projekter): giver workeren (dsh eller Claude, ikke Hermes) Craft Anythings læseværktøjer til færdige programmer, kun filer i projektmappen; lægger ca. 4.300 tokens til hvert modelkald.
 
+### Reviews
+Fanen **⭐ Reviews** viser worker-modellernes karakterer på tværs af alle projekter. Øverst viser én knap pr. model dens gennemsnit (grønt fra 8, gult fra 5, rødt derunder) og hvor mange gange den er bedømt; tryk på en for kun at se den models reviews. En rullemenu filtrerer efter projekt, og **Kun under 6** viser de lave karakterer alene. Nedenunder står hvert review med nyeste først: karakteren ud af 10, model, projekt, milepæl og dato, reviewets tekst, op til fire plus- og minuspunkter og tallene bag. Snittet øverst tæller kun modellens bedst underbyggede karakterer: bedømt med review, ellers bedømt, ellers udregnet.
+
 ### Dokumentation
 Et filtræ til venstre og en læsevisning til højre. Træet viser dokumentationsfilerne i det viste projekt, dets wiki-kopi i `.wiki-cache`, orchestratorens egen dokumentation og dens wiki-kopi: Markdown (`.md`, `.markdown`) og reStructuredText samt `README`, `LICENSE`, `CHANGELOG`, `HANDOVER` og lignende (også som `.txt`). Filer, git ignorerer, mapper som `node_modules` samt skjulte filer er udeladt.
 
