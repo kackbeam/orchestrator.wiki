@@ -83,6 +83,16 @@ cloud-opgaver på den lokale model i samme tid. En opgave flyttes højst 3 gange
 `ORCH_SLOW_WAIT_S=0` slår det fra. Er der ingen anden model, skriver kørslen det i loggen
 og sender én push-besked.
 
+### En cloud-model, hvis kvote er brugt op
+
+Svarer en cloud-opgaves model med en HTTP 429-kvotefejl (i dsh's slutbesked eller `dsh: QUOTA:`
+i dens output), er modellens kvote brugt op. Forsøget tæller ikke, og opgaven går videre til en
+anden model: først en anden model fra cloud-modelpuljen (den brugte model markeres som nede og
+springes over der), ellers DeepSeek. Loggen siger *kvoten er brugt op: forsøget tæller ikke, og
+opgaven går videre på en anden model*. En opgave flyttes højst 3 gange, og
+`ORCH_NO_FALLBACK=1` beholder den på modellen. Har workeren allerede ændret filer, får næste
+forsøg besked om at fortsætte fra de ucommittede ændringer.
+
 ## Cloud-worker
 
 To slags opgaver kører på cloud-modellen (DeepSeek `deepseek-flash` som standard, med

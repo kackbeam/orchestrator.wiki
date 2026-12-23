@@ -83,6 +83,17 @@ start on the local model for the same time. A task is moved at most 3 times.
 `ORCH_SLOW_WAIT_S=0` turns it off. If there is no other model, the run logs it and sends one
 push.
 
+### A cloud model whose quota is used up
+
+If a cloud task's model answers with an HTTP 429 quota error (in dsh's final event, or
+`dsh: QUOTA:` in its output), the model's quota is used up. The attempt does not count, and
+the task moves on to another model: first another model from the cloud model pool (the used-up
+model is marked down and skipped there), otherwise DeepSeek. The log says *kvoten er brugt op:
+forsøget tæller ikke, og opgaven går videre på en anden model* (the quota is used up: the
+attempt does not count and the task moves on to another model). A task is moved at most 3
+times, and `ORCH_NO_FALLBACK=1` keeps it where it is. If the worker had already changed files,
+the next attempt is told to continue from the uncommitted changes.
+
 ## Cloud worker
 
 Two kinds of tasks run on the cloud model (DeepSeek `deepseek-flash` by default, thinking on),
