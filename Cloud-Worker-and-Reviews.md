@@ -127,7 +127,9 @@ only proves that a quoted piece of code exists, not that the explanation is righ
 report and the methods it names are sent to the same reviewer as the test review, which
 checks whether a statement contradicts the code shown, is unsupported, or leaves out a point
 the task asks for. Only files under `work/source` are sent. A report with no code to compare
-with is not sent, and at most 3 reports per task are reviewed.
+with is not sent, and at most 3 reports per task are reviewed. For a program analysed as
+machine code there is no source code to compare with either, so the review is skipped, and
+the run says so at start.
 
 Important findings go straight to the worker in the same session (the test bridge exits with
 code 4), and the task is sent back once at most. The worker may stand by a sentence in the
@@ -157,8 +159,12 @@ reviewed only once.
 When the worker calls the same tool with the same arguments 3 times in a row (or the live
 proxy sees the same text again), DeepSeek looks at the task, the latest steps and the
 changes so far, and sends a concrete way forward into the running attempt. Before the
-answer arrives, the worker gets a fixed tip at once. At most `ORCH_LOOP_REVIEWS` (2) per
-attempt; the model test never gets this help.
+answer arrives, the worker gets a fixed tip at once. An answer that goes round in circles in
+itself is cut off by the live proxy and asked again with the tip in the same answer to the
+worker (at most twice per model call, and not while a tool call is under way); the retry
+waits up to a minute for the review's tip, otherwise the fixed tip is used. The next attempt
+at the task is told what the worker went round in circles on. At most `ORCH_LOOP_REVIEWS`
+(2) per attempt; the model test never gets this help.
 
 ### Worker score
 After each milestone the worker models that worked in it get a short review and a 1–10 score,

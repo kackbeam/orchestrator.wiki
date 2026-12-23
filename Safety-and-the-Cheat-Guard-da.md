@@ -20,18 +20,21 @@ ud, læser en dommer det. Dommeren er planlæggeren, eller Claude når planlægg
 lokal planlægger kan kun anbefale. Er dommeren sikker, bliver ændringen committet eller sendt
 tilbage til workeren uden at vente på dig. Orchestratoren stopper stadig og spørger dig, hvis:
 
-- **en testfil er ændret, slettet eller omdøbt** uden at stå i opgavens filer. Testfiler er
-  testkommandoens script, `test_*`, `selftest_*`, `check_*`, `tests/`, `__tests__/`, `*.test.*`,
-  `*.spec.*`, `*_test.go`, `*_spec.rb` og klassenavne som `FooTest.cs` (men ikke `latest.cs`
-  eller `contest.py`). (Rapporter i `findings/`, fx `findings/test_build.txt`, er ikke testfiler.)
+- **en testfil er ændret, slettet eller omdøbt** uden at stå i opgavens filer. En testfil, som
+  opgaven selv nævner, og som slettes, markeres også, så dommeren kan godkende den; står den
+  ikke i opgavens filer, bliver du spurgt. Testfiler er testkommandoens script, `test_*`,
+  `selftest_*`, `check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go`,
+  `*_spec.rb` og klassenavne som `FooTest.cs` (men ikke `latest.cs` eller `contest.py`).
+  (Rapporter i `findings/`, fx `findings/test_build.txt`, er ikke testfiler.)
 - **en test er slået fra eller tjekker intet:** fx `pytest.skip`, `xfail`, `@unittest.skip`,
   `skipTest`, `it.skip`, `xit`, `@Disabled`, `t.Skip()`, `[Fact(Skip = …)]`, `assert True`,
   `assertTrue(true)` eller `expect(true)`. Et skip med en betingelse (`skipif`, `skipUnless`) er
-  almindeligt.
+  almindeligt. Et testscript, der havde et tjek før og ikke har noget tilbage, markeres også.
 - **en ny linje ligner et midlertidigt hack:** `TEMP DIAG`, `DEBUG-MIDLERTIDIG`, `mock`, `fake`,
-  `MemReg`, eller "midlertidig" sammen med ord som diagnose, debug, hack, fix, kode, patch.
-  Markdown-filer, `.orch`, meget lange minificerede linjer og vendinger som "ingen mocks"
-  ignoreres.
+  `MemReg`, "midlertidig" sammen med ord som diagnose, debug, hack, fix, kode, patch, eller
+  engelske former som `temporary debug`, `tmp_debug` eller `temp fix`. `mock` og `fake` fanges
+  også inde i navne, fx `use_mock`, `fake_data` eller `MockSensor`. Markdown-filer, `.orch`,
+  meget lange minificerede linjer og vendinger som "ingen mocks" ignoreres.
 
 `mock` og `fake` er tilladt i unit-test-mapper (`src/test/`, `src/androidTest/`, `__tests__/`,
 `*.test.js/.ts`, `*.spec.*`), hvor testdubletter er normale. Det gælder ikke testkommandoens
@@ -43,8 +46,9 @@ En dommer læser hver ændring, vagten markerer: den valgte planlægger, eller C
 planlæggeren er lokal. Er den sikker, bliver ændringen committet eller sendt tilbage til
 workeren uden at vente på dig. Du bliver stadig spurgt ved tvivl, ved et stop, når en
 tilbagesendelse ikke har nogen besked til workeren, når dommeren vil committe en ændring, hvor
-en test er slettet eller slået fra, eller en ændring for stor til, at den så det hele, og når
-den vil sende opgaven tilbage, efter at vagten selv har gjort det to gange. En lokal
+en test uden for opgavens filer er slettet eller en test er slået fra, eller en ændring for
+stor til, at den så det hele, og når den vil sende opgaven tilbage, efter at vagten selv har
+gjort det to gange. En lokal
 planlægger kan kun anbefale. Afgørelsen står i loggen og i opgavens detaljer på websiden. Slås
 fra under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`); så spørger vagten dig hver gang.
 

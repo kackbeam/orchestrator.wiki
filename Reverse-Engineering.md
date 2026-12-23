@@ -89,7 +89,9 @@ explanation itself is right.
 
 In a new project the report review is also on: when the test passes, the report and the
 methods it names are compared with the code by the reviewer, and findings that contradict the
-code go to the worker once. Turn it off under ⚙ → Kontrol → **Review af rapporter**
+code go to the worker once. It only works when the program has source code (e.g. C# and
+Java); for machine code there is no source code to compare with, so it is skipped, and the
+run says so at start. Turn it off under ⚙ → Kontrol → **Review af rapporter**
 (`ORCH_REVIEW_REPORTS=0`); it is off too when **Brug kun den lokale model** is ticked. See
 [Report review](Cloud-Worker-and-Reviews#report-review).
 

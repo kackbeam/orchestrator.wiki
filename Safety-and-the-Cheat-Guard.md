@@ -21,18 +21,20 @@ local; a local planner can only recommend. If the judge is sure, the change is c
 sent back to the worker without waiting for you. The orchestrator still stops and asks you if:
 
 - **a test file was changed, deleted or renamed** without being listed in the task's files.
-  Test files are the test command's script, `test_*`, `selftest_*`, `check_*`, `tests/`,
-  `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go`, `*_spec.rb` and class names like
-  `FooTest.cs` (but not `latest.cs` or `contest.py`).
-  (Reports in `findings/`, e.g. `findings/test_build.txt`, are not test files.)
+  A test file the task lists that is deleted is flagged too, so the judge may approve it; if
+  it is not in the task's files, you are asked. Test files are the test command's script,
+  `test_*`, `selftest_*`, `check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`,
+  `*_test.go`, `*_spec.rb` and class names like `FooTest.cs` (but not `latest.cs` or
+  `contest.py`). (Reports in `findings/`, e.g. `findings/test_build.txt`, are not test files.)
 - **a test is turned off or checks nothing:** e.g. `pytest.skip`, `xfail`, `@unittest.skip`,
   `skipTest`, `it.skip`, `xit`, `@Disabled`, `t.Skip()`, `[Fact(Skip = …)]`, `assert True`,
   `assertTrue(true)` or `expect(true)`. A skip with a condition (`skipif`, `skipUnless`) is
-  ordinary.
+  ordinary. A test script that had a check before and has none left is flagged too.
 - **a new line looks like a temporary hack:** `TEMP DIAG`, `DEBUG-MIDLERTIDIG`, `mock`, `fake`,
-  `MemReg`, or "midlertidig" (temporary) together with words like diagnosis, debug, hack, fix,
-  code, patch. Markdown files, `.orch`, very long minified lines and phrases like "no mocks"
-  are ignored.
+  `MemReg`, "midlertidig" (temporary) together with words like diagnosis, debug, hack, fix,
+  code, patch, or English forms like `temporary debug`, `tmp_debug` or `temp fix`. `mock` and
+  `fake` are caught inside names too, e.g. `use_mock`, `fake_data` or `MockSensor`. Markdown
+  files, `.orch`, very long minified lines and phrases like "no mocks" are ignored.
 
 `mock` and `fake` are allowed in unit-test folders (`src/test/`, `src/androidTest/`,
 `__tests__/`, `*.test.js/.ts`, `*.spec.*`), where test doubles are normal. That doesn't apply
@@ -43,9 +45,9 @@ to the test command's own scripts, and `TEMP DIAG` etc. are caught everywhere.
 A judge reads every change the guard flags: the planner that is chosen, or Claude when the
 planner is local. If it is sure, it commits the change or sends it back to the worker without
 waiting for you. You are still asked in doubt, on a stop verdict, when a send-back has no
-message to the worker, when the judge would commit a change where a test was deleted or turned
-off or a change too large for it to see all of it, and when it would send the task back after
-the guard itself has done so twice. A local planner can only recommend. The decision is
+message to the worker, when the judge would commit a change where a test not in the task's
+files was deleted or a test was turned off, or a change too large for it to see all of it, and
+when it would send the task back after the guard itself has done so twice. A local planner can only recommend. The decision is
 written in the log and in the task's details on the web view. Turn it off under ⚙ → Kontrol
 (`ORCH_GUARD_AUTO=0`); the guard then asks you every time.
 

@@ -118,7 +118,7 @@ når de er nede, eller Geminis dagskvote er brugt op, med mindre `ORCH_NO_FALLBA
 tidsgrænse.
 
 ### Rapport-review
-I et reverse engineering-projekt, hvis program analyseres som kildekode, bliver analyserapporterne også gennemgået, når `ORCH_REVIEW_REPORTS=1`. Projektets `tests/check_report.py` beviser kun, at et citeret stykke kode findes, ikke at forklaringen er rigtig: her sendes rapporten og de metoder, den nævner, til den samme reviewer som test-reviewet, som tjekker, om en sætning modsiger den viste kode, er uden støtte i den, eller udelader et punkt, opgaven beder om. Kun filer under `work/source` sendes. En rapport uden kode at sammenligne med sendes ikke, og højst 3 rapporter pr. opgave gennemgås.
+I et reverse engineering-projekt, hvis program analyseres som kildekode, bliver analyserapporterne også gennemgået, når `ORCH_REVIEW_REPORTS=1`. Projektets `tests/check_report.py` beviser kun, at et citeret stykke kode findes, ikke at forklaringen er rigtig: her sendes rapporten og de metoder, den nævner, til den samme reviewer som test-reviewet, som tjekker, om en sætning modsiger den viste kode, er uden støtte i den, eller udelader et punkt, opgaven beder om. Kun filer under `work/source` sendes. En rapport uden kode at sammenligne med sendes ikke, og højst 3 rapporter pr. opgave gennemgås. Et program, der analyseres som maskinkode, har ingen kildekode at holde rapporterne op imod, så reviewet springes over, og kørslen siger det ved start.
 
 Vigtige fund går direkte til workeren i samme session (testbroen afslutter med kode 4), og opgaven sendes højst tilbage én gang. Workeren må stå fast på en sætning i rapporten: viser koden, at rapporten har ret, lader den sætningen stå og skriver hvorfor i RESULTAT. Et fund, hvis citerede kode ikke findes i det, der blev sendt, noteres kun. Fra som standard; et nyt reverse engineering-projekt, der må bruge skyen, slår det til (`review_reports` i dets indstillinger), og **Brug kun den lokale model** holder det fra.
 
@@ -141,8 +141,11 @@ og sender sit gæt på årsagen og næste skridt tilbage til workeren sammen med
 Når workeren kalder det samme værktøj med de samme argumenter 3 gange i træk (eller
 live-proxyen ser den samme tekst igen), ser DeepSeek på opgaven, de seneste trin og
 ændringerne indtil nu og sender en konkret vej frem ind i det kørende forsøg. Før svaret er
-klar, får workeren et fast tip med det samme. Højst `ORCH_LOOP_REVIEWS` (2) pr. forsøg;
-modeltesten får aldrig denne hjælp.
+klar, får workeren et fast tip med det samme. Et svar, der selv går i ring, afbryder
+live-proxyen og sender igen med tippet i samme svar til workeren (højst to gange pr.
+modelkald, og ikke mens et værktøjskald er i gang); det nye forsøg venter højst et minut på
+reviewets tip og bruger ellers det faste. Næste forsøg på opgaven får at vide, hvad workeren
+gik i ring om. Højst `ORCH_LOOP_REVIEWS` (2) pr. forsøg; modeltesten får aldrig denne hjælp.
 
 ### Worker-karakter
 Efter hver milepæl får de worker-modeller, der arbejdede i den, et kort review og en karakter

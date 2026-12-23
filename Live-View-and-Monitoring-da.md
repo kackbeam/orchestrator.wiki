@@ -53,7 +53,9 @@ Ctrl+C stopper kun visningen.
 For lokale modeller starter orchestratoren en lille proxy mellem dsh og Ollama
 (`liveproxy.py`). Den sender alt uændret igennem og skriver samtidig modellens tekst – tænkning,
 svar og værktøjskald – til `.orch\logs\<task>-<attempt>.live.txt`.
-Planlæggerens kald går til `.orch\logs\planner-*.live.txt`.
+Planlæggerens kald går til `.orch\logs\planner-*.live.txt`. Når et modelkalds svar går i ring,
+kan proxyen afbryde det og spørge igen med vagtens tip, i samme svar til workeren (højst to
+gange pr. modelkald).
 
 - Proxyen kobles på med `--patch .orch\logs\dsh-live.patch.yml`: en kopi af din headless-profils
   Ollama-afsnit, hvor kun adressen er ændret. Din egen dsh-opsætning røres ikke.

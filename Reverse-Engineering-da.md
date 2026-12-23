@@ -88,7 +88,9 @@ fra den metode, påstanden nævner; variabel- og klasselinjer må citeres frit. 
 
 I et nyt projekt er rapport-reviewet også slået til: når testen består, sammenligner revieweren
 rapporten og de metoder, den nævner, med koden, og fund, der modsiger koden, går til workeren
-én gang. Slå det fra under ⚙ → Kontrol → **Review af rapporter** (`ORCH_REVIEW_REPORTS=0`);
+én gang. Det virker kun, når programmet har kildekode (fx C# og Java); for maskinkode findes
+ingen kildekode at holde rapporten op imod, så det springes over, og kørslen siger det ved
+start. Slå det fra under ⚙ → Kontrol → **Review af rapporter** (`ORCH_REVIEW_REPORTS=0`);
 det er også fra, når **Brug kun den lokale model** er sat. Se
 [Rapport-review](Cloud-Worker-and-Reviews-da#rapport-review).
 

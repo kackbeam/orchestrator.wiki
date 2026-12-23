@@ -169,13 +169,17 @@ continue from the uncommitted changes.
   repeats itself, the guard sends a fixed tip into the running attempt at once ("Du går i
   ring" – you are going in circles), and DeepSeek looks at the latest steps and the changes
   so far and replaces it with a concrete tip; at most `ORCH_LOOP_REVIEWS` (2) reviews per
-  attempt. Repeated waiting on a background job (`job_output`, `wait_agent`) does not count
-  as going in circles, and the model test gets no help. The tip goes into the worker's next
-  model calls and disappears when the worker moves on. After `ORCH_LOOP_ABORT` identical
-  tool calls in a row (default 8; `0` turns it off) the worker is stopped, the attempt counts
-  as failed, and the next attempt gets a note about the loop. A review on its way gets to
-  answer first, and the tip gets 3 calls to work; twice the limit always stops. If the
-  attempt is stopped anyway, the review follows to the next attempt.
+  attempt. A tip only reaches the model with a new request, so when an answer goes round in
+  circles the live proxy cuts it off and asks again with the tip, inside the same answer to
+  the worker – at most twice per model call, and not while a tool call is under way. Repeated
+  waiting on a background job (`job_output`, `wait_agent`) gets no tip and stops the worker
+  only after five times the limit (40 calls in a row by default), in case the job never
+  ends; the model test gets no help. The tip goes into the worker's next model calls and
+  disappears when the worker moves on. After `ORCH_LOOP_ABORT` identical tool calls in a row
+  (default 8; `0` turns it off) the worker is stopped, the attempt counts as failed, and the
+  next attempt gets a note about what the worker went round in circles on. A review on its
+  way gets to answer first, and the tip gets 3 calls to work; twice the limit always stops.
+  If the attempt is stopped anyway, the review follows to the next attempt.
 - **Interrupted attempts.** If the orchestrator stops mid-attempt (Ctrl+C, closed window,
   killed process), that attempt doesn't count when you start again.
 - **A stale `RUN.json`.** `.orch/RUN.json` names the running orchestrator's pid and start

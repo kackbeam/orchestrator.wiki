@@ -164,14 +164,17 @@ fortsætte fra de ucommittede ændringer.
   også, når workeren kalder det samme værktøj med præcis de samme argumenter 3 gange i træk.
   Hver giver ét push pr. forsøg. Når workeren gentager sig, sender vagten et fast tip ind i det
   kørende forsøg med det samme, og DeepSeek ser på de seneste trin og ændringerne indtil nu og
-  erstatter det med et konkret tip; højst `ORCH_LOOP_REVIEWS` (2) reviews pr. forsøg. At vente
-  igen og igen på et baggrundsjob (`job_output`, `wait_agent`) tæller ikke som at gå i ring, og
-  modeltesten får ingen hjælp. Tippet kommer med i workerens næste modelkald og forsvinder,
-  når workeren kommer videre. Efter `ORCH_LOOP_ABORT` ens værktøjskald i træk (standard 8;
-  `0` slår det fra) stoppes workeren, forsøget tæller som fejlet, og næste forsøg får en note
-  om løkken. Et review, der er på vej, får svare først, og tippet får 3 kald til at virke; det
-  dobbelte af grænsen stopper altid. Stoppes forsøget alligevel, følger reviewet med til næste
-  forsøg.
+  erstatter det med et konkret tip; højst `ORCH_LOOP_REVIEWS` (2) reviews pr. forsøg. Et tip
+  når kun modellen med en ny forespørgsel, så når et svar går i ring, afbryder live-proxyen
+  det og sender igen med tippet i samme svar til workeren – højst to gange pr. modelkald, og
+  ikke mens et værktøjskald er i gang. At vente igen og igen på et baggrundsjob (`job_output`,
+  `wait_agent`) giver intet tip og stopper først workeren efter fem gange grænsen (40 kald i
+  træk som standard), hvis jobbet aldrig bliver færdigt; modeltesten får ingen hjælp. Tippet
+  kommer med i workerens næste modelkald og forsvinder, når workeren kommer videre. Efter
+  `ORCH_LOOP_ABORT` ens værktøjskald i træk (standard 8; `0` slår det fra) stoppes workeren,
+  forsøget tæller som fejlet, og næste forsøg får en note om, hvad workeren gik i ring om. Et
+  review, der er på vej, får svare først, og tippet får 3 kald til at virke; det dobbelte af
+  grænsen stopper altid. Stoppes forsøget alligevel, følger reviewet med til næste forsøg.
 - **Afbrudte forsøg.** Stopper orchestratoren midt i et forsøg (Ctrl+C, lukket vindue,
   dræbt proces), tæller det forsøg ikke, når du starter igen.
 - **En forældet `RUN.json`.** `.orch/RUN.json` angiver den kørende orchestrators pid og
