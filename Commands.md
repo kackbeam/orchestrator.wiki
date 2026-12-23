@@ -150,7 +150,7 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` or `thinkingmachines/inkling-2-small`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), the Gemini model (for `gemini`, required for both planner and worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` or `gemini-3.1-flash-lite`), or a specific DeepSeek model; with `--kind claude` it picks `opus`, `sonnet` or `haiku` (empty = Claude Code's default); names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
-For a worker test with `--kind local`, `--model` can also be a Strata model (`strata-qwen4-35b-128k` or `strata-glimmer-1.5-abliterated-128k`) when Strata is installed.
+For a test with `--kind local`, `--model` can also be a Strata model (`strata-qwen4-35b-128k` or `strata-glimmer-1.5-abliterated-128k`), as planner or worker, when Strata is installed.
 
 ## speed_test.py (speed test)
 
@@ -199,7 +199,7 @@ The web view starts the same commands in the background.
 | `.\autostart.ps1 -Remove` | Removes it again. |
 | `node kontekst.mjs <project> [--watch]` | Model, context used, steps and compactions of the newest dsh session. |
 | `python speed_test.py` | Speed test: the same prompt, 3 runs per model, no tools; average in tokens/s. |
-| `python docs_sync.py --install` | Puts a post-commit hook in `.git/hooks` that updates README and the wiki after each commit with DeepSeek; an existing hook is kept as `post-commit.before-docs-sync.bak`. `--uninstall` removes it again, `--dry-run` shows the edits without writing or fetching the wiki. |
+| `python docs_sync.py --install` | Puts post-commit and post-merge hooks in `.git/hooks` that update README and the wiki after each commit, merge and pull in the main folder with DeepSeek; an existing hook that is not docs_sync is left alone. In a git worktree it does nothing. `--uninstall` removes the hooks again, `--dry-run` shows the edits without writing or fetching the wiki. |
 | `python check.py` | Checks Python syntax, the page's JavaScript and all tests, in parallel. `--install` runs it before every commit as a git hook; `--uninstall` removes the hook again. |
 
 Skip one commit with `ORCH_DOCS_SYNC=0`, or turn it off for good with an empty file `.docs-sync-off` in the orchestrator folder.

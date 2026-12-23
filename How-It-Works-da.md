@@ -162,7 +162,8 @@ fortsætte fra de ucommittede ændringer.
   svarer, starter orchestratoren Strata igen og venter på samme måde.
 - **Modellen kører i ring.** Live-proxyen advarer "⚠ modellen gentager sig", når de sidste
   400 tegn af et modelkald allerede er forekommet to gange i samme kald; orchestratoren advarer
-  også, når workeren kalder det samme værktøj med præcis de samme argumenter 3 gange i træk.
+  også, når workeren kalder det samme værktøj med præcis de samme argumenter 3 gange i træk,
+  eller skifter frem og tilbage mellem de samme to kald i 3 runder.
   Hver giver ét push pr. forsøg. Når workeren gentager sig, sender vagten et fast tip ind i det
   kørende forsøg med det samme, og DeepSeek ser på de seneste trin og ændringerne indtil nu og
   erstatter det med et konkret tip; højst `ORCH_LOOP_REVIEWS` (2) reviews pr. forsøg. Et tip
@@ -170,10 +171,12 @@ fortsætte fra de ucommittede ændringer.
   det og sender igen med tippet i samme svar til workeren – højst to gange pr. modelkald, og
   ikke mens et værktøjskald er i gang. At vente igen og igen på et baggrundsjob (`job_output`,
   `wait_agent`) giver intet tip og stopper først workeren efter fem gange grænsen (40 kald i
-  træk som standard), hvis jobbet aldrig bliver færdigt; modeltesten får ingen hjælp. Tippet
+  træk som standard), hvis jobbet aldrig bliver færdigt; et kald, der venter på et job, tæller
+  ikke med i en runde, og modeltesten får ingen hjælp. Tippet
   kommer med i workerens næste modelkald og forsvinder, når workeren kommer videre. Efter
-  `ORCH_LOOP_ABORT` ens værktøjskald i træk (standard 8; `0` slår det fra) stoppes workeren,
-  forsøget tæller som fejlet, og næste forsøg får en note om, hvad workeren gik i ring om. Et
+  `ORCH_LOOP_ABORT` ens værktøjskald i træk – eller så mange runder med to kald, der skiftes –
+  (standard 8; `0` slår det fra) stoppes workeren, forsøget tæller som fejlet, og næste forsøg
+  får en note om, hvad workeren gik i ring om. Et
   review, der er på vej, får svare først, og tippet får 3 kald til at virke; det dobbelte af
   grænsen stopper altid. Stoppes forsøget alligevel, følger reviewet med til næste forsøg.
 - **Tidsgrænsen nås.** En dsh-worker, der er ved at skrive sit svar eller en fil, når tiden er gået, får en tredjedel mere, mindst 10 minutter, én gang pr. forsøg. Stoppes forsøget alligevel, får næste forsøg besked om at fortsætte fra det, der allerede står i projektet, og planlæggeren får tallene: minutter, modelkald, tid brugt på at vente på modellens første ord, den største kontekstbrug og eventuel ekstra tid. Den får besked om ikke at skyde skylden på konteksten eller opgavens størrelse, når tallene ikke viser det.

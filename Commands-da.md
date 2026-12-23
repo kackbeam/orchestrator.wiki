@@ -148,7 +148,7 @@ resultattavlen på websiden. Se [Modeltest](Model-Test-da).
 | `--model M` | Ollama-modellen (for `local`), NVIDIA-modellen (for `nvidia`: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` eller `thinkingmachines/inkling-2-small`; valgfri for planlæggeren, som har Nemotron 3.5 Super 120B som standard), Gemini-modellen (for `gemini`, krævet for både planlægger og worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` eller `gemini-3.1-flash-lite`), eller en bestemt DeepSeek-model; med `--kind claude` vælger den `opus`, `sonnet` eller `haiku` (tom = Claude Codes standard); navne må indeholde `/` og `@`. |
 | `--cases quick` | Standard: kun den lette opgave. `full`: alle opgaver (tre planlægger-opgaver, fem worker-opgaver). |
 
-Til en worker-test med `--kind local` kan `--model` også være en Strata-model (`strata-qwen4-35b-128k` eller `strata-glimmer-1.5-abliterated-128k`), når Strata er installeret.
+Til en test med `--kind local` kan `--model` også være en Strata-model (`strata-qwen4-35b-128k` eller `strata-glimmer-1.5-abliterated-128k`), som planlægger eller worker, når Strata er installeret.
 
 ## speed_test.py (hastighedstest)
 
@@ -196,7 +196,7 @@ Websiden starter de samme kommandoer i baggrunden.
 | `.\autostart.ps1 -Remove` | Fjerner den igen. |
 | `node kontekst.mjs <project> [--watch]` | Model, brugt kontekst, trin og komprimeringer i den nyeste dsh-session. |
 | `python speed_test.py` | Hastighedstest: samme prompt, 3 kørsler pr. model, ingen værktøjer; gennemsnit i tokens/s. |
-| `python docs_sync.py --install` | Lægger en post-commit-hook i `.git/hooks`, der opdaterer README og wikien efter hver commit med DeepSeek; en eksisterende hook gemmes som `post-commit.before-docs-sync.bak`. `--uninstall` fjerner den igen, `--dry-run` viser rettelserne uden at skrive eller hente wikien. |
+| `python docs_sync.py --install` | Lægger post-commit- og post-merge-hooks i `.git/hooks`, der opdaterer README og wikien efter hvert commit, merge og pull i hovedmappen med DeepSeek; en eksisterende hook, der ikke er docs_sync, får lov at ligge. I et git-worktree gør den intet. `--uninstall` fjerner hookene igen, `--dry-run` viser rettelserne uden at skrive eller hente wikien. |
 | `python check.py` | Tjekker Python-syntaks, sidens JavaScript og alle tests parallelt. `--install` kører det før hvert commit som git-hook; `--uninstall` fjerner hooken igen. |
 
 Spring én commit over med `ORCH_DOCS_SYNC=0`, eller slå det fra for altid med en tom fil

@@ -155,8 +155,9 @@ og sender sit gæt på årsagen og næste skridt tilbage til workeren sammen med
 `ORCH_FAIL_REVIEWS` (3) pr. forsøg; samme fejl med samme ændringer reviewes kun én gang.
 
 ### Reviews, når workeren går i ring
-Når workeren kalder det samme værktøj med de samme argumenter 3 gange i træk (eller
-live-proxyen ser den samme tekst igen), ser DeepSeek på opgaven, de seneste trin og
+Når workeren kalder det samme værktøj med de samme argumenter 3 gange i træk, eller skifter
+frem og tilbage mellem de samme to kald i 3 runder (eller live-proxyen ser den samme tekst
+igen), ser DeepSeek på opgaven, de seneste trin og
 ændringerne indtil nu og sender en konkret vej frem ind i det kørende forsøg. Før svaret er
 klar, får workeren et fast tip med det samme. Et svar, der selv går i ring, afbryder
 live-proxyen og sender igen med tippet i samme svar til workeren (højst to gange pr.
@@ -196,7 +197,8 @@ aldrig lempe en; en regel, der nævner en fil, et navn eller en milepæl fra et 
 afvises. En opgave tæller også som sendt tilbage, når workeren fik fundene, mens den stadig
 var på opgaven, og rettede dem. Ellers kan en dommer foreslå en kort regel, når den samme slags
 svaghed går igen i worker-modellens review i mindst to milepæle. Dommeren er Claude eller
-DeepSeek, som for worker-karakteren.
+DeepSeek, som for worker-karakteren. Kan ingen dommer svare, spørges der igen efter næste
+milepæl.
 
 Forslaget venter under **🎓 Lærte regler** på Orchestrator-fanen; et mærke
 på fanen og spørgsmålet, når en milepæl er færdig (og dets push-besked), siger, hvor mange der

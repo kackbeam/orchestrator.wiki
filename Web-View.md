@@ -105,6 +105,9 @@ readable form, e.g. **Qwen4 35B · 64k**.
   A worker with a worker score also shows its average across all projects, e.g. **⭐ 7,5 (4)**:
   the average and the number of milestones in parentheses. Only the best kind of score a
   model has counts: from a judge with a review, from a judge without one, or calculated.
+- **☁ Kun sky** (cloud only) – a switch next to the planner and worker pills, shown unless
+  Claude is the worker (also while the project is stopped). On sends every task to the cloud;
+  off runs on the local model only. The choice is saved at once and used from the next task.
 - **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
   open. It needs https (the Tailscale address) and remembers your choice.
 - **📝 Tip** sends a message to the worker. It is added to the worker's next model call while

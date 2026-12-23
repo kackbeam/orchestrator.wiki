@@ -166,7 +166,8 @@ continue from the uncommitted changes.
 - **The model goes in circles.** The live proxy warns "⚠ modellen gentager sig" (the model is
   repeating itself) when the last 400 characters of a model call already appeared twice in
   the same call; the orchestrator also warns when the worker calls the same tool with the
-  exact same arguments 3 times in a row. Each gives one push per attempt. When the worker
+  exact same arguments 3 times in a row, or goes back and forth between the same two calls
+  for 3 rounds. Each gives one push per attempt. When the worker
   repeats itself, the guard sends a fixed tip into the running attempt at once ("Du går i
   ring" – you are going in circles), and DeepSeek looks at the latest steps and the changes
   so far and replaces it with a concrete tip; at most `ORCH_LOOP_REVIEWS` (2) reviews per
@@ -175,9 +176,10 @@ continue from the uncommitted changes.
   the worker – at most twice per model call, and not while a tool call is under way. Repeated
   waiting on a background job (`job_output`, `wait_agent`) gets no tip and stops the worker
   only after five times the limit (40 calls in a row by default), in case the job never
-  ends; the model test gets no help. The tip goes into the worker's next model calls and
+  ends; a call that waits on a job is no part of a round, and the model test gets no help. The tip goes into the worker's next model calls and
   disappears when the worker moves on. After `ORCH_LOOP_ABORT` identical tool calls in a row
-  (default 8; `0` turns it off) the worker is stopped, the attempt counts as failed, and the
+  – or that many rounds of two calls taking turns – (default 8; `0` turns it off) the worker
+  is stopped, the attempt counts as failed, and the
   next attempt gets a note about what the worker went round in circles on. A review on its
   way gets to answer first, and the tip gets 3 calls to work; twice the limit always stops.
   If the attempt is stopped anyway, the review follows to the next attempt.

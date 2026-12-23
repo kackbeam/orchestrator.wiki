@@ -101,6 +101,9 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   projekter, fx **⭐ 7,5 (4)**: gennemsnittet og antal milepæle i parentes. Kun den bedste slags
   karakter, en model har, tæller: fra en dommer med review, fra en dommer uden review eller
   regnet ud fra tallene.
+- **☁ Kun sky** – en kontakt ved siden af planlægger- og worker-knapperne, vist når Claude
+  ikke er workeren (også mens projektet er stoppet). Til sender alle opgaver til skyen; fra
+  kører kun på den lokale model. Valget gemmes med det samme og bruges fra næste opgave.
 - **☀️ Skærm** ved siden af projektnavnet holder telefonens skærm tændt, mens siden er åben.
   Det kræver https (Tailscale-adressen) og husker dit valg.
 - **📝 Tip** sender en besked til workeren. Den føjes til workerens næste modelkald, mens den

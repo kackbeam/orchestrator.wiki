@@ -11,7 +11,7 @@ you have tested before. All models get exactly the same tasks, so the scores com
 Open **⚙** and scroll to the **🧪 Modeltest** card.
 
 1. Choose **🧠 Planlægger** (planner) or **🛠 Worker**.
-2. Choose the model: a cloud model, Claude (planner only) or one of your local models. If Strata is installed, its models are offered too with ⚡ (see [Installation](Installation#strata-as-local-worker)); they can only be tested as a worker, not as a planner.
+2. Choose the model: a cloud model, Claude (planner only) or one of your local models. If Strata is installed, its models are offered too with ⚡ (see [Installation](Installation#strata-as-local-worker)); they can be tested as a planner or a worker.
    For Claude you can pick the standard model, Opus, Sonnet or Haiku. Every entry in the list
    says whether it is tested as *planlægger* (planner) or *worker*.
    The cloud choices are DeepSeek (models from `/models`), 9 NVIDIA NIM models (GLM 5.3

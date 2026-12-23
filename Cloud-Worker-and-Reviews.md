@@ -174,8 +174,9 @@ At most `ORCH_FAIL_REVIEWS` (3) per attempt; the same failure with the same chan
 reviewed only once.
 
 ### Reviews when the worker goes in circles
-When the worker calls the same tool with the same arguments 3 times in a row (or the live
-proxy sees the same text again), DeepSeek looks at the task, the latest steps and the
+When the worker calls the same tool with the same arguments 3 times in a row, or goes back
+and forth between the same two calls for 3 rounds (or the live proxy sees the same text
+again), DeepSeek looks at the task, the latest steps and the
 changes so far, and sends a concrete way forward into the running attempt. Before the
 answer arrives, the worker gets a fixed tip at once. An answer that goes round in circles in
 itself is cut off by the live proxy and asked again with the tip in the same answer to the
@@ -217,7 +218,8 @@ but never loosen one; a rule that names a file, an identifier or a milestone fro
 project is refused. A task also counts as sent back when the worker got the findings while
 still on the task and fixed them. Otherwise, when the same kind of weakness shows up in the
 worker model's review in at least two milestones, a judge may suggest a short rule against
-it. The judge is Claude or DeepSeek, as for the worker score.
+it. The judge is Claude or DeepSeek, as for the worker score. If no judge can answer, the
+question is asked again after the next milestone.
 
 The suggestion waits under **🎓 Lærte regler** on the
 Orchestrator tab; a badge on the tab and the question when a milestone is done (and its push
