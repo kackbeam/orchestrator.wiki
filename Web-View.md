@@ -83,7 +83,10 @@ readable form, e.g. **Qwen4 35B · 64k**.
   Qwen4 35B · 64k**. The worker comes from the task's start line in the log (icon and model),
   with the run's worker as fallback. On the phone the words Planner and Worker are left out,
   and the pills disappear when it has stopped. The worker pill also shows the worker's speed
-  on its last model call, e.g. **⚡ 42 tok/s**. If the live proxy's summary only gives the call as
+  on its last model call, e.g. **⚡ 42 tok/s**. A new attempt with the same model keeps the last
+  measurement. If there is no measurement (a fast model with short answers rarely writes for
+  3 seconds), the model's newest speed test is shown with **≈** instead, and hover says it
+  comes from the speed test. If the live proxy's summary only gives the call as
   whole minutes (an older proxy), the speed is estimated from that and shown with **≈** in
   front. Tap a pill to switch: a list opens with the
   choices grouped by Claude Code, cloud, NVIDIA, Gemini and local (for the worker: Claude Opus or
@@ -107,7 +110,7 @@ readable form, e.g. **Qwen4 35B · 64k**.
   project, with an optional question. The answer shows a short explanation, the exact text that will be sent to the worker, and two buttons: **📨 Send planlæggerens tip til workeren** (send the planner's tip to the worker) sends it at once, and the card is cleared when it has been sent; **✏️ Rediger først** (edit first) puts the text into the message field, where you can change it before sending.
   The planner runs in the background, and the answer is kept in `.orch/PLANNER_TIP.json`, which is not committed.
   Asking for a new tip hides the previous one at once, so its send button cannot send the old tip.
-  If no answer has come after 15 minutes, it is shown as failed.
+  While the planner works, the sheet shows how long the tip has waited (from 5 seconds). After 20 seconds it explains that a local model answers one thing at a time and may be in the queue behind the worker, the planner or another program on the PC; a cloud planner says after 90 seconds that it takes longer than usual. **⏹ Stop tippet** (stop the tip) stops the process, so the call also leaves the queue at Ollama; an answer to a stopped tip is thrown away. If no answer has come after 15 minutes, it is shown as failed.
 - **💡 Ønske** (wish) asks for a new feature for the planner, which takes it into the next
   milestone with code, test and documentation. The sheet shows your wishes with status: waiting
   for the next planning, planned in M*n*, done, or deferred with the planner's reason. Waiting

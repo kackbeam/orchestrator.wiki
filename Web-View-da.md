@@ -79,7 +79,10 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   Qwen4 35B · 64k**. Workeren kommer fra opgavens startlinje i loggen (ikon og model), med
   kørslens worker som reserve. På telefonen udelades ordene Planner og Worker, og knapperne
   forsvinder, når den er stoppet. Worker-knappen viser også workerens hastighed på dens seneste
-  modelkald, fx **⚡ 42 tok/s**. Giver live-proxyens opsummering kun kaldet i hele minutter (en
+  modelkald, fx **⚡ 42 tok/s**. Et nyt forsøg med samme model beholder den seneste måling.
+  Findes der ingen måling (en hurtig model med korte svar skriver sjældent i 3 sekunder), vises i
+  stedet modellens nyeste hastighedstest med **≈**, og en hjælpetekst siger, at tallet kommer fra
+  hastighedstesten. Giver live-proxyens opsummering kun kaldet i hele minutter (en
   ældre proxy), anslås hastigheden ud fra det og vises med **≈** foran. Tryk på en knap for at
   skifte: en liste åbner med valgene grupperet efter Claude Code, sky, NVIDIA, Gemini og lokal (for
   workeren: Claude Opus eller Haiku til alle opgaver, alle opgaver i skyen, en lokal model,
@@ -103,7 +106,7 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   med et valgfrit spørgsmål. Svaret viser en kort forklaring, den præcise tekst der sendes til workeren, og to knapper: **📨 Send planlæggerens tip til workeren** sender den med det samme, og kortet ryddes, når den er sendt; **✏️ Rediger først** lægger teksten i beskedfeltet, hvor du kan ændre den, før du sender.
   Planlæggeren kører i baggrunden, og svaret gemmes i `.orch/PLANNER_TIP.json`, som ikke committes.
   Beder du om et nyt tip, skjules det forrige straks, så dets send-knap ikke kan sende det gamle tip.
-  Er svaret ikke kommet efter 15 minutter, vises det som fejlet.
+  Mens planlæggeren arbejder, viser arket, hvor længe tippet har ventet (fra 5 sekunder). Efter 20 sekunder forklarer det, at en lokal model svarer på én ting ad gangen og kan stå i kø bag workeren, planlæggeren eller et andet program på pc'en; en cloud-planlægger siger efter 90 sekunder, at det tager længere tid end normalt. **⏹ Stop tippet** stopper processen, så kaldet også forsvinder fra køen hos Ollama; svar på et stoppet tip smides væk. Er svaret ikke kommet efter 15 minutter, vises det som fejlet.
 - **💡 Ønske** beder planlæggeren om en ny funktion, som den tager med i næste milepæl med kode,
   test og dokumentation. Arket viser dine ønsker med status: venter på næste planlægning,
   planlagt i M*n*, udført, eller udskudt med planlæggerens begrundelse. Ventende og udskudte
