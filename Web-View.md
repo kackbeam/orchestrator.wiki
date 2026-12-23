@@ -160,6 +160,12 @@ and the chosen planner writes the explanation in plain Danish:
   latest events, and the next tasks.
 - **👤 Skal du gøre noget?** (do you need to do anything?): yes if a question waits for you,
   otherwise no – or that the project is stopped.
+- **🧠 Planner and 🛠 Worker at the top of the left panel**: a brain and a gear light up
+  while the planner and the worker work – the brain pulses, the gear turns – with a name and
+  what they are doing and for how long (e.g. **PLANLÆGGER** (planner), **REVIEWER** or
+  **TÆNKER** (thinking) with the planner's text, and **WORKER · arbejder på M1.T2** (working
+  on M1.T2)). While they rest, the cards are dimmed and say *holder fri* (resting). In the
+  folded bar the two cards sit too, and the summary line gets 🧠 and 🛠 when they work.
 
 The planner is asked again when something has happened: a new task, attempt or question, or a
 new event in the log. It is asked at most once a minute, 5 minutes after an event in the log

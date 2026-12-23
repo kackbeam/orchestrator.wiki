@@ -156,6 +156,12 @@ valgte planlægger skriver forklaringen i almindeligt dansk:
   næste opgaver.
 - **👤 Skal du gøre noget?**: ja, hvis et spørgsmål venter på dig, ellers nej – eller at
   projektet er stoppet.
+- **🧠 Planlægger og 🛠 Worker øverst i venstre rude**: en hjerne og et tandhjul lyser op,
+  mens planlæggeren og workeren arbejder – hjernen pulserer, tandhjulet drejer – med navn og
+  hvad de laver, og hvor længe (fx **PLANLÆGGER**, **REVIEWER** eller **TÆNKER** med
+  planlæggerens tekst, og **WORKER · arbejder på M1.T2**). Når de ikke arbejder, er kortene
+  dæmpede og siger *holder fri*. I den sammenfoldede bjælke står de to kort også, og
+  overskriften får 🧠 og 🛠, når de arbejder.
 
 Planlæggeren bliver spurgt igen, når noget er sket: en ny opgave, et nyt forsøg, et spørgsmål
 eller en ny hændelse i loggen. Den spørges højst én gang i minuttet, 5 minutter efter en
