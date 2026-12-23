@@ -186,7 +186,7 @@ et farvet mærke efter slags – læs, ret eller kør – og Ghidra og REA har d
 🧬 rea). Rækker lyser op, når musen er over dem.
 Kontekstandelen vises kun, når den flytter sig (mindst 3 procentpoint, eller ved eller over
 70 %), så en række ens procenter ikke roder loggen til. Workerens resultat (» RESULTAT) vises
-som dens opsummeringstekst i stedet for rå JSON.
+som dens opsummeringstekst i stedet for rå JSON. Linjer fra en subagent bærer 🧩 og subagentens navn.
 
 - Filtrene **Alle / Vigtige / Fejl**; **Fejl** viser antallet af advarsler (gul) og fejl (rød) i den
   viste log.
@@ -217,7 +217,7 @@ Modellen, mens den arbejder, delt i tre:
   den åbnes). Værktøjskald har farvede mærker efter slags (læs, ret, kør); et Ghidra-kald
   vises som 🐉 ghidra med kommandoens argumenter (fx decompile 0x401a20), og læsning af REA's
   overblik som 🧬 rea. Et modelsvar i JSON
-  (fx et review eller en plan) vises som rolig kode med feltnavnene fremhævet, ét fund pr. linje.
+  (fx et review eller en plan) vises som rolig kode med feltnavnene fremhævet, ét fund pr. linje. En subagents modelkald er egne kort, mærket 🧩 med subagentens navn og opgave; dens egen to-do-liste vises ikke som workerens.
   Kortets overskrift bliver stående øverst, mens du ruller, og viser det nyeste værktøjskald i
   runden med samme mærke, så det ses uden at rulle; en lang mappe skæres til den sidste del.
 - **📋 To-do** (højre side) – workerens egen to-do-liste, hvis den har lavet en, ellers planen og
@@ -253,7 +253,7 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
     opgave har en levende linje. Klik på en opgave for at læse mere.
   - **🙋 Dine ønsker**: dem, der er med i milepælen, og dem, der er udsat.
   - **⭐ Workerens karakter**: efter milepælen får hver model, der arbejdede i den, en karakter fra 1 til 10 med et par sætninger om, hvordan det gik, og hvad der kostede ekstra forsøg, plus op til tre plus- og minuspunkter. En linje nedenunder summerer de talte fakta: opgaver, forsøg, fejlede tests, gentagne værktøjskald og værktøjsfejl. En lille tekst siger, hvem der bedømte (*bedømt af Claude* eller *bedømt af DeepSeek*), eller at den er *regnet ud fra tallene*; har ingen reviewet milepælens arbejde, står der *· ingen review af arbejdet*. Slås fra med `ORCH_WORKER_SCORE=0`.
-  - **🧐 Gennemgang af milepælen**: reviewerens opsummering og fund.
+  - **🧐 Gennemgang af milepælen**: reviewerens opsummering og fund. Et fund viser, hvornår det sker (`Sker når: …`).
   - **🕒 Tidslinje**: alle forsøg på en tidsakse, farvet lokal / sky / Claude / fejlet.
 - **En opgave:** dens status i én sætning, dens mål, hvad der kom ud af den, og fund fra
   gennemgangen. **🛠 Tekniske detaljer** har ændringerne, testens udskrift, testkommandoen,

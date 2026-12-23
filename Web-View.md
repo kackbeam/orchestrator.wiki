@@ -189,7 +189,7 @@ coloured chip by kind – read, edit or run; Ghidra and REA have their own (🐉
 – and rows highlight on hover. The context share is
 only shown when it moves (at least 3 points, or at or above 70 %), so a run of identical
 percentages doesn't clutter the log. The worker's result (» RESULTAT) is shown as its summary
-text rather than raw JSON.
+text rather than raw JSON. Lines from a subagent carry 🧩 and the subagent's name.
 
 - Filters **Alle / Vigtige / Fejl** (all / important / errors); **Fejl** shows the number of warnings
   (yellow) and errors (red) in the shown log.
@@ -221,7 +221,7 @@ The model while it works, split in three:
   call shows as 🐉 ghidra with the command's arguments (e.g. decompile 0x401a20), and reading
   REA's overview as 🧬 rea. A model
   answer in JSON (e.g. a review or a plan) is shown as quiet code with the field names
-  highlighted, one finding per line. The card's header stays at the top while you scroll and
+  highlighted, one finding per line. A subagent's model calls are cards of their own, marked 🧩 with the subagent's name and task; its own to-do list is not shown as the worker's. The card's header stays at the top while you scroll and
   shows the newest tool call with the same chip, so it is seen without scrolling; a long
   folder is cut to its last part.
 - **📋 To-do** (right side) – the worker's own to-do list if it made one, otherwise the plan
@@ -257,7 +257,7 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
     has a live line. Click a task to read more.
   - **🙋 Dine ønsker** (your wishes): those that are part of the milestone and those put off.
   - **⭐ Workerens karakter** (the worker's score): after the milestone, each model that worked in it gets a 1–10 score with a few sentences on how it went and what cost extra tries, plus up to three plus and minus points. A line below sums up the counted facts: tasks, attempts, failed tests, repeated tool calls and tool errors. A small label says who judged it (*bedømt af Claude* or *bedømt af DeepSeek*) or that it was calculated from the numbers (*regnet ud fra tallene*); when nobody reviewed the milestone's work it adds *· ingen review af arbejdet* (no review of the work). Off with `ORCH_WORKER_SCORE=0`.
-  - **🧐 Gennemgang af milepælen** (review): the reviewer's summary and findings.
+  - **🧐 Gennemgang af milepælen** (review): the reviewer's summary and findings. A finding shows when it happens (`Sker når: …`).
   - **🕒 Tidslinje** (timeline): every attempt on a time axis, coloured local / cloud / Claude / failed.
 - **A task:** its status in one sentence, its goal, what came out of it and the review findings.
   **🛠 Tekniske detaljer** (technical details) holds the changes, the test output, the test

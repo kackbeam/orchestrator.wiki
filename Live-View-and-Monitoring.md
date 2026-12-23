@@ -60,6 +60,8 @@ Planner calls go to `.orch\logs\planner-*.live.txt`. When a model call's answer 
 circles, the proxy can cut it off and ask again with the guard's tip, inside the same answer
 to the worker (at most twice per model call).
 
+dsh's subagents talk to the model through the same proxy. Their model calls are written to the same live file as cards marked 🧩 subagent <name>: <task>, and the log gets lines when one starts, calls a tool, gets its answer or is cut off (`🧩 subagent <name> …`). Overlapping calls are written one after the other, so they are not mixed, and each call has its own token and time figures.
+
 - The proxy is attached with `--patch .orch\logs\dsh-live.patch.yml`: a copy of your headless
   profile's Ollama section with only the address changed (for Strata, its model is added to
   the copy's Ollama model list). Your own dsh config isn't touched.

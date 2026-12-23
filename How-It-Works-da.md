@@ -50,7 +50,7 @@ flowchart TD
    Efter to milepæle i træk, der mest reparerede tidligere arbejde, får planlæggeren besked om
    at flytte det samlede mål frem i den næste.
 2. **Godkendelse.** Du svarer ja, stop eller skriver rettelser; planlæggeren planlægger igen med dem.
-3. **Udførelse.** Hver opgave kører i en ny worker-session.
+3. **Udførelse.** Hver opgave kører i en ny worker-session. Med dsh-workeren kan workeren sende en hjælper-subagent af sted med sin egen, tomme kontekst til at lede i mange filer; dens kald vises i Log og Live med 🧩, og der kører højst én ad gangen lokalt (op til tre i skyen).
 4. **Test.** Orchestratoren kører selv opgavens test. Workerens egne påstande tæller ikke.
 5. **Review og vagt.** Nye eller ændrede tests bliver gennemgået, så snart de består, af
    DeepSeek, NVIDIA eller en lokal model; [snyd-vagten](Safety-and-the-Cheat-Guard) tjekker
@@ -72,6 +72,8 @@ arbejde:
 - filer, de deler med milepælen, er markeret i diffen, så kun milepælens del gennemgås;
 - revieweren får listen over de commits under "BRUGERENS EGNE COMMITS" og får at vide, at de
   er uden for scope: ingen fund om dem og intet råd om at rulle dem tilbage eller ændre dem.
+
+Revieweren skal sige, hvornår et problem sker; uden et konkret scenarie tæller fundet kun som mindre. Efter diffen får den også de ændrede filer i fuld længde, så vidt der er plads.
 
 Revieweren får også dine stående instrukser, og intet fund må gå imod dem. Dokumentationstrinnet
 får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
@@ -108,6 +110,8 @@ får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
 | Test-reviewet finder vigtige problemer | Testen reviewes, så snart den består, og workeren får fundene med det samme (testbroen afslutter med kode 4); opgaven sendes højst tilbage én gang. |
 | Testen består allerede uden opgavens ændringer (`ORCH_RED_TEST=1`) | Testen viser ikke, at opgaven virker; opgaven går tilbage til workeren én gang med outputtet. |
 | Den lokale model fejler stadig, Claude Code er installeret | Med dsh-workeren kører næste forsøg efter `ORCH_CLAUDE_ESCALATE_AFTER` fejlede forsøg (standard 3) på Claude Code (`claude -p`, dit abonnement) i stedet. `0` slår det fra; indstillingen ligger under ⚙ (0, 2–5). |
+
+Før et nyt forsøg starter, får det en overlevering fra det forrige forsøg, lavet ud fra dets log uden et modelkald: de filer, det rettede og læste (mest brugte først), dets sidste kommandoer, dets sidste ord og hvad der ligger ucommittet nu. Det får besked på at starte med de filer og ikke gentage en løsning, der allerede fejlede. Et forsøg, der blev afbrudt, tæller ikke, og en log fra før opgaven blev startet forfra, bruges ikke.
 
 ### Claude Code som eskalerings-worker
 

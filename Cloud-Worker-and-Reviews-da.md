@@ -134,7 +134,7 @@ Skriver eller ændrer en opgave en test (testkommandoens script, eller `test_*`,
 `check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go` eller en klasse som
 `FooTest.cs`), reviewes testen, så snart den består, mens workeren stadig er på opgaven:
 tester den virkelig "færdig når"? Kan den bestå, mens koden ikke virker? Er den ustabil? Er der
-rester af diagnose? Vigtige fund om programmet går direkte til workeren i samme session
+rester af diagnose? Et fund skal sige, hvornår fejlen sker – hvilket input, hvilken tilstand eller ændring, og hvad der så går galt; uden det tæller det kun som mindre. Vigtige fund om programmet går direkte til workeren i samme session
 (testbroen afslutter så med kode 4), så den kan rette testen og køre igen. Ved opgavens
 slutning sendes opgaven højst tilbage én gang. Fund om, hvordan dokumentation testes, noteres
 kun. Slås fra med `ORCH_REVIEW_TESTS=0`.
@@ -152,7 +152,7 @@ I et reverse engineering-projekt, hvis program analyseres som kildekode, bliver 
 Vigtige fund går direkte til workeren i samme session (testbroen afslutter med kode 4), og opgaven sendes højst tilbage én gang. Workeren må stå fast på en sætning i rapporten: viser koden, at rapporten har ret, lader den sætningen stå og skriver hvorfor i RESULTAT. Et fund, hvis citerede kode ikke findes i det, der blev sendt, noteres kun. Fra som standard; et nyt reverse engineering-projekt, der må bruge skyen, slår det til (`review_reports` i dets indstillinger), og **Brug kun den lokale model** holder det fra.
 
 ### Milepæls-review
-Når milepælens sidste opgave består, reviewes hele milepælens diff. Fundene vises før "planlæg
+Når milepælens sidste opgave består, reviewes hele milepælens diff. Reviewereren skal sige, hvornår et fund sker; uden et konkret scenarie tæller det kun som mindre. Efter diffen får den de ændrede filer i fuld længde, så vidt der er plads, så den kan tjekke et fund mod koden omkring. Fundene vises før "planlæg
 næste?", gemmes i `.orch\logs\review-M<n>.md`, kommer med i dokumentationen, og de vigtige går
 til planlæggeren, så næste milepæl starter med at rette dem. Fund i produktkoden kommer først
 ("ret disse først"). Fund, der kun handler om tests, rapporter eller dokumentation, sendes med

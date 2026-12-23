@@ -49,7 +49,7 @@ flowchart TD
    After two milestones in a row that mostly repaired earlier work, the planner is told to
    move the overall goal forward in the next one.
 2. **Approval.** You answer yes, stop or write corrections; the planner re-plans with them.
-3. **Execution.** Each task runs in a new worker session.
+3. **Execution.** Each task runs in a new worker session. With the dsh worker, the worker can send a helper subagent with its own empty context to look something up in many files; its model calls show in Log and Live with 🧩, and at most one runs at a time locally (up to three in the cloud).
 4. **Test.** The orchestrator runs the task's test itself. The worker's own claims don't count.
 5. **Review and guard.** New or changed tests are reviewed as soon as they pass, by DeepSeek,
    NVIDIA or a local model; the [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. If it
@@ -74,6 +74,8 @@ is not the milestone's work:
   is reviewed;
 - the reviewer gets the list of those commits under "BRUGERENS EGNE COMMITS" and is told they
   are out of scope: no findings about them, and no advice to revert or change them.
+
+The reviewer must say when a problem happens; without a concrete scenario a finding is only minor. After the diff it also gets the changed files in full, as far as there is room.
 
 Your standing instructions are given to the reviewer too, and no finding may contradict them.
 The documentation step also gets the list, so `HANDOVER.md` does not credit your commits to
@@ -111,6 +113,8 @@ the milestone.
 | Test review finds important problems | The test is reviewed as soon as it passes and the worker gets the findings at once (the test bridge exits with code 4); the task is sent back once at most. |
 | Test already passes without the task's changes (`ORCH_RED_TEST=1`) | The test doesn't show that the task works; the task goes back to the worker once with the output. |
 | Local model still failing, Claude Code installed | With the dsh worker, after `ORCH_CLAUDE_ESCALATE_AFTER` failed attempts (default 3) the next attempt runs on Claude Code (`claude -p`, your subscription) instead. `0` turns it off; the setting is under ⚙ (0, 2–5). |
+
+Before a new attempt starts it gets a handover from the previous attempt, made from its log without a model call: the files it changed and read (most used first), its last commands, its last words and what is uncommitted now. It is told to start with those files and not repeat a solution that already failed. An attempt that was cut off does not count, and a log from before the task was started over is not used.
 
 ### Claude Code as escalation worker
 

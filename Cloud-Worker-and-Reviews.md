@@ -138,7 +138,7 @@ If a task writes or changes a test (the test command's script, or `test_*`, `sel
 `check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go` or a class like
 `FooTest.cs`), the test is reviewed as soon as it passes, while the worker is still on
 the task: does it really test "done when"? Could it pass while the code doesn't work? Is it
-flaky? Are there leftovers of diagnostics? Important findings about the program go straight to
+flaky? Are there leftovers of diagnostics? A finding must say when the problem happens – the input, state or change and what then goes wrong; without that it only counts as minor. Important findings about the program go straight to
 the worker in the same session (the test bridge then exits with code 4), so it can fix the
 test and run again. At the end of the task it is sent back once at most. Findings about how
 documentation is tested are only noted. Off with `ORCH_REVIEW_TESTS=0`.
@@ -168,7 +168,7 @@ new reverse engineering project that may use the cloud turns it on (`review_repo
 settings), and **Brug kun den lokale model** (only the local model) keeps it off.
 
 ### Milestone review
-When the milestone's last task passes, the whole milestone diff is reviewed. Findings are
+When the milestone's last task passes, the whole milestone diff is reviewed. The reviewer must say when a finding happens; without a concrete scenario it only counts as minor. After the diff it gets the changed files in full, as far as there is room, to check a finding against the surrounding code. Findings are
 shown before "plan next?", saved in `.orch\logs\review-M<n>.md`, included in the
 documentation, and the important ones go to the planner so the next milestone starts by
 fixing them. Findings in product code come first ("fix these first"). Findings that are only

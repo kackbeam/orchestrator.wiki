@@ -58,6 +58,8 @@ Planlæggerens kald går til `.orch\logs\planner-*.live.txt`. Når et modelkalds
 kan proxyen afbryde det og spørge igen med vagtens tip, i samme svar til workeren (højst to
 gange pr. modelkald).
 
+dsh's subagenter taler med modellen gennem den samme proxy. Deres modelkald skrives til den samme live-fil som kort mærket 🧩 subagent <navn>: <opgave>, og loggen får linjer, når en starter, kalder et værktøj, får sit svar eller bliver afbrudt (`🧩 subagent <navn> …`). Kald, der overlapper, skrives efter hinanden, så de ikke blandes, og hvert kald har sine egne tal for tokens og tid.
+
 - Proxyen kobles på med `--patch .orch\logs\dsh-live.patch.yml`: en kopi af din headless-profils
   Ollama-afsnit, hvor kun adressen er ændret (for Strata føjes dens model til kopiens
   Ollama-modelliste). Din egen dsh-opsætning røres ikke.
