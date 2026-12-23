@@ -113,8 +113,9 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 |---|---|---|
 | `ORCH_BRIDGE_MAX_RUNS` | 20 | Testkørsler uden for sandkassen pr. forsøg |
 | `ORCH_BRIDGE_WAIT_S` | 540 | Sekunder hjælpescriptet venter på en kørsel via broen |
-| `ORCH_VISION_MODEL` | `qwen2.5vl:7b` | Vision-model til billedværktøjet |
-| `ORCH_VISION_MAX` | 15 | Billeder pr. forsøg |
+| `ORCH_VISION_MODEL` | `qwen4-35b-64k` | Vision-model til billedværktøjet (Qwen4 35B) |
+| `ORCH_VISION_MAX` | 15 | Filer pr. forsøg (billeder eller videoer) |
+| `ORCH_VIDEO_FRAMES` | 8 | Enkeltbilleder, en video sendes som |
 
 ## Webside og beskeder
 

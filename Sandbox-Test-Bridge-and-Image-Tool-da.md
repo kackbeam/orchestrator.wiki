@@ -39,26 +39,28 @@ python .orch\logs\bridge\koer_test.py
 > **Midlertidige mapper** i projektets kode skal ligge under `.tmp\` (lavet med
 > `os.makedirs`), ikke `tempfile.mkdtemp`, som laver en låst mappe, sandkassen ikke kan bruge.
 
-## Billedværktøj: beskriv skærmbilleder
+## Billedværktøj: beskriv skærmbilleder og video
 
 Worker-modellerne (Qwen, DeepSeek) kan ikke se billeder. Derfor kan workeren køre:
 
 ```powershell
-python .orch\logs\bridge\se_billede.py <image-file> "<question>"
+python .orch\logs\bridge\se_billede.py <fil> "<spørgsmål>"
 ```
 
-fx på et skærmbillede fra en test. Orchestratoren sender billedet til en lille vision-model og
-returnerer en tekstbeskrivelse: al tekst ordret, layout og farver, og om billedet ser sort, tomt
-eller forkert ud.
+fx på et skærmbillede eller en video fra en test. Orchestratoren sender billedet – eller en
+video som enkeltbilleder – til en vision-model og returnerer en tekstbeskrivelse: al tekst
+ordret, layout og farver, om billedet ser sort, tomt eller forkert ud, og for en video hvad
+der sker og ændrer sig over tid (lyden kan den ikke høre).
 
 | | |
 |---|---|
-| Model | `qwen2.5vl:7b` i Ollama (5,3 GB). Skift med `ORCH_VISION_MODEL`. |
-| Cloud-opgaver | Kører på GPU'en, ca. 4–15 s pr. billede. |
-| Lokale opgaver | Kører på CPU'en (ca. 1,5–2 min pr. billede), så den lokale worker-model kan blive på GPU'en og ikke skal læse sin prompt igen bagefter. |
-| Grænser | Kun filer inde i projektet; højst `ORCH_VISION_MAX` (15) billeder pr. forsøg. |
-| Loglinje | `👁 billede <file> beskrevet af … (GPU/CPU, N s)` |
+| Model | Qwen4 35B (`qwen4-35b-64k`) i Ollama. Skift med `ORCH_VISION_MODEL`. |
+| Allerede indlæst | Har Ollama allerede en Qwen4-variant (fx workerens egen), svarer den som den er. |
+| Strata | Er ingen Qwen4 indlæst, og har Strata grafikkortet, slipper Strata det mens modellen svarer og starter igen bagefter. Skriver Strata stadig, siger værktøjet, at modellen ikke kan indlæses nu, og at du skal prøve igen om lidt. |
+| Video | mp4, webm, mov, avi og mkv læses som `ORCH_VIDEO_FRAMES` (8) enkeltbilleder fordelt over videoen, første og sidste med, uden lyd. Kræver OpenCV (`pip install opencv-python-headless`). |
+| Grænser | Kun filer inde i projektet; et billede højst 25 MB og en video højst 500 MB; højst `ORCH_VISION_MAX` (15) filer pr. forsøg. |
+| Loglinje | `👁 billede <file> beskrevet af <model> (N s)` (eller `video` i stedet for `billede`) |
 
-Billedmodellen bruges kun af billedværktøjet; den står ikke som planlægger eller worker på modellisterne.
+En model, der kun læser billeder (`qwen2.5vl:7b`), står ikke som planlægger eller worker på modellisterne.
 
 Beskrivelsen kan tage fejl i detaljer. Testen afgør stadig, om opgaven bestod.

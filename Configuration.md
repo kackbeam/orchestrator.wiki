@@ -113,8 +113,9 @@ Settings come from three places, strongest first:
 |---|---|---|
 | `ORCH_BRIDGE_MAX_RUNS` | 20 | Test runs outside the sandbox per attempt |
 | `ORCH_BRIDGE_WAIT_S` | 540 | Seconds the helper waits for a bridge run |
-| `ORCH_VISION_MODEL` | `qwen2.5vl:7b` | Vision model for the image tool |
-| `ORCH_VISION_MAX` | 15 | Images per attempt |
+| `ORCH_VISION_MODEL` | `qwen4-35b-64k` | Vision model for the image tool (Qwen4 35B) |
+| `ORCH_VISION_MAX` | 15 | Files per attempt (images or videos) |
+| `ORCH_VIDEO_FRAMES` | 8 | Frames a video is sent as |
 
 ## Web view and notifications
 

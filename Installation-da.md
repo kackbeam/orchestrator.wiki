@@ -13,7 +13,8 @@
 | **En planlægger** | DeepSeek API (standard), NVIDIA NIM, Google Gemini, Claude eller en lokal model i Ollama. |
 
 Valgfrit:
-- [Ollama](https://ollama.com) – lokale worker-modeller og den lille vision-model, som [billedværktøjet](Sandbox-Test-Bridge-and-Image-Tool-da) bruger.
+- [Ollama](https://ollama.com) – lokale worker-modeller og vision-modellen (Qwen4 35B), som [billedværktøjet](Sandbox-Test-Bridge-and-Image-Tool-da) bruger.
+- `opencv-python-headless` – så [billedværktøjet](Sandbox-Test-Bridge-and-Image-Tool-da) kan læse video som enkeltbilleder.
 - [Strata](https://github.com/Niko1221/Strata) – en hurtigere lokal worker (se [Strata som lokal worker](#strata-som-lokal-worker)).
 - [ntfy](https://ntfy.sh) – [push-beskeder](Push-Notifications-da) på telefonen.
 - [Tailscale](https://tailscale.com) – [nå websiden](Remote-Access-with-Tailscale-da) væk hjemmefra.

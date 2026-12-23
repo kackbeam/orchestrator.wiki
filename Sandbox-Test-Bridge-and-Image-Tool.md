@@ -37,26 +37,28 @@ python .orch\logs\bridge\koer_test.py
 > **Temporary folders** in the project's code should live under `.tmp\` (made with
 > `os.makedirs`), not `tempfile.mkdtemp`, which creates a locked folder the sandbox can't use.
 
-## Image tool: describing screenshots
+## Image tool: describing screenshots and video
 
 The worker models (Qwen, DeepSeek) can't see images. So the worker can run:
 
 ```powershell
-python .orch\logs\bridge\se_billede.py <image-file> "<question>"
+python .orch\logs\bridge\se_billede.py <file> "<question>"
 ```
 
-e.g. on a screenshot from a test. The orchestrator sends the image to a small vision model and
-returns a text description: all text verbatim, layout and colours, and whether the image
-looks black, empty or wrong.
+e.g. on a screenshot or a video from a test. The orchestrator sends the image – or a video as
+single frames – to a vision model and returns a text description: all text verbatim, layout
+and colours, whether the image looks black, empty or wrong, and for a video what happens and
+changes over time (the sound is not heard).
 
 | | |
 |---|---|
-| Model | `qwen2.5vl:7b` in Ollama (5.3 GB). Change with `ORCH_VISION_MODEL`. |
-| Cloud tasks | Runs on the GPU, about 4–15 s per image. |
-| Local tasks | Runs on the CPU (about 1.5–2 min per image), so the local worker model can stay on the GPU and doesn't have to re-read its prompt afterwards. |
-| Limits | Only files inside the project; at most `ORCH_VISION_MAX` (15) images per attempt. |
-| Log line | `👁 billede <file> beskrevet af … (GPU/CPU, N s)` |
+| Model | Qwen4 35B (`qwen4-35b-64k`) in Ollama. Change with `ORCH_VISION_MODEL`. |
+| Already loaded | If Ollama already holds a Qwen4 variant (e.g. the worker's own), that one answers as it is. |
+| Strata | If no Qwen4 is loaded and Strata holds the graphics card, Strata lets go of it while the model answers and starts again afterwards. If Strata is still writing, the tool says the model can't be loaded now and to try again in a moment. |
+| Video | mp4, webm, mov, avi and mkv are read as `ORCH_VIDEO_FRAMES` (8) single frames spread over the video, first and last included, without sound. Needs OpenCV (`pip install opencv-python-headless`). |
+| Limits | Only files inside the project; an image at most 25 MB and a video at most 500 MB; at most `ORCH_VISION_MAX` (15) files per attempt. |
+| Log line | `👁 billede <file> beskrevet af <model> (N s)` (or `video` instead of `billede`) |
 
-The vision model is only for the image tool; it is not offered as a planner or worker in the model lists.
+A model that only reads images (`qwen2.5vl:7b`) is not offered as a planner or worker in the model lists.
 
 The description can be wrong in details. The test still decides whether the task passed.
