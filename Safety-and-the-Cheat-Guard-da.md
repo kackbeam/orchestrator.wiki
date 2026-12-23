@@ -11,7 +11,7 @@ igennem ubemærket.
 Workeren kan ikke selv erklære en opgave bestået. Orchestratoren kører opgavens testkommando
 selv, uden for workerens session, og kun en bestået kørsel derfra tæller. Nye eller ændrede
 tests bliver også [reviewet](Cloud-Worker-and-Reviews-da) af den valgte model: DeepSeek,
-NVIDIA eller en lokal.
+NVIDIA, Gemini eller en lokal.
 
 ## Snydevagten
 
@@ -143,11 +143,15 @@ systemprompten er instruktioner.
 ## Sky betyder deling
 
 I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til milepæls- og
-fejl-reviews, den valgte test-reviewer (DeepSeek, NVIDIA eller en lokal model; i reverse engineering-projekter, hvor rapport-reviewet er slået til, sender det også rapporten og de metoder, den nævner), den valgte
-planlægger (DeepSeek som standard, eller NVIDIA NIM med `--planner nvidia`) og den valgte
-cloud-worker (DeepSeek, NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`, eller en model fra
-cloud-modelpuljen). Når snyd-vagten markerer en ændring, læser dens dommer også ændringen:
-planlæggeren, eller Claude når planlæggeren er lokal. Brug `--no-cloud`
+fejl-reviews, den valgte test-reviewer (DeepSeek, NVIDIA, Gemini eller en lokal model; i
+reverse engineering-projekter, hvor rapport-reviewet er slået til, sender det også rapporten
+og de metoder, den nævner), den valgte planlægger (DeepSeek som standard, NVIDIA NIM med
+`--planner nvidia`, eller Google Gemini med `--planner gemini`) og den valgte cloud-worker
+(DeepSeek, NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`, Google Gemini med
+`ORCH_CLOUD_PROVIDER=gemini`, eller en model fra cloud-modelpuljen). På Geminis gratis kvote
+må Google bruge indholdet til at forbedre deres produkter. Når snyd-vagten markerer en
+ændring, læser dens dommer også ændringen: planlæggeren, eller Claude når planlæggeren er
+lokal. Brug `--no-cloud`
 (eller "Kun lokalt" i websidens indstillinger), hvis koden ikke må forlade maskinen, og slå
 **Vagten afgør klare sager selv** fra under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`), når planlæggeren
 er lokal. I et

@@ -5,54 +5,62 @@
 Most tasks can run on a local model. The hardest ones – and reviews – go to a cloud API.
 With Claude Code as the worker for every task (`--worker claude`), the cloud worker is off:
 the milestone and failure reviews use DeepSeek (if `DEEPSEEK_API_KEY` is set and reviews are
-on); the test review can use NVIDIA or a local model instead.
+on); the test review can use NVIDIA, Gemini or a local model instead.
 
 ## Cloud provider
 
 The cloud worker speaks an OpenAI-compatible API. DeepSeek is the default; the cloud worker
 can run on NVIDIA NIM instead (`https://integrate.api.nvidia.com/v1`, key in
-`NVIDIA_API_KEY`), chosen with `ORCH_CLOUD_PROVIDER=nvidia` or under ⚙ in the web view.
-Milestone and failure reviews stay on DeepSeek; the test review can use NVIDIA or a local
-model (see [Test review](#test-review)). The planner can also run on NVIDIA NIM
-(`--planner nvidia`).
+`NVIDIA_API_KEY`), chosen with `ORCH_CLOUD_PROVIDER=nvidia`, or on Google Gemini
+(`https://generativelanguage.googleapis.com/v1beta/openai`, key in `GEMINI_API_KEY`),
+chosen with `ORCH_CLOUD_PROVIDER=gemini`, both also under ⚙ in the web view. Gemini's free
+tier allows few calls a minute: at the minute limit the call waits as long as Google asks
+(at most 3 pauses per call), and when the day's quota is used up the cloud worker and the
+test review move on to DeepSeek. Milestone and failure reviews stay on DeepSeek; the test
+review can use NVIDIA, Gemini or a local model (see [Test review](#test-review)). The
+planner can also run on NVIDIA NIM (`--planner nvidia`) or Gemini (`--planner gemini`).
 An unknown provider needs an explicit
 `ORCH_CLOUD_BASE_URL` and `ORCH_CLOUD_API_KEY_ENV`.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek` or `nvidia` (NVIDIA NIM) |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek`, `nvidia` (NVIDIA NIM) or `gemini` (Google Gemini) |
 | `ORCH_CLOUD_BASE_URL` | by provider | The API's base URL (no trailing `/`) |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
-| `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
-| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA to DeepSeek when NVIDIA is down |
-| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) | The cloud worker's model |
+| `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
+| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA or Gemini to DeepSeek when they are down or Gemini's daily quota is used up |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | The cloud worker's model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call |
 
 Values that only exist in the Windows user environment are read from the registry and copied
 into the environment, so the dsh child gets the key too. A DeepSeek key must start with `sk-`.
-Saved DeepSeek model names (e.g. `deepseek-flash`) are ignored after a switch to another
-provider – pick the new model under ⚙; for NVIDIA the page offers 9 models: GLM 5.3 Flash
-(`z-ai/glm-5.3-flash`), Nemotron 3.5 Super 120B
+Saved model names from another provider (e.g. `deepseek-flash` or `gemini-helium`) are
+ignored after a switch – pick the new model under ⚙; for NVIDIA the page offers 9 models:
+GLM 5.3 Flash (`z-ai/glm-5.3-flash`), Nemotron 3.5 Super 120B
 (`nvidia/nemotron-3.5-super-vl-120b-a12b`; the default), Nemotron 3 Ultra 550B A55B
 (`nvidia/nemotron-3-ultra-550b-a55b`), `poolside/laguna-xs-2.1`,
 `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`,
-`thinkingmachines/inkling-2-mini` and `thinkingmachines/inkling-2-small`. `python
+`thinkingmachines/inkling-2-mini` and `thinkingmachines/inkling-2-small`. For Gemini it
+offers 6 models, with Gemini 3.8 Flash (`gemini-3.8-flash`) as the default: `gemini-helium`,
+`gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` and
+`gemini-3.1-flash-lite`. `python
 orchestrator.py doctor` prints the provider, its base URL and whether the key is set.
 
 ### Automatic fallback to DeepSeek
 
-If the cloud worker is set to NVIDIA and NVIDIA refuses a probe (e.g. a DEGRADED function) or
-two attempts in a row fail to get going, the cloud worker switches to DeepSeek for the rest of
-the run and sends a push. The saved settings are not changed. `ORCH_NO_FALLBACK=1` turns it off.
+If the cloud worker is set to NVIDIA or Gemini and the provider refuses a probe (e.g. a
+DEGRADED function, or Gemini's daily quota used up) or two attempts in a row fail to get
+going, the cloud worker switches to DeepSeek for the rest of the run and sends a push. The
+saved settings are not changed. `ORCH_NO_FALLBACK=1` turns it off.
 
 ### Cloud model pool
 
-Under **Cloud-modelpulje** on the Orchestrator tab you can put cloud models (NVIDIA NIM and
-DeepSeek) in a pool. For each cloud attempt the orchestrator picks the best usable model in
+Under **Cloud-modelpulje** on the Orchestrator tab you can put cloud models (NVIDIA NIM,
+Google Gemini and DeepSeek) in a pool. For each cloud attempt the orchestrator picks the best usable model in
 it: models that are not down first, by their score from the model test rounded to the
 nearest 5 points (the newest result per task, from v2 if the model has any, without stopped
-or down tests), and a slow model last. At equal score the free NVIDIA model beats paid
-DeepSeek; an untested model ranks lowest. A model that fails (or fails a probe) is skipped
+or down tests), and a slow model last. At equal score the free NVIDIA or Gemini model beats
+paid DeepSeek; an untested model ranks lowest. A model that fails (or fails a probe) is skipped
 for 30 minutes (`ORCH_POOL_DOWN_MIN`), and a model measured slower than 8 tokens/s
 (`ORCH_POOL_MIN_TPS`) counts as slow. Switching to another model makes a new proxy and
 patch, as the automatic fallback does. An empty pool, or one where every model is down,
@@ -94,8 +102,8 @@ All of these can also be set under ⚙ in the [web view](Web-View#settings).
 ## Reviews
 
 When the cloud worker is enabled, DeepSeek also reviews. These are plain API calls – a review
-can't change anything in the project. The test review can use NVIDIA or a local model instead,
-and a local model also works with `--no-cloud`.
+can't change anything in the project. The test review can use NVIDIA, Gemini or a local model
+instead, and a local model also works with `--no-cloud`.
 
 ### Test review
 If a task writes or changes a test (the test command's script, or `test_*`, `selftest_*`,
@@ -108,9 +116,9 @@ test and run again. At the end of the task it is sent back once at most. Finding
 documentation is tested are only noted. Off with `ORCH_REVIEW_TESTS=0`.
 
 DeepSeek does it by default. Under ⚙ → Kontrol, or with `ORCH_TEST_REVIEWER`, you pick
-`nvidia` or `local` instead (`nvidia` falls back to DeepSeek when NVIDIA is down, unless
-`ORCH_NO_FALLBACK` is set; `local` works also with `--no-cloud`). Waiting for the review does
-not count in the worker's time limit.
+`nvidia`, `gemini` or `local` instead (`nvidia` and `gemini` fall back to DeepSeek when they
+are down, or Gemini's daily quota is used up, unless `ORCH_NO_FALLBACK` is set; `local` works
+also with `--no-cloud`). Waiting for the review does not count in the worker's time limit.
 
 ### Report review
 In a reverse engineering project whose program is analysed as source code, the analysis
@@ -217,9 +225,10 @@ Rough numbers with `deepseek-flash`:
 | A whole milestone, everything in the cloud | $0.20 – $1 |
 
 After every cloud call the orchestrator prints tokens and an estimated price (with DeepSeek
-from its price page, including cheaper off-peak hours). No price is estimated for NVIDIA: it
-is shown as $0.00 (see the API's own usage page), and `ORCH_CLOUD_PRICES` does not apply.
-Override or add DeepSeek prices with
+from its price page, including cheaper off-peak hours). No price is estimated for NVIDIA or
+Gemini: it is shown as $0.00 (see the API's own usage page; with a Gemini key in a project
+with billing, Google charges for the calls and only its usage page knows), and
+`ORCH_CLOUD_PRICES` does not apply. Override or add DeepSeek prices with
 `ORCH_CLOUD_PRICES`, a JSON object like `{"flash": [cache hit, cache miss, output]}` in
 USD per 1M tokens; the model name is matched by substring, with `flash` and `pro` as
 fallbacks. Everything is logged in

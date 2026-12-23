@@ -81,7 +81,7 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   forsvinder, når den er stoppet. Worker-knappen viser også workerens hastighed på dens seneste
   modelkald, fx **⚡ 42 tok/s**. Giver live-proxyens opsummering kun kaldet i hele minutter (en
   ældre proxy), anslås hastigheden ud fra det og vises med **≈** foran. Tryk på en knap for at
-  skifte: en liste åbner med valgene grupperet efter Claude Code, sky, NVIDIA og lokal (for
+  skifte: en liste åbner med valgene grupperet efter Claude Code, sky, NVIDIA, Gemini og lokal (for
   workeren: Claude Opus eller Haiku til alle opgaver, alle opgaver i skyen, en lokal model,
   eller en lokal model med skyen som reserve). Valget gemmes
   med det samme og bruges fra næste opgave; den opgave, der kører, gøres færdig først. Hver
@@ -258,7 +258,7 @@ Viser, hvad workeren får besked om. På en bred skærm står kortene ved siden 
 - **Ekstra regler til workeren** – dine egne regler, gemt med indstillingerne (`worker_extra_rules`, højst 4000 tegn) og sat sidst i prompten til hvert worker-forsøg fra det næste forsøg. Et forsøg, der kører nu, bruger de gamle regler.
 - **🎓 Lærte regler** – regler, som worker-modellen har "lært" ud fra sine egne svagheder. Når test-reviewet, eller rapport-reviewet i reverse engineering-projekter, bliver ved med at sende modellens opgaver tilbage for den samme slags fejl (mindst tre opgaver fra to milepæle), foreslår en dommer en kort regel mod den mest udbredte slags; den må skærpe en af workerens faste regler (vist med **Skærper en fast regel**), og en regel, der nævner en fil, et navn eller en milepæl fra et enkelt projekt, afvises. Ellers foreslår en dommer en kort regel, når den samme svaghed går igen i mindst to milepæles karakter-review. En opgave tæller også som sendt tilbage, når workeren fik fundene, mens den stadig var på opgaven, og rettede dem. Forslaget venter, til du godkender det med **✔ Brug**, retter det med **✎ Ret** eller afviser det med **✕ Afvis**. En afvist regel foreslås ikke igen og kan bruges alligevel med **↩ Brug alligevel**; en godkendt regel kan fjernes med **✕ Fjern**. Reglerne hører til modellen, ikke projektet, og bruges fra næste forsøg i alle projekter, uanset kontekststørrelse (kontekststørrelsen i en lokal models navn betyder ikke noget); en regel fra test-reviewene viser, hvor mange opgaver der blev sendt tilbage før og efter den blev godkendt, og den anden slags viser modellens gennemsnitskarakter før og efter. Et mærke på fanen viser, hvor mange forslag der venter. Højst 8 godkendte regler pr. model. Slås fra under ⚙ → Kontrol.
 - **Kørsel og budget** (i grupperne **Grænser**, **Sky** og **Review**) – **Worker-timeout (minutter)**: hvor længe en worker må køre på ét forsøg, før det stoppes (5–600; standard 150 min for dsh og 90 min for Hermes). **Dagsbudget for DeepSeek ($)**: dagligt budget til DeepSeek (0–1000; tomt = intet loft); når det er brugt, kører resten af døgnet lokalt, og det tæller alle projekter. **Review af milepæl**, **Review af tests** og **Review af rapporter** (review af analyserapporterne i reverse engineering-projekter): Til eller Fra (standard Standard = Til; rapport-review er Fra som standard, men Til i nye reverse engineering-projekter, der må bruge skyen, og vigtige fund går til workeren én gang). **Karakter til workeren**: Claude, DeepSeek eller Fra (standard Claude); efter hver milepæl får worker-modellen et kort review og 1–10, og kan dommeren ikke svare, regnes karakteren ud fra tallene. **Lærte regler**: Til eller Fra (standard Til); foreslår en regel, når test-reviewet bliver ved med at sende modellens opgaver tilbage for den samme slags fejl, eller når den samme svaghed går igen i worker-modellens reviews, og bruger de godkendte regler i projektet. Kræver test-review eller karakter til workeren. Fra: ingen forslag, og reglerne bruges ikke her. **Højst ☁-opgaver pr. milepæl**: 0–50; standard 4. **Cloud-worker**: Til, Fra eller Kun sky; Til sender de svære opgaver og opgaven efter 2 fejl til skyen og koster API-kredit. **Cloud-tænkning**: Fra, Lav, Høj eller Maks (standard Høj). **Claude som worker efter fejl**: Aldrig, 2–5 (standard 3); efter så mange fejlede forsøg kører næste forsøg på Claude Code på dit abonnement. **Gem kørsel** gemmer dem alle, og de bruges fra næste opgave.
-- **Cloud-modelpulje** – de cloud-modeller, orchestratoren vælger imellem til cloud-opgaver. Hver model viser udbyder, tilstand (**klar**, **langsom** eller **nede**), test-point, hastighed og, når den er nede, fejlen; **▲ ▼** flytter den, og **✕** fjerner den. Tilføj en med en udbyder (**NVIDIA (gratis)** eller **DeepSeek (betalt)**) og et modelnavn, tryk **Tilføj**, og gem med **Gem pulje**. For hver cloud-opgave tager orchestratoren den bedste: modeller, der ikke er nede, først, efter test-point afrundet til nærmeste 5, gratis NVIDIA før betalt DeepSeek ved lige point; en model, der fejler, springes over i 30 min., og en langsom model bruges sidst. Højst 20 modeller; en tom liste (eller alle nede) bruger den valgte cloud-model.
+- **Cloud-modelpulje** – de cloud-modeller, orchestratoren vælger imellem til cloud-opgaver. Hver model viser udbyder, tilstand (**klar**, **langsom** eller **nede**), test-point, hastighed og, når den er nede, fejlen; **▲ ▼** flytter den, og **✕** fjerner den. Tilføj en med en udbyder (**NVIDIA (gratis)**, **Gemini (gratis kvote)** eller **DeepSeek (betalt)**) og et modelnavn, tryk **Tilføj**, og gem med **Gem pulje**. For hver cloud-opgave tager orchestratoren den bedste: modeller, der ikke er nede, først, efter test-point afrundet til nærmeste 5, gratis NVIDIA eller Gemini før betalt DeepSeek ved lige point; en model, der fejler, springes over i 30 min., og en langsom model bruges sidst. Højst 20 modeller; en tom liste (eller alle nede) bruger den valgte cloud-model.
 - **Workerens faste regler** – sådan står reglerne i koden. `{CTX}` er workerens kontekstvindue, `{USABLE}` ca. 70 % af det; orchestratoren indsætter de rigtige tal.
 - **Prompt for et worker-forsøg** – de seneste gemte worker-prompts, én pr. forsøg (hvert forsøg starter med ny, tom kontekst). Hvert forsøg viser også hvilken worker og model det fik, og et mærke **⇄ model skiftet**, hvis modellen er skiftet siden sidste forsøg. Tryk på et for at se den præcise prompt, det fik, og oplysningerne om forsøget: worker, model, kontekststørrelse, ny tom kontekst, om det er efter en fejl, og hvad modellen er skiftet fra. På en bred skærm åbner prompten ved siden af listen.
 
@@ -278,25 +278,33 @@ Et filtræ til venstre og en læsevisning til højre. Træet viser dokumentation
 **🖥 System**, plus **Alle**; siden husker valget.
 
 Planlæggeren og workeren (med deres modeller) vælges med de to knapper øverst på siden;
-begge kan også sættes under ⚙. Under ⚙ vælger du planlæggeren (DeepSeek, Claude, NVIDIA eller
-lokal) og Claude-modellen til planlæggeren (Opus, Sonnet eller Haiku; standard er den model,
+begge kan også sættes under ⚙. Under ⚙ vælger du planlæggeren (DeepSeek, Claude, NVIDIA,
+Gemini eller lokal) og Claude-modellen til planlæggeren (Opus, Sonnet eller Haiku; standard er den model,
 Claude Code selv står til), workeren (dsh, Hermes eller Claude, og
 for Claude Opus eller Haiku), cloud-workeren (til / fra / kun sky) og dens udbyder, den lokale
 model til Hermes, cloud-workerens model, planlægger-modellen til DeepSeek og til en lokal
 model, tænkeniveau i skyen, højst antal ☁-opgaver pr. milepæl, reviews, worker-timeout og
 hvornår en lang opgave sender besked. Tryk så **Gem**.
 
-Cloud-workerens udbyder er DeepSeek eller NVIDIA NIM. Planlæggeren har sit eget valg
-(DeepSeek, NVIDIA, Claude eller lokal), både under ⚙ og i planlægger-knappen øverst, mens et
-projekt kører. Med NVIDIA kommer planlæggerens model fra NVIDIA-modellerne, med Nemotron 3.5
-Super 120B som standard. Med Claude kører den via Claude Code CLI på dit abonnement, og du
-kan vælge Opus, Sonnet eller Haiku under **Claude-model som planlægger** (standard: den model,
-Claude Code selv står til). Med Claude som worker til alle opgaver bruges DeepSeek kun til
-reviews. Milepæls- og fejl-reviews bruger DeepSeek; under **Hvem laver test- og rapport-review** kan du vælge NVIDIA eller en lokal model i stedet, og en lokal virker også med `--no-cloud`. Under ⚙ → Kontrol er **Vagten afgør klare sager selv** slået til som standard og kan slås fra, så vagten altid spørger dig. Under ⚙ kan du også vælge, efter hvor mange fejlede
-forsøg (0, 2–5; standard 3) Claude Code tager over som worker; den bruger modellen, der er
-valgt under **Claude-model som planlægger**. Listen over cloud-modeller følger den valgte udbyder (NVIDIA: 9
-modeller, bl.a. GLM 5.3 Flash, Nemotron 3.5 Super 120B og Nemotron 3 Ultra 550B A55B), og
-standarden følger også med; en DeepSeek-model, der er gemt før et skift, bruges ikke.
+Cloud-workerens udbyder er DeepSeek, NVIDIA NIM eller Google Gemini. Planlæggeren har sit
+eget valg (DeepSeek, NVIDIA, Gemini, Claude eller lokal), både under ⚙ og i
+planlægger-knappen øverst, mens et projekt kører. Med NVIDIA kommer planlæggerens model fra
+NVIDIA-modellerne, med Nemotron 3.5 Super 120B som standard; med Gemini kommer den fra
+Gemini-modellerne (Gemini 3.8 Flash som standard), som har en gratis kvote med loft pr. minut
+og pr. dag. Med Claude kører den via Claude Code CLI på dit abonnement, og du kan vælge Opus,
+Sonnet eller Haiku under **Claude-model som planlægger** (standard: den model, Claude Code
+selv står til). Med Claude som worker til alle opgaver bruges DeepSeek kun til reviews.
+Milepæls- og fejl-reviews bruger DeepSeek; under **Hvem laver test- og rapport-review** kan
+du vælge NVIDIA, Gemini eller en lokal model i stedet, og en lokal virker også med
+`--no-cloud`. Gemini venter ved minutgrænsen og falder tilbage til DeepSeek, når den er nede,
+eller dagens kvote er brugt op, med mindre `ORCH_NO_FALLBACK` er sat. Under ⚙ → Kontrol er
+**Vagten afgør klare sager selv** slået til som standard og kan slås fra, så vagten altid
+spørger dig. Under ⚙ kan du også vælge, efter hvor mange fejlede forsøg (0, 2–5; standard 3)
+Claude Code tager over som worker; den bruger modellen, der er valgt under **Claude-model
+som planlægger**. Listen over cloud-modeller følger den valgte udbyder (NVIDIA: 9 modeller,
+bl.a. GLM 5.3 Flash, Nemotron 3.5 Super 120B og Nemotron 3 Ultra 550B A55B; Gemini: 6
+modeller), og standarden følger også med; en model, der er gemt fra en anden udbyder før et
+skift, bruges ikke.
 
 - Forvalg: **Kun lokalt**, **Standard**, **Maks kvalitet**. De sætter også planlæggeren.
 - Modelvælgeren viser kontekststørrelse, parametre, størrelse på disken, om modellen er i
@@ -326,7 +334,7 @@ standarden følger også med; en DeepSeek-model, der er gemt før et skift, brug
 ### Hastighedstest
 
 Under ⚙, under modeltesten, står kortet **⚡ Hvor hurtig er modellen nu?**. Vælg en model
-(gratis NVIDIA eller betalt DeepSeek) og tryk **⚡ Test nu**: den sender den samme tekstopgave
+(gratis NVIDIA, Google Gemini med gratis kvote eller betalt DeepSeek) og tryk **⚡ Test nu**: den sender den samme tekstopgave
 3 gange og måler tokens pr. sekund. Mens testen kører, viser kortet et snurrende hjul, uret og
 modellens navn, og hvilken kørsel den er på; **⛔ Stop** stopper den. Svarer modellen ikke inden
 for 90 sekunder, stopper testen selv. Resultatet viser tokens/s, hvor lang tid det første ord
@@ -345,9 +353,10 @@ næste automatiske test først er 8 timer efter. Er en modeltest eller en anden 
 i gang, venter den. Slår du fluebenet fra, husker den, hvornår den sidst testede.
 
 Kortet **⚡ Hastighedstest af flere modeller** nedenfor måler, hvor hurtigt
-modeller skriver. Sæt flueben ved cloud-modellerne (DeepSeek Flash og NVIDIA-modellerne) og/eller
-vælg en lokal Ollama-model, vælg 1, 2, 3 eller 5 kørsler pr. model og tryk **⚡ Start
-hastighedstest**. Hver model får samme tekstopgave uden værktøjer og uden bedømmelse.
+modeller skriver. Sæt flueben ved cloud-modellerne (DeepSeek Flash, NVIDIA-modellerne og
+Gemini-modellerne; Gemini-modellerne er ikke sat til fra start, fordi deres gratis kvote er
+lille) og/eller vælg en lokal Ollama-model, vælg 1, 2, 3 eller 5 kørsler pr. model og tryk
+**⚡ Start hastighedstest**. Hver model får samme tekstopgave uden værktøjer og uden bedømmelse.
 Resultatlisten viser gennemsnitlig tokens/s og svartid pr. model (de sidste 20 kørsler for hver)
 med en bjælke, antal kørsler og eventuelle fejl. **⛔ Stop hastighedstesten** stopper den. En
 model, der ikke svarer inden for 90 sekunder, tæller som en fejlet kørsel, og dens resterende
@@ -417,8 +426,9 @@ den her browser viser.
 vælger én eller flere programfiler (op til 20; Ctrl+klik; de skal være af samme slags), skriver hvad du vil vide, eventuelt giver projektet et navn, vælger en
 arbejdsmappe under **Arbejdsmappe** (hver analyse får sin egen undermappe i den), vælger
 planlæggeren under **Planlægger** (DeepSeek, Claude med Opus, Sonnet eller Haiku, en
-NVIDIA-model eller den lokale model), vælger workeren under **Worker** (DeepSeek Flash, Claude
-med Opus eller Haiku, en NVIDIA-model eller en lokal model) og sætter flueben ved **Brug kun
+NVIDIA-model, en Gemini-model eller den lokale model), vælger workeren under **Worker**
+(DeepSeek Flash, Claude med Opus eller Haiku, en NVIDIA-model, en Gemini-model eller en lokal
+model) og sætter flueben ved **Brug kun
 den lokale model, så intet af koden sendes til skyen**; det låser planlæggeren til den lokale
 model og viser kun lokale modeller til workeren. Filtypen vælger
 værktøjerne, og et manglende værktøj har en **⬇ Hent**-knap; **📂 Browse** åbner filvinduet på

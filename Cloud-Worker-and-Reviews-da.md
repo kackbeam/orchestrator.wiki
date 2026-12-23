@@ -5,52 +5,60 @@
 De fleste opgaver kan køre på en lokal model. De sværeste – og reviews – går til et cloud-API.
 Med Claude Code som worker til alle opgaver (`--worker claude`) er cloud-workeren slået fra:
 DeepSeek bruges så kun til reviews (hvis `DEEPSEEK_API_KEY` er sat, og reviews er slået til);
-test-reviewet kan i stedet bruge NVIDIA eller en lokal model.
+test-reviewet kan i stedet bruge NVIDIA, Gemini eller en lokal model.
 
 ## Cloud-udbyder
 
 Cloud-workeren taler et OpenAI-kompatibelt API. DeepSeek er standard; cloud-workeren kan i
 stedet køre på NVIDIA NIM (`https://integrate.api.nvidia.com/v1`, nøgle i `NVIDIA_API_KEY`),
-valgt med `ORCH_CLOUD_PROVIDER=nvidia` eller under ⚙ på websiden. Milepæls- og fejl-reviews
-bliver på DeepSeek; test-reviewet kan bruge NVIDIA eller en lokal model (se
-[Test-review](#test-review)). Planlæggeren kan også køre på NVIDIA NIM (`--planner nvidia`). En ukendt udbyder
+valgt med `ORCH_CLOUD_PROVIDER=nvidia`, eller på Google Gemini
+(`https://generativelanguage.googleapis.com/v1beta/openai`, nøgle i `GEMINI_API_KEY`),
+valgt med `ORCH_CLOUD_PROVIDER=gemini`, begge også under ⚙ på websiden. Geminis gratis kvote
+tillader få kald pr. minut: ved minutgrænsen venter kaldet, så længe Google beder om (højst
+3 pauser pr. kald), og er dagens kvote brugt op, går cloud-workeren og test-reviewet videre
+til DeepSeek. Milepæls- og fejl-reviews bliver på DeepSeek; test-reviewet kan bruge NVIDIA,
+Gemini eller en lokal model (se [Test-review](#test-review)). Planlæggeren kan også køre på
+NVIDIA NIM (`--planner nvidia`) eller Gemini (`--planner gemini`). En ukendt udbyder
 kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
 
 | Variabel | Standard | Betydning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek` eller `nvidia` (NVIDIA NIM) |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek`, `nvidia` (NVIDIA NIM) eller `gemini` (Google Gemini) |
 | `ORCH_CLOUD_BASE_URL` | efter udbyder | API'ets basis-URL (uden `/` til sidst) |
 | `ORCH_CLOUD_API_KEY` | | Nøglen direkte, i stedet for miljøvariablen |
-| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Variablen med nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
-| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA til DeepSeek, når NVIDIA er nede |
-| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) | Cloud-workerens model |
+| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Variablen med nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
+| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA eller Gemini til DeepSeek, når de er nede, eller Geminis dagskvote er brugt op |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud-workerens model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. kald |
 
 Værdier, der kun findes i Windows' brugermiljø, læses fra registreringsdatabasen og kopieres ind
 i miljøet, så dsh-processen også får nøglen. En DeepSeek-nøgle skal starte med `sk-`. Gemte
-DeepSeek-modelnavne (fx `deepseek-flash`) ignoreres efter skift til en anden udbyder – vælg den
-nye model under ⚙; for NVIDIA tilbyder siden 9 modeller: GLM 5.3 Flash (`z-ai/glm-5.3-flash`),
-Nemotron 3.5 Super 120B (`nvidia/nemotron-3.5-super-vl-120b-a12b`; standard), Nemotron 3 Ultra
-550B A55B (`nvidia/nemotron-3-ultra-550b-a55b`), `poolside/laguna-xs-2.1`,
-`moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`,
-`thinkingmachines/inkling-2-mini` og `thinkingmachines/inkling-2-small`. `python
+modelnavne fra en anden udbyder (fx `deepseek-flash` eller `gemini-helium`) ignoreres efter
+skift – vælg den nye model under ⚙; for NVIDIA tilbyder siden 9 modeller: GLM 5.3 Flash
+(`z-ai/glm-5.3-flash`), Nemotron 3.5 Super 120B (`nvidia/nemotron-3.5-super-vl-120b-a12b`;
+standard), Nemotron 3 Ultra 550B A55B (`nvidia/nemotron-3-ultra-550b-a55b`),
+`poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`,
+`stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` og
+`thinkingmachines/inkling-2-small`. For Gemini tilbyder den 6 modeller med Gemini 3.8 Flash
+(`gemini-3.8-flash`) som standard: `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`,
+`gemini-3.5-flash-lite` og `gemini-3.1-flash-lite`. `python
 orchestrator.py doctor` skriver udbyderen, dens basis-URL og om nøglen er sat.
 
 ### Automatisk skift til DeepSeek
 
-Er cloud-workeren sat til NVIDIA, og afviser NVIDIA et prøvekald (fx en DEGRADED-funktion),
-eller kommer to forsøg i træk ikke i gang, skifter cloud-workeren til DeepSeek resten af
-kørslen og sender en push-besked. De gemte indstillinger ændres ikke. `ORCH_NO_FALLBACK=1`
-slår det fra.
+Er cloud-workeren sat til NVIDIA eller Gemini, og afviser udbyderen et prøvekald (fx en
+DEGRADED-funktion, eller Geminis dagskvote er brugt op), eller kommer to forsøg i træk ikke
+i gang, skifter cloud-workeren til DeepSeek resten af kørslen og sender en push-besked. De
+gemte indstillinger ændres ikke. `ORCH_NO_FALLBACK=1` slår det fra.
 
 ### Cloud-modelpulje
 
-Under **Cloud-modelpulje** på Orchestrator-fanen kan du lægge cloud-modeller (NVIDIA NIM og
-DeepSeek) i en pulje. For hvert cloud-forsøg vælger orchestratoren den bedste brugbare model
+Under **Cloud-modelpulje** på Orchestrator-fanen kan du lægge cloud-modeller (NVIDIA NIM,
+Google Gemini og DeepSeek) i en pulje. For hvert cloud-forsøg vælger orchestratoren den bedste brugbare model
 i den: modeller, der ikke er nede, først, efter deres point fra modeltesten afrundet til
 nærmeste 5 (nyeste resultat pr. opgave, fra v2 hvis modellen har nogen, uden stoppede eller
-nede tests), og en langsom model sidst. Ved lige point vinder den gratis NVIDIA-model over
-betalt DeepSeek; en model, der ikke er testet, står lavest. En model, der fejler (eller
+nede tests), og en langsom model sidst. Ved lige point vinder den gratis NVIDIA- eller
+Gemini-model over betalt DeepSeek; en model, der ikke er testet, står lavest. En model, der fejler (eller
 fejler et prøvekald), springes over i 30 min. (`ORCH_POOL_DOWN_MIN`), og en model, der er
 målt langsommere end 8 tokens/s (`ORCH_POOL_MIN_TPS`), tæller som langsom. Skift til en
 anden model laver en ny proxy og patch, som det automatiske skift også gør. En tom pulje,
@@ -90,8 +98,8 @@ Alle disse kan også sættes under ⚙ på [websiden](Web-View-da).
 ## Reviews
 
 Når cloud-workeren er slået til, reviewer DeepSeek også. Det er almindelige API-kald – et review
-kan ikke ændre noget i projektet. Test-reviewet kan i stedet bruge NVIDIA eller en lokal model,
-og en lokal model virker også med `--no-cloud`.
+kan ikke ændre noget i projektet. Test-reviewet kan i stedet bruge NVIDIA, Gemini eller en
+lokal model, og en lokal model virker også med `--no-cloud`.
 
 ### Test-review
 Skriver eller ændrer en opgave en test (testkommandoens script, eller `test_*`, `selftest_*`,
@@ -104,9 +112,10 @@ slutning sendes opgaven højst tilbage én gang. Fund om, hvordan dokumentation 
 kun. Slås fra med `ORCH_REVIEW_TESTS=0`.
 
 DeepSeek laver det som standard. Under ⚙ → Kontrol, eller med `ORCH_TEST_REVIEWER`, vælger du
-`nvidia` eller `local` i stedet (`nvidia` falder tilbage til DeepSeek, når NVIDIA er nede, med
-mindre `ORCH_NO_FALLBACK` er sat; `local` virker også med `--no-cloud`). Ventetiden på reviewet
-tæller ikke med i workerens tidsgrænse.
+`nvidia`, `gemini` eller `local` i stedet (`nvidia` og `gemini` falder tilbage til DeepSeek,
+når de er nede, eller Geminis dagskvote er brugt op, med mindre `ORCH_NO_FALLBACK` er sat;
+`local` virker også med `--no-cloud`). Ventetiden på reviewet tæller ikke med i workerens
+tidsgrænse.
 
 ### Rapport-review
 I et reverse engineering-projekt, hvis program analyseres som kildekode, bliver analyserapporterne også gennemgået, når `ORCH_REVIEW_REPORTS=1`. Projektets `tests/check_report.py` beviser kun, at et citeret stykke kode findes, ikke at forklaringen er rigtig: her sendes rapporten og de metoder, den nævner, til den samme reviewer som test-reviewet, som tjekker, om en sætning modsiger den viste kode, er uden støtte i den, eller udelader et punkt, opgaven beder om. Kun filer under `work/source` sendes. En rapport uden kode at sammenligne med sendes ikke, og højst 3 rapporter pr. opgave gennemgås.
@@ -199,8 +208,10 @@ Grove tal med `deepseek-flash`:
 | En hel milepæl, alt i skyen | $0,20 – $1 |
 
 Efter hvert cloud-kald skriver orchestratoren tokens og en anslået pris (for DeepSeek ud fra
-dens prisside, inklusive billigere timer uden for spidsbelastning). For NVIDIA anslås ingen pris:
-den vises som $0,00 (se API'ets egen forbrugsside), og `ORCH_CLOUD_PRICES` gælder ikke. Overstyr
+dens prisside, inklusive billigere timer uden for spidsbelastning). For NVIDIA og Gemini
+anslås ingen pris: den vises som $0,00 (se API'ets egen forbrugsside; med en Gemini-nøgle i et
+projekt med betaling tager Google penge for kaldene, og kun dens forbrugsside ved det), og
+`ORCH_CLOUD_PRICES` gælder ikke. Overstyr
 eller tilføj DeepSeek-priser med `ORCH_CLOUD_PRICES`, et JSON-objekt som
 `{"flash": [cache hit, cache miss, output]}` i USD pr. 1M tokens; modelnavnet matches på en
 delstreng, med `flash` og `pro` som reserve. Alt logges i `.orch\logs\cloud-usage.jsonl`;

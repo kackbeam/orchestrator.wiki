@@ -11,7 +11,7 @@ through unnoticed.
 The worker can't declare a task passed. The orchestrator runs the task's test command
 itself, outside the worker's session, and only a pass from that run counts. New or changed
 tests are also [reviewed](Cloud-Worker-and-Reviews#test-review) by the chosen model:
-DeepSeek, NVIDIA or a local one.
+DeepSeek, NVIDIA, Gemini or a local one.
 
 ## The cheat guard
 
@@ -143,12 +143,15 @@ system prompt are instructions.
 ## Cloud means sharing
 
 In cloud tasks and reviews, the project's code is sent to the cloud API: DeepSeek for
-milestone and failure reviews, the chosen test reviewer (DeepSeek, NVIDIA or a local model; in reverse engineering projects where report review is on, this also sends the report and the methods it names),
-the chosen planner (DeepSeek by default, or NVIDIA NIM with `--planner nvidia`) and the chosen
-cloud worker (DeepSeek, NVIDIA NIM with
-`ORCH_CLOUD_PROVIDER=nvidia`, or a model from the cloud model pool). When the cheat guard
-flags a change, its judge reads the change too: the planner, or Claude when the planner is
-local. Use `--no-cloud` (or
+milestone and failure reviews, the chosen test reviewer (DeepSeek, NVIDIA, Gemini or a local
+model; in reverse engineering projects where report review is on, this also sends the report
+and the methods it names), the chosen planner (DeepSeek by default, NVIDIA NIM with
+`--planner nvidia`, or Google Gemini with `--planner gemini`) and the chosen cloud worker
+(DeepSeek, NVIDIA NIM with `ORCH_CLOUD_PROVIDER=nvidia`, Google Gemini with
+`ORCH_CLOUD_PROVIDER=gemini`, or a model from the cloud model pool). On Gemini's free quota
+Google may use the content to improve its products. When the cheat guard flags a change, its
+judge reads the change too: the planner, or Claude when the planner is local. Use
+`--no-cloud` (or
 "Kun lokalt" in the web settings) if the code must not leave the machine, and turn
 **Vagten afgør klare sager selv** off under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`) when the planner
 is local. In a

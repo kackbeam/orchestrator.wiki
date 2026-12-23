@@ -14,9 +14,11 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 2. Choose the model: a cloud model, Claude (planner only) or one of your local Ollama models.
    For Claude you can pick the standard model, Opus, Sonnet or Haiku. Every entry in the list
    says whether it is tested as *planlægger* (planner) or *worker*.
-   The cloud choices are DeepSeek (models from `/models`) and 9 NVIDIA NIM models (GLM 5.3
+   The cloud choices are DeepSeek (models from `/models`), 9 NVIDIA NIM models (GLM 5.3
    Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B among
-   them), whichever cloud worker is chosen under ⚙. Each local
+   them) and 6 Google Gemini models (`gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`,
+   `gemini-3.6-flash`, `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`), whichever cloud
+   worker is chosen under ⚙. Each local
    model shows how much of it fits on the GPU – 🟢 all on the GPU, 🟡 partly, 🔴 mostly
    in RAM (⚪ unknown) – and the label says *helt på GPU* (all on the GPU) or the share on the
    GPU; a `~` means it is estimated from model size and context, otherwise it is measured. If
@@ -24,7 +26,7 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 3. Press **🧪 Hurtig test** (quick: the first task only) or **🧪 Fuld test** (full: every
    case – three planner cases, three worker cases).
 4. Follow the progress bar and the last log lines. The progress card names the model with where
-   it runs: **🖥 Lokal**, **☁ NVIDIA** or **🟠 Claude**. While the test runs, the model's output
+   it runs: **🖥 Lokal**, **☁ NVIDIA**, **☁ Google** or **🟠 Claude**. While the test runs, the model's output
    and reasoning are shown in a big window (60 % of the screen) with the newest content of the
    `*.live.txt` for the running case; it scrolls along by itself. A planner test streams too,
    so the planner's thoughts and answer show in the window as they come. While the model is still
@@ -166,7 +168,9 @@ change.
 - **Cost.** Planner tests with DeepSeek cost a few cents; local tests are free apart from the
   judge. Planner tests on NVIDIA NIM need `NVIDIA_API_KEY`, use the same NVIDIA planner as
   `--planner nvidia` (Nemotron 3.5 Super 120B by default), and as with the NVIDIA cloud worker
-  no cost is estimated.
+  no cost is estimated. Planner tests on Gemini need `GEMINI_API_KEY`, use the same Gemini
+  planner as `--planner gemini` (Gemini 3.8 Flash by default), have a free quota with limits
+  per minute and per day, and no cost is estimated.
 - **A model that is down.** If a cloud run gives no tokens at all and a quick probe shows
   the model doesn't answer (e.g. an HTTP error), the result is marked **⛔ nede, ikke målt**
   (down, not measured) and left out of the leaderboard's average instead of counting as 0
@@ -189,16 +193,19 @@ change.
 ```powershell
 python bench.py planner --kind deepseek                          # DeepSeek planner, quick
 python bench.py planner --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
+python bench.py planner --kind gemini --model gemini-3.8-flash
 python bench.py planner --kind local --model qwen4-35b-64k --cases full
 python bench.py planner --kind claude
 python bench.py planner --kind claude --model opus               # standard, opus, sonnet or haiku
 python bench.py worker  --kind cloud                             # DeepSeek cloud worker
 python bench.py worker  --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
+python bench.py worker  --kind gemini --model gemini-3.8-flash
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 
 # "cloud" always tests DeepSeek, whatever the cloud-worker setting says; --kind nvidia tests
 # an NVIDIA NIM model, for planner or worker (--model is optional for the planner: it then
-# uses the NVIDIA planner model, Nemotron 3.5 Super 120B). --model can also pick a specific
+# uses the NVIDIA planner model, Nemotron 3.5 Super 120B). --kind gemini tests a Google
+# Gemini model, for planner or worker, with --model (e.g. gemini-3.8-flash). --model can also pick a specific
 # DeepSeek model, or with --kind claude: opus, sonnet or haiku (empty = Claude Code's default).
 python bench.py planner --kind deepseek --model deepseek-v4-pro
 python bench.py worker  --kind cloud --model deepseek-v4-pro

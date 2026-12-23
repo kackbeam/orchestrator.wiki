@@ -10,7 +10,7 @@
 | **Python 3.12+** | Kun standardbiblioteket – intet at `pip install` til selve orchestratoren. `--planner claude` (og Claude-analysen) kræver pakken `anthropic`: `pip install anthropic`. |
 | **Git** i PATH | Hvert projekt skal være et git-repo (eller bliver det ved `init`). |
 | **En worker** | DeepSeek Harness (`dsh`) med en `headless`-profil (standard), Hermes Agent (`hermes -z`), eller Claude Code (`claude`, Opus eller Haiku). |
-| **En planlægger** | DeepSeek API (standard), NVIDIA NIM, Claude eller en lokal model i Ollama. |
+| **En planlægger** | DeepSeek API (standard), NVIDIA NIM, Google Gemini, Claude eller en lokal model i Ollama. |
 
 Valgfrit:
 - [Ollama](https://ollama.com) – lokale worker-modeller og den lille vision-model, som [billedværktøjet](Sandbox-Test-Bridge-and-Image-Tool-da) bruger.
@@ -34,6 +34,7 @@ Den retter aldrig i koden.
 |---|---|---|---|
 | DeepSeek | `--planner deepseek` (standard) | `DEEPSEEK_API_KEY` | Bruger `deepseek-flash`; et planlægningskald koster som regel under en cent. Skift model med `ORCH_DEEPSEEK_MODEL`. |
 | NVIDIA NIM | `--planner nvidia` | `NVIDIA_API_KEY` | Bruger som standard Nemotron 3.5 Super 120B; skift model med `ORCH_NVIDIA_PLANNER_MODEL`. Reviews bruger stadig DeepSeek. Et planlægningskald giver op efter 5 minutter, fordi NVIDIAs gratis endpoints kan hænge. |
+| Google Gemini | `--planner gemini` | `GEMINI_API_KEY` | Bruger som standard Gemini 3.8 Flash; skift model med `ORCH_GEMINI_PLANNER_MODEL`. Den har en gratis kvote med loft pr. minut og pr. dag: ved minutgrænsen venter kaldet, så længe Google beder om, og ved dagens grænse fejler det. Reviews bruger stadig DeepSeek. |
 | Claude | `--planner claude` | Claude Code CLI logget ind (abonnement), eller `ANTHROPIC_API_KEY` med kredit som reserve | Prøver Claude Code CLI først (på dit abonnement – den ser aldrig `ANTHROPIC_API_KEY`); fejler det, bruges API-nøglen. Du kan vælge modellen (`ORCH_CLAUDE_MODEL`) i planlægger-knappen øverst eller under ⚙: Opus, Sonnet eller Haiku, eller lade den stå på Claude Codes egen standard. API-kald viser deres pris efter hvert kald. |
 | Lokal | `--planner local` | Ollama | Gratis, men dårligere til at dele svært arbejde op. Model: `ORCH_LOCAL_MODEL`. |
 
@@ -43,13 +44,19 @@ setx DEEPSEEK_API_KEY "your-key"
 # Optional: NVIDIA NIM as the cloud worker instead of DeepSeek
 # setx ORCH_CLOUD_PROVIDER nvidia
 # setx NVIDIA_API_KEY "your-key"
+
+# Optional: Google Gemini instead
+# setx ORCH_CLOUD_PROVIDER gemini
+# setx GEMINI_API_KEY "your-key"
 ```
 
 Åbn en ny terminal bagefter, så variablen kan ses.
 
 Cloud-workeren kan køre på NVIDIA NIM i stedet for DeepSeek (`ORCH_CLOUD_PROVIDER=nvidia`,
-nøgle i `NVIDIA_API_KEY`); reviews bliver på DeepSeek, og planlæggeren kan også køre på NVIDIA
-NIM (`--planner nvidia`). Se [Cloud-worker og reviews](Cloud-Worker-and-Reviews-da).
+nøgle i `NVIDIA_API_KEY`) eller på Google Gemini (`ORCH_CLOUD_PROVIDER=gemini`, nøgle i
+`GEMINI_API_KEY`); milepæls- og fejl-reviews bliver på DeepSeek, og planlæggeren kan også køre
+på NVIDIA NIM (`--planner nvidia`) eller Gemini (`--planner gemini`). Se
+[Cloud-worker og reviews](Cloud-Worker-and-Reviews-da).
 
 > DeepSeek-*kontologin*, som dsh-appen bruger, virker ikke i headless-tilstand. Lav en
 > separat API-nøgle på platform.deepseek.com til `DEEPSEEK_API_KEY`.

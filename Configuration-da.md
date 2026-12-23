@@ -16,6 +16,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 |---|---|
 | `DEEPSEEK_API_KEY` | DeepSeek: planlægger, reviews og cloud-workeren, når dens udbyder er DeepSeek |
 | `NVIDIA_API_KEY` | NVIDIA NIM: cloud-workeren med `ORCH_CLOUD_PROVIDER=nvidia`, og `--planner nvidia` |
+| `GEMINI_API_KEY` | Google Gemini: cloud-workeren med `ORCH_CLOUD_PROVIDER=gemini`, test-reviewet med `ORCH_TEST_REVIEWER=gemini`, og `--planner gemini` |
 | `ANTHROPIC_API_KEY` | Reserve til `--planner claude` og Claude-analysen (hvis Claude Code ikke er logget ind). Den sendes ikke til Claude Code CLI, som altid kører på dit abonnement |
 
 ## Planlægger
@@ -24,6 +25,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 |---|---|---|
 | `ORCH_DEEPSEEK_MODEL` | `deepseek-flash` | Planlæggerens model |
 | `ORCH_NVIDIA_PLANNER_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Planlæggerens model med `--planner nvidia` |
+| `ORCH_GEMINI_PLANNER_MODEL` | `gemini-3.8-flash` | Planlæggerens model med `--planner gemini` |
 | `ORCH_CLAUDE_MODEL` | Claude Codes standard | Planlæggerens model med `--planner claude`, modellen til Claude-analysen og til Claude Code-workeren ved eskalering: `opus`, `sonnet` eller `haiku`, sendt til Claude Code CLI som `--model`. Tom = Claude Codes egen standard |
 | `ORCH_DEEPSEEK_MAX_TOKENS` | 131072 | Højst antal output-tokens pr. planlægningskald |
 | `ORCH_DEEPSEEK_RETRIES` | 4 | Nye forsøg ved forbigående DeepSeek-fejl (429/5xx/netværk), med stigende ventetid; 400/401 fejler med det samme |
@@ -64,19 +66,19 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 
 | Variabel | Standard | Betydning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek` eller `nvidia` (NVIDIA NIM). Planlæggeren vælges for sig, og milepæls- og fejl-reviews bruger DeepSeek, mens test-reviewet kan bruge NVIDIA eller en lokal model |
-| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA til DeepSeek, når NVIDIA er nede |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek`, `nvidia` (NVIDIA NIM) eller `gemini` (Google Gemini). Planlæggeren vælges for sig, og milepæls- og fejl-reviews bruger DeepSeek, mens test-reviewet kan bruge NVIDIA, Gemini eller en lokal model |
+| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA eller Gemini til DeepSeek, når de er nede, eller Geminis dagskvote er brugt op |
 | `ORCH_CLOUD_BASE_URL` | efter udbyder | Cloud-API'ets basis-URL, uden `/` til sidst |
 | `ORCH_CLOUD_API_KEY` | | Nøglen direkte, i stedet for miljøvariablen |
-| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Navnet på variablen med cloud-nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY`) |
+| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Navnet på variablen med cloud-nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
 | `ORCH_CLOUD_ONLY` | | `1`: alle opgaver i skyen |
-| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) | Cloud-workerens model |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud-workerens model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. cloud-kald |
 | `ORCH_CLOUD_MAX` | 4 | ☁-opgaver pr. milepæl |
 | `ORCH_CLOUD_EFFORT` | `high` | Tænkning: `off`, `low`, `high`, `max`. Sendes kun til DeepSeek; andre cloud-udbydere bestemmer selv deres tænkning |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Den kontekst dsh planlægger efter |
 | `ORCH_CLOUD_PRICES` | DeepSeeks priser | Overstyr eller tilføj priser som JSON: `{"flash": [cache hit, cache miss, output], ...}` i USD pr. 1M tokens; modelnavnet matches på en delstreng, `flash` og `pro` er reserve. DeepSeeks indbyggede priser gælder kun DeepSeek; for andre udbydere anslås ingen pris (prisen vises som $0,00) |
-| `ORCH_CLOUD_POOL` | | Cloud-modelpulje som JSON: en liste af `{"provider", "model"}` med udbyder `deepseek` eller `nvidia` (sættes også på Orchestrator-fanen; højst 20 modeller). Tom = den valgte cloud-model |
+| `ORCH_CLOUD_POOL` | | Cloud-modelpulje som JSON: en liste af `{"provider", "model"}` med udbyder `deepseek`, `nvidia` eller `gemini` (sættes også på Orchestrator-fanen; højst 20 modeller). Tom = den valgte cloud-model |
 | `ORCH_POOL_DOWN_MIN` | 30 | Minutter puljen springer en cloud-model over, efter den er fejlet |
 | `ORCH_POOL_MIN_TPS` | 8 | Cloud-modeller, der er målt langsommere end dette (tokens/s), bruges sidst i puljen |
 
@@ -86,8 +88,9 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 |---|---|---|
 | `ORCH_REVIEW_TESTS` | 1 | `0` slår test-review fra |
 | `ORCH_REVIEW_REPORTS` | 0 | `1` gennemgår analyserapporterne i reverse engineering-projekter mod koden (til i nye reverse engineering-projekter, der må bruge skyen) |
-| `ORCH_TEST_REVIEWER` | `deepseek` | Hvem der laver test- og rapport-review: `deepseek`, `nvidia` eller `local` (en lokal model virker også med `--no-cloud`) |
+| `ORCH_TEST_REVIEWER` | `deepseek` | Hvem der laver test- og rapport-review: `deepseek`, `nvidia`, `gemini` eller `local` (en lokal model virker også med `--no-cloud`) |
 | `ORCH_TEST_REVIEW_NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Modellen, når NVIDIA laver test-reviewet |
+| `ORCH_TEST_REVIEW_GEMINI_MODEL` | `gemini-3.8-flash` | Modellen, når Gemini laver test-reviewet |
 | `ORCH_TEST_REVIEW_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Ollama-modellen, når en lokal model laver test-reviewet |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` slår milepæls-review fra |
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews af fejlede tests pr. forsøg |

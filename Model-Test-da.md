@@ -23,7 +23,7 @@ modeller, du har testet før. Alle modeller får præcis de samme opgaver, så p
 3. Tryk **🧪 Hurtig test** (kun første opgave) eller **🧪 Fuld test** (alle opgaver – tre
    planlægger-opgaver, tre worker-opgaver).
 4. Følg statuslinjen og de sidste loglinjer. Statuskortet nævner modellen og hvor den kører:
-   **🖥 Lokal**, **☁ NVIDIA** eller **🟠 Claude**. Mens testen kører, vises modellens output og
+   **🖥 Lokal**, **☁ NVIDIA**, **☁ Google** eller **🟠 Claude**. Mens testen kører, vises modellens output og
    reasoning i et stort vindue (60 % af skærmen) med det nyeste indhold af den `*.live.txt`, der
    hører til opgaven; det ruller selv med. Også planlægger-testen streamer,
    så planlæggerens overvejelser og svar vises i vinduet, mens de kommer. Mens modellen stadig læser prompten, indeholder den
@@ -155,7 +155,9 @@ ren ændring.
 - **Pris.** Planlægger-tests med DeepSeek koster nogle få cent; lokale tests er gratis bortset
   fra dommeren. Planlægger-tests på NVIDIA NIM kræver `NVIDIA_API_KEY`, bruger samme
   NVIDIA-planlægger som `--planner nvidia` (Nemotron 3.5 Super 120B som standard), og som med
-  NVIDIA-cloud-workeren anslås ingen pris.
+  NVIDIA-cloud-workeren anslås ingen pris. Planlægger-tests på Gemini kræver `GEMINI_API_KEY`,
+  bruger samme Gemini-planlægger som `--planner gemini` (Gemini 3.8 Flash som standard), har
+  en gratis kvote med loft pr. minut og pr. dag, og der anslås ingen pris.
 - **En model, der er nede.** Giver en cloud-kørsel slet ingen tokens, og viser et hurtigt
   prøvekald, at modellen ikke svarer (fx en HTTP-fejl), markeres resultatet **⛔ nede, ikke
   målt** og holdes uden for resultattavlens gennemsnit i stedet for at tælle som 0 point.
@@ -178,16 +180,19 @@ ren ændring.
 ```powershell
 python bench.py planner --kind deepseek                          # DeepSeek planner, quick
 python bench.py planner --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
+python bench.py planner --kind gemini --model gemini-3.8-flash
 python bench.py planner --kind local --model qwen4-35b-64k --cases full
 python bench.py planner --kind claude
 python bench.py planner --kind claude --model opus               # standard, opus, sonnet or haiku
 python bench.py worker  --kind cloud                             # DeepSeek cloud worker
 python bench.py worker  --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
+python bench.py worker  --kind gemini --model gemini-3.8-flash
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 
 # "cloud" always tests DeepSeek, whatever the cloud-worker setting says; --kind nvidia tests
 # an NVIDIA NIM model, for planner or worker (--model is optional for the planner: it then
-# uses the NVIDIA planner model, Nemotron 3.5 Super 120B). --model can also pick a specific
+# uses the NVIDIA planner model, Nemotron 3.5 Super 120B). --kind gemini tests a Google
+# Gemini model, for planner or worker, with --model (e.g. gemini-3.8-flash). --model can also pick a specific
 # DeepSeek model, or with --kind claude: opus, sonnet or haiku (empty = Claude Code's default).
 python bench.py planner --kind deepseek --model deepseek-v4-pro
 python bench.py worker  --kind cloud --model deepseek-v4-pro
