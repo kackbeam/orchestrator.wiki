@@ -81,6 +81,9 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
   kørslens worker som reserve. På telefonen udelades ordene Planner og Worker, og knapperne
   forsvinder, når den er stoppet. Worker-knappen viser også workerens hastighed på dens seneste
   modelkald, fx **⚡ 42 tok/s**. Et nyt forsøg med samme model beholder den seneste måling.
+  Vælger du en anden worker eller model, mens kørslen er i gang, vises et gult mærke med ⏳ og
+  den valgte models korte navn under worker-knappen, indtil kørslen tager den i brug fra næste
+  opgave; så forsvinder det. På telefonen får mærket sin egen række under knapperne.
   Findes der ingen måling (en hurtig model med korte svar skriver sjældent i 3 sekunder), vises i
   stedet modellens nyeste hastighedstest med **≈**, og en hjælpetekst siger, at tallet kommer fra
   hastighedstesten. Giver live-proxyens opsummering kun kaldet i hele minutter (en

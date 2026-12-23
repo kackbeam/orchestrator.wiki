@@ -85,7 +85,10 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
   with the run's worker as fallback. On the phone the words Planner and Worker are left out,
   and the pills disappear when it has stopped. The worker pill also shows the worker's speed
   on its last model call, e.g. **⚡ 42 tok/s**. A new attempt with the same model keeps the last
-  measurement. If there is no measurement (a fast model with short answers rarely writes for
+  measurement. If you choose another worker or model while the run is going, a yellow badge
+  with ⏳ and the chosen model's short name appears below the worker pill until the run uses
+  it from the next task; then it disappears. On the phone the badge gets a row of its own
+  below the pills. If there is no measurement (a fast model with short answers rarely writes for
   3 seconds), the model's newest speed test is shown with **≈** instead, and hover says it
   comes from the speed test. If the live proxy's summary only gives the call as
   whole minutes (an older proxy), the speed is estimated from that and shown with **≈** in
