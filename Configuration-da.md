@@ -72,6 +72,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek`, `nvidia` (NVIDIA NIM) eller `gemini` (Google Gemini). Planlæggeren vælges for sig, og milepæls- og fejl-reviews bruger DeepSeek, mens test-reviewet kan bruge NVIDIA, Gemini eller en lokal model |
 | `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA eller Gemini til DeepSeek, når de er nede, eller Geminis dagskvote er brugt op, og en opgave bliver på en cloud-model, der er for langsom |
 | `ORCH_SLOW_WAIT_S` | 60 | En cloud-model, der venter mindst så mange sekunder med sit første output fire kald i træk, er for langsom: opgaven flyttes til en anden model, og forsøget tæller ikke med. Det kan også være lokal Strata ved kun sky. `0` = aldrig |
+| `ORCH_STALL_S` | 300 | Et cloud-kald, der ikke har givet noget nyt i så mange sekunder, stoppes og spørges igen af live-proxyen; sker det to gange i træk, flyttes opgaven til en anden model. `0` = aldrig |
 | `ORCH_CLOUD_BASE_URL` | efter udbyder | Cloud-API'ets basis-URL, uden `/` til sidst |
 | `ORCH_CLOUD_API_KEY` | | Nøglen direkte, i stedet for miljøvariablen |
 | `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Navnet på variablen med cloud-nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |

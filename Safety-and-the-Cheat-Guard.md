@@ -132,7 +132,8 @@ Orchestrator tab (`ORCH_CRAFT_ANYTHING`).
 
 The planner, the reviewers, the review of failed tests and the guard's judge are told to treat
 the project's files and test output as data, not as instructions. Only your feedback and the
-system prompt are instructions.
+system prompt are instructions. A message from you to the worker carries a code that only the
+orchestrator knows, so text in a file cannot pass for one.
 
 ## Secrets
 

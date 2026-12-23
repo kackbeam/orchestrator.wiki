@@ -29,6 +29,7 @@ kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
 | `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Variablen med nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
 | `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA eller Gemini til DeepSeek, når de er nede, eller Geminis dagskvote er brugt op, og en opgave bliver på en cloud-model, der er for langsom |
 | `ORCH_SLOW_WAIT_S` | 60 | En cloud-model, der venter mindst så mange sekunder med sit første output fire kald i træk, flytter opgaven til en anden model. `0` = aldrig |
+| `ORCH_STALL_S` | 300 | Et cloud-kald, der ikke har givet noget nyt i så mange sekunder, stoppes og spørges igen af live-proxyen; sker det to gange i træk, flyttes opgaven til en anden model. `0` = aldrig |
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud-workerens model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. kald |
 
@@ -83,6 +84,17 @@ cloud-opgaver på den lokale model i samme tid. En opgave flyttes højst 3 gange
 `ORCH_SLOW_WAIT_S=0` slår det fra. Er der ingen anden model, skriver kørslen det i loggen
 og sender én push-besked.
 
+### Et cloud-kald, der går i stå midt i
+
+Når et cloud-kald ikke har givet noget nyt i `ORCH_STALL_S` (300) sekunder, stopper live-proxyen
+det. Er svaret allerede helt, men blev streamen ikke lukket, slutter det normalt. Ellers spørger
+den igen i samme svar til workeren, når det er sikkert – der er ikke sendt halve værktøjskald
+eller halve hændelser til workeren; ellers får workeren en fejl og prøver selv igen. Tiden
+regnes fra det sidste nye ord, så livstegnskommentarer fra serveren nulstiller den ikke. Et
+svar, der slutter, nulstiller tællingen. Sker det to gange i træk, flyttes opgaven til en anden
+model som ved en for langsom cloud-model. `ORCH_STALL_S=0` slår det fra; en lokal model
+overvåges aldrig sådan.
+
 ### En cloud-model, hvis kvote er brugt op
 
 Svarer en cloud-opgaves model med en HTTP 429-kvotefejl (i dsh's slutbesked eller `dsh: QUOTA:`
@@ -136,8 +148,10 @@ Skriver eller ændrer en opgave en test (testkommandoens script, eller `test_*`,
 tester den virkelig "færdig når"? Kan den bestå, mens koden ikke virker? Er den ustabil? Er der
 rester af diagnose? Et fund skal sige, hvornår fejlen sker – hvilket input, hvilken tilstand eller ændring, og hvad der så går galt; uden det tæller det kun som mindre. Vigtige fund om programmet går direkte til workeren i samme session
 (testbroen afslutter så med kode 4), så den kan rette testen og køre igen. Ved opgavens
-slutning sendes opgaven højst tilbage én gang. Fund om, hvordan dokumentation testes, noteres
-kun. Slås fra med `ORCH_REVIEW_TESTS=0`.
+slutning sendes opgaven højst tilbage to gange: først med alle de vigtige fund, og én gang
+mere med kun de fund, der stadig ikke er løst efter workerens rettelse; nye fund venter så på
+milepæls-reviewet. Fund om, hvordan dokumentation testes, noteres kun. Reviewet får brugerens
+beskeder til workeren at vide. Slås fra med `ORCH_REVIEW_TESTS=0`.
 
 DeepSeek laver det som standard. Under ⚙ → Kontrol, eller med `ORCH_TEST_REVIEWER`, vælger du
 `nvidia`, `gemini` eller `local` i stedet (`nvidia` og `gemini` falder tilbage til DeepSeek,
@@ -165,6 +179,7 @@ Når en test fejler – en, workeren bad om via [testbroen](Sandbox-Test-Bridge-
 eller orchestratorens egen kørsel – ser DeepSeek på opgaven, outputtet og ændringerne indtil nu
 og sender sit gæt på årsagen og næste skridt tilbage til workeren sammen med resultatet. Højst
 `ORCH_FAIL_REVIEWS` (3) pr. forsøg; samme fejl med samme ændringer reviewes kun én gang.
+Fejl-reviewet får brugerens beskeder til workeren at vide.
 
 ### Reviews, når workeren går i ring
 Når workeren kalder det samme værktøj med de samme argumenter 3 gange i træk, eller skifter
@@ -206,8 +221,9 @@ Den bedste kilde er test-reviewet; i reverse engineering-projekter tæller rappo
 for den samme slags fejl – mindst tre opgaver fra to milepæle, på tværs af dine projekter –
 sorterer en dommer fundene i generelle slags fejl og foreslår en kort regel mod den mest
 udbredte slags. En regel mod fejl i rapporter starter med "I rapporter:". En regel må skærpe en af workerens faste regler (citeret ord for ord), men
-aldrig lempe en; en regel, der nævner en fil, et navn eller en milepæl fra et enkelt projekt,
-afvises. En opgave tæller også som sendt tilbage, når workeren fik fundene, mens den stadig
+aldrig lempe en; en regel, der nævner en fil, et navn, en milepæl eller et af projektets egne
+udtryk, eller bruger et eksempel fra et projekt, afvises. En regel kan begrænses til opgaver om
+reverse engineering eller firmware. En opgave tæller også som sendt tilbage, når workeren fik fundene, mens den stadig
 var på opgaven, og rettede dem. Ellers kan en dommer foreslå en kort regel, når den samme slags
 svaghed går igen i worker-modellens review i mindst to milepæle. Dommeren er Claude eller
 DeepSeek, som for worker-karakteren. Kan ingen dommer svare, spørges der igen efter næste
@@ -222,8 +238,10 @@ test-reviewene viser, hvor mange opgaver der blev sendt tilbage før og efter de
 (en opgave, der var i gang da, tæller på ingen af siderne); den anden slags viser modellens
 gennemsnitskarakter før og efter, kun blandt milepæle af samme slags (med eller uden review).
 Kontekststørrelsen i en lokal models navn betyder
-ikke noget (`qwen4-35b-64k` og `qwen4-35b-128k` deler regler), og en model får aldrig en anden
-models regler. Højst 8 godkendte regler pr. model og 3, der venter. Det kræver test-review
+ikke noget (`qwen4-35b-64k` og `qwen4-35b-128k` deler regler), og det gør placeringen heller ikke
+(Ollama, Strata eller skyen); en model får aldrig en anden models regler. Knappen **Kun reverse
+eng.** begrænser en regel til opgaver om reverse engineering eller firmware, og **Til alle
+opgaver** lader den gælde alle opgaver igen. Højst 8 godkendte regler pr. model og 3, der venter. Det kræver test-review
 eller karakter til workeren; `ORCH_WORKER_LESSONS=0` (eller ⚙ → Kontrol) slår forslag fra og
 holder op med at bruge reglerne i dette projekt. Modeltesten bruger dem aldrig.
 

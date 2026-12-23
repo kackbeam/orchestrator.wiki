@@ -30,6 +30,7 @@ An unknown provider needs an explicit
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
 | `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA or Gemini to DeepSeek when they are down or Gemini's daily quota is used up, and a task stays on a cloud model that is too slow |
 | `ORCH_SLOW_WAIT_S` | 60 | A cloud model that waits at least this many seconds before its first output, four calls in a row, moves the task to another model. `0` = never |
+| `ORCH_STALL_S` | 300 | A cloud call that has given nothing new for this many seconds is stopped and asked again by the live proxy; twice in a row, the task moves to another model. `0` = never |
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | The cloud worker's model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call |
 
@@ -82,6 +83,17 @@ daily budget is used up no paid model is used. A slow model is skipped in the po
 start on the local model for the same time. A task is moved at most 3 times.
 `ORCH_SLOW_WAIT_S=0` turns it off. If there is no other model, the run logs it and sends one
 push.
+
+### A cloud call that stops in the middle
+
+When a cloud call gives nothing new for `ORCH_STALL_S` (300) seconds, the live proxy stops
+it. If the answer is already complete but the stream was not closed, it ends normally. Otherwise
+it asks again inside the same answer to the worker when it is safe – no half tool call or half
+event has gone to the worker; otherwise the worker gets an error and tries again itself. The
+time counts from the last new word, so keep-alive comments from the server do not reset it. An
+answer that ends resets the count. When it happens twice in a row, the task moves to another
+model as for a slow cloud model. `ORCH_STALL_S=0` turns it off; a local model is never watched
+this way.
 
 ### A cloud model whose quota is used up
 
@@ -140,8 +152,11 @@ If a task writes or changes a test (the test command's script, or `test_*`, `sel
 the task: does it really test "done when"? Could it pass while the code doesn't work? Is it
 flaky? Are there leftovers of diagnostics? A finding must say when the problem happens – the input, state or change and what then goes wrong; without that it only counts as minor. Important findings about the program go straight to
 the worker in the same session (the test bridge then exits with code 4), so it can fix the
-test and run again. At the end of the task it is sent back once at most. Findings about how
-documentation is tested are only noted. Off with `ORCH_REVIEW_TESTS=0`.
+test and run again. At the end of the task it is sent back at most twice: first with all the
+important findings, and once more with only the findings that are still not solved after the
+worker's fix; findings that are new then wait for the milestone review. Findings about how
+documentation is tested are only noted. The review is told the user's messages to the worker.
+Off with `ORCH_REVIEW_TESTS=0`.
 
 DeepSeek does it by default. Under ⚙ → Kontrol, or with `ORCH_TEST_REVIEWER`, you pick
 `nvidia`, `gemini` or `local` instead (`nvidia` and `gemini` fall back to DeepSeek when they
@@ -182,7 +197,7 @@ When a test fails – one the worker asked for via the [test bridge](Sandbox-Tes
 or the orchestrator's own run – DeepSeek looks at the task, the output and the changes so far,
 and sends its guess at the cause and next step back to the worker together with the result.
 At most `ORCH_FAIL_REVIEWS` (3) per attempt; the same failure with the same changes is
-reviewed only once.
+reviewed only once. The failure review is told the user's messages to the worker.
 
 ### Reviews when the worker goes in circles
 When the worker calls the same tool with the same arguments 3 times in a row, or goes back
@@ -226,8 +241,9 @@ The best source is the test review; in reverse engineering projects the report r
 same kind of fault – at least three tasks from two milestones, across your projects – a
 judge sorts the findings into general kinds of fault and suggests a short rule against the
 most common kind. A rule against faults in reports starts with "I rapporter:". A rule may sharpen one of the worker's fixed rules (quoted word for word),
-but never loosen one; a rule that names a file, an identifier or a milestone from a single
-project is refused. A task also counts as sent back when the worker got the findings while
+but never loosen one; a rule that names a file, an identifier, a milestone or a project's own
+term, or uses an example from a project, is refused. A rule can be limited to reverse
+engineering or firmware tasks. A task also counts as sent back when the worker got the findings while
 still on the task and fixed them. Otherwise, when the same kind of weakness shows up in the
 worker model's review in at least two milestones, a judge may suggest a short rule against
 it. The judge is Claude or DeepSeek, as for the worker score. If no judge can answer, the
@@ -243,8 +259,10 @@ before and after it was approved (a task under way then counts on neither side);
 kind shows the model's average score before and after, comparing only milestones of the same
 kind (with or without a review). The
 context size in a local model's name does not matter (`qwen4-35b-64k` and `qwen4-35b-128k`
-share rules), and a model never gets another model's rules. At most 8 approved rules per model
-and 3 waiting. It requires the test review or the worker score; `ORCH_WORKER_LESSONS=0` (or ⚙ → Kontrol) turns
+share rules), and neither does where it runs (Ollama, Strata or cloud); a model never gets
+another model's rules. The button **Kun reverse eng.** limits a rule to reverse engineering or
+firmware tasks, and **Til alle opgaver** makes it apply to all tasks again. At most 8 approved
+rules per model and 3 waiting. It requires the test review or the worker score; `ORCH_WORKER_LESSONS=0` (or ⚙ → Kontrol) turns
 suggestions off and stops using the rules in this project. The model test never uses them.
 
 The rules are kept in `worker-lessons.json` in the orchestrator folder (not in git).

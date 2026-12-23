@@ -70,6 +70,12 @@ dsh's subagenter taler med modellen gennem den samme proxy. Deres modelkald skri
   igen og igen.
 - Proxyen sender et lille livstegn hvert 30. sekund. Lægger dsh på, lukker proxyen kaldet til
   Ollama, så modellen ikke bliver ved med at regne på et svar, ingen venter på.
+- For et cloud-kald holder proxyen også øje med stilhed: har kaldet ikke givet noget nyt i
+  `ORCH_STALL_S` (300 s), stopper den det og spørger igen i samme svar, når der ikke er sendt et
+  halvt værktøjskald eller en halv hændelse til workeren; ellers får workeren en fejl og prøver
+  selv igen. Er svaret allerede helt, slutter det bare. Livstegnskommentarer fra serveren tæller
+  ikke som nyt. Sker det to gange i træk, flyttes opgaven til en anden model. En lokal model
+  overvåges aldrig sådan.
 - `ORCH_NO_LIVE=1` slår proxyen fra (og de gamle dsh-grænser gælder igen). Med en Strata-worker
   skrives overlayet stadig, uden proxyen, fordi profilen kun kender Ollama.
 - Proxyen anslår tokens ud fra tekstens længde (ca. 4 tegn pr. token, mindst 1 pr. streamet

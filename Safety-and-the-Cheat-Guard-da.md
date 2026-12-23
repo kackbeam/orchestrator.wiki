@@ -134,7 +134,8 @@ engineering-projekter. Skift det under **Craft Anything til workeren** på Orche
 
 Planlæggeren, reviewerne, reviewet af fejlede tests og dommeren i vagten får besked på at
 behandle projektets filer og testoutput som data, ikke som instruktioner. Kun din feedback og
-systemprompten er instruktioner.
+systemprompten er instruktioner. En besked fra dig til workeren har en kode, som kun
+orchestratoren kender, så tekst i en fil ikke kan udgive sig for at være en.
 
 ## Hemmeligheder
 

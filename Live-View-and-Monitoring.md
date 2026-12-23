@@ -72,6 +72,12 @@ dsh's subagents talk to the model through the same proxy. Their model calls are 
   step again and again.
 - The proxy sends a small keep-alive every 30 seconds. If dsh hangs up, the proxy closes the
   call to Ollama so the model doesn't keep computing an answer nobody waits for.
+- For a cloud call the proxy also watches for silence: if the call has given nothing new for
+  `ORCH_STALL_S` (300 s), it stops it and asks again inside the same answer when no half tool call
+  or half event has gone to the worker; otherwise the worker gets an error and tries again
+  itself. If the answer is already complete, it just ends. Keep-alive comments from the server
+  do not count as new. Twice in a row, the task moves to another model. A local model is never
+  watched this way.
 - `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again). With a Strata
   worker the overlay is still written, without the proxy, because the profile only knows
   Ollama.
