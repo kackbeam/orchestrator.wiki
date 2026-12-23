@@ -38,7 +38,10 @@ python .orch\logs\bridge\koer_test.py
 - Logs: `.orch\logs\<task>-<attempt>.bridge<N>.txt`.
 - **Genbrug som sluttest.** Bestod workerens sidste kørsel via broen, og er intet i projektet
   ændret siden (samme HEAD og samme ændrede filer, bortset fra `.orch/logs`), genbruger
-  orchestratorens sluttest den kørsel i stedet for at køre testen igen. En opgave, der har fejlet
+  orchestratorens sluttest den kørsel i stedet for at køre testen igen. Er filer ændret, mens
+  testen kørte, og har workeren gjort andet end at læse, vente eller bede om testen imens,
+  genbruges kørslen ikke: workeren kan have rettet det, testen allerede havde brugt. Filer,
+  testen selv skriver, mens workeren venter, koster ingen ekstra kørsel. En opgave, der har fejlet
   før, får stadig sin ekstra kørsel. Slås fra med `ORCH_TEST_REUSE=0`.
 
 > **Midlertidige mapper** i projektets kode skal ligge under `.tmp\` (lavet med

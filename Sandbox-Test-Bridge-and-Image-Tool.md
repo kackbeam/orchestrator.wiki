@@ -37,7 +37,7 @@ python .orch\logs\bridge\koer_test.py
 - If a bridge run fails, a cloud model may add its guess at the cause
   ([fail reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)).
 - Logs: `.orch\logs\<task>-<attempt>.bridge<N>.txt`.
-- **Reuse as the final test.** If the worker's last bridge run passed and nothing in the project changed since (same HEAD and same changed files, apart from `.orch/logs`), the orchestrator's final test reuses that run instead of running the test again. A task that failed earlier still gets its extra run. Off with `ORCH_TEST_REUSE=0`.
+- **Reuse as the final test.** If the worker's last bridge run passed and nothing in the project changed since (same HEAD and same changed files, apart from `.orch/logs`), the orchestrator's final test reuses that run instead of running the test again. If files changed while the test ran and the worker did anything but read, wait or ask for the test meanwhile, the run is not reused: the worker may have edited what the test had already used. Files the test itself writes while the worker waits cost no extra run. A task that failed earlier still gets its extra run. Off with `ORCH_TEST_REUSE=0`.
 
 > **Temporary folders** in the project's code should live under `.tmp\` (made with
 > `os.makedirs`), not `tempfile.mkdtemp`, which creates a locked folder the sandbox can't use.
