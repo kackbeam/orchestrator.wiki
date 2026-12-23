@@ -281,7 +281,11 @@ Et filtræ til venstre og en læsevisning til højre. Træet viser dokumentation
 **🖥 System**, plus **Alle**; siden husker valget.
 
 Planlæggeren og workeren (med deres modeller) vælges med de to knapper øverst på siden;
-begge kan også sættes under ⚙. Under ⚙ vælger du planlæggeren (DeepSeek, Claude, NVIDIA,
+begge kan også sættes under ⚙. De tre felter øverst på ⚙ (planlægger, worker og sky) er også
+knapper, der åbner vælgeren: planlægger-knappen viser alle lokale modeller, worker-knappen
+viser sky-modellen ved «kun sky», og sky-knappen vælger, hvornår skyen bruges, og hvilken
+cloud-model (med Claude som worker: kun til reviews). Ugemte ændringer i formularen bliver
+stående. Under ⚙ vælger du planlæggeren (DeepSeek, Claude, NVIDIA,
 Gemini eller lokal) og Claude-modellen til planlæggeren (Opus, Sonnet eller Haiku; standard er den model,
 Claude Code selv står til), workeren (dsh, Hermes eller Claude, og
 for Claude Opus eller Haiku), cloud-workeren (til / fra / kun sky) og dens udbyder, den lokale

@@ -287,7 +287,11 @@ The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run),
 test** (models and test) and **🖥 System**, plus **Alle** (all); the page remembers the choice.
 
 The planner and the worker (with their models) are chosen with the two pills at the top of
-the page; both are also set under ⚙. Under ⚙ you pick the planner (DeepSeek, Claude, NVIDIA,
+the page; both are also set under ⚙. The three fields at the top of ⚙ (planner, worker and
+cloud) are buttons too, which open the picker: the planner button lists all local models, the
+worker button shows the cloud model with "cloud only", and the cloud button chooses when the
+cloud is used and which cloud model (with Claude as the worker: reviews only). Unsaved changes
+in the form stay. Under ⚙ you pick the planner (DeepSeek, Claude, NVIDIA,
 Gemini or local) and the Claude model for the planner (Opus, Sonnet or Haiku; default is the model Claude
 Code uses itself), the worker (dsh, Hermes or Claude,
 and for Claude Opus or Haiku), the cloud worker (on / off / cloud only) and its provider, the

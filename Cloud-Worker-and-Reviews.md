@@ -97,7 +97,9 @@ own `.orch\logs\dsh-cloud.patch.yml`. The live view works for cloud tasks too.
 | `ORCH_CLOUD_MODEL` | Another model (e.g. `deepseek-v4-pro`, more expensive). |
 | `ORCH_CLOUD_CONTEXT_K` | Context dsh plans for (default 256k; the model can do more, the limit keeps cost down). |
 
-All of these can also be set under ⚙ in the [web view](Web-View#settings).
+All of these can also be set under ⚙ in the [web view](Web-View#settings). The cloud button
+at the top of ⚙ chooses when the cloud is used (cloud only, on failure or off) and which
+cloud model.
 
 ## Reviews
 

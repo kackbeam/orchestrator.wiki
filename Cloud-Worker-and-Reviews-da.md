@@ -93,7 +93,8 @@ Projektets kode sendes til cloud-udbyderen i de opgaver. Nøglen er worker-udbyd
 | `ORCH_CLOUD_MODEL` | En anden model (fx `deepseek-v4-pro`, dyrere). |
 | `ORCH_CLOUD_CONTEXT_K` | Den kontekst dsh planlægger efter (standard 256k; modellen kan mere, grænsen holder prisen nede). |
 
-Alle disse kan også sættes under ⚙ på [websiden](Web-View-da).
+Alle disse kan også sættes under ⚙ på [websiden](Web-View-da). Sky-knappen øverst på ⚙
+vælger også, hvornår skyen bruges (kun sky, ved fejl eller fra), og hvilken cloud-model.
 
 ## Reviews
 
