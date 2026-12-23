@@ -90,7 +90,7 @@ Projektets kode sendes til cloud-udbyderen i de opgaver. Nøglen er worker-udbyd
 | `--no-cloud` | Alt lokalt; ingen cloud-worker, ingen reviews. |
 | `--cloud-only` / `ORCH_CLOUD_ONLY=1` | Alle opgaver på cloud-workeren; workeren bruger ikke den lokale model, alle opgaver er ☁, ingen eskalering. Kan cloud-workeren ikke starte (fx ingen nøgle), stopper den i stedet for at falde tilbage. |
 | `ORCH_CLOUD_MAX` | ☁-opgaver pr. milepæl (standard 4). |
-| `ORCH_CLOUD_EFFORT` | Tænkeniveau: `off`, `low`, `high` (standard), `max`. Bruges kun med DeepSeek; andre cloud-API'er bestemmer selv deres tænkning. |
+| `ORCH_WORKER_EFFORT` | Hvor meget workeren tænker: `off`, `low`, `medium`, `high`, `max` (⚙ → Worker-tænkning). Virker også med cloud-modellerne; en model uden niveauet bruger sit nærmeste, og afviser udbyderen det, bruger cloud-workeren sin egen standard. Et lavere niveau gælder ikke svære opgaver, der sendes videre til skyen eller Claude. Tom = modellens egen standard. Det gamle navn `ORCH_CLOUD_EFFORT` virker stadig |
 | `ORCH_CLOUD_MODEL` | En anden model (fx `deepseek-v4-pro`, dyrere). |
 | `ORCH_CLOUD_CONTEXT_K` | Den kontekst dsh planlægger efter (standard 256k; modellen kan mere, grænsen holder prisen nede). |
 

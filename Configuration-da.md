@@ -40,6 +40,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_DSH_MODEL` | headless-profilens standard | Lokal model til dsh-workeren |
 | `ORCH_STRATA_PORT` | `8090` | Porten, Strata svarer på |
 | `ORCH_HERMES_MODEL` | Hermes' standard | Model til `--worker hermes` |
+| `ORCH_WORKER_EFFORT` | | Hvor meget workeren tænker: `off`, `low`, `medium`, `high`, `max` (⚙ → Worker-tænkning). Virker med lokale modeller (Ollama, Strata, Hermes), Claude Code og cloud-modellerne. En model uden niveauet bruger sit nærmeste, og afviser serveren det, spørges der igen uden. Et lavere niveau gælder ikke svære opgaver, der sendes videre til skyen eller Claude. Tom = modellens egen standard. Det gamle navn `ORCH_CLOUD_EFFORT` virker stadig |
 | `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Højst antal minutter pr. worker-forsøg |
 | `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | Efter så mange fejlede forsøg på én opgave (dsh-worker) kører næste forsøg på Claude Code (`claude -p`, abonnement), hvis `claude` er installeret. `0` = aldrig |
 | `ORCH_CLAUDE_WORKER_MODEL` | `opus` | Claude Code-modellen når Claude er worker til alle opgaver (`--worker claude`): `opus` eller `haiku` |
@@ -77,7 +78,6 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud-workerens model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. cloud-kald |
 | `ORCH_CLOUD_MAX` | 4 | ☁-opgaver pr. milepæl |
-| `ORCH_CLOUD_EFFORT` | `high` | Tænkning: `off`, `low`, `high`, `max`. Sendes kun til DeepSeek; andre cloud-udbydere bestemmer selv deres tænkning |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Den kontekst dsh planlægger efter |
 | `ORCH_CLOUD_PRICES` | DeepSeeks priser | Overstyr eller tilføj priser som JSON: `{"flash": [cache hit, cache miss, output], ...}` i USD pr. 1M tokens; modelnavnet matches på en delstreng, `flash` og `pro` er reserve. DeepSeeks indbyggede priser gælder kun DeepSeek; for andre udbydere anslås ingen pris (prisen vises som $0,00) |
 | `ORCH_CLOUD_POOL` | | Cloud-modelpulje som JSON: en liste af `{"provider", "model"}` med udbyder `deepseek`, `nvidia` eller `gemini` (sættes også på Orchestrator-fanen; højst 20 modeller). Tom = den valgte cloud-model |

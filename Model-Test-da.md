@@ -170,8 +170,9 @@ ren ændring.
   anden opgave eller forsøg, så det skjules.
 - **Stoppede og nede tests.** En stoppet test og en test, hvor modellen var nede, holdes begge
   uden for gennemsnittet på resultattavlen; den stoppede vises med ⏹.
-- **Modeltestens egne indstillinger.** Projektets cloud-modelpulje, ekstra worker-regler og
-  lærte regler når ikke ind i modeltesten, så modellen og opgaven er de samme.
+- **Modeltestens egne indstillinger.** Projektets cloud-modelpulje, ekstra worker-regler,
+  lærte regler og planlæggerens og workerens tænkeniveau når ikke ind i modeltesten, så modellen
+  og opgaven er de samme; den kører altid på modellens egen standard.
 - **Hvor tingene ligger.** Resultater i `bench\results.jsonl`, status i `bench\status.json`,
   logs og de midlertidige projekter i `bench\runs\`. Mappen `bench\` er ikke i git.
 

@@ -40,6 +40,7 @@ Settings come from three places, strongest first:
 | `ORCH_DSH_MODEL` | headless profile's default | Local model for the dsh worker |
 | `ORCH_STRATA_PORT` | `8090` | The port Strata answers on |
 | `ORCH_HERMES_MODEL` | Hermes' default | Model for `--worker hermes` |
+| `ORCH_WORKER_EFFORT` | | How much the worker thinks: `off`, `low`, `medium`, `high`, `max` (⚙ → Worker-tænkning). Works with local models (Ollama, Strata, Hermes), Claude Code and the cloud models. A model without the level uses its nearest one, and if the server refuses it, the worker asks again without it. A lower level does not apply to hard tasks handed on to the cloud or Claude. Empty = the model's own default. The old name `ORCH_CLOUD_EFFORT` still works |
 | `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Max minutes per worker attempt |
 | `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | After this many failed attempts at one task (dsh worker), the next attempt runs on Claude Code (`claude -p`, subscription) if `claude` is installed. `0` = never |
 | `ORCH_CLAUDE_WORKER_MODEL` | `opus` | The Claude Code model when Claude is the worker for every task (`--worker claude`): `opus` or `haiku` |
@@ -77,7 +78,6 @@ Settings come from three places, strongest first:
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud worker model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per cloud call |
 | `ORCH_CLOUD_MAX` | 4 | ☁ tasks per milestone |
-| `ORCH_CLOUD_EFFORT` | `high` | Thinking: `off`, `low`, `high`, `max`. Only sent to DeepSeek; other cloud providers decide their own thinking |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Context dsh plans for |
 | `ORCH_CLOUD_PRICES` | DeepSeek's prices | Override or add prices as JSON: `{"flash": [cache hit, cache miss, output], ...}` in USD per 1M tokens; the model name is matched by substring, `flash` and `pro` are the fallbacks. DeepSeek's built-in prices apply only to DeepSeek; no price is estimated for other providers (cost shows as $0.00) |
 | `ORCH_CLOUD_POOL` | | Cloud model pool as JSON: a list of `{"provider", "model"}` with provider `deepseek`, `nvidia` or `gemini` (also set on the Orchestrator tab; at most 20 models). Empty = the selected cloud model |
