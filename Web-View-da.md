@@ -28,7 +28,8 @@ Altid synligt øverst:
 - **Fasen** – læser prompten, tænker, skriver, kalder et værktøj eller kører et værktøj – med
   modelkaldets nummer, antal værktøjskald og et ur, der tikker.
 - **Hvad den laver** – workerens seneste værktøjskald med samme mærke og farver som rækkerne
-  i Live: filen og hvor mange linjer der er lagt til eller fjernet, eller kommandoen. Det vises
+  i Live: filen og hvor mange linjer der er lagt til eller fjernet, eller kommandoen. En lang
+  kommando skæres af med "…" i stedet for at løbe ud af kortet. Det vises
   på tværs af faser, når der er et værktøjskald i den aktuelle tur. Ellers står der i almindelige
   ord, hvad workeren laver, fx *Læser projektinformation*, *Retter kode*,
   *Dokumenterer fund*, *Beder om en testkørsel*, *Bygger firmware med ESPHome*, *Kører en
