@@ -18,7 +18,9 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
    Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B among
    them) and 6 Google Gemini models (`gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`,
    `gemini-3.6-flash`, `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`), whichever cloud
-   worker is chosen under ⚙. Each local
+   worker is chosen under ⚙. For worker tests the list also has OpenCode's free models
+   (**🆓 OpenCode · …**), which solve the task through OpenCode itself, without the sandbox;
+   OpenCode must be installed. Each local
    model shows how much of it fits on the GPU – 🟢 all on the GPU, 🟡 partly, 🔴 mostly
    in RAM (⚪ unknown) – and the label says *helt på GPU* (all on the GPU) or the share on the
    GPU; a `~` means it is estimated from model size and context, otherwise it is measured. If
@@ -26,7 +28,7 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 3. Press **🧪 Hurtig test** (quick: the first task only) or **🧪 Fuld test** (full: every
    case – three planner cases, three worker cases).
 4. Follow the progress bar and the last log lines. The progress card names the model with where
-   it runs: **🖥 Lokal**, **☁ NVIDIA**, **☁ Google** or **🟠 Claude**. While the test runs, the model's output
+   it runs: **🖥 Lokal**, **☁ NVIDIA**, **☁ Google**, **🆓 OpenCode** or **🟠 Claude**. While the test runs, the model's output
    and reasoning are shown in a big window (60 % of the screen) with the newest content of the
    `*.live.txt` for the running case; it scrolls along by itself. A planner test streams too,
    so the planner's thoughts and answer show in the window as they come. While the model is still
@@ -125,7 +127,8 @@ About 5 øre (under a cent) per judgement with DeepSeek.
 ## The worker test
 
 The worker (dsh) solves a coding task in a temporary git project, in the sandbox and with the
-test bridge – exactly as in a real project. There are two sets of tasks: **v2** (the default,
+test bridge – exactly as in a real project. OpenCode's free models solve the same tasks through
+OpenCode itself, without the sandbox. There are two sets of tasks: **v2** (the default,
 harder) and the old, easy **v1**. The leaderboard's dropdown **Testsæt v2 (W4–W6)** / **Gamle
 v1 (W1–W3, lette)** switches between them; results from before v2 are shown as v1.
 
@@ -165,8 +168,8 @@ change.
 - **Memory after a local test.** When a local test ends – also when it is stopped or fails –
   the orchestrator asks Ollama to release the model from memory (`keep_alive` 0), so the
   graphics card is free for the next job. If that fails, it is only logged.
-- **Cost.** Planner tests with DeepSeek cost a few cents; local tests are free apart from the
-  judge. Planner tests on NVIDIA NIM need `NVIDIA_API_KEY`, use the same NVIDIA planner as
+- **Cost.** OpenCode's free models are free apart from the judge. Planner tests with DeepSeek
+  cost a few cents; local tests are free apart from the judge. Planner tests on NVIDIA NIM need `NVIDIA_API_KEY`, use the same NVIDIA planner as
   `--planner nvidia` (Nemotron 3.5 Super 120B by default), and as with the NVIDIA cloud worker
   no cost is estimated. Planner tests on Gemini need `GEMINI_API_KEY`, use the same Gemini
   planner as `--planner gemini` (Gemini 3.8 Flash by default), have a free quota with limits
@@ -174,10 +177,13 @@ change.
 - **A model that is down.** If a cloud run gives no tokens at all and a quick probe shows
   the model doesn't answer (e.g. an HTTP error), the result is marked **⛔ nede, ikke målt**
   (down, not measured) and left out of the leaderboard's average instead of counting as 0
-  points. The score per task shows the reason.
+  points. The score per task shows the reason. An OpenCode free model that refuses or hits a
+  limit is marked the same way, with the refusal as the reason, and the test run stops.
 - **Speed and time.** Time per task is only the worker's time, without the judge and without
   waiting for the GPU. The speed is the pure writing speed measured while the model writes,
-  and the wait for the first answer (⏳) is shown separately.
+  and the wait for the first answer (⏳) is shown separately. For OpenCode's free models the
+  wait is included in the speed, since OpenCode does not say when the first word came; it is
+  marked *(med ventetid)* (with wait) and with \* on the leaderboard.
 - **Old results.** Results from before the new measurement are marked *(gammel måling)* (old
   measurement), since waiting and tools were included. For local models the old number was
   wrong from the second task or attempt on, so it is hidden.
@@ -200,12 +206,15 @@ python bench.py planner --kind claude --model opus               # standard, opu
 python bench.py worker  --kind cloud                             # DeepSeek cloud worker
 python bench.py worker  --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
 python bench.py worker  --kind gemini --model gemini-3.8-flash
+python bench.py worker  --kind opencode --model deepseek-v4.1-flash-free
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 
 # "cloud" always tests DeepSeek, whatever the cloud-worker setting says; --kind nvidia tests
 # an NVIDIA NIM model, for planner or worker (--model is optional for the planner: it then
 # uses the NVIDIA planner model, Nemotron 3.5 Super 120B). --kind gemini tests a Google
-# Gemini model, for planner or worker, with --model (e.g. gemini-3.8-flash). --model can also pick a specific
+# Gemini model, for planner or worker, with --model (e.g. gemini-3.8-flash). --kind opencode
+# tests one of OpenCode's free models as a worker, through OpenCode itself (--model required,
+# e.g. deepseek-v4.1-flash-free); OpenCode must be installed. --model can also pick a specific
 # DeepSeek model, or with --kind claude: opus, sonnet or haiku (empty = Claude Code's default).
 python bench.py planner --kind deepseek --model deepseek-v4-pro
 python bench.py worker  --kind cloud --model deepseek-v4-pro

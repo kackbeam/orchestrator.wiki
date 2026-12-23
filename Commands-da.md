@@ -18,7 +18,7 @@ python orchestrator.py notify
 python orchestrator.py doctor [<project>]
 
 python bench.py planner --kind deepseek|claude|nvidia|gemini|local [--model M] [--cases quick|full]
-python bench.py worker  --kind cloud|nvidia|gemini|local [--model M] [--cases quick|full]
+python bench.py worker  --kind cloud|nvidia|gemini|local|opencode [--model M] [--cases quick|full]
 
 python speed_test.py [--runs N] [--models a,b] [--local] [--local-model M]
 ```
@@ -138,8 +138,8 @@ resultattavlen på websiden. Se [Modeltest](Model-Test-da).
 | Valg | Betydning |
 |---|---|
 | `planner` / `worker` | Hvad der testes. |
-| `--kind` | Planlægger: `deepseek`, `claude`, `nvidia`, `gemini` eller `local`. Worker: `cloud`, `nvidia`, `gemini` eller `local`. `deepseek` og `cloud` bruger altid DeepSeek, uanset cloud-worker-indstillingen; `nvidia` bruger NVIDIA NIM; `gemini` bruger Google Gemini. |
-| `--model M` | Ollama-modellen (for `local`), NVIDIA-modellen (for `nvidia`: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` eller `thinkingmachines/inkling-2-small`; valgfri for planlæggeren, som har Nemotron 3.5 Super 120B som standard), Gemini-modellen (for `gemini`, krævet for både planlægger og worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` eller `gemini-3.1-flash-lite`), eller en bestemt DeepSeek-model; med `--kind claude` vælger den `opus`, `sonnet` eller `haiku` (tom = Claude Codes standard); navne må indeholde `/` og `@`. |
+| `--kind` | Planlægger: `deepseek`, `claude`, `nvidia`, `gemini` eller `local`. Worker: `cloud`, `nvidia`, `gemini`, `local` eller `opencode`. `deepseek` og `cloud` bruger altid DeepSeek, uanset cloud-worker-indstillingen; `nvidia` bruger NVIDIA NIM; `gemini` bruger Google Gemini; `opencode` tester en af OpenCodes gratis modeller gennem OpenCode selv, uden sandkasse, og kun som worker (`--model` kræves). |
+| `--model M` | Ollama-modellen (for `local`), NVIDIA-modellen (for `nvidia`: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` eller `thinkingmachines/inkling-2-small`; valgfri for planlæggeren, som har Nemotron 3.5 Super 120B som standard), Gemini-modellen (for `gemini`, krævet for både planlægger og worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` eller `gemini-3.1-flash-lite`), eller en bestemt DeepSeek-model; med `--kind claude` vælger den `opus`, `sonnet` eller `haiku` (tom = Claude Codes standard), eller med `--kind opencode` en af OpenCodes gratis modeller, fx `deepseek-v4.1-flash-free`; navne må indeholde `/` og `@`. |
 | `--cases quick` | Standard: kun den lette opgave. `full`: alle opgaver (tre planlægger-opgaver, fem worker-opgaver). |
 
 ## speed_test.py (hastighedstest)
