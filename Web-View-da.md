@@ -125,10 +125,9 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   tryk bliver knappen rød og siger *⚠ Tryk igen for at stoppe*; andet tryk skal komme 1–5
   sekunder senere – et hurtigt dobbelttryk tæller ikke. **⏸ Pause** gør opgaven færdig først.
 - Når det viste projekt er stoppet, bliver samme knap grøn og hedder **▶ Start**. Den starter
-  projektet; kører et andet projekt, vælger du, om de skal køre samtidig, eller om det andet
-  skal på pause først, og det nye starter så, når den kørende opgave er committet. Arket advarer,
-  hvis begge kan bruge den lokale model eller Claude som worker, og om at deres tests kører på
-  samme pc.
+  projektet. Kører et andet projekt, tilbyder arket kun at sætte det andet på pause først; kun ét
+  projekt kører ad gangen, så det nye starter, når den kørende opgave er committet. Et projekt
+  kan også sættes i kø.
 - **🌅 Morgenkort** – efter en nats kørsel opsummerer et kort øverst, hvad der skete pr. projekt
   (bestået, fejlet, milepæle, pris, nedbrud). Detaljerne starter sammenfoldet; knappen ▾ åbner
   dem. Se [Push-beskeder](Push-Notifications-da).
@@ -431,14 +430,13 @@ Tryk på projektnavnet øverst ("MitProjekt ▾"):
   milepæl, fremskridt og hvornår det sidst var aktivt.
 - **👁 Vis** – se det projekt i alle faner. ⚙-indstillinger gælder for det projekt, du ser.
 - **▶ Start** – starter `run` på det projekt i et nyt vindue på pc'en. Kører et andet projekt,
-  vælger du, om de skal køre samtidig, eller om det andet skal på pause først, så det nye starter
-  selv, når den kørende opgave er committet ("⏳ X starter efter Y"; **✕ Fortryd kø** annullerer).
-  Arket advarer, hvis begge kan bruge den lokale model eller Claude som worker – så deles de om
-  grafikkortet eller abonnementets grænse – og om at begge projekters tests kører på pc'en, så
-  programmer med vinduer, browsere eller emulatorer kan forstyrre hinanden.
+  tilbyder arket kun at sætte det andet på pause først; det nye starter så selv, når den kørende
+  opgave er committet ("⏳ X starter efter Y"; **✕ Fortryd kø** annullerer). Kun ét projekt kører
+  ad gangen.
 - **⏸ Pause / ▶ Fortryd pause** – sæt det valgte projekt på pause eller fortryd pausen.
-- **➕ Kø** – sæt et stoppet projekt i kø; det starter selv, når det kørende stopper. **⬆** flytter
-  det op, **✕ Ud af køen** tager det ud. Køen vises under navnet.
+- **➕ Kø** – sæt et stoppet projekt i kø; det starter selv, når det kørende stopper, og kun når
+  ingen andre projekter kører. **⬆** flytter det op, **✕ Ud af køen** tager det ud. Køen vises
+  under navnet.
 - **🗑 Slet** – på et stoppet projekt, der ikke er i kø: fjern det fra listen, eller læg også
   mappen i Papirkurven. Filerne bliver liggende, når det kun fjernes fra listen, og projektet
   kommer på listen igen, næste gang det køres. Før mappen slettes, viser arket dens sti, antal

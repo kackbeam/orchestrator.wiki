@@ -39,7 +39,9 @@ Starter også [websiden](Web-View-da) på port 8765.
 
 Kun én `run` ad gangen pr. projekt: en låsefil `.orch\RUN.lock` holder supervisorens pid, og en
 anden `run` på samme projekt siger, at den allerede kører. En forældet lås fra en dræbt proces
-ryddes op automatisk.
+ryddes op automatisk. Kun ét projekt kører ad gangen: en `run` i en terminal afvises, mens et
+andet projekt kører, og siger, at du skal sætte det på pause først eller sætte projektet i kø
+på websiden.
 
 | Valg | Betydning |
 |---|---|

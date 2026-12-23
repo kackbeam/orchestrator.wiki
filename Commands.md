@@ -39,7 +39,9 @@ the [web view](Web-View) on port 8765.
 
 Only one `run` at a time per project: a lock file `.orch\RUN.lock` holds the supervisor's
 pid, and a second `run` on the same project says it is already running. A stale lock from a
-killed process is cleaned up automatically.
+killed process is cleaned up automatically. Only one project runs at a time: a `run` in a
+terminal is refused while another project runs, and tells you to pause that project first or
+put the project in the queue on the web page.
 
 | Option | Meaning |
 |---|---|

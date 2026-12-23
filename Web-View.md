@@ -130,10 +130,9 @@ readable form, e.g. **Qwen4 35B · 64k**.
   stop); the second tap must come 1–5 seconds later – a quick double tap doesn't count.
   **⏸ Pause** finishes the task first.
 - When the project shown is stopped, the same button turns green and becomes **▶ Start**. It
-  starts the project; if another project is running, you choose whether to run them side by
-  side or to pause the other first, and the latter then starts when the running task is
-  committed. The sheet warns when both can use the local model or Claude as worker, and that
-  their tests run on the same PC.
+  starts the project. If another project is running, the sheet offers only to pause the other
+  first; only one project runs at a time, so the new one then starts when the running task is
+  committed. A project can also be put in the queue.
 - **🌅 Morning card** – after a night's run, a card at the top sums up what happened per project
   (passed, failed, milestones, cost, crashes). The details start folded; the ▾ button opens
   them. See [Push Notifications](Push-Notifications#morning-report).
@@ -437,14 +436,13 @@ Tap the project name at the top ("MyProject ▾"):
   plus milestone, progress and when it was last active.
 - **👁 Vis** (show) – view that project in all tabs. ⚙ settings apply to the project you view.
 - **▶ Start** – starts `run` on that project in a new window on the PC. If another project is
-  running, you choose: run them side by side, or pause the other first so the new one starts by
-  itself when the running task is committed ("⏳ X starts after Y"; **✕ Fortryd kø** cancels).
-  The sheet warns when both can use the local model or Claude as worker – they then share the
-  graphics card or the subscription limit – and that both projects' tests run on the PC, so
-  programs with windows, browsers or emulators can get in each other's way.
+  running, the sheet offers only to pause the other first; the new one then starts by itself
+  when the running task is committed ("⏳ X starts after Y"; **✕ Fortryd kø** cancels). Only
+  one project runs at a time.
 - **⏸ Pause / ▶ Fortryd pause** – pause or un-pause the selected project.
 - **➕ Kø** (queue) – put a stopped project in line; it starts by itself when the running one
-  stops. **⬆** moves it up, **✕ Ud af køen** takes it out. The queue is shown under the name.
+  stops, and only when no other project runs. **⬆** moves it up, **✕ Ud af køen** takes it
+  out. The queue is shown under the name.
 - **🗑 Slet** (delete) – on a stopped project that is not queued: remove it from the list, or
   also move its folder to the Recycle Bin. Removing it from the list leaves the files; the
   project comes back the next time it is run. Before the folder is deleted the sheet shows its
