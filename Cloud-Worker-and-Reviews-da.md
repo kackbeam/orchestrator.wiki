@@ -91,7 +91,9 @@ anden model: først en anden model fra cloud-modelpuljen (den brugte model marke
 springes over der), ellers DeepSeek. Loggen siger *kvoten er brugt op: forsøget tæller ikke, og
 opgaven går videre på en anden model*. En opgave flyttes højst 3 gange, og
 `ORCH_NO_FALLBACK=1` beholder den på modellen. Har workeren allerede ændret filer, får næste
-forsøg besked om at fortsætte fra de ucommittede ændringer.
+forsøg besked om at fortsætte fra de ucommittede ændringer. En push-besked siger, hvilken
+model der løb tør for kvote, og hvad den skiftede til, eller at der ikke var en anden model at
+skifte til; den vises også i bunden af websiden.
 
 ## Cloud-worker
 

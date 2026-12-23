@@ -77,6 +77,8 @@ Always visible at the top:
 
 The footer first shows the milestone's passed tasks and estimated time left, e.g. **✅ 2/5 · ⏳ ≈ 12 min**, then the time on the task and the attempt, plus **📝 Tip** and **⏸ Pause**. On the phone the chips may take two rows, so none of them is hidden.
 
+- **Important messages** – errors, the daily budget being used up, the model going in circles and a task running too long are shown large in the footer for 12 hours, newest first, whether or not push is set up. The message shows the time and how many more there are; tap it to hide it and older messages.
+
 - **🧠 Planner → 🛠 Worker** next to the project name: while the run is going, two small pills
   show the planner and the worker on the current task, e.g. **🧠 Planner DeepSeek → 🛠 Worker
   Qwen4 35B · 64k**. The worker comes from the task's start line in the log (icon and model),

@@ -92,7 +92,9 @@ model is marked down and skipped there), otherwise DeepSeek. The log says *kvote
 forsøget tæller ikke, og opgaven går videre på en anden model* (the quota is used up: the
 attempt does not count and the task moves on to another model). A task is moved at most 3
 times, and `ORCH_NO_FALLBACK=1` keeps it where it is. If the worker had already changed files,
-the next attempt is told to continue from the uncommitted changes.
+the next attempt is told to continue from the uncommitted changes. A push message says which
+model ran out of quota and what it switched to, or that there was no other model to switch
+to; it is also shown in the web view's bottom bar.
 
 ## Cloud worker
 

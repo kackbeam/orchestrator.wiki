@@ -75,5 +75,6 @@ omstændigheder fortsætter `run`, hvor den slap – al tilstand ligger i `.orch
     ├── RUN.lock         # one run at a time per project (not in git)
     ├── QUESTION.json    # pending question (not in git)
     ├── WISHES.json      # feature wishes from you (not in git)
+    ├── NOTICES.json     # vigtige beskeder vist på websiden
     └── logs/            # prompts, replies, tests, reviews, costs (not in git)
 ```
