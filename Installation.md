@@ -109,6 +109,8 @@ strata launch --family qwen4-35b-a3b --model balanced --context 128k --vision of
 
 With the dsh worker, **Strata Qwen4 35B · 128k** is then in the list of local workers under ⚙ and in the model test. The orchestrator starts Strata when a task needs it and frees Ollama's models first, because the card has no room for both. Strata lets go of the card after 10 minutes without use, or as soon as a model in Ollama is needed. While the worker runs on Strata, local test reviews and tips from a local planner are answered by Strata too. Strata can only be the worker, not the planner.
 
+**Strata Glimmer 1.5 Abliterated · 128k** is a second model you can add: Muse Glimmer 1.5 30B with the refusals removed. Fetch the model and its helper model (14.3 GB) and let Strata install them with the engine they need (556 MB); the commands are in the [README](https://github.com/kackbeam/orchestrator/blob/main/README.md#strata-as-local-worker). Strata calls it the same as the plain Glimmer, so it appears in the list only when Strata's setup points at its own file. Strata has one model at a time: when the worker needs the other one, the orchestrator starts Strata again with it (about a minute), but not while Strata is answering another worker; the switch says Strata is in use with that model.
+
 ## 4. Optional extras
 
 ```powershell
