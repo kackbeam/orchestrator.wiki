@@ -121,7 +121,8 @@ documentation is tested are only noted. Off with `ORCH_REVIEW_TESTS=0`.
 DeepSeek does it by default. Under ⚙ → Kontrol, or with `ORCH_TEST_REVIEWER`, you pick
 `nvidia`, `gemini` or `local` instead (`nvidia` and `gemini` fall back to DeepSeek when they
 are down, or Gemini's daily quota is used up, unless `ORCH_NO_FALLBACK` is set; `local` works
-also with `--no-cloud`). Waiting for the review does not count in the worker's time limit.
+also with `--no-cloud`). If the worker runs on Strata, Strata answers the local test review
+too while it has the graphics card. Waiting for the review does not count in the worker's time limit.
 
 ### Report review
 In a reverse engineering project whose program is analysed as source code, the analysis

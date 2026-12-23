@@ -98,7 +98,8 @@ readable form, e.g. **Qwen4 35B · 64k**.
   it was not measured today. The header notes that ⚡ is the speed from the latest speed test.
   Each model also shows a context number, e.g. **256k** or **1M**: how many tokens the model
   can hold. For a local planner it is always 64k, which is what it runs with; a cloud worker
-  uses at most 256k of the model's context. Local models' numbers come from the dsh profile.
+  uses at most 256k of the model's context. Local models' numbers come from the dsh profile;
+  Strata's comes from its own model.
   A worker with a worker score also shows its average across all projects, e.g. **⭐ 7,5 (4)**:
   the average and the number of milestones in parentheses. Only the best kind of score a
   model has counts: from a judge with a review, from a judge without one, or calculated.
@@ -323,12 +324,16 @@ used.
 - The model picker shows context size, parameters, size on disk, whether the model is in
   memory, an estimate of how much of it fits on the GPU, and measured pass rate and speed.
   Model names are shown in a readable form, e.g. **Qwen4 35B · 64k**; hover to see the raw name.
+  If Strata is installed, its model is in the worker list with the label **⚡ egen server ·
+  hurtigst på dette grafikkort** (own server · fastest on this graphics card).
 - Saved in `<project>/.orch/settings.json` (not in git). The orchestrator notices the change
   between two tasks and restarts itself with it; the running task finishes first. Settings on
   the page win over `run` flags. "Nulstil" resets to defaults.
 - **Dagsbudget** (daily DeepSeek budget) – see [Cloud Worker and Reviews](Cloud-Worker-and-Reviews#daily-budget).
 - **🧭 Stående instrukser** (standing instructions) – your own rules for the planner, e.g. "use only the standard library" or "keep task texts short". They are included in the planner's context at every new milestone. Saved in `<project>/.orch/USER_NOTE.txt` (not in git); empty = none.
-- Cards for **system** (GPU, VRAM, RAM, loaded models, and with DeepSeek the account balance),
+- Cards for **system** (GPU, VRAM, RAM, loaded models – including a loaded Strata model,
+  which is released after 10 minutes without use and has its own **⏏ Frigiv** button – and with
+  DeepSeek the account balance),
   **models in
   practice** (pass rate, tokens/s, cost per task – counted from the logs, and each model's ⭐
   worker score with a foldable list of its scores and reviews per milestone), **🧪 model test**
@@ -336,7 +341,8 @@ used.
   [Model Test](Model-Test)), **⚡ speed test** (see [Speed test](#speed-test)),
   **DeepSeek spend** (today, month, per milestone, per project) and **push** choices.
 - **🔥 Hold varm 30 min / Frigiv** next to local models loads a model into memory ahead of time
-  (so the first task doesn't wait for it to load) or frees the GPU again. While a run uses a
+  (so the first task doesn't wait for it to load) or frees the GPU again. For Strata, Hold varm
+  starts Strata and Frigiv makes it let go of the graphics card. While a run uses a
   local model you're asked to confirm, since loading another model could push it out.
 
 ### Speed test

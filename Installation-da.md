@@ -14,6 +14,7 @@
 
 Valgfrit:
 - [Ollama](https://ollama.com) – lokale worker-modeller og den lille vision-model, som [billedværktøjet](Sandbox-Test-Bridge-and-Image-Tool-da) bruger.
+- [Strata](https://github.com/Niko1221/Strata) – en hurtigere lokal worker (se [Strata som lokal worker](#strata-som-lokal-worker)).
 - [ntfy](https://ntfy.sh) – [push-beskeder](Push-Notifications-da) på telefonen.
 - [Tailscale](https://tailscale.com) – [nå websiden](Remote-Access-with-Tailscale-da) væk hjemmefra.
 - Node.js – til `kontekst.mjs` (kontekstforbrug i den nyeste dsh-session).
@@ -96,6 +97,16 @@ Er `claude` (Claude Code) installeret, kan du vælge den som worker til alle opg
 Claude-abonnement uden API-pris. Med dsh-workeren kan Claude Code også tage over efter gentagne
 fejl (standard efter 3, vælges under ⚙ eller med `ORCH_CLAUDE_ESCALATE_AFTER`). Se
 [Sådan virker det](How-It-Works-da#claude-code-som-worker-til-alle-opgaver).
+
+### Strata som lokal worker
+
+[Strata](https://github.com/Niko1221/Strata) er en selvstændig modelserver, der kører Qwen4 35B cirka dobbelt så hurtigt som Ollama på et grafikkort med 16 GB. Installér Strata, og lad den hente modellen én gang (cirka 37 GB):
+
+```powershell
+strata launch --family qwen4-35b-a3b --model balanced --context 128k --vision off --port 8090 --set STRATA_Q4S_PCIE_TIER=0
+```
+
+Med dsh-workeren står **Strata Qwen4 35B · 128k** så på listen over lokale workere under ⚙ og i modeltesten. Orchestratoren starter Strata, når en opgave skal bruge den, og frigiver først Ollamas modeller, for der er ikke plads til begge på kortet. Strata slipper kortet efter 10 minutter uden brug, eller så snart en model i Ollama skal bruges. Mens workeren kører på Strata, svarer Strata også på lokale test-reviews og på tips fra en lokal planlægger. Strata kan kun være worker, ikke planlægger.
 
 ## 4. Valgfrit ekstra
 

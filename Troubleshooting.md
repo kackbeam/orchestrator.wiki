@@ -5,9 +5,11 @@
 ## The worker
 
 **The worker never gets going / every attempt ends with a server error.**
-Infrastructure errors (e.g. "SERVER: 502", "Ollama ikke tilgængelig" – Ollama not available)
-don't count as attempts. If Ollama is down, the orchestrator waits and retries (3 times per
-task) and pushes once. Check that Ollama runs and the model is pulled.
+Infrastructure errors (e.g. "SERVER: 502", "Ollama ikke tilgængelig" – Ollama not available –
+or "Strata ikke tilgængelig") don't count as attempts. If Ollama is down, the orchestrator
+waits and retries (3 times per task) and pushes once. Check that Ollama runs and the model is
+pulled. If the worker runs on Strata and Strata doesn't answer, the orchestrator starts Strata
+again and waits the same way.
 
 **dsh gives up on long steps and restarts them.**
 Writing a big file means minutes of silence from Ollama. The live proxy raises dsh's limits to

@@ -37,6 +37,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 |---|---|---|
 | `DSH_CMD` | dsh i DeepSeek Harness | Sti til `dsh` |
 | `ORCH_DSH_MODEL` | headless-profilens standard | Lokal model til dsh-workeren |
+| `ORCH_STRATA_PORT` | `8090` | Porten, Strata svarer på |
 | `ORCH_HERMES_MODEL` | Hermes' standard | Model til `--worker hermes` |
 | `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Højst antal minutter pr. worker-forsøg |
 | `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | Efter så mange fejlede forsøg på én opgave (dsh-worker) kører næste forsøg på Claude Code (`claude -p`, abonnement), hvis `claude` er installeret. `0` = aldrig |
@@ -45,7 +46,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_WORKER_EXTRA_RULES` | | Dine egne ekstra regler, sat sidst i hver worker-prompt fra næste forsøg (sættes også på Orchestrator-fanen) |
 | `ORCH_CRAFT_ANYTHING` | 0 | `1` giver workeren Craft Anythings læseværktøjer til programmer (dsh og Claude, ikke Hermes; kun filer i projektmappen; kræver, at Craft Anything er installeret). Til i nye reverse engineering-projekter |
 | `ORCH_WORKER_CONTEXT_K` | 256 (dsh) / 64 (hermes) | Workerens kontekst i k tokens, som den oplyses i prompterne |
-| `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Højst antal minutter pr. modelkald fra dsh til Ollama (via live-proxyen) |
+| `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Højst antal minutter pr. modelkald fra dsh til den lokale modelserver (Ollama eller Strata, via live-proxyen) |
 | `ORCH_NO_LIVE` | | `1` slår live-proxyen fra |
 | `ORCH_CONTEXT_MAX` | fra Ollama | Kontekstvinduets størrelse, som vises i live-visningen |
 | `ORCH_SNAPSHOT` | 1 | `0` slår git-snapshot af arbejdskopien før hvert worker-forsøg fra (`refs/orch/<task>/<attempt>`); HEAD røres ikke |

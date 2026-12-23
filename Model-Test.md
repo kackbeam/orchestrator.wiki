@@ -11,7 +11,7 @@ you have tested before. All models get exactly the same tasks, so the scores com
 Open **⚙** and scroll to the **🧪 Modeltest** card.
 
 1. Choose **🧠 Planlægger** (planner) or **🛠 Worker**.
-2. Choose the model: a cloud model, Claude (planner only) or one of your local Ollama models.
+2. Choose the model: a cloud model, Claude (planner only) or one of your local models. If Strata is installed, its model is offered too with ⚡ (see [Installation](Installation#strata-as-local-worker)); it can only be tested as a worker, not as a planner.
    For Claude you can pick the standard model, Opus, Sonnet or Haiku. Every entry in the list
    says whether it is tested as *planlægger* (planner) or *worker*.
    The cloud choices are DeepSeek (models from `/models`), 9 NVIDIA NIM models (GLM 5.3
@@ -163,8 +163,8 @@ change.
   don't fight over the GPU and spoil each other's speed. The waiting time does not count in
   the queue's time limit. Cloud-only projects don't count.
 - **Memory after a local test.** When a local test ends – also when it is stopped or fails –
-  the orchestrator asks Ollama to release the model from memory (`keep_alive` 0), so the
-  graphics card is free for the next job. If that fails, it is only logged.
+  the orchestrator asks Ollama to release the model from memory (`keep_alive` 0), or Strata to
+  let go of the graphics card, so it is free for the next job. If that fails, it is only logged.
 - **Cost.** Planner tests with DeepSeek cost a few cents; local tests are free apart from the
   judge. Planner tests on NVIDIA NIM need `NVIDIA_API_KEY`, use the same NVIDIA planner as
   `--planner nvidia` (Nemotron 3.5 Super 120B by default), and as with the NVIDIA cloud worker
@@ -201,6 +201,7 @@ python bench.py worker  --kind cloud                             # DeepSeek clou
 python bench.py worker  --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
 python bench.py worker  --kind gemini --model gemini-3.8-flash
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
+python bench.py worker  --kind local --model strata-qwen4-35b-128k --cases full  # when Strata is installed
 
 # "cloud" always tests DeepSeek, whatever the cloud-worker setting says; --kind nvidia tests
 # an NVIDIA NIM model, for planner or worker (--model is optional for the planner: it then

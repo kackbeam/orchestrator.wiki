@@ -14,6 +14,7 @@
 
 Optional:
 - [Ollama](https://ollama.com) – local worker models and the small vision model used by the [image tool](Sandbox-Test-Bridge-and-Image-Tool).
+- [Strata](https://github.com/Niko1221/Strata) – a faster local worker (see [Strata as local worker](#strata-as-local-worker)).
 - [ntfy](https://ntfy.sh) – [push notifications](Push-Notifications) on your phone.
 - [Tailscale](https://tailscale.com) – [reach the web view](Remote-Access-with-Tailscale) away from home.
 - Node.js – for `kontekst.mjs` (context usage of the newest dsh session).
@@ -97,6 +98,16 @@ Claude subscription, with no API cost. With the dsh worker, Claude Code can also
 after repeated failures (default after 3, chosen under ⚙ or with
 `ORCH_CLAUDE_ESCALATE_AFTER`). See
 [How It Works](How-It-Works#claude-code-as-the-worker-for-every-task).
+
+### Strata as local worker
+
+[Strata](https://github.com/Niko1221/Strata) is a separate model server that runs Qwen4 35B about twice as fast as Ollama on a 16 GB graphics card. Install Strata and let it download the model once (about 37 GB):
+
+```powershell
+strata launch --family qwen4-35b-a3b --model balanced --context 128k --vision off --port 8090 --set STRATA_Q4S_PCIE_TIER=0
+```
+
+With the dsh worker, **Strata Qwen4 35B · 128k** is then in the list of local workers under ⚙ and in the model test. The orchestrator starts Strata when a task needs it and frees Ollama's models first, because the card has no room for both. Strata lets go of the card after 10 minutes without use, or as soon as a model in Ollama is needed. While the worker runs on Strata, local test reviews and tips from a local planner are answered by Strata too. Strata can only be the worker, not the planner.
 
 ## 4. Optional extras
 

@@ -94,7 +94,7 @@ Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
   hastighedstest. Hver model viser også et konteksttal, fx **256k** eller **1M**: hvor mange
   tokens modellen kan rumme. For en lokal planlægger er det altid 64k, som er det, den kører
   med; en cloud-worker bruger højst 256k af modellens kontekst. Lokale modellers tal kommer fra
-  dsh-profilen. En worker med en worker-karakter viser også sit gennemsnit på tværs af alle
+  dsh-profilen; Strata's kommer fra dens egen model. En worker med en worker-karakter viser også sit gennemsnit på tværs af alle
   projekter, fx **⭐ 7,5 (4)**: gennemsnittet og antal milepæle i parentes. Kun den bedste slags
   karakter, en model har, tæller: fra en dommer med review, fra en dommer uden review eller
   regnet ud fra tallene.
@@ -317,7 +317,8 @@ skift, bruges ikke.
 - Modelvælgeren viser kontekststørrelse, parametre, størrelse på disken, om modellen er i
   hukommelsen, et skøn over hvor meget af den der kan være på GPU'en, og målt beståelsesrate og
   hastighed. Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**; hold musen over for at se
-  det rå navn.
+  det rå navn. Er Strata installeret, står dens model i worker-listen med mærket **⚡ egen server ·
+  hurtigst på dette grafikkort**.
 - Gemmes i `<project>/.orch/settings.json` (ikke i git). Orchestratoren opdager ændringen mellem
   to opgaver og genstarter sig selv med den; den kørende opgave gøres færdig først. Indstillinger
   på siden vinder over `run`-flag. "Nulstil" sætter standardværdierne tilbage.
@@ -325,7 +326,8 @@ skift, bruges ikke.
 - **🧭 Stående instrukser** – dine egne regler til planlæggeren, fx "brug kun standardbiblioteket"
   eller "hold opgavetekster korte". De kommer med i planlæggerens kontekst ved hver ny milepæl.
   Gemmes i `<project>/.orch/USER_NOTE.txt` (ikke i git); tom = ingen.
-- Kort for **system** (GPU, VRAM, RAM, indlæste modeller, og med DeepSeek kontoens saldo),
+- Kort for **system** (GPU, VRAM, RAM, indlæste modeller – også en indlæst Strata-model, der
+  frigives efter 10 minutter uden brug og har sin egen **⏏ Frigiv**-knap – og med DeepSeek kontoens saldo),
   **modeller i praksis** (beståelsesrate, tokens/s, pris pr. opgave – talt op fra loggene – og
   hver models ⭐-karakter med en liste, der kan foldes ud, med karakterer og reviews pr.
   milepæl),
@@ -334,7 +336,8 @@ skift, bruges ikke.
   [Hastighedstest](#hastighedstest)), **DeepSeek-forbrug** (i dag, måned, pr. milepæl, pr.
   projekt) og **push**-valg.
 - **🔥 Hold varm 30 min / Frigiv** ved lokale modeller indlæser en model i hukommelsen på forhånd
-  (så første opgave ikke venter på, at den indlæses) eller frigør GPU'en igen. Mens en kørsel
+  (så første opgave ikke venter på, at den indlæses) eller frigør GPU'en igen. For Strata starter
+  Hold varm Strata, og Frigiv får den til at slippe grafikkortet. Mens en kørsel
   bruger en lokal model, bliver du bedt om at bekræfte, da indlæsning af en anden model kan
   skubbe den ud.
 

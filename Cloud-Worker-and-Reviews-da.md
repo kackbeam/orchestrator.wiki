@@ -116,7 +116,8 @@ kun. Slås fra med `ORCH_REVIEW_TESTS=0`.
 DeepSeek laver det som standard. Under ⚙ → Kontrol, eller med `ORCH_TEST_REVIEWER`, vælger du
 `nvidia`, `gemini` eller `local` i stedet (`nvidia` og `gemini` falder tilbage til DeepSeek,
 når de er nede, eller Geminis dagskvote er brugt op, med mindre `ORCH_NO_FALLBACK` er sat;
-`local` virker også med `--no-cloud`). Ventetiden på reviewet tæller ikke med i workerens
+`local` virker også med `--no-cloud`). Kører workeren på Strata, svarer Strata også på det
+lokale test-review, mens den har grafikkortet. Ventetiden på reviewet tæller ikke med i workerens
 tidsgrænse.
 
 ### Rapport-review

@@ -91,7 +91,8 @@ Asks the planner for one concrete tip about the project or about how the orchest
 based on the project's current state and the latest log. The answer is saved in
 `.orch\PLANNER_TIP.json` (not in git) and shown in the **📝 Tip** sheet on the
 [web view](Web-View), where **📨 Send planlæggerens tip til workeren** sends it to the worker at once and **✏️ Rediger først** puts it into the message field.
-The tip comes with a short reason and a suggested message to the worker.
+The tip comes with a short reason and a suggested message to the worker. With a local planner,
+when the worker runs on Strata, Strata answers the tip too.
 
 | Option | Meaning |
 |---|---|
@@ -144,6 +145,8 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` or `thinkingmachines/inkling-2-small`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), the Gemini model (for `gemini`, required for both planner and worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` or `gemini-3.1-flash-lite`), or a specific DeepSeek model; with `--kind claude` it picks `opus`, `sonnet` or `haiku` (empty = Claude Code's default); names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
+For a worker test with `--kind local`, `--model` can also be a Strata model (`strata-qwen4-35b-128k`) when Strata is installed.
+
 ## speed_test.py (speed test)
 
 Measures how fast models write, separate from the [model test](Model-Test): the same prompt
@@ -153,7 +156,7 @@ with no tools and no grading (at most 600 tokens per run). It covers DeepSeek
 local Ollama model (`qwen4-35b-128k:latest` by default). Gemini thinks without streaming it,
 so its thinking gets room and is not counted in the speed. Every run is appended to `bench\speed_results.jsonl`,
 and the average tokens/s per model is printed at the end. A model that gives no answer within
-90 seconds counts as a failed run, and its remaining runs are skipped. The same test can be
+90 seconds counts as a failed run, and its remaining runs are skipped. If Strata has a model loaded, it lets go of the graphics card first. The same test can be
 started under ⚙ in the [web view](Web-View#speed-test).
 
 | Option | Meaning |

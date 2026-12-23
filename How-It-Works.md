@@ -159,9 +159,10 @@ continue from the uncommitted changes.
   task is not committed by itself. You choose: try again, accept as done, stop, or write a
   message to the worker, which then tries again with your message.
 - **Infrastructure errors.** If the worker fails with something like "SERVER: 502", "Ollama
-  not available" or no answer at all, and changed nothing, the attempt doesn't count and the
-  test isn't run. If Ollama is down, the orchestrator waits (one push), then retries – at most
-  3 times per task.
+  not available", "Strata not available" or no answer at all, and changed nothing, the attempt
+  doesn't count and the test isn't run. If Ollama is down, the orchestrator waits (one push),
+  then retries – at most 3 times per task. If the worker runs on Strata and Strata doesn't
+  answer, the orchestrator starts Strata again and waits the same way.
 - **The model goes in circles.** The live proxy warns "⚠ modellen gentager sig" (the model is
   repeating itself) when the last 400 characters of a model call already appeared twice in
   the same call; the orchestrator also warns when the worker calls the same tool with the
@@ -200,7 +201,7 @@ continue from the uncommitted changes.
 ## New code without a restart
 
 `run` starts the orchestrator itself as a child process. Between tasks (and before planning
-a new milestone) it checks whether `orchestrator.py`, `liveproxy.py`, `worker_score.py`, `worker_lessons.py`,
+a new milestone) it checks whether `orchestrator.py`, `liveproxy.py`, `strata_server.py`, `worker_score.py`, `worker_lessons.py`,
 `orch_common.py`, `report_review.py` or the orchestrator's `tests/check_report.py` changed. If so, and
 the new code compiles, it saves its state and restarts on the new code ("↻ Ny
 orchestrator-kode fundet"). The running task is always finished first; new code with a

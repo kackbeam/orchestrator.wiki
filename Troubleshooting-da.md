@@ -5,9 +5,11 @@
 ## Workeren
 
 **Workeren kommer aldrig i gang / hvert forsøg ender med en serverfejl.**
-Infrastrukturfejl (fx "SERVER: 502", "Ollama ikke tilgængelig") tæller ikke som forsøg. Hvis
-Ollama er nede, venter orchestratoren og prøver igen (3 gange pr. opgave) og sender én
-push-besked. Tjek at Ollama kører, og at modellen er hentet.
+Infrastrukturfejl (fx "SERVER: 502", "Ollama ikke tilgængelig" eller "Strata ikke tilgængelig")
+tæller ikke som forsøg. Hvis Ollama er nede, venter orchestratoren og prøver igen (3 gange pr.
+opgave) og sender én push-besked. Tjek at Ollama kører, og at modellen er hentet. Kører
+workeren på Strata, og Strata ikke svarer, starter orchestratoren Strata igen og venter på
+samme måde.
 
 **dsh giver op ved lange trin og starter dem forfra.**
 Når en stor fil skrives, er Ollama tavs i flere minutter. Live-proxyen hæver dsh's grænser til

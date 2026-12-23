@@ -52,15 +52,17 @@ models). Ctrl+C only stops the view.
 
 ### How it works: the live proxy
 
-For local models the orchestrator starts a small proxy between dsh and Ollama
-(`liveproxy.py`). It passes everything through unchanged and at the same time writes the
+For local models the orchestrator starts a small proxy between dsh and the local model
+server (`liveproxy.py`) – Ollama, or Strata when the worker runs on Strata. It passes
+everything through unchanged and at the same time writes the
 model's text – thinking, answer and tool calls – to `.orch\logs\<task>-<attempt>.live.txt`.
 Planner calls go to `.orch\logs\planner-*.live.txt`. When a model call's answer goes round in
 circles, the proxy can cut it off and ask again with the guard's tip, inside the same answer
 to the worker (at most twice per model call).
 
 - The proxy is attached with `--patch .orch\logs\dsh-live.patch.yml`: a copy of your headless
-  profile's Ollama section with only the address changed. Your own dsh config isn't touched.
+  profile's Ollama section with only the address changed (for Strata, its model is added to
+  the copy's Ollama model list). Your own dsh config isn't touched.
 - The same overlay raises two dsh limits for Ollama to 60 minutes
   (`ORCH_DSH_MODEL_TIMEOUT_MIN`): the whole call (normally 10 min) and stream idle time
   (normally 5 min). Ollama sends a tool call in one piece when it's done, so writing a big file
@@ -68,7 +70,9 @@ to the worker (at most twice per model call).
   step again and again.
 - The proxy sends a small keep-alive every 30 seconds. If dsh hangs up, the proxy closes the
   call to Ollama so the model doesn't keep computing an answer nobody waits for.
-- `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again).
+- `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again). With a Strata
+  worker the overlay is still written, without the proxy, because the profile only knows
+  Ollama.
 - The proxy estimates tokens from the text length (about 4 characters per token, at least
   1 per streamed piece), because cloud APIs such as NVIDIA and DeepSeek often send several
   tokens per piece and tool-call arguments in big bursts. When the stream carries the

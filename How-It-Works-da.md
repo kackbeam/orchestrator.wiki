@@ -156,9 +156,10 @@ fortsætte fra de ucommittede ændringer.
   bliver opgaven ikke committet af sig selv. Du vælger: prøv igen, godkend som færdig eller stop.
   Du kan også skrive en besked til workeren, som så prøver igen med den.
 - **Infrastrukturfejl.** Fejler workeren med noget som "SERVER: 502", "Ollama
-  not available" eller slet intet svar, og har den intet ændret, tæller forsøget ikke, og
-  testen køres ikke. Er Ollama nede, venter orchestratoren (ét push) og prøver så igen – højst
-  3 gange pr. opgave.
+  not available", "Strata ikke tilgængelig" eller slet intet svar, og har den intet ændret,
+  tæller forsøget ikke, og testen køres ikke. Er Ollama nede, venter orchestratoren (ét push)
+  og prøver så igen – højst 3 gange pr. opgave. Kører workeren på Strata, og Strata ikke
+  svarer, starter orchestratoren Strata igen og venter på samme måde.
 - **Modellen kører i ring.** Live-proxyen advarer "⚠ modellen gentager sig", når de sidste
   400 tegn af et modelkald allerede er forekommet to gange i samme kald; orchestratoren advarer
   også, når workeren kalder det samme værktøj med præcis de samme argumenter 3 gange i træk.
@@ -195,7 +196,7 @@ fortsætte fra de ucommittede ændringer.
 ## Ny kode uden genstart
 
 `run` starter selve orchestratoren som en underproces. Mellem opgaverne (og før en ny
-milepæl planlægges) tjekker den, om `orchestrator.py`, `liveproxy.py`, `worker_score.py`, `worker_lessons.py`,
+milepæl planlægges) tjekker den, om `orchestrator.py`, `liveproxy.py`, `strata_server.py`, `worker_score.py`, `worker_lessons.py`,
 `orch_common.py`, `report_review.py` eller orchestratorens `tests/check_report.py` er ændret. Er de det,
 og kan den nye kode kompilere, gemmer den sin tilstand og genstarter på den nye kode ("↻ Ny
 orchestrator-kode fundet"). Den kørende opgave gøres altid færdig først; ny kode med en

@@ -50,15 +50,17 @@ Ctrl+C stopper kun visningen.
 
 ### Sådan virker det: live-proxyen
 
-For lokale modeller starter orchestratoren en lille proxy mellem dsh og Ollama
-(`liveproxy.py`). Den sender alt uændret igennem og skriver samtidig modellens tekst – tænkning,
+For lokale modeller starter orchestratoren en lille proxy mellem dsh og den lokale
+modelserver (`liveproxy.py`) – Ollama, eller Strata når workeren kører på Strata. Den sender
+alt uændret igennem og skriver samtidig modellens tekst – tænkning,
 svar og værktøjskald – til `.orch\logs\<task>-<attempt>.live.txt`.
 Planlæggerens kald går til `.orch\logs\planner-*.live.txt`. Når et modelkalds svar går i ring,
 kan proxyen afbryde det og spørge igen med vagtens tip, i samme svar til workeren (højst to
 gange pr. modelkald).
 
 - Proxyen kobles på med `--patch .orch\logs\dsh-live.patch.yml`: en kopi af din headless-profils
-  Ollama-afsnit, hvor kun adressen er ændret. Din egen dsh-opsætning røres ikke.
+  Ollama-afsnit, hvor kun adressen er ændret (for Strata føjes dens model til kopiens
+  Ollama-modelliste). Din egen dsh-opsætning røres ikke.
 - Samme overlay hæver to dsh-grænser for Ollama til 60 minutter
   (`ORCH_DSH_MODEL_TIMEOUT_MIN`): hele kaldet (normalt 10 min) og tavshed i streamen (normalt
   5 min). Ollama sender et værktøjskald i ét stykke, når det er færdigt, så at skrive en stor fil
@@ -66,7 +68,8 @@ gange pr. modelkald).
   igen og igen.
 - Proxyen sender et lille livstegn hvert 30. sekund. Lægger dsh på, lukker proxyen kaldet til
   Ollama, så modellen ikke bliver ved med at regne på et svar, ingen venter på.
-- `ORCH_NO_LIVE=1` slår proxyen fra (og de gamle dsh-grænser gælder igen).
+- `ORCH_NO_LIVE=1` slår proxyen fra (og de gamle dsh-grænser gælder igen). Med en Strata-worker
+  skrives overlayet stadig, uden proxyen, fordi profilen kun kender Ollama.
 - Proxyen anslår tokens ud fra tekstens længde (ca. 4 tegn pr. token, mindst 1 pr. streamet
   stykke), fordi cloud-API'er som NVIDIA og DeepSeek ofte sender flere tokens pr. stykke og
   værktøjsargumenter i store klumper. Sender streamen modellens egen optælling

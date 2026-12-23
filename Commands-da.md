@@ -91,7 +91,8 @@ Beder planlæggeren om ét konkret tip til projektet eller til måden orchestrat
 ud fra projektets nuværende tilstand og den seneste log. Svaret gemmes i
 `.orch\PLANNER_TIP.json` (ikke i git) og vises i **📝 Tip**-vinduet på
 [websiden](Web-View-da), hvor **📨 Send planlæggerens tip til workeren** sender det til workeren med det samme, og **✏️ Rediger først** lægger det i beskedfeltet.
-Tippet kommer med en kort forklaring og en foreslået besked til workeren.
+Tippet kommer med en kort forklaring og en foreslået besked til workeren. Med en lokal
+planlægger svarer Strata også på tippet, når workeren kører på Strata.
 
 | Valg | Betydning |
 |---|---|
@@ -142,6 +143,8 @@ resultattavlen på websiden. Se [Modeltest](Model-Test-da).
 | `--model M` | Ollama-modellen (for `local`), NVIDIA-modellen (for `nvidia`: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` eller `thinkingmachines/inkling-2-small`; valgfri for planlæggeren, som har Nemotron 3.5 Super 120B som standard), Gemini-modellen (for `gemini`, krævet for både planlægger og worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` eller `gemini-3.1-flash-lite`), eller en bestemt DeepSeek-model; med `--kind claude` vælger den `opus`, `sonnet` eller `haiku` (tom = Claude Codes standard); navne må indeholde `/` og `@`. |
 | `--cases quick` | Standard: kun den lette opgave. `full`: alle opgaver (tre planlægger-opgaver, fem worker-opgaver). |
 
+Til en worker-test med `--kind local` kan `--model` også være en Strata-model (`strata-qwen4-35b-128k`), når Strata er installeret.
+
 ## speed_test.py (hastighedstest)
 
 Måler, hvor hurtigt modeller skriver, adskilt fra [modeltesten](Model-Test-da): den samme prompt
@@ -151,7 +154,7 @@ gange, uden værktøjer og uden bedømmelse (højst 600 tokens pr. kørsel). Den
 Ollama-model (`qwen4-35b-128k:latest` som standard). Gemini tænker uden at streame det, så dens
 tænkning får plads og ikke tælles med i farten. Hver kørsel føjes til `bench\speed_results.jsonl`, og
 gennemsnittet i tokens/s pr. model skrives til sidst. En model, der ikke svarer inden for 90
-sekunder, tæller som en fejlet kørsel, og dens resterende kørsler springes over. Samme test kan
+sekunder, tæller som en fejlet kørsel, og dens resterende kørsler springes over. Har Strata en model indlæst, slipper den grafikkortet først. Samme test kan
 startes under ⚙ på [websiden](Web-View-da).
 
 | Valg | Betydning |
