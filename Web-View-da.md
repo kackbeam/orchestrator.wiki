@@ -71,7 +71,7 @@ Altid synligt øverst:
   Fejl vises med rødt. Årsagen læses fra `.orch/STOPPED.json` eller findes i loggen, når
   kørslen blev sat på pause; kendes ingen, står der *ingen årsag registreret*.
 
-Bunden viser tid på opgaven og forsøg, plus **📝 Tip** og **⏸ Pause**.
+Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **✅ 2/5 · ⏳ ≈ 12 min**, derefter tid på opgaven og forsøg, plus **📝 Tip** og **⏸ Pause**. På telefonen kan mærkerne fylde to rækker, så ingen af dem skjules.
 
 - **🧠 Planner → 🛠 Worker** ved siden af projektnavnet: mens kørslen er i gang, viser to små
   knapper planlæggeren og workeren på den aktuelle opgave, fx **🧠 Planner DeepSeek → 🛠 Worker
