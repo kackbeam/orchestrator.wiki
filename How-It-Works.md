@@ -107,7 +107,7 @@ the milestone.
 |---|---|
 | Test fails | The worker gets a new attempt with the test output. Before that, DeepSeek looks at the failure and sends its guess at the cause along ([fail reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
 | Local model failed twice | The cloud worker takes over (up to 2 attempts) and builds on the uncommitted changes. See [Cloud Worker](Cloud-Worker-and-Reviews). |
-| Still failing | The planner decides: retry, split the task, skip it, or ask you. When it asks you, it first explains in plain words why the worker is stuck and recommends one way forward; you see this in the question and in the push message. Uncommitted changes from a task that is given up are saved with `git stash`. A task that is split into smaller tasks is shown as **↳ delt op** (split) in the web view instead of failed. |
+| Still failing | The planner decides: retry, split the task, skip it, or ask you. When it asks you, it first explains in plain words why the worker is stuck and recommends one way forward; you see this in the question and in the push message. Uncommitted changes from a task that is given up are saved with `git stash`. A task that is split into smaller tasks is shown as **↳ delt op** (split) in the web view instead of failed. When a task is split, new notes (`.txt`, `.md`, `.csv`, `.log`) the worker left in `findings/` that are not the task's own files are committed and kept for the smaller tasks. |
 | Test review finds important problems | The test is reviewed as soon as it passes and the worker gets the findings at once (the test bridge exits with code 4); the task is sent back once at most. |
 | Test already passes without the task's changes (`ORCH_RED_TEST=1`) | The test doesn't show that the task works; the task goes back to the worker once with the output. |
 | Local model still failing, Claude Code installed | With the dsh worker, after `ORCH_CLAUDE_ESCALATE_AFTER` failed attempts (default 3) the next attempt runs on Claude Code (`claude -p`, your subscription) instead. `0` turns it off; the setting is under ⚙ (0, 2–5). |
@@ -181,6 +181,7 @@ continue from the uncommitted changes.
   next attempt gets a note about what the worker went round in circles on. A review on its
   way gets to answer first, and the tip gets 3 calls to work; twice the limit always stops.
   If the attempt is stopped anyway, the review follows to the next attempt.
+- **The time limit is reached.** A dsh worker that is writing its answer or a file when the time is up gets a third more, at least 10 minutes, once per attempt. When the attempt is stopped anyway, the next attempt is told to continue from what is already written in the project, and the planner gets the figures: minutes, model calls, time spent waiting for the model's first word, the largest context use and any extra time. It is told not to blame the context or the task size when the figures do not show it.
 - **Interrupted attempts.** If the orchestrator stops mid-attempt (Ctrl+C, closed window,
   killed process), that attempt doesn't count when you start again.
 - **A stale `RUN.json`.** `.orch/RUN.json` names the running orchestrator's pid and start

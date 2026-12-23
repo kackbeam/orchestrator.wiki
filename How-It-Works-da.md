@@ -104,7 +104,7 @@ får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
 |---|---|
 | Testen fejler | Workeren får et nyt forsøg med testoutputtet. Før det ser DeepSeek på fejlen og sender sit bud på årsagen med ([fejl-reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
 | Den lokale model har fejlet to gange | Cloud-workeren tager over (op til 2 forsøg) og bygger videre på de ucommittede ændringer. Se [Cloud-worker](Cloud-Worker-and-Reviews). |
-| Fejler stadig | Planlæggeren afgør: prøv igen, del opgaven op, spring den over eller spørg dig. Når den spørger dig, forklarer den først med almindelige ord, hvorfor workeren er kørt fast, og anbefaler én vej frem; det ser du i spørgsmålet og i push-beskeden. Ucommittede ændringer fra en opgave, der opgives, gemmes med `git stash`. |
+| Fejler stadig | Planlæggeren afgør: prøv igen, del opgaven op, spring den over eller spørg dig. Når den spørger dig, forklarer den først med almindelige ord, hvorfor workeren er kørt fast, og anbefaler én vej frem; det ser du i spørgsmålet og i push-beskeden. Ucommittede ændringer fra en opgave, der opgives, gemmes med `git stash`. Når en opgave deles op, bliver nye noter (`.txt`, `.md`, `.csv`, `.log`), workeren har lagt i `findings/`, og som ikke er opgavens egne filer, committet og beholdt til de mindre opgaver. |
 | Test-reviewet finder vigtige problemer | Testen reviewes, så snart den består, og workeren får fundene med det samme (testbroen afslutter med kode 4); opgaven sendes højst tilbage én gang. |
 | Testen består allerede uden opgavens ændringer (`ORCH_RED_TEST=1`) | Testen viser ikke, at opgaven virker; opgaven går tilbage til workeren én gang med outputtet. |
 | Den lokale model fejler stadig, Claude Code er installeret | Med dsh-workeren kører næste forsøg efter `ORCH_CLAUDE_ESCALATE_AFTER` fejlede forsøg (standard 3) på Claude Code (`claude -p`, dit abonnement) i stedet. `0` slår det fra; indstillingen ligger under ⚙ (0, 2–5). |
@@ -176,6 +176,7 @@ fortsætte fra de ucommittede ændringer.
   forsøget tæller som fejlet, og næste forsøg får en note om, hvad workeren gik i ring om. Et
   review, der er på vej, får svare først, og tippet får 3 kald til at virke; det dobbelte af
   grænsen stopper altid. Stoppes forsøget alligevel, følger reviewet med til næste forsøg.
+- **Tidsgrænsen nås.** En dsh-worker, der er ved at skrive sit svar eller en fil, når tiden er gået, får en tredjedel mere, mindst 10 minutter, én gang pr. forsøg. Stoppes forsøget alligevel, får næste forsøg besked om at fortsætte fra det, der allerede står i projektet, og planlæggeren får tallene: minutter, modelkald, tid brugt på at vente på modellens første ord, den største kontekstbrug og eventuel ekstra tid. Den får besked om ikke at skyde skylden på konteksten eller opgavens størrelse, når tallene ikke viser det.
 - **Afbrudte forsøg.** Stopper orchestratoren midt i et forsøg (Ctrl+C, lukket vindue,
   dræbt proces), tæller det forsøg ikke, når du starter igen.
 - **En forældet `RUN.json`.** `.orch/RUN.json` angiver den kørende orchestrators pid og

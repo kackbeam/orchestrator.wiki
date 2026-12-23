@@ -41,7 +41,7 @@ Settings come from three places, strongest first:
 | `ORCH_STRATA_PORT` | `8090` | The port Strata answers on |
 | `ORCH_HERMES_MODEL` | Hermes' default | Model for `--worker hermes` |
 | `ORCH_WORKER_EFFORT` | | How much the worker thinks: `off`, `low`, `medium`, `high`, `max` (⚙ → Worker-tænkning). Works with local models (Ollama, Strata, Hermes), Claude Code and the cloud models. A model without the level uses its nearest one, and if the server refuses it, the worker asks again without it. A lower level does not apply to hard tasks handed on to the cloud or Claude. Empty = the model's own default. The old name `ORCH_CLOUD_EFFORT` still works |
-| `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Max minutes per worker attempt |
+| `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Max minutes per worker attempt. A dsh worker that is writing when the time is up gets a third more, at least 10 minutes, once per attempt |
 | `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | After this many failed attempts at one task (dsh worker), the next attempt runs on Claude Code (`claude -p`, subscription) if `claude` is installed. `0` = never |
 | `ORCH_CLAUDE_WORKER_MODEL` | `opus` | The Claude Code model when Claude is the worker for every task (`--worker claude`): `opus` or `haiku` |
 | `ORCH_LOOP_ABORT` | 8 | Stops the worker when it calls the same tool with the same arguments this many times in a row; the attempt counts as failed. A tip from the guard first gets a few calls to work; twice the limit always stops, and repeated waiting on a background job (`job_output`, `wait_agent`) stops at five times the limit. `0` = never |
@@ -70,7 +70,8 @@ Settings come from three places, strongest first:
 | Variable | Default | Meaning |
 |---|---|---|
 | `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek`, `nvidia` (NVIDIA NIM) or `gemini` (Google Gemini). The planner is chosen separately, and milestone and failure reviews use DeepSeek, while the test review can use NVIDIA, Gemini or a local model |
-| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA or Gemini to DeepSeek when they are down or Gemini's daily quota is used up |
+| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA or Gemini to DeepSeek when they are down or Gemini's daily quota is used up, and a task stays on a cloud model that is too slow |
+| `ORCH_SLOW_WAIT_S` | 60 | A cloud model that waits at least this many seconds before its first output, four calls in a row, is too slow: the task moves to another model, and the attempt does not count. This can also be local Strata with cloud only. `0` = never |
 | `ORCH_CLOUD_BASE_URL` | by provider | The cloud API's base URL, no trailing `/` |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Name of the variable holding the cloud key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |

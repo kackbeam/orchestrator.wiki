@@ -27,7 +27,8 @@ kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
 | `ORCH_CLOUD_BASE_URL` | efter udbyder | API'ets basis-URL (uden `/` til sidst) |
 | `ORCH_CLOUD_API_KEY` | | Nøglen direkte, i stedet for miljøvariablen |
 | `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Variablen med nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
-| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA eller Gemini til DeepSeek, når de er nede, eller Geminis dagskvote er brugt op |
+| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA eller Gemini til DeepSeek, når de er nede, eller Geminis dagskvote er brugt op, og en opgave bliver på en cloud-model, der er for langsom |
+| `ORCH_SLOW_WAIT_S` | 60 | En cloud-model, der venter mindst så mange sekunder med sit første output fire kald i træk, flytter opgaven til en anden model. `0` = aldrig |
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud-workerens model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. kald |
 
@@ -68,6 +69,19 @@ eller en hvor alle modeller er nede, giver den gamle adfærd: den valgte cloud-m
 Listen viser hver models test-point, hastighed og tilstand – **klar**, **langsom** eller
 **nede** – og lader dig flytte, fjerne eller tilføje modeller (højst 20). Tilstanden gemmes
 i `.orch/cloud_health.json`.
+
+### En cloud-model, der er for langsom
+
+Lader en cloud-model workeren vente mindst `ORCH_SLOW_WAIT_S` (60) sekunder på det første
+output fire kald i træk, flyttes opgaven til en anden model. Forsøget tæller ikke med.
+Rækkefølgen er en anden gratis model fra cloud-modelpuljen, så en lokal model (lokal Strata
+ved kun sky, ellers den lokale worker-model), så en betalt model fra puljen og først til
+sidst DeepSeek. `ORCH_NO_FALLBACK=1` beholder opgaven på den langsomme model, og er
+dagsbudgettet brugt op, bruges ingen betalt model. En langsom model springes over i puljen i
+`ORCH_POOL_DOWN_MIN` (30) minutter, og når opgaven rykker til en lokal model, starter nye
+cloud-opgaver på den lokale model i samme tid. En opgave flyttes højst 3 gange.
+`ORCH_SLOW_WAIT_S=0` slår det fra. Er der ingen anden model, skriver kørslen det i loggen
+og sender én push-besked.
 
 ## Cloud-worker
 

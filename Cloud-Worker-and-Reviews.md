@@ -28,7 +28,8 @@ An unknown provider needs an explicit
 | `ORCH_CLOUD_BASE_URL` | by provider | The API's base URL (no trailing `/`) |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
 | `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
-| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA or Gemini to DeepSeek when they are down or Gemini's daily quota is used up |
+| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA or Gemini to DeepSeek when they are down or Gemini's daily quota is used up, and a task stays on a cloud model that is too slow |
+| `ORCH_SLOW_WAIT_S` | 60 | A cloud model that waits at least this many seconds before its first output, four calls in a row, moves the task to another model. `0` = never |
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | The cloud worker's model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call |
 
@@ -70,6 +71,19 @@ keeps the old behaviour: the selected cloud model.
 The list shows each model's test score, speed and state – **klar**, **langsom** or **nede**
 (ready, slow or down) – and lets you move, remove or add models (at most 20). The state is
 saved in `.orch/cloud_health.json`.
+
+### A cloud model that is too slow
+
+If the cloud model makes the worker wait at least `ORCH_SLOW_WAIT_S` (60) seconds for the
+first output, four calls in a row, the task moves to another model. The attempt does not
+count. The order is another free model from the cloud model pool, then a local model (local
+Strata with cloud only, otherwise the local worker model), then a paid model from the pool,
+and only last DeepSeek. `ORCH_NO_FALLBACK=1` keeps the task on the slow model, and when the
+daily budget is used up no paid model is used. A slow model is skipped in the pool for
+`ORCH_POOL_DOWN_MIN` (30) minutes, and when the task moves to a local model, new cloud tasks
+start on the local model for the same time. A task is moved at most 3 times.
+`ORCH_SLOW_WAIT_S=0` turns it off. If there is no other model, the run logs it and sends one
+push.
 
 ## Cloud worker
 
