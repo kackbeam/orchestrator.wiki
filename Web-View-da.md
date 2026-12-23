@@ -217,6 +217,8 @@ Modellen, mens den arbejder, delt i tre:
   vises som 🐉 ghidra med kommandoens argumenter (fx decompile 0x401a20), og læsning af REA's
   overblik som 🧬 rea. Et modelsvar i JSON
   (fx et review eller en plan) vises som rolig kode med feltnavnene fremhævet, ét fund pr. linje.
+  Kortets overskrift bliver stående øverst, mens du ruller, og viser det nyeste værktøjskald i
+  runden med samme mærke, så det ses uden at rulle; en lang mappe skæres til den sidste del.
 - **📋 To-do** (højre side) – workerens egen to-do-liste, hvis den har lavet en, ellers planen og
   trinnene trukket ud af dens tænkning. Det aktuelle punkt står øverst, så de ventende, så de
   færdige; en ren nummereret plan beholder sin rækkefølge. Skridt-loggen står øverst, over

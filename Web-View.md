@@ -220,7 +220,9 @@ The model while it works, split in three:
   call shows as 🐉 ghidra with the command's arguments (e.g. decompile 0x401a20), and reading
   REA's overview as 🧬 rea. A model
   answer in JSON (e.g. a review or a plan) is shown as quiet code with the field names
-  highlighted, one finding per line.
+  highlighted, one finding per line. The card's header stays at the top while you scroll and
+  shows the newest tool call with the same chip, so it is seen without scrolling; a long
+  folder is cut to its last part.
 - **📋 To-do** (right side) – the worker's own to-do list if it made one, otherwise the plan
   and steps extracted from its thinking. The current item comes first, then the pending ones,
   then the done ones; a plain numbered plan keeps its order. The step log stands above the
