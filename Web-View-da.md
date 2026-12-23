@@ -225,7 +225,8 @@ Modellen, mens den arbejder, delt i tre:
   som en lille diff, skrevne filer, kørte kommandoer (med beskrivelsen og hele kommandoen, når
   den åbnes). Værktøjskald har farvede mærker efter slags (læs, ret, kør); et Ghidra-kald
   vises som 🐉 ghidra med kommandoens argumenter (fx decompile 0x401a20), og læsning af REA's
-  overblik som 🧬 rea. Et modelsvar i JSON
+  overblik som 🧬 rea. En pause med `wait_agent` viser, hvad den venter på, og hvor længe,
+som i Log. Et modelsvar i JSON
   (fx et review eller en plan) vises som rolig kode med feltnavnene fremhævet, ét fund pr. linje. En subagents modelkald er egne kort, mærket 🧩 med subagentens navn og opgave; dens egen to-do-liste vises ikke som workerens.
   Kortets overskrift bliver stående øverst, mens du ruller, og viser det nyeste værktøjskald i
   runden med samme mærke, så det ses uden at rulle; en lang mappe skæres til den sidste del.

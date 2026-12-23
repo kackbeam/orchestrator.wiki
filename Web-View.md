@@ -203,6 +203,11 @@ only shown when it moves (at least 3 points, or at or above 70 %), so a run of i
 percentages doesn't clutter the log. The worker's result (» RESULTAT) is shown as its summary
 text rather than raw JSON. Lines from a subagent carry 🧩 and the subagent's name.
 
+A wait the worker takes with `wait_agent` shows what it is waiting for and how long, e.g.
+**⏳ venter på testresultat op til 5 min** (waiting for the test result, up to 5 min), *på en
+subagent* (for a subagent) or *på et baggrundsjob* (for a background job), from what it last
+started; under a minute the time is shown in seconds, and with no time given, 30 s.
+
 - Filters **Alle / Vigtige / Fejl** (all / important / errors); **Fejl** shows the number of warnings
   (yellow) and errors (red) in the shown log.
 - **⇕** folds all tasks, or unfolds them when all are folded.
@@ -231,7 +236,8 @@ The model while it works, split in three:
   edits shown as a small diff, files written, commands run (with the description and the full
   command when opened). Tool calls have coloured chips by kind (read, edit, run); a Ghidra
   call shows as 🐉 ghidra with the command's arguments (e.g. decompile 0x401a20), and reading
-  REA's overview as 🧬 rea. A model
+  REA's overview as 🧬 rea. A `wait_agent` pause shows
+  what it waits for and how long, as in the Log. A model
   answer in JSON (e.g. a review or a plan) is shown as quiet code with the field names
   highlighted, one finding per line. A subagent's model calls are cards of their own, marked 🧩 with the subagent's name and task; its own to-do list is not shown as the worker's. The card's header stays at the top while you scroll and
   shows the newest tool call with the same chip, so it is seen without scrolling; a long
