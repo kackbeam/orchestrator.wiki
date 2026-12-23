@@ -14,9 +14,9 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
 2. Choose the model: a cloud model, Claude (planner only) or one of your local models. If Strata is installed, its models are offered too with ⚡ (see [Installation](Installation#strata-as-local-worker)); they can be tested as a planner or a worker.
    For Claude you can pick the standard model, Opus, Sonnet or Haiku. Every entry in the list
    says whether it is tested as *planlægger* (planner) or *worker*.
-   The cloud choices are DeepSeek (models from `/models`), 9 NVIDIA NIM models (GLM 5.3
-   Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B among
-   them) and 6 Google Gemini models (`gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`,
+   The cloud choices are DeepSeek (models from `/models`), 4 NVIDIA NIM models (Nemotron 3.5
+   Super 120B, Nemotron 3 Ultra 550B A55B, Qwen4 35B and Inkling 2 Mini) and 6 Google Gemini
+   models (`gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`,
    `gemini-3.6-flash`, `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`), whichever cloud
    worker is chosen under ⚙. Each local
    model shows how much of it fits on the GPU – 🟢 all on the GPU, 🟡 partly, 🔴 mostly

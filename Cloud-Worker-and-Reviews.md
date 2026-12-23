@@ -37,12 +37,10 @@ Values that only exist in the Windows user environment are read from the registr
 into the environment, so the dsh child gets the key too. A DeepSeek key must start with `sk-`.
 Saved model names from another provider (e.g. `deepseek-flash` or `gemini-helium`) are
 ignored after a switch: the run logs a warning and uses the provider's default model – pick
-the new model under ⚙; for NVIDIA the page offers 9 models:
-GLM 5.3 Flash (`z-ai/glm-5.3-flash`), Nemotron 3.5 Super 120B
-(`nvidia/nemotron-3.5-super-vl-120b-a12b`; the default), Nemotron 3 Ultra 550B A55B
-(`nvidia/nemotron-3-ultra-550b-a55b`), `poolside/laguna-xs-2.1`,
-`moonshotai/kimi-k3.1-pro`, `qwen/qwen4-35b-a3b`, `stepfun-ai/step-5-preview`,
-`thinkingmachines/inkling-2-mini` and `thinkingmachines/inkling-2-small`. For Gemini it
+the new model under ⚙; for NVIDIA the page offers 4 models:
+Nemotron 3.5 Super 120B (`nvidia/nemotron-3.5-super-vl-120b-a12b`; the default),
+Nemotron 3 Ultra 550B A55B (`nvidia/nemotron-3-ultra-550b-a55b`), `qwen/qwen4-35b-a3b`
+and `thinkingmachines/inkling-2-mini`. For Gemini it
 offers 6 models, with Gemini 3.8 Flash (`gemini-3.8-flash`) as the default: `gemini-helium`,
 `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` and
 `gemini-3.1-flash-lite`. `python

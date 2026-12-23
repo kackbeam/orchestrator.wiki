@@ -59,4 +59,6 @@ eller forkert ud.
 | Grænser | Kun filer inde i projektet; højst `ORCH_VISION_MAX` (15) billeder pr. forsøg. |
 | Loglinje | `👁 billede <file> beskrevet af … (GPU/CPU, N s)` |
 
+Billedmodellen bruges kun af billedværktøjet; den står ikke som planlægger eller worker på modellisterne.
+
 Beskrivelsen kan tage fejl i detaljer. Testen afgør stadig, om opgaven bestod.

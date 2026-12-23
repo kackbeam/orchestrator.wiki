@@ -358,8 +358,8 @@ unless `ORCH_NO_FALLBACK` is set. Under ⚙ → Kontrol, **Vagten afgør klare s
 guard settles clear cases itself) is on by default and can be turned off so the guard always
 asks you. Under ⚙ you can also choose after how many failed attempts (0, 2–5; default 3)
 Claude Code takes over as worker; it uses the model chosen under **Claude-model som
-planlægger**. The cloud model list follows the chosen provider (NVIDIA: 9 models, including
-GLM 5.3 Flash, Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B; Gemini: 6 models),
+planlægger**. The cloud model list follows the chosen provider (NVIDIA: 4 models, including
+Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B A55B; Gemini: 6 models),
 and the default follows it too; a model saved from another provider before a switch is not
 used.
 

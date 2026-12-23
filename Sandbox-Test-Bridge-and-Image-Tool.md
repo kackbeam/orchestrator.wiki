@@ -57,4 +57,6 @@ looks black, empty or wrong.
 | Limits | Only files inside the project; at most `ORCH_VISION_MAX` (15) images per attempt. |
 | Log line | `👁 billede <file> beskrevet af … (GPU/CPU, N s)` |
 
+The vision model is only for the image tool; it is not offered as a planner or worker in the model lists.
+
 The description can be wrong in details. The test still decides whether the task passed.

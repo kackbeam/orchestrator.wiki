@@ -352,8 +352,8 @@ eller dagens kvote er brugt op, med mindre `ORCH_NO_FALLBACK` er sat. Under ⚙ 
 **Vagten afgør klare sager selv** slået til som standard og kan slås fra, så vagten altid
 spørger dig. Under ⚙ kan du også vælge, efter hvor mange fejlede forsøg (0, 2–5; standard 3)
 Claude Code tager over som worker; den bruger modellen, der er valgt under **Claude-model
-som planlægger**. Listen over cloud-modeller følger den valgte udbyder (NVIDIA: 9 modeller,
-bl.a. GLM 5.3 Flash, Nemotron 3.5 Super 120B og Nemotron 3 Ultra 550B A55B; Gemini: 6
+som planlægger**. Listen over cloud-modeller følger den valgte udbyder (NVIDIA: 4 modeller,
+bl.a. Nemotron 3.5 Super 120B og Nemotron 3 Ultra 550B A55B; Gemini: 6
 modeller), og standarden følger også med; en model, der er gemt fra en anden udbyder før et
 skift, bruges ikke.
 
