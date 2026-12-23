@@ -175,7 +175,8 @@ fortsætte fra de ucommittede ændringer.
   det og sender igen med tippet i samme svar til workeren – højst to gange pr. modelkald, og
   ikke mens et værktøjskald er i gang. At vente igen og igen på et baggrundsjob (`job_output`,
   `wait_agent`) giver intet tip og stopper først workeren efter fem gange grænsen (40 kald i
-  træk som standard), hvis jobbet aldrig bliver færdigt; et kald, der venter på et job, tæller
+  træk som standard) og kun, når den samme venten har varet mindst 30 minutter, hvis jobbet
+  aldrig bliver færdigt; et kald, der venter på et job, tæller
   ikke med i en runde, og modeltesten får ingen hjælp. Tippet
   kommer med i workerens næste modelkald og forsvinder, når workeren kommer videre. Efter
   `ORCH_LOOP_ABORT` ens værktøjskald i træk – eller så mange runder med to kald, der skiftes –

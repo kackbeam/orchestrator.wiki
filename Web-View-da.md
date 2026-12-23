@@ -195,7 +195,7 @@ et farvet mærke efter slags – læs, ret eller kør – og Ghidra og REA har d
 🧬 rea). Rækker lyser op, når musen er over dem.
 Kontekstandelen vises kun, når den flytter sig (mindst 3 procentpoint, eller ved eller over
 70 %), så en række ens procenter ikke roder loggen til. Workerens resultat (» RESULTAT) vises
-som dens opsummeringstekst i stedet for rå JSON. Linjer fra en subagent bærer 🧩 og subagentens navn.
+som dens opsummeringstekst i stedet for rå JSON. Linjer fra en subagent bærer 🧩 og subagentens navn. Gentager workeren det samme værktøjskald eller den samme bemærkning, samles det i én række med en tæller, fx ×3; en gentagen venten på et baggrundsjob (`job_output`, `wait_agent`) samles også, selv om en enkelt anden linje står imellem.
 
 - Filtrene **Alle / Vigtige / Fejl**; **Fejl** viser antallet af advarsler (gul) og fejl (rød) i den
   viste log.

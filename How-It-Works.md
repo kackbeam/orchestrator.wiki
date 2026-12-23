@@ -179,8 +179,9 @@ continue from the uncommitted changes.
   circles the live proxy cuts it off and asks again with the tip, inside the same answer to
   the worker – at most twice per model call, and not while a tool call is under way. Repeated
   waiting on a background job (`job_output`, `wait_agent`) gets no tip and stops the worker
-  only after five times the limit (40 calls in a row by default), in case the job never
-  ends; a call that waits on a job is no part of a round, and the model test gets no help. The tip goes into the worker's next model calls and
+  only after five times the limit (40 calls in a row by default) and only when the same wait
+  has lasted at least 30 minutes, in case the job never ends; a call that waits on a job is
+  no part of a round, and the model test gets no help. The tip goes into the worker's next model calls and
   disappears when the worker moves on. After `ORCH_LOOP_ABORT` identical tool calls in a row
   – or that many rounds of two calls taking turns – (default 8; `0` turns it off) the worker
   is stopped, the attempt counts as failed, and the

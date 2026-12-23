@@ -201,7 +201,10 @@ coloured chip by kind – read, edit or run; Ghidra and REA have their own (🐉
 – and rows highlight on hover. The context share is
 only shown when it moves (at least 3 points, or at or above 70 %), so a run of identical
 percentages doesn't clutter the log. The worker's result (» RESULTAT) is shown as its summary
-text rather than raw JSON. Lines from a subagent carry 🧩 and the subagent's name.
+text rather than raw JSON. Lines from a subagent carry 🧩 and the subagent's name. The same
+tool call or remark the worker repeats is collected into one row with a counter, e.g. ×3; a
+repeated wait on a background job (`job_output`, `wait_agent`) is collected too, even when
+one other line stands between.
 
 A wait the worker takes with `wait_agent` shows what it is waiting for and how long, e.g.
 **⏳ venter på testresultat op til 5 min** (waiting for the test result, up to 5 min), *på en
