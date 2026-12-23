@@ -245,7 +245,8 @@ fejler med det samme.
 ## Dagsbudget
 
 Under **⚙** eller på Orchestrator-fanen kan du sætte **Dagsbudget for DeepSeek ($)**. Når dagens forbrug når det, kører
-resten af dagen lokalt: ingen ☁-opgaver, ingen eskalering og ingen reviews. Med Claude Code
+resten af dagen lokalt: ingen ☁-opgaver, ingen eskalering, ingen reviews og ingen forklaring
+til info-ruderne fra en DeepSeek-planlægger. Med Claude Code
 som worker stopper kun reviews resten af døgnet; Claude arbejder videre. I kun-sky-tilstand
 stopper kørslen i stedet ("kør den igen i morgen, eller hæv budgettet"). Du får én push-besked
 om dagen, når budgettet er nået. Lad feltet være tomt for ingen grænse. Budgettet tæller

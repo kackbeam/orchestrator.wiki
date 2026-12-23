@@ -140,6 +140,31 @@ fanernes indhold, spørgsmålsarket og projektvælgeren – én centreret kolonn
 Plan-fanen op til 1500 px med træet ved siden af infovinduet, og Orchestrator-fanen op til
 2000 px på en meget bred skærm), så den også er nem at læse på en ultrabred skærm.
 
+### Info-ruder
+
+På en computer (med mus) følger to info-ruder kørslen ved siden af siden. På en meget bred
+skærm (1860 px og derover) står de i de tomme kanter på hver sin side af kolonnen; på en
+smallere skærm (1000–1859 px) folder de sammen til én bjælke under overskriften, som åbnes
+med et klik. På telefonen vises de ikke. De læser direkte projektets filer og loggen, og den
+valgte planlægger skriver forklaringen i almindeligt dansk:
+
+- **📍 Lige nu**: et statusmærke (**Kører**, **Prøver igen**, **Venter på dig** eller
+  **Stoppet**), forsøget og hvor længe opgaven har kørt, hvad opgaven går ud på, hvad der er
+  gjort, og hvad der mangler, og hvad workeren døjer med. Punkterne under Gjort kommer kun
+  fra det, en testkørsel, et review eller et værktøjssvar i loggen har vist.
+- **🗺️ Det store billede**: hvad du kan, når milepælen er færdig, de seneste hændelser og de
+  næste opgaver.
+- **👤 Skal du gøre noget?**: ja, hvis et spørgsmål venter på dig, ellers nej – eller at
+  projektet er stoppet.
+
+Planlæggeren bliver spurgt igen, når noget er sket: en ny opgave, et nyt forsøg, et spørgsmål
+eller en ny hændelse i loggen. Den spørges højst én gang i minuttet, 5 minutter efter en
+hændelse i loggen og 15 minutter, når workeren bare arbejder videre; efter en fejl venter
+den 10 minutter, før den prøver igen. Med en lokal planlægger venter ruderne, mens projektet
+kører, så planlæggeren ikke tager grafikkortet fra workeren. Svaret ligger i `.orch/INFO.json`
+(ikke i git) og vises kun, så længe det handler om den aktuelle opgave; siden spørger hvert 5.
+sekund.
+
 ## Faner
 
 ### Log

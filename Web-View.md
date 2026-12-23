@@ -144,6 +144,30 @@ The page is built phone-first, but on a wide screen everything – the top card,
 filters, the tabs' content, the question sheet and the project picker – shares one centred
 column (max 1240 px; the Plan tab up to 1500 px with the tree beside the info window, and the Orchestrator tab up to 2000 px on a very wide screen), so it reads well on an ultrawide monitor too.
 
+### Info panels
+
+On a computer (with a mouse) two info panels follow the run alongside the page. On a very
+wide screen (1860 px and up) they stand in the empty margins on each side of the column; on a
+narrower screen (1000–1859 px) they fold into one bar under the header that opens with a
+click. On the phone they are not shown. They read the project's files and the log directly,
+and the chosen planner writes the explanation in plain Danish:
+
+- **📍 Lige nu** (right now): a status (**Kører**, **Prøver igen**, **Venter på dig** or
+  **Stoppet**), the attempt and how long the task has run, what the task is about, what is
+  done and what is missing, and what the worker is struggling with. Done points come only from
+  what a test run, a review or a tool answer in the log has shown.
+- **🗺️ Det store billede** (the big picture): what you can do when the milestone is done, the
+  latest events, and the next tasks.
+- **👤 Skal du gøre noget?** (do you need to do anything?): yes if a question waits for you,
+  otherwise no – or that the project is stopped.
+
+The planner is asked again when something has happened: a new task, attempt or question, or a
+new event in the log. It is asked at most once a minute, 5 minutes after an event in the log
+and 15 minutes while the worker just works on; after a failure it waits 10 minutes before
+trying again. With a local planner the panels wait while the project runs, so the planner
+does not take the graphics card from the worker. The answer is kept in `.orch/INFO.json` (not
+in git) and shown only while it is about the current task; the page asks every 5 seconds.
+
 ## Tabs
 
 ### Log
