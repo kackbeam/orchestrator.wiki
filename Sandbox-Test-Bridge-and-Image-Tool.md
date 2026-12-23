@@ -26,6 +26,11 @@ python .orch\logs\bridge\koer_test.py
 - At most `ORCH_BRIDGE_MAX_RUNS` (20) runs per attempt. The helper waits
   `ORCH_BRIDGE_WAIT_S` (540 s); if the test takes longer it exits with code 3 and prints a
   `--vent` (wait) command to pick up the result.
+- The helper gives a sign of life while it waits. If the worker has stopped waiting for the
+  running test (its helper was stopped or gave up waiting) and asks for a new one, the old test
+  is stopped so the new one doesn't wait behind it; if nothing in the project changed since it
+  started, the running test answers the new request instead. Without a new request the test runs
+  to the end, so its result can still be picked up with `--vent`.
 - If the test passes, the test review runs at once while the worker is still on the task; if it
   finds important problems, the helper exits with code 4 and prints them, so the worker can fix
   the test and run again.

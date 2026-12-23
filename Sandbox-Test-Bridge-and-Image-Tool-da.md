@@ -25,6 +25,11 @@ python .orch\logs\bridge\koer_test.py
 - Højst `ORCH_BRIDGE_MAX_RUNS` (20) kørsler pr. forsøg. Hjælpescriptet venter
   `ORCH_BRIDGE_WAIT_S` (540 s); tager testen længere tid, afslutter det med kode 3 og skriver en
   `--vent`-kommando, der henter resultatet.
+- Hjælpescriptet giver livstegn, mens det venter. Er workeren holdt op med at vente på den
+  kørende test (hjælpescriptet blev stoppet eller gav op), og beder den om en ny, stoppes den
+  gamle, så den nye ikke venter bag den; er intet i projektet ændret siden den startede, svarer
+  den kørende test i stedet på den nye bestilling. Uden en ny bestilling kører testen færdig, så
+  svaret stadig kan hentes med `--vent`.
 - Består testen, bliver test-reviewet kørt med det samme, mens workeren stadig er på opgaven;
   finder det vigtige problemer, afslutter hjælpescriptet med kode 4 og skriver dem, så workeren
   kan rette testen og køre igen.
