@@ -243,8 +243,9 @@ Grove tal med `deepseek-flash`:
 | En hel milepæl, alt i skyen | $0,20 – $1 |
 
 Efter hvert cloud-kald skriver orchestratoren tokens og en anslået pris (for DeepSeek ud fra
-dens prisside, inklusive billigere timer uden for spidsbelastning). For NVIDIA og Gemini
-anslås ingen pris: den vises som $0,00 (se API'ets egen forbrugsside; med en Gemini-nøgle i et
+dens prisside, inklusive billigere timer uden for spidsbelastning). For NVIDIA står der
+*gratis*, og for Gemini eller en anden udbyder *pris ukendt*, og totalen i loggen tæller kun
+DeepSeek (se API'ets egen forbrugsside; med en Gemini-nøgle i et
 projekt med betaling tager Google penge for kaldene, og kun dens forbrugsside ved det), og
 `ORCH_CLOUD_PRICES` gælder ikke. Overstyr
 eller tilføj DeepSeek-priser med `ORCH_CLOUD_PRICES`, et JSON-objekt som

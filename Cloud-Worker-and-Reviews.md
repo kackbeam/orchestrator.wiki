@@ -263,8 +263,9 @@ Rough numbers with `deepseek-flash`:
 | A whole milestone, everything in the cloud | $0.20 – $1 |
 
 After every cloud call the orchestrator prints tokens and an estimated price (with DeepSeek
-from its price page, including cheaper off-peak hours). No price is estimated for NVIDIA or
-Gemini: it is shown as $0.00 (see the API's own usage page; with a Gemini key in a project
+from its price page, including cheaper off-peak hours). For NVIDIA the log says *gratis*
+(free) and for Gemini or another provider *pris ukendt* (price unknown), and the running total
+in the log is DeepSeek's alone (see the API's own usage page; with a Gemini key in a project
 with billing, Google charges for the calls and only its usage page knows), and
 `ORCH_CLOUD_PRICES` does not apply. Override or add DeepSeek prices with
 `ORCH_CLOUD_PRICES`, a JSON object like `{"flash": [cache hit, cache miss, output]}` in
