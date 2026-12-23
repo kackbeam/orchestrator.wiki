@@ -90,7 +90,10 @@ med deres status.
 Beder planlæggeren om ét konkret tip til projektet eller til måden orchestratoren kører på,
 ud fra projektets nuværende tilstand og den seneste log. Svaret gemmes i
 `.orch\PLANNER_TIP.json` (ikke i git) og vises i **📝 Tip**-vinduet på
-[websiden](Web-View-da), hvor **📨 Send planlæggerens tip til workeren** sender det til workeren med det samme, og **✏️ Rediger først** lægger det i beskedfeltet.
+[websiden](Web-View-da). Et tip fra kommandolinjen bliver kun vist. Et tip, der er bestilt på
+websiden, sendes til workeren, så snart det er klar, medmindre det ikke handler om kodningen,
+eller workeren er gået i gang med en anden opgave imens; du kan fortryde det, til workeren har
+set det, og arket viser så **📨 Send planlæggerens tip til workeren** og **✏️ Rediger først**.
 Tippet kommer med en kort forklaring og en foreslået besked til workeren. Med en lokal
 planlægger svarer Strata også på tippet, når workeren kører på Strata.
 

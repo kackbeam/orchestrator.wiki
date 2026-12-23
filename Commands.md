@@ -90,7 +90,10 @@ wishes with their status.
 Asks the planner for one concrete tip about the project or about how the orchestrator runs,
 based on the project's current state and the latest log. The answer is saved in
 `.orch\PLANNER_TIP.json` (not in git) and shown in the **📝 Tip** sheet on the
-[web view](Web-View), where **📨 Send planlæggerens tip til workeren** sends it to the worker at once and **✏️ Rediger først** puts it into the message field.
+[web view](Web-View). A tip from the command line is only shown. A tip asked for on the web
+page is sent to the worker as soon as it is ready, unless it is not about the coding or the
+worker started another task meanwhile; you can take it back until the worker has seen it, and
+the sheet then offers **📨 Send planlæggerens tip til workeren** and **✏️ Rediger først**.
 The tip comes with a short reason and a suggested message to the worker. With a local planner,
 when the worker runs on Strata, Strata answers the tip too.
 
