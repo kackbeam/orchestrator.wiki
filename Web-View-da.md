@@ -71,9 +71,7 @@ Altid synligt øverst:
   Fejl vises med rødt. Årsagen læses fra `.orch/STOPPED.json` eller findes i loggen, når
   kørslen blev sat på pause; kendes ingen, står der *ingen årsag registreret*.
 
-Bunden viser planlægger → worker (🖥 lokal eller ☁ sky), tid på opgaven, forsøg, kontekst %,
-tokens/s, opgavens pris i skyen og kørslens samlede pris, plus **📝 Tip** og **⏸ Pause**.
-Modelnavne vises i en læsbar form, fx **Qwen4 35B · 64k**.
+Bunden viser tid på opgaven og forsøg, plus **📝 Tip** og **⏸ Pause**.
 
 - **🧠 Planner → 🛠 Worker** ved siden af projektnavnet: mens kørslen er i gang, viser to små
   knapper planlæggeren og workeren på den aktuelle opgave, fx **🧠 Planner DeepSeek → 🛠 Worker

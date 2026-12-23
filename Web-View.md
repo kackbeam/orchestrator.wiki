@@ -75,9 +75,7 @@ Always visible at the top:
   `.orch/STOPPED.json`, or found in the log when the run was paused; if none is known, it
   says *ingen årsag registreret* (no reason registered).
 
-The footer shows planner → worker (🖥 local or ☁ cloud), time on the task, attempt, context %,
-tokens/s, the task's cloud cost and the run's total, plus **📝 Tip** and **⏸ Pause**. Model names are shown in a
-readable form, e.g. **Qwen4 35B · 64k**.
+The footer shows the time on the task and the attempt, plus **📝 Tip** and **⏸ Pause**.
 
 - **🧠 Planner → 🛠 Worker** next to the project name: while the run is going, two small pills
   show the planner and the worker on the current task, e.g. **🧠 Planner DeepSeek → 🛠 Worker
