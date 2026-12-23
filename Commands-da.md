@@ -51,7 +51,7 @@ på websiden.
 | `--planner claude` | Claude via Claude Code CLI (abonnement), med `ANTHROPIC_API_KEY` som reserve. Model fra `ORCH_CLAUDE_MODEL`: `opus`, `sonnet` eller `haiku`; tom = Claude Codes egen standard. |
 | `--planner local` | Lokal model i Ollama (`ORCH_LOCAL_MODEL`). |
 | `--worker dsh` | Standard. DeepSeek Harness, headless-profil. |
-| `--worker hermes` | Hermes Agent (`hermes -z`). |
+| `--worker hermes` | Hermes Agent (`hermes -z`), med `qwen4-35b-64k:latest` og Ollama-udbyderen fra Hermes' `config.yaml` som standard. |
 | `--worker claude` | Claude Code (`claude -p`, abonnement) til alle opgaver; modellen `opus` eller `haiku` fra `ORCH_CLAUDE_WORKER_MODEL` (standard Opus). DeepSeek bruges så kun til reviews. |
 | `--no-cloud` | Alt kører lokalt; ingen cloud-worker og ingen reviews i skyen. |
 | `--cloud-only` | Alle opgaver kører på cloud-workeren. |

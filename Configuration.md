@@ -39,7 +39,8 @@ Settings come from three places, strongest first:
 | `DSH_CMD` | dsh in DeepSeek Harness | Path to `dsh` |
 | `ORCH_DSH_MODEL` | headless profile's default | Local model for the dsh worker |
 | `ORCH_STRATA_PORT` | `8090` | The port Strata answers on |
-| `ORCH_HERMES_MODEL` | Hermes' default | Model for `--worker hermes` |
+| `ORCH_HERMES_MODEL` | `qwen4-35b-64k:latest` | Model for `--worker hermes` |
+| `ORCH_HERMES_PROVIDER` | the Ollama provider in Hermes' `config.yaml` | Provider for `--worker hermes`. The orchestrator looks in Hermes' `config.yaml` for a provider that points at Ollama on the local machine; without one Hermes chooses itself, which can be in the cloud, and the run warns |
 | `ORCH_WORKER_EFFORT` | | How much the worker thinks: `off`, `low`, `medium`, `high`, `max` (⚙ → Worker-tænkning). Works with local models (Ollama, Strata, Hermes), Claude Code and the cloud models. A model without the level uses its nearest one, and if the server refuses it, the worker asks again without it. A lower level does not apply to hard tasks handed on to the cloud or Claude. Empty = the model's own default. The old name `ORCH_CLOUD_EFFORT` still works |
 | `ORCH_WORKER_TIMEOUT_MIN` | 150 (dsh) / 90 (hermes) | Max minutes per worker attempt. A dsh worker that is writing when the time is up gets a third more, at least 10 minutes, once per attempt |
 | `ORCH_CLAUDE_ESCALATE_AFTER` | 3 | After this many failed attempts at one task (dsh worker), the next attempt runs on Claude Code (`claude -p`, subscription) if `claude` is installed. `0` = never |
@@ -47,7 +48,7 @@ Settings come from three places, strongest first:
 | `ORCH_LOOP_ABORT` | 8 | Stops the worker when it calls the same tool with the same arguments this many times in a row, or goes back and forth between the same two calls for that many rounds; the attempt counts as failed. A tip from the guard first gets a few calls to work; twice the limit always stops, and repeated waiting on a background job (`job_output`, `wait_agent`) stops only at five times the limit, and only when the same wait has also lasted at least 30 minutes. `0` = never |
 | `ORCH_WORKER_EXTRA_RULES` | | Your own extra rules, added at the end of every worker prompt from the next attempt (also set on the Orchestrator tab) |
 | `ORCH_CRAFT_ANYTHING` | 0 | `1` gives the worker Craft Anything's reading tools for programs (dsh and Claude, not Hermes; only files in the project folder; requires Craft Anything installed). On in new reverse engineering projects |
-| `ORCH_WORKER_CONTEXT_K` | 256 (dsh) / 64 (hermes) | Worker context in k tokens, as told in the prompts |
+| `ORCH_WORKER_CONTEXT_K` | the worker model's own: a chosen model its own, otherwise 256 (dsh) / 64 (hermes) | Worker context in k tokens, as told in the prompts |
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Max minutes per model call from dsh to the local model server (Ollama or Strata, via the live proxy) |
 | `ORCH_NO_LIVE` | | `1` turns the live proxy off |
 | `ORCH_CONTEXT_MAX` | from Ollama | Context window size shown in the live view |

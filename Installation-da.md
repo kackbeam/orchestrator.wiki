@@ -86,7 +86,10 @@ Ligger `dsh` ikke det sædvanlige sted, så sæt `DSH_CMD` til stien.
 python orchestrator.py run <project> --worker hermes
 ```
 
-Hermes bruger sin egen konfiguration; `ORCH_HERMES_MODEL` overstyrer modellen. I `-z`-tilstand
+Orchestratoren giver altid Hermes en model (Qwen4 35B · 64k som standard; `ORCH_HERMES_MODEL`
+ændrer den) og navnet på Ollama-udbyderen fra Hermes' `config.yaml`, så Hermes ikke bruger sin
+egen standardmodel, som kan ligge i skyen. Står der ingen lokal Ollama-udbyder i `config.yaml`,
+vælger Hermes selv udbyder, og kørslen advarer; `ORCH_HERMES_PROVIDER` angiver en. I `-z`-tilstand
 godkender Hermes selv alle kommandoer, og der er ingen live-visning (tokenforbruget vises, når
 opgaven slutter).
 

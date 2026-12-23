@@ -86,7 +86,11 @@ If `dsh` isn't in the default place, set `DSH_CMD` to its path.
 python orchestrator.py run <project> --worker hermes
 ```
 
-Hermes uses its own configuration; `ORCH_HERMES_MODEL` overrides the model. In `-z` mode
+The orchestrator always gives Hermes a model (Qwen4 35B · 64k by default; `ORCH_HERMES_MODEL`
+changes it) and the name of the Ollama provider from Hermes' `config.yaml`, so Hermes does
+not use its own default, which can be in the cloud. If `config.yaml` has no local Ollama
+provider, Hermes picks the provider itself and the run warns; `ORCH_HERMES_PROVIDER` names
+one. In `-z` mode
 Hermes approves all commands itself, and there is no live view (token use is shown when the
 task ends).
 

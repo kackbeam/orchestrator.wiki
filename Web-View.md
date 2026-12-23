@@ -364,7 +364,7 @@ in the form stay. Under ⚙ you pick the planner (DeepSeek, Claude, NVIDIA,
 Gemini or local) and the Claude model for the planner (Opus, Sonnet or Haiku; default is the model Claude
 Code uses itself), the worker (dsh, Hermes or Claude,
 and for Claude Opus or Haiku), the cloud worker (on / off / cloud only) and its provider, the
-local model for Hermes, the cloud worker's model, the planner model for DeepSeek and for a
+local model for Hermes (Qwen4 35B · 64k by default), the cloud worker's model, the planner model for DeepSeek and for a
 local model, planner thinking, worker thinking, max ☁ tasks per milestone, reviews, worker timeout and
 when a long task pushes. Then press **Gem** (save).
 

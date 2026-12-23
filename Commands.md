@@ -51,7 +51,7 @@ put the project in the queue on the web page.
 | `--planner claude` | Claude via the Claude Code CLI (subscription), with `ANTHROPIC_API_KEY` as fallback. Model from `ORCH_CLAUDE_MODEL`: `opus`, `sonnet` or `haiku`; empty = Claude Code's own default. |
 | `--planner local` | Local model in Ollama (`ORCH_LOCAL_MODEL`). |
 | `--worker dsh` | Default. DeepSeek Harness, headless profile. |
-| `--worker hermes` | Hermes Agent (`hermes -z`). |
+| `--worker hermes` | Hermes Agent (`hermes -z`), with `qwen4-35b-64k:latest` and the Ollama provider from Hermes' `config.yaml` by default. |
 | `--worker claude` | Claude Code (`claude -p`, subscription) for every task; model `opus` or `haiku` from `ORCH_CLAUDE_WORKER_MODEL` (default Opus). DeepSeek is then only used for reviews. |
 | `--no-cloud` | Everything runs locally; no cloud worker and no cloud reviews. |
 | `--cloud-only` | Every task runs on the cloud worker. |
