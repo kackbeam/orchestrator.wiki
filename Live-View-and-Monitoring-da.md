@@ -87,7 +87,9 @@ dsh's subagenter taler med modellen gennem den samme proxy. Deres modelkald skri
   besked om, at den blev blokeret – workerens harness ser den aldrig – og loggen siger
   🛡 blokeret. En subagent kan kun læse og søge: proxyen fjerner de andre værktøjer fra dens
   forespørgsler, og et kald til et af dem erstattes med en besked om, at det blev blokeret, på
-  samme måde; workeren selv må gerne bruge dem alle.
+  samme måde; workeren selv må gerne bruge dem alle. En subagent, som orchestratoren
+  sender ud før en stor opgave, har en grænse for modelkald: i det sidste kald er værktøjerne
+  slået fra, og den får besked på at skrive sit endelige svar.
 - `ORCH_NO_LIVE=1` slår proxyen fra (og de gamle dsh-grænser gælder igen). Med en Strata-worker
   skrives overlayet stadig, uden proxyen, fordi profilen kun kender Ollama.
 - Proxyen anslår tokens ud fra tekstens længde (ca. 4 tegn pr. token, mindst 1 pr. streamet
