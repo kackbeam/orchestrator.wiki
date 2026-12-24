@@ -175,7 +175,7 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
 
 The page is built phone-first, but on a wide screen everything – the top card, the log
 filters, the tabs' content, the question sheet and the project picker – shares one centred
-column (max 1240 px; the Plan tab up to 1500 px with the tree beside the info window, and the Orchestrator tab up to 2000 px on a very wide screen), so it reads well on an ultrawide monitor too. On a very wide screen, the empty strip to the left of the header lists who reviews what – Test reviewer, Milepæl reviewer, Fejl reviewer, Worker reviewer and Snydvagt – with who does it: a model, or **fra** (off), **beregnet** (calculated) or **dig** (you). The line for the review running right now is blue, and while a run is going it shows what the run uses.
+column (max 1240 px; the Plan tab up to 1500 px with the tree beside the info window, and the Orchestrator tab up to 2000 px on a very wide screen), so it reads well on an ultrawide monitor too. On a very wide screen, the empty strip to the left of the header lists who reviews what – Test reviewer, Milepæl reviewer, Fejl reviewer, Worker reviewer and Snydvagt – with who does it: a model, or **fra** (off), **beregnet** (calculated) or **dig** (you). Click a line to choose its model in the same picker as the planner and worker; the choice is saved at once and used from the next task. A choice the run has not taken yet is amber with →. The line for the review running right now is blue, and while a run is going it shows what the run uses.
 
 ### Info panels
 
