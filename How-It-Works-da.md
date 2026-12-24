@@ -54,8 +54,8 @@ flowchart TD
 4. **Test.** Orchestratoren kører selv opgavens test. Workerens egne påstande tæller ikke.
 5. **Review og vagt.** Nye eller ændrede tests bliver gennemgået, så snart de består, af
    DeepSeek, Claude, NVIDIA, Gemini eller en lokal model; [snyd-vagten](Safety-and-the-Cheat-Guard) tjekker
-   diffen. Markerer den noget, afgør en dommer (planlæggeren, eller Claude når planlæggeren er
-   lokal) selv de klare sager og spørger dig om resten. Derefter `git commit`.
+   diffen. Markerer den noget, afgør en dommer selv de klare sager: modellen, der er valgt til
+   vagten, ellers planlæggeren (eller Claude når planlæggeren er lokal), og spørger dig om resten. Derefter `git commit`.
 6. **Milepælens afslutning.** Hele milepælens diff bliver gennemgået (se nedenfor).
    Planlæggeren skriver milepælens afsnit i `analyse.md` og kun det ændrede i `HANDOVER.md`,
    med fundene, hele milepælens gate køres igen, og den spørger før næste milepæl.
@@ -106,7 +106,7 @@ får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
 
 | Situation | Hvad sker der |
 |---|---|
-| Testen fejler | Workeren får et nyt forsøg med testoutputtet. Før det ser DeepSeek på fejlen og sender sit bud på årsagen med ([fejl-reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
+| Testen fejler | Workeren får et nyt forsøg med testoutputtet. Før det ser fejl-revieweren på fejlen og sender sit bud på årsagen med ([fejl-reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). DeepSeek gør det som standard. |
 | Den lokale model har fejlet to gange | Cloud-workeren tager over (op til 2 forsøg) og bygger videre på de ucommittede ændringer. Se [Cloud-worker](Cloud-Worker-and-Reviews). |
 | Fejler stadig | Planlæggeren afgør: prøv igen, del opgaven op, spring den over eller spørg dig. Når den spørger dig, forklarer den først med almindelige ord, hvorfor workeren er kørt fast, og anbefaler én vej frem; det ser du i spørgsmålet og i push-beskeden. Ucommittede ændringer fra en opgave, der opgives, gemmes med `git stash`. Når en opgave deles op, bliver nye noter (`.txt`, `.md`, `.csv`, `.log`), workeren har lagt i `findings/`, og som ikke er opgavens egne filer, committet og beholdt til de mindre opgaver. |
 | Test-reviewet finder vigtige problemer | Testen reviewes, så snart den består, og workeren får fundene med det samme (testbroen afslutter med kode 4); opgaven sendes højst tilbage to gange: først med alle vigtige fund, og én gang mere med kun dem, der stadig ikke er løst; nye fund venter på milepæls-reviewet. |
@@ -171,8 +171,8 @@ fortsætte fra de ucommittede ændringer.
   også, når workeren kalder det samme værktøj med præcis de samme argumenter 3 gange i træk,
   eller skifter frem og tilbage mellem de samme to kald i 3 runder.
   Hver giver ét push pr. forsøg. Når workeren gentager sig, sender vagten et fast tip ind i det
-  kørende forsøg med det samme, og DeepSeek ser på de seneste trin og ændringerne indtil nu og
-  erstatter det med et konkret tip; højst `ORCH_LOOP_REVIEWS` (2) reviews pr. forsøg. Tippet
+  kørende forsøg med det samme, og fejl-revieweren ser på de seneste trin og ændringerne indtil nu
+  (DeepSeek som standard) og erstatter det med et konkret tip; højst `ORCH_LOOP_REVIEWS` (2) reviews pr. forsøg. Tippet
   og reviewet får orchestratorens eget resultat af den nyeste kørsel af testen uden for
   sandkassen – bestået, fejlet, i gang eller ikke kørt – og om filerne er ændret siden, så de
   ikke kalder en test bestået, når den fejlede. Et tip

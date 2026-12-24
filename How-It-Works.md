@@ -53,8 +53,8 @@ flowchart TD
 4. **Test.** The orchestrator runs the task's test itself. The worker's own claims don't count.
 5. **Review and guard.** New or changed tests are reviewed as soon as they pass, by DeepSeek,
    Claude, NVIDIA, Gemini or a local model; the [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. If it
-   flags something, a judge (the planner, or Claude when the planner is local) settles clear
-   cases itself and asks you about the rest. Then `git commit`.
+   flags something, a judge settles clear cases itself: the model chosen for the guard, else
+   the planner (or Claude when the planner is local), and asks you about the rest. Then `git commit`.
 6. **Milestone end.** The whole milestone diff is reviewed (see below). The planner writes the
    milestone's section in `analyse.md` and only what changed in `HANDOVER.md`, findings
    included, the milestone's whole gate runs again. The worker models then get a short review
@@ -109,7 +109,7 @@ the milestone.
 
 | Situation | What happens |
 |---|---|
-| Test fails | The worker gets a new attempt with the test output. Before that, DeepSeek looks at the failure and sends its guess at the cause along ([fail reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). |
+| Test fails | The worker gets a new attempt with the test output. Before that, the failure reviewer looks at the failure and sends its guess at the cause along ([fail reviews](Cloud-Worker-and-Reviews#reviews-of-failed-tests)). DeepSeek does it by default. |
 | Local model failed twice | The cloud worker takes over (up to 2 attempts) and builds on the uncommitted changes. See [Cloud Worker](Cloud-Worker-and-Reviews). |
 | Still failing | The planner decides: retry, split the task, skip it, or ask you. When it asks you, it first explains in plain words why the worker is stuck and recommends one way forward; you see this in the question and in the push message. Uncommitted changes from a task that is given up are saved with `git stash`. A task that is split into smaller tasks is shown as **↳ delt op** (split) in the web view instead of failed. When a task is split, new notes (`.txt`, `.md`, `.csv`, `.log`) the worker left in `findings/` that are not the task's own files are committed and kept for the smaller tasks. |
 | Test review finds important problems | The test is reviewed as soon as it passes and the worker gets the findings at once (the test bridge exits with code 4); the task is sent back at most twice: first with all important findings, then once more with only those still not solved; new findings wait for the milestone review. |
@@ -175,8 +175,8 @@ continue from the uncommitted changes.
   exact same arguments 3 times in a row, or goes back and forth between the same two calls
   for 3 rounds. Each gives one push per attempt. When the worker
   repeats itself, the guard sends a fixed tip into the running attempt at once ("Du går i
-  ring" – you are going in circles), and DeepSeek looks at the latest steps and the changes
-  so far and replaces it with a concrete tip; at most `ORCH_LOOP_REVIEWS` (2) reviews per
+  ring" – you are going in circles), and the failure reviewer looks at the latest steps and the changes
+  so far (DeepSeek by default) and replaces it with a concrete tip; at most `ORCH_LOOP_REVIEWS` (2) reviews per
   attempt. The tip and the review are told what the orchestrator itself saw in the newest
   run of the test outside the sandbox – passed, failed, still running or not run – and
   whether the files have changed since, so they never call a test passed when it failed. A tip only reaches the model with a new request, so when an answer goes round in

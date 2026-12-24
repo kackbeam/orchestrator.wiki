@@ -72,7 +72,7 @@ Settings come from three places, strongest first:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek`, `nvidia` (NVIDIA NIM) or `gemini` (Google Gemini). The planner is chosen separately, and milestone and failure reviews use DeepSeek, while the test review can use Claude, NVIDIA, Gemini or a local model |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek`, `nvidia` (NVIDIA NIM) or `gemini` (Google Gemini). The planner is chosen separately, and milestone and failure reviews use DeepSeek by default, the worker score uses Claude and the guard uses the planner, while each can be given its own model; the test review can use Claude, NVIDIA, Gemini or a local model |
 | `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA or Gemini to DeepSeek when they are down or Gemini's daily quota is used up, and a task stays on a cloud model that is too slow |
 | `ORCH_SLOW_WAIT_S` | 60 | A cloud model that waits at least this many seconds before its first output, four calls in a row, is too slow: the task moves to another model, and the attempt does not count. This can also be local Strata with cloud only. `0` = never |
 | `ORCH_STALL_S` | 300 | A cloud call that has given nothing new for this many seconds is stopped and asked again by the live proxy; twice in a row, the task moves to another model. `0` = never |
@@ -96,14 +96,17 @@ Settings come from three places, strongest first:
 | `ORCH_REVIEW_TESTS` | 1 | `0` turns test review off |
 | `ORCH_REVIEW_REPORTS` | 0 | `1` reviews the analysis reports in reverse engineering projects against the code (on in new reverse engineering projects that may use the cloud) |
 | `ORCH_TEST_REVIEWER` | `deepseek` | Who reviews the tests and reports: `deepseek`, `claude`, `nvidia`, `gemini` or `local` (Claude uses your subscription and falls back to DeepSeek when it does not answer; a local model also works with `--no-cloud`) |
+| `ORCH_TEST_REVIEW_DEEPSEEK_MODEL` | | The DeepSeek model when DeepSeek reviews the tests; empty = the same as the planner's DeepSeek model |
 | `ORCH_TEST_REVIEW_NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | The model when NVIDIA reviews the tests |
 | `ORCH_TEST_REVIEW_GEMINI_MODEL` | `gemini-3.8-flash` | The model when Gemini reviews the tests |
 | `ORCH_TEST_REVIEW_LOCAL_MODEL` | `qwen4-35b-64k:latest` | The Ollama model when a local model reviews the tests |
 | `ORCH_TEST_REVIEW_CLAUDE_MODEL` | `sonnet` | The Claude model when Claude reviews the tests: `opus`, `sonnet` or `haiku` |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` turns milestone review off |
+| `ORCH_MILESTONE_REVIEWER` | | Who reviews a finished milestone: `provider` or `provider:model` (e.g. `claude:opus`, `gemini:model`, `local:model`). Empty = DeepSeek. A chosen cloud model is not used with `--no-cloud`; a local model works there |
+| `ORCH_FAIL_REVIEWER` | | Who reviews a failed test and a worker going in circles: `provider`, `provider:model` or `off`. Empty = DeepSeek. Not a local model; a chosen cloud model is not used with `--no-cloud` |
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews of failed tests per attempt |
 | `ORCH_LOOP_REVIEWS` | 2 | Reviews when the worker goes in circles, per attempt |
-| `ORCH_WORKER_SCORE` | `claude` | Who grades the worker model after each milestone: `claude`, `deepseek` or `0` (off). Without a usable answer from the judge, the score is calculated from the counted facts |
+| `ORCH_WORKER_SCORE` | `claude` | Who grades the worker model after each milestone: `claude`, `deepseek`, `0` (off), or `provider` / `provider:model` (e.g. `claude:opus`, `local:qwen4-35b-64k`). Without a usable answer from the judge, the score is calculated from the counted facts. With `--no-cloud` only a local model or Claude is used |
 | `ORCH_WORKER_LESSONS` | | `0` turns learned rules off: no suggestions, and approved rules are not added to the worker's prompt in this project |
 
 ## Cheat guard
@@ -111,6 +114,7 @@ Settings come from three places, strongest first:
 | Variable | Default | Meaning |
 |---|---|---|
 | `ORCH_GUARD_AUTO` | on | `0` turns off the cheat guard settling clear cases itself; it then asks you every time |
+| `ORCH_GUARD_JUDGE` | | Who judges a flagged change: `provider` or `provider:model`. Empty = the planner (Claude when the planner is local). A local model only gives a recommendation, and with `--no-cloud` only a local model or Claude is used |
 
 ## Test bridge and image tool
 

@@ -421,10 +421,13 @@ Flash by default), which have a free quota with limits per minute and per day. W
 runs via the Claude Code CLI on your subscription, and you can pick Opus, Sonnet or Haiku
 under **Claude-model som planlægger** (default: the model Claude Code uses itself). With
 Claude as the worker for every task, DeepSeek is only used for reviews. Milestone and failure
-reviews use DeepSeek; under **Hvem laver test- og rapport-review** you can choose Claude,
-NVIDIA, Gemini or a local model instead, and a local one also works with `--no-cloud`.
-Claude runs on your subscription (Opus, Sonnet or Haiku), and DeepSeek takes over when it
-does not answer. Gemini waits at
+reviews use DeepSeek by default; under **Hvem gennemgår milepælen**, **Hvem hjælper, når en
+test fejler**, **Hvem er dommer for vagten** and **Karakter til workeren** each job can be
+given a model of its own, and **Test-review-model (DeepSeek)** picks the DeepSeek model for
+the test review. These choices are saved at once. Under **Hvem laver test- og rapport-review**
+you can choose Claude, NVIDIA, Gemini or a local model instead, and a local one also works
+with `--no-cloud`. The failed-test reviewer cannot be local. Claude runs on your subscription
+(Opus, Sonnet or Haiku), and DeepSeek takes over when it does not answer. Gemini waits at
 the minute limit and falls back to DeepSeek when it is down or the day's quota is used up,
 unless `ORCH_NO_FALLBACK` is set. Under ⚙ → Kontrol, **Vagten afgør klare sager selv** (the
 guard settles clear cases itself) is on by default and can be turned off so the guard always

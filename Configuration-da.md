@@ -72,7 +72,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 
 | Variabel | Standard | Betydning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek`, `nvidia` (NVIDIA NIM) eller `gemini` (Google Gemini). Planlæggeren vælges for sig, og milepæls- og fejl-reviews bruger DeepSeek, mens test-reviewet kan bruge Claude, NVIDIA, Gemini eller en lokal model |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek`, `nvidia` (NVIDIA NIM) eller `gemini` (Google Gemini). Planlæggeren vælges for sig, og milepæls- og fejl-reviews bruger DeepSeek som standard, worker-karakteren bruger Claude og vagten planlæggeren, mens hver kan få sin egen model; test-reviewet kan bruge Claude, NVIDIA, Gemini eller en lokal model |
 | `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA eller Gemini til DeepSeek, når de er nede, eller Geminis dagskvote er brugt op, og en opgave bliver på en cloud-model, der er for langsom |
 | `ORCH_SLOW_WAIT_S` | 60 | En cloud-model, der venter mindst så mange sekunder med sit første output fire kald i træk, er for langsom: opgaven flyttes til en anden model, og forsøget tæller ikke med. Det kan også være lokal Strata ved kun sky. `0` = aldrig |
 | `ORCH_STALL_S` | 300 | Et cloud-kald, der ikke har givet noget nyt i så mange sekunder, stoppes og spørges igen af live-proxyen; sker det to gange i træk, flyttes opgaven til en anden model. `0` = aldrig |
@@ -96,14 +96,17 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_REVIEW_TESTS` | 1 | `0` slår test-review fra |
 | `ORCH_REVIEW_REPORTS` | 0 | `1` gennemgår analyserapporterne i reverse engineering-projekter mod koden (til i nye reverse engineering-projekter, der må bruge skyen) |
 | `ORCH_TEST_REVIEWER` | `deepseek` | Hvem der laver test- og rapport-review: `deepseek`, `claude`, `nvidia`, `gemini` eller `local` (Claude bruger dit abonnement og falder tilbage til DeepSeek, når den ikke svarer; en lokal model virker også med `--no-cloud`) |
+| `ORCH_TEST_REVIEW_DEEPSEEK_MODEL` | | DeepSeek-modellen, når DeepSeek laver test-reviewet; tom = samme som planlæggerens DeepSeek-model |
 | `ORCH_TEST_REVIEW_NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Modellen, når NVIDIA laver test-reviewet |
 | `ORCH_TEST_REVIEW_GEMINI_MODEL` | `gemini-3.8-flash` | Modellen, når Gemini laver test-reviewet |
 | `ORCH_TEST_REVIEW_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Ollama-modellen, når en lokal model laver test-reviewet |
 | `ORCH_TEST_REVIEW_CLAUDE_MODEL` | `sonnet` | Claude-modellen, når Claude laver test-reviewet: `opus`, `sonnet` eller `haiku` |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` slår milepæls-review fra |
+| `ORCH_MILESTONE_REVIEWER` | | Hvem gennemgår en færdig milepæl: `provider` eller `provider:model` (fx `claude:opus`, `gemini:model`, `local:model`). Tom = DeepSeek. En valgt cloud-model bruges ikke med `--no-cloud`; en lokal model virker der |
+| `ORCH_FAIL_REVIEWER` | | Hvem gennemgår en fejlet test og en worker, der går i ring: `provider`, `provider:model` eller `off`. Tom = DeepSeek. Ikke en lokal model; en valgt cloud-model bruges ikke med `--no-cloud` |
 | `ORCH_FAIL_REVIEWS` | 3 | Reviews af fejlede tests pr. forsøg |
 | `ORCH_LOOP_REVIEWS` | 2 | Reviews, når workeren går i ring, pr. forsøg |
-| `ORCH_WORKER_SCORE` | `claude` | Hvem der giver worker-modellen karakter efter hver milepæl: `claude`, `deepseek` eller `0` (fra). Kan dommeren ikke svare, regnes karakteren ud fra de talte fakta |
+| `ORCH_WORKER_SCORE` | `claude` | Hvem der giver worker-modellen karakter efter hver milepæl: `claude`, `deepseek`, `0` (fra) eller `provider` / `provider:model` (fx `claude:opus`, `local:qwen4-35b-64k`). Kan dommeren ikke svare, regnes karakteren ud fra de talte fakta. Med `--no-cloud` bruges kun en lokal model eller Claude |
 | `ORCH_WORKER_LESSONS` | | `0` slår lærte regler fra: ingen forslag, og godkendte regler føjes ikke til workerens prompt i dette projekt |
 
 ## Snydevagt
@@ -111,6 +114,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | Variabel | Standard | Betydning |
 |---|---|---|
 | `ORCH_GUARD_AUTO` | til | `0` slår fra, at snyd-vagten selv afgør klare sager; den spørger så dig hver gang |
+| `ORCH_GUARD_JUDGE` | | Hvem der er dommer for en markeret ændring: `provider` eller `provider:model`. Tom = planlæggeren (Claude når planlæggeren er lokal). En lokal model giver kun et råd, og med `--no-cloud` bruges kun en lokal model eller Claude |
 
 ## Testbro og billedværktøj
 

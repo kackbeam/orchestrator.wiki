@@ -16,8 +16,8 @@ Claude, NVIDIA, Gemini eller en lokal.
 ## Snydevagten
 
 Efter en bestået test, før commit, gennemgår orchestratoren ændringerne. Ser noget mistænkeligt
-ud, læser en dommer det. Dommeren er planlæggeren, eller Claude når planlæggeren er lokal; en
-lokal planlægger kan kun anbefale. Er dommeren sikker, bliver ændringen committet eller sendt
+ud, læser en dommer det. Dommeren er modellen, der er valgt til vagten, ellers planlæggeren,
+eller Claude når planlæggeren er lokal; en lokal dommer kan kun anbefale. Er dommeren sikker, bliver ændringen committet eller sendt
 tilbage til workeren uden at vente på dig. Orchestratoren stopper stadig og spørger dig, hvis:
 
 - **en testfil er ændret, slettet eller omdøbt** uden at stå i opgavens filer. En test, der
@@ -44,14 +44,14 @@ egne scripts, og `TEMP DIAG` m.fl. fanges overalt.
 
 ### Vagten og de klare sager
 
-En dommer læser hver ændring, vagten markerer: den valgte planlægger, eller Claude når
-planlæggeren er lokal. Er den sikker, bliver ændringen committet eller sendt tilbage til
+En dommer læser hver ændring, vagten markerer: modellen, der er valgt til vagten, ellers den
+valgte planlægger, eller Claude når planlæggeren er lokal. Er den sikker, bliver ændringen committet eller sendt tilbage til
 workeren uden at vente på dig. Du bliver stadig spurgt ved tvivl, ved et stop, når en
 tilbagesendelse ikke har nogen besked til workeren, når dommeren vil committe en ændring, hvor
 en test uden for opgavens filer er slettet eller en test er slået fra, eller en ændring for
 stor til, at den så det hele, og når den vil sende opgaven tilbage, efter at vagten selv har
 gjort det to gange. En lokal
-planlægger kan kun anbefale. Afgørelsen står i loggen og i opgavens detaljer på websiden. Slås
+dommer kan kun anbefale. Afgørelsen står i loggen og i opgavens detaljer på websiden. Slås
 fra under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`); så spørger vagten dig hver gang. I et nyt
 reverse engineering-projekt lavet med **Brug kun den lokale model** starter den slået fra.
 
@@ -66,8 +66,8 @@ reverse engineering-projekt lavet med **Brug kun den lokale model** starter den 
 | hvilken som helst tekst | Din egen besked til workeren |
 
 Med **`a`** læser en dommer opgaven, vagtens fund og hele ændringen og anbefaler commit, sende
- tilbage eller stop med en kort begrundelse. Dommeren er den valgte planlægger, eller Claude
-når planlæggeren er lokal; en lokal planlægger kan kun anbefale. Spørgsmålet kommer tilbage
+ tilbage eller stop med en kort begrundelse. Dommeren er modellen, der er valgt til vagten,
+ellers den valgte planlægger, eller Claude når planlæggeren er lokal; en lokal dommer kan kun anbefale. Spørgsmålet kommer tilbage
 med anbefalingen, mærket med dommeren; du bestemmer stadig. Foreslår den at sende tilbage,
 sender `m` analysens besked til workeren. Claude prøves via den valgte Claude-model
 (`ORCH_CLAUDE_MODEL`) og Claude Code (dit Claude-abonnement; log ind én gang med `claude`
@@ -157,16 +157,17 @@ orchestratoren kender, så tekst i en fil ikke kan udgive sig for at være en.
 
 ## Sky betyder deling
 
-I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til milepæls- og
-fejl-reviews, den valgte test-reviewer (DeepSeek, Claude, NVIDIA, Gemini eller en lokal model; i
+I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: den valgte reviewer til
+hver opgave (DeepSeek som standard til test-, milepæls- og fejl-reviews; Claude til
+worker-karakteren og planlæggeren til vagten, medmindre en anden model er valgt; i
 reverse engineering-projekter, hvor rapport-reviewet er slået til, sender det også rapporten
 og de metoder, den nævner), den valgte planlægger (DeepSeek som standard, NVIDIA NIM med
 `--planner nvidia`, eller Google Gemini med `--planner gemini`) og den valgte cloud-worker
 (DeepSeek, NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`, Google Gemini med
 `ORCH_CLOUD_PROVIDER=gemini`, eller en model fra cloud-modelpuljen). På Geminis gratis kvote
 må Google bruge indholdet til at forbedre deres produkter. Når snyd-vagten markerer en
-ændring, læser dens dommer også ændringen: planlæggeren, eller Claude når planlæggeren er
-lokal. Brug `--no-cloud`
+ændring, læser dens dommer også ændringen: den valgte dommer til vagten, ellers planlæggeren, eller Claude når planlæggeren er
+lokal. Med `--no-cloud` bruges kun en lokal model, undtagen Claude til worker-karakteren og vagten. Brug `--no-cloud`
 (eller "Kun lokalt" i websidens indstillinger), hvis koden ikke må forlade maskinen, og slå
 **Vagten afgør klare sager selv** fra under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`), når planlæggeren
 er lokal. I et

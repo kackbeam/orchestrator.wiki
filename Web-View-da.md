@@ -164,7 +164,7 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
 Siden er bygget til telefonen først, men på en bred skærm deler alt – topkortet, logfiltrene,
 fanernes indhold, spørgsmålsarket og projektvælgeren – én centreret kolonne (højst 1240 px;
 Plan-fanen op til 1500 px med træet ved siden af infovinduet, og Orchestrator-fanen op til
-2000 px på en meget bred skærm), så den også er nem at læse på en ultrabred skærm. På en meget bred skærm står der til venstre for overskriften én linje for hver, der gennemgår arbejdet – Test reviewer, Milepæl reviewer, Fejl reviewer, Worker reviewer og Snydvagt – med hvem der gør det: en model, eller »fra«, »beregnet« eller »dig«. Linjen for det review, der kører lige nu, er blå, og mens en kørsel er i gang, viser den, hvad kørslen bruger.
+2000 px på en meget bred skærm), så den også er nem at læse på en ultrabred skærm. På en meget bred skærm står der til venstre for overskriften én linje for hver, der gennemgår arbejdet – Test reviewer, Milepæl reviewer, Fejl reviewer, Worker reviewer og Snydvagt – med hvem der gør det: en model, eller »fra«, »beregnet« eller »dig«. Klik på en linje for at vælge dens model i samme vælger som planlægger og worker; valget gemmes med det samme og bruges fra næste opgave. Et valg, kørslen ikke har taget endnu, står i ravfarvet med →. Linjen for det review, der kører lige nu, er blå, og mens en kørsel er i gang, viser den, hvad kørslen bruger.
 
 ### Info-ruder
 
@@ -400,10 +400,13 @@ Gemini-modellerne (Gemini 3.8 Flash som standard), som har en gratis kvote med l
 og pr. dag. Med Claude kører den via Claude Code CLI på dit abonnement, og du kan vælge Opus,
 Sonnet eller Haiku under **Claude-model som planlægger** (standard: den model, Claude Code
 selv står til). Med Claude som worker til alle opgaver bruges DeepSeek kun til reviews.
-Milepæls- og fejl-reviews bruger DeepSeek; under **Hvem laver test- og rapport-review** kan
-du vælge Claude, NVIDIA, Gemini eller en lokal model i stedet, og en lokal virker også med
-`--no-cloud`. Claude kører på dit abonnement (Opus, Sonnet eller Haiku), og DeepSeek tager over,
-når den ikke svarer. Gemini venter ved minutgrænsen og falder tilbage til DeepSeek, når den er nede,
+Milepæls- og fejl-reviews bruger DeepSeek som standard; under **Hvem gennemgår milepælen**,
+**Hvem hjælper, når en test fejler**, **Hvem er dommer for vagten** og **Karakter til
+workeren** kan hver opgave få sin egen model, og **Test-review-model (DeepSeek)** vælger
+DeepSeek-modellen til test-reviewet. Valgene gemmes med det samme. Under **Hvem laver test- og
+rapport-review** kan du vælge Claude, NVIDIA, Gemini eller en lokal model i stedet, og en
+lokal virker også med `--no-cloud`. Fejl-revieweren kan ikke være lokal. Claude kører på dit
+abonnement (Opus, Sonnet eller Haiku), og DeepSeek tager over, når den ikke svarer. Gemini venter ved minutgrænsen og falder tilbage til DeepSeek, når den er nede,
 eller dagens kvote er brugt op, med mindre `ORCH_NO_FALLBACK` er sat. Under ⚙ → Kontrol er
 **Vagten afgør klare sager selv** slået til som standard og kan slås fra, så vagten altid
 spørger dig. Under ⚙ kan du også vælge, efter hvor mange fejlede forsøg (0, 2–5; standard 3)

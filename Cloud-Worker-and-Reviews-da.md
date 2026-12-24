@@ -4,8 +4,10 @@
 
 De fleste opgaver kan køre på en lokal model. De sværeste – og reviews – går til et cloud-API.
 Med Claude Code som worker til alle opgaver (`--worker claude`) er cloud-workeren slået fra:
-DeepSeek bruges så kun til reviews (hvis `DEEPSEEK_API_KEY` er sat, og reviews er slået til);
-test-reviewet kan i stedet bruge Claude, NVIDIA, Gemini eller en lokal model.
+milepæls- og fejl-reviewene bruger DeepSeek som standard (hvis `DEEPSEEK_API_KEY` er sat, og
+reviews er slået til), worker-karakteren bruger Claude og vagten planlæggeren, og hver
+opgave kan få en model for sig; test-reviewet kan i stedet bruge Claude, NVIDIA, Gemini
+eller en lokal model.
 
 ## Cloud-udbyder
 
@@ -16,7 +18,8 @@ valgt med `ORCH_CLOUD_PROVIDER=nvidia`, eller på Google Gemini
 valgt med `ORCH_CLOUD_PROVIDER=gemini`, begge også under ⚙ på websiden. Geminis gratis kvote
 tillader få kald pr. minut: ved minutgrænsen venter kaldet, så længe Google beder om (højst
 3 pauser pr. kald), og er dagens kvote brugt op, går cloud-workeren og test-reviewet videre
-til DeepSeek. Milepæls- og fejl-reviews bliver på DeepSeek; test-reviewet kan bruge Claude, NVIDIA,
+til DeepSeek. Milepæls- og fejl-reviews bliver på DeepSeek som standard (en anden model kan
+vælges til hver); test-reviewet kan bruge Claude, NVIDIA,
 Gemini eller en lokal model (se [Test-review](#test-review)). Planlæggeren kan også køre på
 NVIDIA NIM (`--planner nvidia`) eller Gemini (`--planner gemini`). En ukendt udbyder
 kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
@@ -141,6 +144,20 @@ Når cloud-workeren er slået til, reviewer DeepSeek også. Det er almindelige A
 kan ikke ændre noget i projektet. Test-reviewet kan i stedet bruge Claude, NVIDIA, Gemini eller en
 lokal model, og en lokal model virker også med `--no-cloud`.
 
+Hver review-opgave kan få en model for sig: test- og rapport-reviewet, milepæls-reviewet,
+fejl-reviewet (som også hjælper en worker, der går i ring), worker-karakteren og vagtens
+dommer. Klik på dens linje til venstre i toppen på en bred skærm, eller vælg under ⚙ →
+Kontrol. Et valg er `provider` eller `provider:model`: `deepseek`, `claude` (med `opus`,
+`sonnet` eller `haiku`), `nvidia`, `gemini` eller `local` (med en Ollama-model). Uden et
+valg er alt som før. Et valg gemmes med det samme og bruges fra næste opgave; en linje, hvis
+reviewer er ændret siden, viser det kommende valg i ravfarvet med →. Med `--no-cloud` bruges
+kun en lokal model, bortset fra at Claude stadig må give worker-karakteren og være dommer for
+vagten, som når intet er valgt. Fejl-revieweren kan ikke være lokal: den kører, mens workeren
+arbejder, og workerens model har grafikkortet. Svarer en valgt model ikke, tager DeepSeek
+reviewet, undtagen når den valgte model er lokal; worker-karakteren regnes så ud, hvis ingen
+dommer svarer, og vagten spørger planlæggeren og så Claude. En lokal dommer for vagten giver
+kun et råd.
+
 ### Test-review
 Skriver eller ændrer en opgave en test (testkommandoens script, eller `test_*`, `selftest_*`,
 `check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go` eller en klasse som
@@ -153,7 +170,9 @@ mere med kun de fund, der stadig ikke er løst efter workerens rettelse; nye fun
 milepæls-reviewet. Fund om, hvordan dokumentation testes, noteres kun. Reviewet får brugerens
 beskeder til workeren at vide. Slås fra med `ORCH_REVIEW_TESTS=0`.
 
-DeepSeek laver det som standard. Under ⚙ → Kontrol, eller med `ORCH_TEST_REVIEWER`, vælger du
+DeepSeek laver det som standard. `ORCH_TEST_REVIEW_DEEPSEEK_MODEL` vælger en anden DeepSeek-model
+til test-reviewet; tom = planlæggerens DeepSeek-model. Under ⚙ → Kontrol, eller med
+`ORCH_TEST_REVIEWER`, vælger du
 `claude`, `nvidia`, `gemini` eller `local` i stedet (`nvidia` og `gemini` falder tilbage til
 DeepSeek, når de er nede, eller Geminis dagskvote er brugt op, med mindre `ORCH_NO_FALLBACK` er
 sat; `claude` kører kun på dit Claude-abonnement, med `opus`, `sonnet` eller `haiku` fra
@@ -168,7 +187,7 @@ I et reverse engineering-projekt, hvis program analyseres som kildekode, bliver 
 Vigtige fund går direkte til workeren i samme session (testbroen afslutter med kode 4), og opgaven sendes højst tilbage én gang. Workeren må stå fast på en sætning i rapporten: viser koden, at rapporten har ret, lader den sætningen stå og skriver hvorfor i RESULTAT. Et fund, hvis citerede kode ikke findes i det, der blev sendt, noteres kun. Fra som standard; et nyt reverse engineering-projekt, der må bruge skyen, slår det til (`review_reports` i dets indstillinger), og **Brug kun den lokale model** holder det fra.
 
 ### Milepæls-review
-Når milepælens sidste opgave består, reviewes hele milepælens diff. Reviewereren skal sige, hvornår et fund sker; uden et konkret scenarie tæller det kun som mindre. Efter diffen får den de ændrede filer i fuld længde, så vidt der er plads, så den kan tjekke et fund mod koden omkring. Fundene vises før "planlæg
+Når milepælens sidste opgave består, reviewes hele milepælens diff af DeepSeek som standard, eller af den valgte milepæls-reviewer (`ORCH_MILESTONE_REVIEWER`); svarer den ikke, tager DeepSeek over, undtagen når den valgte model er lokal. Reviewereren skal sige, hvornår et fund sker; uden et konkret scenarie tæller det kun som mindre. Efter diffen får den de ændrede filer i fuld længde, så vidt der er plads, så den kan tjekke et fund mod koden omkring. Fundene vises før "planlæg
 næste?", gemmes i `.orch\logs\review-M<n>.md`, kommer med i dokumentationen, og de vigtige går
 til planlæggeren, så næste milepæl starter med at rette dem. Fund i produktkoden kommer først
 ("ret disse først"). Fund, der kun handler om tests, rapporter eller dokumentation, sendes med
@@ -178,7 +197,8 @@ målet som færdigt. Slås fra med `ORCH_REVIEW_MILESTONE=0`.
 
 ### Reviews af fejlede tests
 Når en test fejler – en, workeren bad om via [testbroen](Sandbox-Test-Bridge-and-Image-Tool-da),
-eller orchestratorens egen kørsel – ser DeepSeek på opgaven, outputtet og ændringerne indtil nu
+eller orchestratorens egen kørsel – ser fejl-revieweren på opgaven, outputtet og ændringerne indtil nu
+(DeepSeek som standard, `ORCH_FAIL_REVIEWER`; en lokal model kan ikke vælges, og svarer den valgte model ikke, tager DeepSeek over),
 og sender sit gæt på årsagen og næste skridt tilbage til workeren sammen med resultatet. Højst
 `ORCH_FAIL_REVIEWS` (3) pr. forsøg; samme fejl med samme ændringer reviewes kun én gang.
 Fejl-reviewet får brugerens beskeder til workeren at vide.
@@ -186,8 +206,8 @@ Fejl-reviewet får brugerens beskeder til workeren at vide.
 ### Reviews, når workeren går i ring
 Når workeren kalder det samme værktøj med de samme argumenter 3 gange i træk, eller skifter
 frem og tilbage mellem de samme to kald i 3 runder (eller live-proxyen ser den samme tekst
-igen), ser DeepSeek på opgaven, de seneste trin og
-ændringerne indtil nu og sender en konkret vej frem ind i det kørende forsøg. Det får
+igen), ser fejl-revieweren på opgaven, de seneste trin og
+ændringerne indtil nu (DeepSeek som standard, `ORCH_FAIL_REVIEWER`) og sender en konkret vej frem ind i det kørende forsøg. Det får
 resultatet af den nyeste kørsel af testen uden for sandkassen, som orchestratoren selv så den
 – bestået, fejlet, i gang eller ikke kørt, og om filerne er ændret siden – og det faste tip
 siger det samme, så ingen af dem kalder en test bestået, når den fejlede. Før svaret er
@@ -203,11 +223,14 @@ fra 1 til 10, gemt på milepælen i `plan.json` og vist på Plan-fanen, i spørg
 milepælen er færdig, og i workerlisten under ⚙. Dommeren får de talte
 fakta, hele workerens opsummering, udskriften fra fejlede tests og milepæls-reviewets vigtige
 fund, og får at vide, når ingen har reviewet arbejdet: så betyder manglende fund ingenting, og
-9 eller 10 gives kun for reviewet arbejde. Claude bedømmer som standard og bruger lidt af dit Claude-abonnement; med
-`ORCH_WORKER_SCORE=deepseek`, eller når Claude ikke kan svare, bedømmer DeepSeek. Giver ingen
-af dem et brugbart svar, regnes karakteren ud fra fakta: opgaver, forsøg, fejlede tests,
-gentagne værktøjskald og værktøjsfejl. Et projekt, der kun kører lokalt, sender intet til
-skyen og får den beregnede karakter. `ORCH_WORKER_SCORE=0` slår det fra.
+9 eller 10 gives kun for reviewet arbejde. Claude bedømmer som standard og bruger lidt af dit Claude-abonnement; en anden model kan
+vælges med `ORCH_WORKER_SCORE` som `provider` eller `provider:model` (fx `claude:opus`,
+`deepseek:model`, `nvidia:model`, `local:model`), og med `ORCH_WORKER_SCORE=deepseek`, eller
+når Claude ikke kan svare, bedømmer DeepSeek. En valgt lokal model er den eneste dommer.
+Giver ingen dommer et brugbart svar, regnes karakteren ud fra fakta: opgaver, forsøg, fejlede
+tests, gentagne værktøjskald og værktøjsfejl. Et projekt, der kun kører lokalt, sender intet
+til skyen og får den beregnede karakter, medmindre en lokal dommer er valgt.
+`ORCH_WORKER_SCORE=0` slår det fra.
 
 Mens projektet kører, bliver karakterer givet udefra i `.orch/logs/worker_scores.json` – en
 liste af `{"title", "score"}` – gemt på de færdige milepæle, der endnu ikke har en karakter,

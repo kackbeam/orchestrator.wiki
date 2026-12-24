@@ -16,8 +16,8 @@ DeepSeek, Claude, NVIDIA, Gemini or a local one.
 ## The cheat guard
 
 After a passing test, before committing, the orchestrator inspects the changes. If something
-looks suspicious, a judge reads it. The judge is the planner, or Claude when the planner is
-local; a local planner can only recommend. If the judge is sure, the change is committed or
+looks suspicious, a judge reads it. The judge is the model chosen for the guard, else the
+planner, or Claude when the planner is local; a local judge can only recommend. If the judge is sure, the change is committed or
 sent back to the worker without waiting for you. The orchestrator still stops and asks you if:
 
 - **a test file was changed, deleted or renamed** without being listed in the task's files.
@@ -44,12 +44,12 @@ to the test command's own scripts, and `TEMP DIAG` etc. are caught everywhere.
 
 ### The judge and clear cases
 
-A judge reads every change the guard flags: the planner that is chosen, or Claude when the
-planner is local. If it is sure, it commits the change or sends it back to the worker without
+A judge reads every change the guard flags: the model chosen for the guard, else the planner
+that is chosen, or Claude when the planner is local. If it is sure, it commits the change or sends it back to the worker without
 waiting for you. You are still asked in doubt, on a stop verdict, when a send-back has no
 message to the worker, when the judge would commit a change where a test not in the task's
 files was deleted or a test was turned off, or a change too large for it to see all of it, and
-when it would send the task back after the guard itself has done so twice. A local planner can only recommend. The decision is
+when it would send the task back after the guard itself has done so twice. A local judge can only recommend. The decision is
 written in the log and in the task's details on the web view. Turn it off under ⚙ → Kontrol
 (`ORCH_GUARD_AUTO=0`); the guard then asks you every time. A new reverse engineering project
 made with **Brug kun den lokale model** has it off from the start.
@@ -65,8 +65,8 @@ made with **Brug kun den lokale model** has it off from the start.
 | any text | Your own message to the worker |
 
 With **`a`**, a judge reads the task, the guard's findings and the whole change, and
-recommends commit, send back or stop with a short reason. The judge is the chosen planner,
-or Claude when the planner is local; a local planner can only recommend. The question comes
+recommends commit, send back or stop with a short reason. The judge is the model chosen for
+the guard, else the chosen planner, or Claude when the planner is local; a local judge can only recommend. The question comes
 back with the recommendation, labelled with the judge; you still decide. If it suggests
 sending back, `m` sends the analysis's message to the worker. Claude is tried via the selected
 Claude model (`ORCH_CLAUDE_MODEL`) and Claude Code (your Claude subscription; sign in once
@@ -155,15 +155,16 @@ orchestrator knows, so text in a file cannot pass for one.
 
 ## Cloud means sharing
 
-In cloud tasks and reviews, the project's code is sent to the cloud API: DeepSeek for
-milestone and failure reviews, the chosen test reviewer (DeepSeek, Claude, NVIDIA, Gemini or a local
-model; in reverse engineering projects where report review is on, this also sends the report
+In cloud tasks and reviews, the project's code is sent to the cloud API: the chosen reviewer
+for each job (DeepSeek by default for test, milestone and failure reviews; Claude for the
+worker score and the planner for the guard unless another model is chosen; in reverse
+engineering projects where report review is on, this also sends the report
 and the methods it names), the chosen planner (DeepSeek by default, NVIDIA NIM with
 `--planner nvidia`, or Google Gemini with `--planner gemini`) and the chosen cloud worker
 (DeepSeek, NVIDIA NIM with `ORCH_CLOUD_PROVIDER=nvidia`, Google Gemini with
 `ORCH_CLOUD_PROVIDER=gemini`, or a model from the cloud model pool). On Gemini's free quota
 Google may use the content to improve its products. When the cheat guard flags a change, its
-judge reads the change too: the planner, or Claude when the planner is local. Use
+judge reads the change too: the chosen guard model, else the planner, or Claude when the planner is local. With `--no-cloud` only a local model is used, except Claude for the worker score and guard. Use
 `--no-cloud` (or
 "Kun lokalt" in the web settings) if the code must not leave the machine, and turn
 **Vagten afgør klare sager selv** off under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`) when the planner

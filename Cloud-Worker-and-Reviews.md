@@ -4,8 +4,10 @@
 
 Most tasks can run on a local model. The hardest ones – and reviews – go to a cloud API.
 With Claude Code as the worker for every task (`--worker claude`), the cloud worker is off:
-the milestone and failure reviews use DeepSeek (if `DEEPSEEK_API_KEY` is set and reviews are
-on); the test review can use Claude, NVIDIA, Gemini or a local model instead.
+the milestone and failure reviews use DeepSeek by default (if `DEEPSEEK_API_KEY` is set and
+reviews are on), the worker score uses Claude and the guard uses the planner, and each job
+can be given a model of its own; the test review can use Claude, NVIDIA, Gemini or a local
+model instead.
 
 ## Cloud provider
 
@@ -16,7 +18,8 @@ can run on NVIDIA NIM instead (`https://integrate.api.nvidia.com/v1`, key in
 chosen with `ORCH_CLOUD_PROVIDER=gemini`, both also under ⚙ in the web view. Gemini's free
 tier allows few calls a minute: at the minute limit the call waits as long as Google asks
 (at most 3 pauses per call), and when the day's quota is used up the cloud worker and the
-test review move on to DeepSeek. Milestone and failure reviews stay on DeepSeek; the test
+test review move on to DeepSeek. Milestone and failure reviews stay on DeepSeek by default
+(another model can be chosen for each); the test
 review can use Claude, NVIDIA, Gemini or a local model (see [Test review](#test-review)). The
 planner can also run on NVIDIA NIM (`--planner nvidia`) or Gemini (`--planner gemini`).
 An unknown provider needs an explicit
@@ -145,6 +148,20 @@ When the cloud worker is enabled, DeepSeek also reviews. These are plain API cal
 can't change anything in the project. The test review can use Claude, NVIDIA, Gemini or a local
 model instead, and a local model also works with `--no-cloud`.
 
+Each review job can be given a model of its own: the test and report review, the milestone
+review, the failure review (which also helps a worker going in circles), the worker score and
+the guard's judge. Click its line at the left of the header on a wide screen, or choose under
+⚙ → Kontrol. A choice is `provider` or `provider:model`: `deepseek`, `claude` (with `opus`,
+`sonnet` or `haiku`), `nvidia`, `gemini` or `local` (with an Ollama model). Without a choice
+everything is as before. A choice is saved at once and used from the next task; a line whose
+reviewer has changed since shows the coming choice in amber with →. With `--no-cloud` only a
+local model is used, except that Claude may still grade the worker and judge for the guard,
+as when nothing is chosen. The failed-test reviewer cannot be local: it runs while the worker
+works, and the worker's model has the graphics card. If a chosen model does not answer,
+DeepSeek takes over the review, except when the chosen model is local; the worker score is
+then calculated if no judge answers, and the guard asks the planner and then Claude. A local
+guard judge only gives a recommendation.
+
 ### Test review
 If a task writes or changes a test (the test command's script, or `test_*`, `selftest_*`,
 `check_*`, `tests/`, `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go` or a class like
@@ -158,7 +175,9 @@ worker's fix; findings that are new then wait for the milestone review. Findings
 documentation is tested are only noted. The review is told the user's messages to the worker.
 Off with `ORCH_REVIEW_TESTS=0`.
 
-DeepSeek does it by default. Under ⚙ → Kontrol, or with `ORCH_TEST_REVIEWER`, you pick
+DeepSeek does it by default. `ORCH_TEST_REVIEW_DEEPSEEK_MODEL` picks another DeepSeek model
+for the test review; empty = the planner's DeepSeek model. Under ⚙ → Kontrol, or with
+`ORCH_TEST_REVIEWER`, you pick
 `claude`, `nvidia`, `gemini` or `local` instead (`nvidia` and `gemini` fall back to DeepSeek
 when they are down, or Gemini's daily quota is used up, unless `ORCH_NO_FALLBACK` is set;
 `claude` runs on your Claude subscription only, with `opus`, `sonnet` or `haiku` from
@@ -185,7 +204,7 @@ new reverse engineering project that may use the cloud turns it on (`review_repo
 settings), and **Brug kun den lokale model** (only the local model) keeps it off.
 
 ### Milestone review
-When the milestone's last task passes, the whole milestone diff is reviewed. The reviewer must say when a finding happens; without a concrete scenario it only counts as minor. After the diff it gets the changed files in full, as far as there is room, to check a finding against the surrounding code. Findings are
+When the milestone's last task passes, the whole milestone diff is reviewed by DeepSeek by default, or the chosen milestone reviewer (`ORCH_MILESTONE_REVIEWER`); if it does not answer, DeepSeek takes over unless it is a local model. The reviewer must say when a finding happens; without a concrete scenario it only counts as minor. After the diff it gets the changed files in full, as far as there is room, to check a finding against the surrounding code. Findings are
 shown before "plan next?", saved in `.orch\logs\review-M<n>.md`, included in the
 documentation, and the important ones go to the planner so the next milestone starts by
 fixing them. Findings in product code come first ("fix these first"). Findings that are only
@@ -196,7 +215,8 @@ Off with `ORCH_REVIEW_MILESTONE=0`.
 
 ### Reviews of failed tests
 When a test fails – one the worker asked for via the [test bridge](Sandbox-Test-Bridge-and-Image-Tool),
-or the orchestrator's own run – DeepSeek looks at the task, the output and the changes so far,
+or the orchestrator's own run – the failure reviewer looks at the task, the output and the changes so far
+(DeepSeek by default, `ORCH_FAIL_REVIEWER`; a local model cannot be chosen, and if the chosen model does not answer, DeepSeek takes over),
 and sends its guess at the cause and next step back to the worker together with the result.
 At most `ORCH_FAIL_REVIEWS` (3) per attempt; the same failure with the same changes is
 reviewed only once. The failure review is told the user's messages to the worker.
@@ -204,8 +224,8 @@ reviewed only once. The failure review is told the user's messages to the worker
 ### Reviews when the worker goes in circles
 When the worker calls the same tool with the same arguments 3 times in a row, or goes back
 and forth between the same two calls for 3 rounds (or the live proxy sees the same text
-again), DeepSeek looks at the task, the latest steps and the
-changes so far, and sends a concrete way forward into the running attempt. It gets the result
+again), the failure reviewer looks at the task, the latest steps and the
+changes so far (DeepSeek by default, `ORCH_FAIL_REVIEWER`), and sends a concrete way forward into the running attempt. It gets the result
 of the newest run of the test outside the sandbox as the orchestrator saw it – passed,
 failed, still running or not run, and whether the files changed since – and the fixed tip
 says the same, so neither calls a test passed when it failed. Before the
@@ -223,10 +243,13 @@ milestone is done, and in the worker list under ⚙. The judge gets the counted
 facts, the worker's whole summary, the output of failed tests and the milestone review's
 important findings, and is told when nobody reviewed the work: then missing findings mean
 nothing, and 9 or 10 is only given for reviewed work. Claude judges by default and uses a little of your Claude subscription;
-with `ORCH_WORKER_SCORE=deepseek`, or when Claude can't answer, DeepSeek judges. If neither
+another model can be chosen with `ORCH_WORKER_SCORE` as `provider` or `provider:model` (e.g.
+`claude:opus`, `deepseek:model`, `nvidia:model`, `local:model`), and with
+`ORCH_WORKER_SCORE=deepseek`, or when Claude can't answer, DeepSeek judges. A chosen local
+model is the only judge. If no judge
 gives a usable answer, the score is calculated from the facts: tasks, attempts, failed
 tests, repeated tool calls and tool errors. A project that keeps everything local sends
-nothing to the cloud and gets the calculated score. `ORCH_WORKER_SCORE=0` turns it off.
+nothing to the cloud and gets the calculated score, unless a local judge is chosen. `ORCH_WORKER_SCORE=0` turns it off.
 
 While the project runs, scores given from outside in `.orch/logs/worker_scores.json` – a list
 of `{"title", "score"}` – are saved on the done milestones that have no score yet, and the
