@@ -13,7 +13,7 @@ The programs are only read. They are never started, installed or changed.
    From another device, the button beside it picks one or more files from the device's own storage: **📱 Vælg fra telefonen** on a phone or **💻 Vælg fra denne computer** on a computer. The files are sent in pieces of 4 MB with a progress bar and **Annuller** (cancel), one after another; a lost piece is sent again, so a short drop or a locked screen doesn't cost the whole file. It is all or nothing: cancelling or a failure also removes the files already sent. They wait in `re-uploads\` in the orchestrator folder and are deleted when the project has its own copy; leftovers more than a day old are cleared the next time you send a file.
 3. Write your question. A precise question gives a better and cheaper answer than "how does it work".
 4. Under **Arbejdsmappe** (working folder) you choose where the analysis project goes; each analysis gets its own subfolder in it. Leave it empty to put it next to the orchestrator. Type a full path, or press **📂 Browse** to pick a folder: Windows' own dialog on the PC itself, or the page's own file browser from another device, where you go to the folder and press **✔ Vælg denne mappe** (choose this folder). In the page's file browser, **➕ Ny mappe** (new folder) opens a field where you type a name and press **Opret** (create); the folder is created and opened. Folders used before are suggested. A folder that does not exist is created, and the folder must not lie inside a project.
-5. Under **Planlægger** (planner) you choose the planner that starts the analysis: DeepSeek, Claude (Opus, Sonnet or Haiku), an NVIDIA model, a Gemini model or a local model (you can pick which one). Under **Worker** you choose the worker that does the tasks: DeepSeek Flash, Claude (Opus or Haiku), an NVIDIA model, a Gemini model or a local model. Both can be changed later under ⚙ → Kørsel. With **Brug kun den lokale model** (use the local model only) ticked, both lists show only local models, so nothing may leave the PC. The page remembers your choices. Each entry in the lists shows the model's context window (e.g. 64k, 256k or 1M tokens) and its speed from the latest speed test (⚡), when it has been tested. For the worker, each entry also shows its average worker score
+5. Under **Planlægger** (planner) you choose the planner that starts the analysis: DeepSeek, Claude (Opus, Sonnet or Haiku), an NVIDIA model, a Gemini model or a local model (you can pick which one). Under **Worker** you choose the worker that does the tasks: DeepSeek Flash, Claude (Opus or Haiku), an NVIDIA model, a Gemini model or a local model. Both can be changed later under ⚙ → Kørsel. With **Brug kun den lokale model** (use the local model only) ticked, both lists show only local models, so nothing may leave the PC, and the cheat guard asks you every time instead of asking Claude. The page remembers your choices. Each entry in the lists shows the model's context window (e.g. 64k, 256k or 1M tokens) and its speed from the latest speed test (⚡), when it has been tested. For the worker, each entry also shows its average worker score
 across all projects (⭐ average and number of milestones in parentheses), when it has one. A local planner always gets 64k.
 6. Under **Ekstra regler til workeren (valgfrit)** (extra rules for the worker, optional) you can write your own rules for the worker, at most 4000 characters. They are put into every task together with the worker's fixed rules, which are listed below the field. The rules are saved in the new project as `worker_extra_rules`, so you can change them later on the Orchestrator tab; they are kept too when **Brug kun den lokale model** is ticked. The page remembers what you wrote.
 7. Press **🔬 Gør klar til analyse** (prepare for analysis). It runs in the background, one job at a time.
@@ -39,6 +39,12 @@ Machine-code programs get their own facts, and a report claim names its program 
 program under `work\source`. Amiga hardware registers get their usual names, and addresses
 the program itself points to become functions in Ghidra.
 
+When Ghidra imports a machine-code program, it also decompiles every function, up to 20
+minutes; what is left is decompiled when asked for. Each function's code is saved in
+`work\code\<program>\0x<address>.c`, with its callers, calls, imports, strings and constants
+at the top, and the lists `_functions.txt` and `_strings.txt` beside it. Looking up a function
+then reads this folder, so Ghidra only starts for a function without saved code.
+
 REA adds an extra overview when it is installed. Inno Setup installers cannot be unpacked: pick the
 program file itself. In an msi, files over 20 MB without code (sound, graphics) are left out.
 
@@ -62,8 +68,8 @@ When [Craft Anything](https://github.com/storytold/craft-anything) is installed 
 files inside the project folder; an MCP server runs outside the worker's sandbox, so the
 filter is what keeps it to reading. The tools work with dsh and Claude, not Hermes, and add
 about 4,300 tokens to every model call. Off by default; on in new reverse engineering
-projects (`craft_anything` in the settings). Switch it under **Craft Anything til workeren**
-on the Orchestrator tab.
+projects, but not for Amiga programs, since it cannot read 68000 code (`craft_anything` in
+the settings). Switch it under **Craft Anything til workeren** on the Orchestrator tab.
 
 ## Command line
 
@@ -98,6 +104,7 @@ run says so at start. Turn it off under ⚙ → Kontrol → **Review af rapporte
 ## Good to know
 
 - **Test review:** a new reverse engineering project starts with test and report review on (the report review not with **Brug kun den lokale model**); see [Test review](Cloud-Worker-and-Reviews#test-review) and [Report review](Cloud-Worker-and-Reviews#report-review).
+- **The worker gets the rules:** in a new reverse engineering project, the project's rules and report format are given to the worker in full as a section of their own, so they are not cut off by the start of the goal.
 - **Several machine-code programs:** `tools\ghidra.py` takes `--program NAME` (default: the first program).
 - **In Log, Live and the status card:** Ghidra calls show as 🐉 ghidra with the command's arguments (e.g. decompile 0x401a20), and reading REA's overview as 🧬 rea. When there is no tool call to show, the status card says *Slår op i Ghidra* (looking something up in Ghidra) or *Læser REA's overblik* (reading REA's overview).
 - **Cloud:** parts of the decompiled code are sent to the chosen planner in the cloud (DeepSeek, Claude, NVIDIA or Gemini) unless you tick **Brug kun den lokale model** (use the local model only).

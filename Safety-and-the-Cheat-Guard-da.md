@@ -52,7 +52,8 @@ en test uden for opgavens filer er slettet eller en test er slået fra, eller en
 stor til, at den så det hele, og når den vil sende opgaven tilbage, efter at vagten selv har
 gjort det to gange. En lokal
 planlægger kan kun anbefale. Afgørelsen står i loggen og i opgavens detaljer på websiden. Slås
-fra under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`); så spørger vagten dig hver gang.
+fra under ⚙ → Kontrol (`ORCH_GUARD_AUTO=0`); så spørger vagten dig hver gang. I et nyt
+reverse engineering-projekt lavet med **Brug kun den lokale model** starter den slået fra.
 
 ### Dit svar
 
@@ -134,8 +135,8 @@ Når [Craft Anything](https://github.com/storytold/craft-anything) er installere
 læseværktøjer til færdige programmer. En MCP-server kører uden for workerens sandkasse, så
 `craft_proxy.py` lader kun de værktøjer slippe igennem, og kun for filer i projektmappen.
 Værktøjerne lægger ca. 4.300 tokens til hvert modelkald. Fra som standard; til i nye reverse
-engineering-projekter. Skift det under **Craft Anything til workeren** på Orchestrator-fanen
-(`ORCH_CRAFT_ANYTHING`).
+engineering-projekter, men ikke for Amiga-programmer, som det ikke kan læse. Skift det under
+**Craft Anything til workeren** på Orchestrator-fanen (`ORCH_CRAFT_ANYTHING`).
 
 ## Projektets filer er data
 

@@ -13,7 +13,7 @@ Programmerne bliver kun læst. De bliver aldrig startet, installeret eller ændr
    Fra en anden enhed vælger knappen ved siden af én eller flere filer fra enhedens eget lager: **📱 Vælg fra telefonen** på en telefon eller **💻 Vælg fra denne computer** på en computer. Filerne sendes i stykker på 4 MB med statuslinje og **Annuller**, én efter én; et tabt stykke sendes igen, så et kort udfald eller en låst skærm ikke koster hele filen. Det er alt eller intet: annullerer du eller fejler det, fjernes de filer, der allerede er sendt, også. De ligger i `re-uploads\` i orchestrator-mappen og slettes, når projektet har fået sin egen kopi; rester på over et døgn ryddes, næste gang du sender en fil.
 3. Skriv dit spørgsmål. Et præcist spørgsmål giver et bedre og billigere svar end "hvordan virker det".
 4. Under **Arbejdsmappe** vælger du, hvor analyseprojektet lægges; hver analyse får sin egen undermappe i den. Lad feltet stå tomt for at lægge det ved siden af orchestratoren. Skriv en hel sti, eller tryk **📂 Browse** for at vælge en mappe: Windows' eget vindue på selve pc'en, eller sidens egen filbrowser fra en anden enhed, hvor du går til mappen og trykker **✔ Vælg denne mappe**. I sidens filbrowser åbner **➕ Ny mappe** et felt, hvor du skriver et navn og trykker **Opret**; mappen bliver oprettet og åbnet. Mapper, du har brugt før, foreslås. Findes mappen ikke, bliver den oprettet, og den må ikke ligge inde i et projekt.
-5. Under **Planlægger** vælger du, hvilken planlægger der starter analysen: DeepSeek, Claude (Opus, Sonnet eller Haiku), en NVIDIA-model, en Gemini-model eller en lokal model (du kan vælge hvilken). Under **Worker** vælger du den worker, der løser opgaverne: DeepSeek Flash, Claude (Opus eller Haiku), en NVIDIA-model, en Gemini-model eller en lokal model. Begge kan skiftes senere under ⚙ → Kørsel. Er **Brug kun den lokale model** sat, viser begge lister kun lokale modeller, fordi intet må sendes til skyen. Siden husker dine valg. Hver model på listerne viser, hvor mange tokens den kan rumme (fx 64k, 256k eller 1M), og sin fart fra den seneste hastighedstest (⚡), når den er testet. Til workeren viser hver model også sin gennemsnitskarakter på tværs af alle
+5. Under **Planlægger** vælger du, hvilken planlægger der starter analysen: DeepSeek, Claude (Opus, Sonnet eller Haiku), en NVIDIA-model, en Gemini-model eller en lokal model (du kan vælge hvilken). Under **Worker** vælger du den worker, der løser opgaverne: DeepSeek Flash, Claude (Opus eller Haiku), en NVIDIA-model, en Gemini-model eller en lokal model. Begge kan skiftes senere under ⚙ → Kørsel. Er **Brug kun den lokale model** sat, viser begge lister kun lokale modeller, fordi intet må sendes til skyen, og snyd-vagten spørger dig hver gang i stedet for at spørge Claude. Siden husker dine valg. Hver model på listerne viser, hvor mange tokens den kan rumme (fx 64k, 256k eller 1M), og sin fart fra den seneste hastighedstest (⚡), når den er testet. Til workeren viser hver model også sin gennemsnitskarakter på tværs af alle
 projekter (⭐ gennemsnit og antal milepæle i parentes), når den har en. En lokal planlægger får altid 64k.
 6. Under **Ekstra regler til workeren (valgfrit)** kan du skrive dine egne regler til workeren, højst 4000 tegn. De sættes ind i hver opgave sammen med workerens faste regler, som står lige under feltet. Reglerne gemmes i det nye projekt som `worker_extra_rules`, så du kan rette dem senere på Orchestrator-fanen; de beholdes også, når **Brug kun den lokale model** er sat. Siden husker, hvad du skrev.
 7. Tryk **🔬 Gør klar til analyse**. Det kører i baggrunden, ét job ad gangen.
@@ -39,6 +39,12 @@ med `"program"` (i et projekt med ét program kan navnet udelades); kildekoden f
 pr. program i `work\source`. Amiga-hardware-registre får deres normale navne, og steder,
 programmet selv peger på, bliver til funktioner i Ghidra.
 
+Når Ghidra importerer et maskinkodeprogram, oversætter den også hver funktion, op til 20
+minutter; resten oversættes, når der spørges efter det. Hver funktions kode gemmes i
+`work\code\<program>\0x<adresse>.c`, med dem, der kalder den, dens kald, imports, tekster og
+konstanter øverst, og listerne `_functions.txt` og `_strings.txt` ved siden af. Et opslag i
+en funktion læser så denne mappe, så Ghidra kun starter for en funktion uden gemt kode.
+
 REA giver et ekstra overblik, når det er installeret. Inno Setup-installationsfiler kan ikke pakkes ud: vælg
 selve programfilen. I en msi udelades filer over 20 MB uden kode (lyd, grafik).
 
@@ -61,9 +67,9 @@ Når [Craft Anything](https://github.com/storytold/craft-anything) er installere
 (exe, dll, apk, arkiver). `craft_proxy.py` lader kun de værktøjer slippe igennem, og kun for
 filer i projektmappen; en MCP-server kører uden for workerens sandkasse, så filtret er det,
 der holder den til at læse. Værktøjerne virker med dsh og Claude, ikke Hermes, og lægger ca.
-4.300 tokens til hvert modelkald. Fra som standard; til i nye reverse engineering-projekter
-(`craft_anything` i indstillingerne). Skift det under **Craft Anything til workeren** på
-Orchestrator-fanen.
+4.300 tokens til hvert modelkald. Fra som standard; til i nye reverse engineering-projekter,
+men ikke for Amiga-programmer, fordi det ikke kan læse 68000-kode (`craft_anything` i
+indstillingerne). Skift det under **Craft Anything til workeren** på Orchestrator-fanen.
 
 ## Kommandolinje
 
@@ -97,6 +103,7 @@ det er også fra, når **Brug kun den lokale model** er sat. Se
 ## Godt at vide
 
 - **Test-review:** et nyt reverse engineering-projekt starter med test- og rapport-review slået til (rapport-review dog ikke med **Brug kun den lokale model**); se [Test-review](Cloud-Worker-and-Reviews-da#test-review) og [Rapport-review](Cloud-Worker-and-Reviews-da#rapport-review).
+- **Workeren får reglerne:** i et nyt reverse engineering-projekt får workeren projektets regler og rapportformatet i fuld længde i et afsnit for sig, så de ikke skæres af målets begyndelse.
 - **Flere maskinkodeprogrammer:** `tools\ghidra.py` tager `--program NAVN` (standard: det første program).
 - **I Log, Live og statuskortet:** et opslag i Ghidra vises som 🐉 ghidra med kommandoens argumenter (fx decompile 0x401a20), og læsning af REA's overblik som 🧬 rea. Når der ikke er et værktøjskald at vise, siger statuskortet *Slår op i Ghidra* eller *Læser REA's overblik*.
 - **Sky:** dele af den oversatte kode sendes til den valgte planlægger i skyen (DeepSeek, Claude, NVIDIA eller Gemini), medmindre du sætter kryds i **Brug kun den lokale model**.

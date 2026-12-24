@@ -51,7 +51,8 @@ message to the worker, when the judge would commit a change where a test not in 
 files was deleted or a test was turned off, or a change too large for it to see all of it, and
 when it would send the task back after the guard itself has done so twice. A local planner can only recommend. The decision is
 written in the log and in the task's details on the web view. Turn it off under ⚙ → Kontrol
-(`ORCH_GUARD_AUTO=0`); the guard then asks you every time.
+(`ORCH_GUARD_AUTO=0`); the guard then asks you every time. A new reverse engineering project
+made with **Brug kun den lokale model** has it off from the start.
 
 ### Your answer
 
@@ -132,8 +133,8 @@ With [Craft Anything](https://github.com/storytold/craft-anything) installed and
 tools for finished programs. An MCP server runs outside the worker's sandbox, so
 `craft_proxy.py` only passes those tools through, and only for files inside the project
 folder. The tools add about 4,300 tokens to every model call. Off by default; on in new
-reverse engineering projects. Switch it under **Craft Anything til workeren** on the
-Orchestrator tab (`ORCH_CRAFT_ANYTHING`).
+reverse engineering projects, but not for Amiga programs, since it cannot read 68000 code.
+Switch it under **Craft Anything til workeren** on the Orchestrator tab (`ORCH_CRAFT_ANYTHING`).
 
 ## Project files are data
 

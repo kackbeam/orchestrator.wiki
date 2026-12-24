@@ -49,7 +49,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_WORKER_EXTRA_RULES` | | Dine egne ekstra regler, sat sidst i hver worker-prompt fra næste forsøg (sættes også på Orchestrator-fanen) |
 | `ORCH_SCOUT` | 1 | `0` slår den hjælper fra, som orchestratoren selv sender ud før en stor opgave |
 | `ORCH_SCOUT_MIN_KB` | 100 | Hvor mange KB tekst opgavens filer skal fylde, før den hjælper sendes ud |
-| `ORCH_CRAFT_ANYTHING` | 0 | `1` giver workeren Craft Anythings læseværktøjer til programmer (dsh og Claude, ikke Hermes; kun filer i projektmappen; kræver, at Craft Anything er installeret). Til i nye reverse engineering-projekter |
+| `ORCH_CRAFT_ANYTHING` | 0 | `1` giver workeren Craft Anythings læseværktøjer til programmer (dsh og Claude, ikke Hermes; kun filer i projektmappen; kræver, at Craft Anything er installeret). Til i nye reverse engineering-projekter, ikke for Amiga-programmer |
 | `ORCH_WORKER_CONTEXT_K` | worker-modellens egen: en valgt model sin egen, ellers 256 (dsh) / 64 (hermes) | Workerens kontekst i k tokens, som den oplyses i prompterne |
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Højst antal minutter pr. modelkald fra dsh til den lokale modelserver (Ollama eller Strata, via live-proxyen) |
 | `ORCH_NO_LIVE` | | `1` slår live-proxyen fra |
