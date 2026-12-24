@@ -93,9 +93,9 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
   searching …). When it finishes it says so for a moment, and its
   place can go to a new subagent. A tap opens its profile on the **👾 Crew** tab (also from its
   character in the log). Each keeps its character while it works, and they disappear when the
-  attempt ends. On the phone they get a line of their own above the buttons. In the log, the
-  subagent's rows show the same character, and the character's name is written after the
-  subagent's (`agent-1/J-Rod`).
+  attempt ends. On the phone they get a line of their own above the buttons. In the log, every
+  row of a subagent shows the same character's name, and the first and last also say
+  `agent · <name>`.
 
 - **Important messages** – errors, the daily budget being used up, the model going in circles and a task running too long are shown large in the footer for 12 hours, newest first, whether or not push is set up. The message shows the time and how many more there are; tap it to hide it and older messages.
 
@@ -224,7 +224,7 @@ coloured chip by kind – read, edit or run; Ghidra and REA have their own (🐉
 – and rows highlight on hover. The context share is
 only shown when it moves (at least 3 points, or at or above 70 %), so a run of identical
 percentages doesn't clutter the log. The worker's result (» RESULTAT) is shown as its summary
-text rather than raw JSON. Lines from a subagent carry 🧩, the subagent's name and its character, and the character's name is written after the subagent's (`agent-1/J-Rod`). The same
+text rather than raw JSON. Lines from a subagent carry 🧩 and its character's name on every row; the first and last row also show the subagent's name, e.g. `agent · spejder` (agent · scout). The same
 tool call or remark the worker repeats is collected into one row with a counter, e.g. ×3; a
 repeated wait on a background job (`job_output`, `wait_agent`) is collected too, even when
 one other line stands between.
@@ -392,8 +392,8 @@ changes what a subagent does or is told.
   with project and time.
 - A subagent gets one of the free characters at random, and keeps its character when it goes
   on ("fortsætter"). Each character has its own numbers, so they differ. At most three
-  subagents have a character at once; a fourth gets none. The character is written in the log after the subagent's name
-  (`agent-1/J-Rod`), so the log, the bottom bar and the numbers agree.
+  subagents have a character at once; a fourth gets none. The character's name is written on every row of the subagent in the
+  log, and the first and last also say `agent · <name>`, so the log, the bottom bar and the numbers agree.
 - Each character has badges: seven shared ones (the first solved task, a task between
   midnight and 5, a task in at most 15 seconds, all three at work at once, caught by the guard,
   250 files opened, 100 solved tasks) and one of its own (BitCruncher: 65,536 tokens written;

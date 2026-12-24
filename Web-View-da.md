@@ -84,7 +84,7 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
   subagent og siger med få ord, hvad den laver (læser en fil, leder …). Når den slutter, siger den, at den er færdig et øjeblik, og dens plads kan gå
   til en ny subagent. Et tryk åbner dens profil på fanen **👾 Crew** (også fra figuren i
   loggen). Hver beholder sin figur, mens den arbejder, og de
-  forsvinder, når forsøget slutter. På telefonen får de deres egen linje over knapperne. I loggen har subagentens rækker den samme figur, og figurens navn står efter subagentens navn (`agent-1/J-Rod`).
+  forsvinder, når forsøget slutter. På telefonen får de deres egen linje over knapperne. I loggen har hver række af subagenten den samme figurs navn, og den første og sidste siger også `agent · <navn>`.
 
 - **Vigtige beskeder** – fejl, at dagsbudgettet er brugt op, at modellen går i ring, og at en opgave kører for længe, vises stort i bunden i 12 timer, nyeste først, uanset om push er sat op. Beskeden viser klokkeslættet og hvor mange der er flere; tryk på den for at skjule den og ældre beskeder.
 
@@ -209,7 +209,7 @@ et farvet mærke efter slags – læs, ret eller kør – og Ghidra og REA har d
 🧬 rea). Rækker lyser op, når musen er over dem.
 Kontekstandelen vises kun, når den flytter sig (mindst 3 procentpoint, eller ved eller over
 70 %), så en række ens procenter ikke roder loggen til. Workerens resultat (» RESULTAT) vises
-som dens opsummeringstekst i stedet for rå JSON. Linjer fra en subagent bærer 🧩 og subagentens navn, og figurens navn står efter subagentens (`agent-1/J-Rod`). Gentager workeren det samme værktøjskald eller den samme bemærkning, samles det i én række med en tæller, fx ×3; en gentagen venten på et baggrundsjob (`job_output`, `wait_agent`) samles også, selv om en enkelt anden linje står imellem.
+som dens opsummeringstekst i stedet for rå JSON. Linjer fra en subagent bærer 🧩 og figurens navn på hver række; den første og sidste række siger også subagentens navn, fx `agent · spejder`. Gentager workeren det samme værktøjskald eller den samme bemærkning, samles det i én række med en tæller, fx ×3; en gentagen venten på et baggrundsjob (`job_output`, `wait_agent`) samles også, selv om en enkelt anden linje står imellem.
 
 - Filtrene **Alle / Vigtige / Fejl**; **Fejl** viser antallet af advarsler (gul) og fejl (rød) i den
   viste log.
@@ -367,8 +367,8 @@ subagent gør, eller hvad den får at vide.
 - En subagent får en af de ledige figurer tilfældigt og beholder sin figur, når den fortsætter.
   Hver figur har sine egne tal. Højst tre subagenter har en figur ad gangen; en fjerde får
   ingen.
-  Figuren skrives i loggen efter subagentens navn (`agent-1/J-Rod`), så log, bundbjælke og tal
-  passer sammen.
+  Figurens navn står på hver række af subagenten i loggen, og den første og sidste siger også
+  `agent · <navn>`, så log, bundbjælke og tal passer sammen.
 - Hver figur har badges: syv fælles (den første løste opgave, en opgave mellem midnat og kl. 5,
   en opgave på højst 15 sekunder, alle tre på arbejde samtidig, taget på fersk gerning af
   vagten, 250 åbnede filer, 100 løste opgaver) og ét af sine egne (BitCruncher: 65.536 tokens
