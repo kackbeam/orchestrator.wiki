@@ -66,7 +66,10 @@ Altid synligt øverst:
   musen er over. Aktivitetslinjen siger **Kører opgavens test**, eller **Workeren venter på
   testen**, når workeren bestilte testen og stadig venter på den – også mens den kalder
   `job_output` eller `wait_agent` imens. Det aktive stykke af statuslinjen bliver ravfarvet og
-  stribet. Statuskortet er fælles for alle faner.
+  stribet. Efter dokumentationen, mens milepælens tests køres igen, viser kortet **🧪 tester
+  milepælen · ⏱ m:ss** med uret og det nyeste resultat, fx *Senest: M15.T3 bestået*; er gaten
+  grøn, står der **⭐ bedømmer workeren**, mens worker-karakteren skrives. Statuskortet er fælles
+  for alle faner.
 - **Når den er stoppet**, siger kortet hvorfor og hvornår, fx *kl. 22:14 · Du satte pause efter
   opgaven*. Årsagen er det, der faktisk stoppede kørslen: dig (pause, Ctrl+C, stop ved et
   spørgsmål), planlæggeren der fandt målet nået, dagsbudgettet der slap op, eller en fejl.

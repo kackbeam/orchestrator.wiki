@@ -72,7 +72,11 @@ Always visible at the top:
   activity line says **Kører opgavens test** (running the task's test), or **Workeren venter
   på testen** (the worker waits for the test) when the worker ordered the test and still
   waits for it – also while it calls `job_output` or `wait_agent` meanwhile. The active
-  segment of the progress bar turns amber-striped. The status card is shared by all tabs.
+  segment of the progress bar turns amber-striped. After the documentation, while the
+  milestone's tests run again, the card shows **🧪 tester milepælen · ⏱ m:ss** (testing the
+  milestone) with the clock and the newest gate result, e.g. *Senest: M15.T3 bestået* (latest:
+  M15.T3 passed); when the gate is green, **⭐ bedømmer workeren** (grading the worker) is shown
+  while the worker score is written. The status card is shared by all tabs.
 - **When it has stopped**, the card says why and when, e.g. *kl. 22:14 · Du satte pause efter
   opgaven* (you paused after the task). The reason is what actually stopped the run: you
   (pause, Ctrl+C, stopping at a question), the planner finding the goal reached, the daily
