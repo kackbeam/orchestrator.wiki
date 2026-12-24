@@ -49,8 +49,8 @@ Settings come from three places, strongest first:
 | `ORCH_CLAUDE_WORKER_MODEL` | `opus` | The Claude Code model when Claude is the worker for every task (`--worker claude`): `opus` or `haiku` |
 | `ORCH_LOOP_ABORT` | 8 | Stops the worker when it calls the same tool with the same arguments this many times in a row, or goes back and forth between the same two calls for that many rounds; the attempt counts as failed. A tip from the guard first gets a few calls to work; twice the limit always stops, and repeated waiting on a background job (`job_output`, `wait_agent`) stops only at five times the limit, and only when the same wait has also lasted at least 30 minutes. `0` = never |
 | `ORCH_WORKER_EXTRA_RULES` | | Your own extra rules, added at the end of every worker prompt from the next attempt (also set on the Orchestrator tab) |
-| `ORCH_SCOUT` | 0 | `1` lets the orchestrator send out a helper of its own before a big task (off by default) |
-| `ORCH_SCOUT_MIN_KB` | 100 | How many KB of text the task's files must hold before that helper is sent out |
+| `ORCH_SCOUT` | on | `0` turns it off; the orchestrator then does not send out a helper of its own before a big task |
+| `ORCH_SCOUT_MIN_KB` | 50 | How many KB of text the task's files must hold before that helper is sent out |
 | `ORCH_CRAFT_ANYTHING` | 0 | `1` gives the worker Craft Anything's reading tools for programs (dsh and Claude, not Hermes; only files in the project folder; requires Craft Anything installed). On in new reverse engineering projects, not for Amiga programs |
 | `ORCH_WORKER_CONTEXT_K` | the worker model's own: a chosen model its own, otherwise 256 (dsh) / 64 (hermes) | Worker context in k tokens, as told in the prompts |
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Max minutes per model call from dsh to the local model server (Ollama or Strata, via the live proxy) |
