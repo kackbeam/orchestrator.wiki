@@ -157,7 +157,10 @@ ren ændring.
   NVIDIA-planlægger som `--planner nvidia` (Nemotron 3.5 Super 120B som standard), og som med
   NVIDIA-cloud-workeren anslås ingen pris. Planlægger-tests på Gemini kræver `GEMINI_API_KEY`,
   bruger samme Gemini-planlægger som `--planner gemini` (Gemini 3.8 Flash som standard), har
-  en gratis kvote med loft pr. minut og pr. dag, og der anslås ingen pris.
+  en gratis kvote med loft pr. minut og pr. dag, og der anslås ingen pris. Planlægger-tests
+  på OpenCode Go kræver `OPENCODE_GO_API_KEY`, bruger samme OpenCode Go-planlægger som
+  `--planner opencode` (`deepseek-v4.1-flash` som standard), tæller mod Go-abonnementets loft,
+  og der anslås ingen pris.
 - **En model, der er nede.** Giver en cloud-kørsel slet ingen tokens, og viser et hurtigt
   prøvekald, at modellen ikke svarer (fx en HTTP-fejl), markeres resultatet **⛔ nede, ikke
   målt** og holdes uden for resultattavlens gennemsnit i stedet for at tælle som 0 point.
@@ -188,6 +191,8 @@ python bench.py planner --kind claude --model opus               # standard, opu
 python bench.py worker  --kind cloud                             # DeepSeek cloud worker
 python bench.py worker  --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
 python bench.py worker  --kind gemini --model gemini-3.8-flash
+python bench.py planner --kind opencode --model deepseek-v4.1-flash
+python bench.py worker  --kind opencode --model deepseek-v4.1-flash
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 python bench.py worker  --kind local --model strata-qwen4-35b-128k --cases full  # når Strata er installeret
 

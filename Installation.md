@@ -38,6 +38,7 @@ It never edits code.
 | NVIDIA NIM | `--planner nvidia` | `NVIDIA_API_KEY` | Uses Nemotron 3.5 Super 120B by default; change model with `ORCH_NVIDIA_PLANNER_MODEL`. Reviews still use DeepSeek. A planner call gives up after 5 minutes, since NVIDIA's free endpoints can hang. |
 | Google Gemini | `--planner gemini` | `GEMINI_API_KEY` | Uses Gemini 3.8 Flash by default; change model with `ORCH_GEMINI_PLANNER_MODEL`. It has a free quota with limits per minute and per day: at the minute limit the call waits as long as Google asks, and at the daily limit it fails. Reviews still use DeepSeek. |
 | Claude | `--planner claude` | Claude Code CLI signed in (subscription), or `ANTHROPIC_API_KEY` with credit as fallback | Tries the Claude Code CLI first (on your subscription – it never sees `ANTHROPIC_API_KEY`); if that fails, it uses the API key. You can pick its model (`ORCH_CLAUDE_MODEL`) in the planner pill at the top or under ⚙: Opus, Sonnet or Haiku, or leave it at Claude Code's own default. API calls show their cost after each call. |
+| OpenCode Go | `--planner opencode` | `OPENCODE_GO_API_KEY` | Uses `deepseek-v4.1-flash` by default; change model with `ORCH_OPENCODE_PLANNER_MODEL`. A subscription with limits per 5 hours, week and month; when the limit is reached, DeepSeek plans instead. Reviews still use DeepSeek. |
 | Local | `--planner local` | Ollama | Free, but weaker at splitting hard work. Model: `ORCH_LOCAL_MODEL`. |
 
 ```powershell
@@ -50,14 +51,20 @@ setx DEEPSEEK_API_KEY "your-key"
 # Optional: Google Gemini instead
 # setx ORCH_CLOUD_PROVIDER gemini
 # setx GEMINI_API_KEY "your-key"
+
+# Optional: OpenCode Go instead
+# setx ORCH_CLOUD_PROVIDER opencode
+# setx OPENCODE_GO_API_KEY "your-key"
 ```
 
 Open a new terminal afterwards so the variable is visible.
 
 The cloud worker can run on NVIDIA NIM instead of DeepSeek (`ORCH_CLOUD_PROVIDER=nvidia`,
-key in `NVIDIA_API_KEY`) or on Google Gemini (`ORCH_CLOUD_PROVIDER=gemini`, key in
-`GEMINI_API_KEY`); the milestone and failure reviews stay on DeepSeek, and the planner can
-also run on NVIDIA NIM (`--planner nvidia`) or Gemini (`--planner gemini`). See
+key in `NVIDIA_API_KEY`), on Google Gemini (`ORCH_CLOUD_PROVIDER=gemini`, key in
+`GEMINI_API_KEY`) or on OpenCode Go (`ORCH_CLOUD_PROVIDER=opencode`, key in
+`OPENCODE_GO_API_KEY`); the milestone and failure reviews stay on DeepSeek, and the planner can
+also run on NVIDIA NIM (`--planner nvidia`), Gemini (`--planner gemini`) or OpenCode Go
+(`--planner opencode`). See
 [Cloud Worker and Reviews](Cloud-Worker-and-Reviews#cloud-provider).
 
 > The DeepSeek *account login* used by the dsh app does not work in headless mode. Make a

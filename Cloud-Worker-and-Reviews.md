@@ -13,28 +13,31 @@ model instead.
 
 The cloud worker speaks an OpenAI-compatible API. DeepSeek is the default; the cloud worker
 can run on NVIDIA NIM instead (`https://integrate.api.nvidia.com/v1`, key in
-`NVIDIA_API_KEY`), chosen with `ORCH_CLOUD_PROVIDER=nvidia`, or on Google Gemini
+`NVIDIA_API_KEY`), chosen with `ORCH_CLOUD_PROVIDER=nvidia`, on Google Gemini
 (`https://generativelanguage.googleapis.com/v1beta/openai`, key in `GEMINI_API_KEY`),
-chosen with `ORCH_CLOUD_PROVIDER=gemini`, both also under ⚙ in the web view. Gemini's free
+chosen with `ORCH_CLOUD_PROVIDER=gemini`, or on OpenCode Go
+(`https://opencode.ai/inference/go/openai/v1`, key in `OPENCODE_GO_API_KEY`), chosen with
+`ORCH_CLOUD_PROVIDER=opencode`, all also under ⚙ in the web view. Gemini's free
 tier allows few calls a minute: at the minute limit the call waits as long as Google asks
 (at most 3 pauses per call), and when the day's quota is used up the cloud worker and the
 test review move on to DeepSeek. Milestone and failure reviews stay on DeepSeek by default
 (another model can be chosen for each); the test
-review can use Claude, NVIDIA, Gemini or a local model (see [Test review](#test-review)). The
-planner can also run on NVIDIA NIM (`--planner nvidia`) or Gemini (`--planner gemini`).
-An unknown provider needs an explicit
+review can use Claude, NVIDIA, Gemini, OpenCode Go or a local model (see [Test review](#test-review)). The
+planner can also run on NVIDIA NIM (`--planner nvidia`), Gemini (`--planner gemini`) or
+OpenCode Go (`--planner opencode`); an OpenCode Go planner lets DeepSeek plan while the Go
+limit is reached. An unknown provider needs an explicit
 `ORCH_CLOUD_BASE_URL` and `ORCH_CLOUD_API_KEY_ENV`.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek`, `nvidia` (NVIDIA NIM) or `gemini` (Google Gemini) |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | The cloud worker's API: `deepseek`, `nvidia` (NVIDIA NIM), `gemini` (Google Gemini) or `opencode` (OpenCode Go) |
 | `ORCH_CLOUD_BASE_URL` | by provider | The API's base URL (no trailing `/`) |
 | `ORCH_CLOUD_API_KEY` | | The key directly, instead of the environment variable |
-| `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
-| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA or Gemini to DeepSeek when they are down or Gemini's daily quota is used up, and a task stays on a cloud model that is too slow |
+| `ORCH_CLOUD_API_KEY_ENV` | by provider | Variable holding the key (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY` / `OPENCODE_GO_API_KEY`) |
+| `ORCH_NO_FALLBACK` | | `1`: no automatic switch from NVIDIA, Gemini or OpenCode Go to DeepSeek when they are down, Gemini's daily quota is used up or the Go limit is reached, no OpenCode Go planner fallback to DeepSeek, and a task stays on a cloud model that is too slow |
 | `ORCH_SLOW_WAIT_S` | 60 | A cloud model that waits at least this many seconds before its first output, four calls in a row, moves the task to another model. `0` = never |
 | `ORCH_STALL_S` | 300 | A cloud call that has given nothing new for this many seconds is stopped and asked again by the live proxy; twice in a row, the task moves to another model. `0` = never |
-| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | The cloud worker's model |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) / `deepseek-v4.1-flash` (OpenCode Go) | The cloud worker's model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call. The cloud worker gets at most 65536 of them, so dsh keeps more of the context for the task; setting the variable yourself applies to the worker too |
 
 Values that only exist in the Windows user environment are read from the registry and copied
@@ -47,24 +50,27 @@ Nemotron 3 Ultra 550B A55B (`nvidia/nemotron-3-ultra-550b-a55b`), `qwen/qwen4-35
 and `thinkingmachines/inkling-2-mini`. For Gemini it
 offers 6 models, with Gemini 3.8 Flash (`gemini-3.8-flash`) as the default: `gemini-helium`,
 `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` and
-`gemini-3.1-flash-lite`. `python
+`gemini-3.1-flash-lite`. For OpenCode Go it offers 6 models, with `deepseek-v4.1-flash` as
+the default: `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `hy4-flash` and `mimo-v2.6-flash`.
+`python
 orchestrator.py doctor` prints the provider, its base URL and whether the key is set.
 
 ### Automatic fallback to DeepSeek
 
-If the cloud worker is set to NVIDIA or Gemini and the provider refuses a probe (e.g. a
-DEGRADED function, or Gemini's daily quota used up) or two attempts in a row fail to get
-going, the cloud worker switches to DeepSeek for the rest of the run and sends a push. The
-saved settings are not changed. `ORCH_NO_FALLBACK=1` turns it off.
+If the cloud worker is set to NVIDIA, Gemini or OpenCode Go and the provider refuses a probe
+(e.g. a DEGRADED function, Gemini's daily quota used up, or the Go limit reached) or two
+attempts in a row fail to get going, the cloud worker switches to DeepSeek for the rest of
+the run and sends a push. The saved settings are not changed. `ORCH_NO_FALLBACK=1` turns it
+off. An OpenCode Go planner likewise lets DeepSeek plan while the Go limit is reached.
 
 ### Cloud model pool
 
 Under **Cloud-modelpulje** on the Orchestrator tab you can put cloud models (NVIDIA NIM,
-Google Gemini and DeepSeek) in a pool. For each cloud attempt the orchestrator picks the best usable model in
+Google Gemini, OpenCode Go and DeepSeek) in a pool. For each cloud attempt the orchestrator picks the best usable model in
 it: models that are not down first, by their score from the model test rounded to the
 nearest 5 points (the newest result per task, from v2 if the model has any, without stopped
-or down tests), and a slow model last. At equal score the free NVIDIA or Gemini model beats
-paid DeepSeek; an untested model ranks lowest. A model that fails (or fails a probe) is skipped
+or down tests), and a slow model last. At equal score a model that costs nothing extra
+(NVIDIA, Gemini or OpenCode Go) beats paid DeepSeek; an untested model ranks lowest. A model that fails (or fails a probe) is skipped
 for 30 minutes (`ORCH_POOL_DOWN_MIN`), and a model measured slower than 8 tokens/s
 (`ORCH_POOL_MIN_TPS`) counts as slow. Switching to another model makes a new proxy and
 patch, as the automatic fallback does. An empty pool, or one where every model is down,
@@ -101,7 +107,8 @@ this way.
 ### A cloud model whose quota is used up
 
 If a cloud task's model answers with an HTTP 429 quota error (in dsh's final event, or
-`dsh: QUOTA:` in its output), the model's quota is used up. The attempt does not count, and
+`dsh: QUOTA:` in its output), the model's quota is used up. OpenCode Go's usage limit
+(`UsageLimitError`) and an ended subscription (`EntitlementError`) count the same way. The attempt does not count, and
 the task moves on to another model: first another model from the cloud model pool (the used-up
 model is marked down and skipped there), otherwise DeepSeek. The log says *kvoten er brugt op:
 forsøget tæller ikke, og opgaven går videre på en anden model* (the quota is used up: the
@@ -152,7 +159,7 @@ Each review job can be given a model of its own: the test and report review, the
 review, the failure review (which also helps a worker going in circles), the worker score and
 the guard's judge. Click its line at the left of the header on a wide screen, or choose under
 ⚙ → Kontrol. A choice is `provider` or `provider:model`: `deepseek`, `claude` (with `opus`,
-`sonnet` or `haiku`), `nvidia`, `gemini` or `local` (with an Ollama model). Without a choice
+`sonnet` or `haiku`), `nvidia`, `gemini`, `opencode` or `local` (with an Ollama model). Without a choice
 everything is as before. A choice is saved at once and used from the next task; a line whose
 reviewer has changed since shows the coming choice in amber with →. With `--no-cloud` only a
 local model is used, except that Claude may still grade the worker and judge for the guard,
@@ -178,8 +185,9 @@ Off with `ORCH_REVIEW_TESTS=0`.
 DeepSeek does it by default. `ORCH_TEST_REVIEW_DEEPSEEK_MODEL` picks another DeepSeek model
 for the test review; empty = the planner's DeepSeek model. Under ⚙ → Kontrol, or with
 `ORCH_TEST_REVIEWER`, you pick
-`claude`, `nvidia`, `gemini` or `local` instead (`nvidia` and `gemini` fall back to DeepSeek
-when they are down, or Gemini's daily quota is used up, unless `ORCH_NO_FALLBACK` is set;
+`claude`, `nvidia`, `gemini`, `opencode` or `local` instead (`nvidia`, `gemini` and
+`opencode` fall back to DeepSeek when they are down, Gemini's daily quota is used up or the
+Go limit is reached, unless `ORCH_NO_FALLBACK` is set;
 `claude` runs on your Claude subscription only, with `opus`, `sonnet` or `haiku` from
 `ORCH_TEST_REVIEW_CLAUDE_MODEL` (default `sonnet`), and falls back to DeepSeek when Claude does
 not answer; it is off with `--no-cloud`; `local` works also with `--no-cloud`). If the worker runs on Strata, Strata answers the local test review
@@ -310,7 +318,9 @@ Rough numbers with `deepseek-flash`:
 
 After every cloud call the orchestrator prints tokens and an estimated price (with DeepSeek
 from its price page, including cheaper off-peak hours). For NVIDIA the log says *gratis*
-(free) and for Gemini or another provider *pris ukendt* (price unknown), and the running total
+(free), for OpenCode Go *på Go-abonnementet* (on the Go subscription; its calls count against
+the 5-hour, weekly and monthly limits), and for Gemini or another provider *pris ukendt*
+(price unknown), and the running total
 in the log is DeepSeek's alone (see the API's own usage page; with a Gemini key in a project
 with billing, Google charges for the calls and only its usage page knows), and
 `ORCH_CLOUD_PRICES` does not apply. Override or add DeepSeek prices with

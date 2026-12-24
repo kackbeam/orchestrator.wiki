@@ -92,9 +92,12 @@ dsh's subagents talk to the model through the same proxy. Their model calls are 
   use all its tools. A subagent the orchestrator sends out before a big task has a limit on
   model calls: in its last call the tools are turned off and it is told to write its final
   answer.
-- `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again). With a Strata
-  worker the overlay is still written, without the proxy, because the profile only knows
-  Ollama.
+- For OpenCode Go the proxy adds the headers the provider wants on every call (a program name
+  and a session id), and it is then used even with `ORCH_NO_LIVE=1`, because dsh does not send
+  them; each worker attempt and each subagent gets its own session id.
+- `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again), except for
+  OpenCode Go. With a Strata worker the overlay is still written, without the proxy, because
+  the profile only knows Ollama.
 - The proxy estimates tokens from the text length (about 4 characters per token, at least
   1 per streamed piece), because cloud APIs such as NVIDIA and DeepSeek often send several
   tokens per piece and tool-call arguments in big bursts. When the stream carries the

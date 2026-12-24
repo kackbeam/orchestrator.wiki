@@ -17,6 +17,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `DEEPSEEK_API_KEY` | DeepSeek: planlægger, reviews og cloud-workeren, når dens udbyder er DeepSeek |
 | `NVIDIA_API_KEY` | NVIDIA NIM: cloud-workeren med `ORCH_CLOUD_PROVIDER=nvidia`, og `--planner nvidia` |
 | `GEMINI_API_KEY` | Google Gemini: cloud-workeren med `ORCH_CLOUD_PROVIDER=gemini`, test-reviewet med `ORCH_TEST_REVIEWER=gemini`, og `--planner gemini` |
+| `OPENCODE_GO_API_KEY` | OpenCode Go: cloud-workeren med `ORCH_CLOUD_PROVIDER=opencode`, test-reviewet med `ORCH_TEST_REVIEWER=opencode`, og `--planner opencode` |
 | `ANTHROPIC_API_KEY` | Reserve til `--planner claude` og Claude-analysen (hvis Claude Code ikke er logget ind). Den sendes ikke til Claude Code CLI, som altid kører på dit abonnement |
 
 ## Planlægger
@@ -26,11 +27,12 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_DEEPSEEK_MODEL` | `deepseek-flash` | Planlæggerens model |
 | `ORCH_NVIDIA_PLANNER_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Planlæggerens model med `--planner nvidia` |
 | `ORCH_GEMINI_PLANNER_MODEL` | `gemini-3.8-flash` | Planlæggerens model med `--planner gemini` |
+| `ORCH_OPENCODE_PLANNER_MODEL` | `deepseek-v4.1-flash` | Planlæggerens model med `--planner opencode` |
 | `ORCH_CLAUDE_MODEL` | Claude Codes standard | Planlæggerens model med `--planner claude`, modellen til Claude-analysen og til Claude Code-workeren ved eskalering: `opus`, `sonnet` eller `haiku`, sendt til Claude Code CLI som `--model`. Tom = Claude Codes egen standard |
 | `ORCH_DEEPSEEK_MAX_TOKENS` | 131072 | Højst antal output-tokens pr. planlægningskald |
 | `ORCH_DEEPSEEK_RETRIES` | 4 | Nye forsøg ved forbigående DeepSeek-fejl (429/5xx/netværk), med stigende ventetid; 400/401 fejler med det samme |
 | `ORCH_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Model til `--planner local` |
-| `ORCH_PLANNER_EFFORT` | | Hvor meget planlæggeren tænker, når den planlægger en milepæl: `off`, `low`, `medium`, `high`, `max` (⚙ → Planlægger-tænkning). Virker med DeepSeek, Claude, NVIDIA, Gemini og lokale modeller. En model uden niveauet bruger sit nærmeste, og afviser udbyderen det, planlægges der med modellens egen standard. Tom = modellens egen standard |
+| `ORCH_PLANNER_EFFORT` | | Hvor meget planlæggeren tænker, når den planlægger en milepæl: `off`, `low`, `medium`, `high`, `max` (⚙ → Planlægger-tænkning). Virker med DeepSeek, Claude, NVIDIA, Gemini, OpenCode Go og lokale modeller. En model uden niveauet bruger sit nærmeste, og afviser udbyderen det, planlægges der med modellens egen standard. Tom = modellens egen standard |
 
 ## Worker
 
@@ -52,7 +54,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_CRAFT_ANYTHING` | 0 | `1` giver workeren Craft Anythings læseværktøjer til programmer (dsh og Claude, ikke Hermes; kun filer i projektmappen; kræver, at Craft Anything er installeret). Til i nye reverse engineering-projekter, ikke for Amiga-programmer |
 | `ORCH_WORKER_CONTEXT_K` | worker-modellens egen: en valgt model sin egen, ellers 256 (dsh) / 64 (hermes) | Workerens kontekst i k tokens, som den oplyses i prompterne |
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Højst antal minutter pr. modelkald fra dsh til den lokale modelserver (Ollama eller Strata, via live-proxyen) |
-| `ORCH_NO_LIVE` | | `1` slår live-proxyen fra |
+| `ORCH_NO_LIVE` | | `1` slår live-proxyen fra (undtagen for OpenCode Go, som har brug for den til sine headers) |
 | `ORCH_CONTEXT_MAX` | fra Ollama | Kontekstvinduets størrelse, som vises i live-visningen |
 | `ORCH_SNAPSHOT` | 1 | `0` slår git-snapshot af arbejdskopien før hvert worker-forsøg fra (`refs/orch/<task>/<attempt>`); HEAD røres ikke |
 | `ORCH_TEST_RECHECK` | `auto` | Kør beståede tests igen: `auto` (efter en tidligere fejl), `always`, `never` |
@@ -72,20 +74,20 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 
 | Variabel | Standard | Betydning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek`, `nvidia` (NVIDIA NIM) eller `gemini` (Google Gemini). Planlæggeren vælges for sig, og milepæls- og fejl-reviews bruger DeepSeek som standard, worker-karakteren bruger Claude og vagten planlæggeren, mens hver kan få sin egen model; test-reviewet kan bruge Claude, NVIDIA, Gemini eller en lokal model |
-| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA eller Gemini til DeepSeek, når de er nede, eller Geminis dagskvote er brugt op, og en opgave bliver på en cloud-model, der er for langsom |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek`, `nvidia` (NVIDIA NIM), `gemini` (Google Gemini) eller `opencode` (OpenCode Go). Planlæggeren vælges for sig, og milepæls- og fejl-reviews bruger DeepSeek som standard, worker-karakteren bruger Claude og vagten planlæggeren, mens hver kan få sin egen model; test-reviewet kan bruge Claude, NVIDIA, Gemini eller en lokal model |
+| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA, Gemini eller OpenCode Go til DeepSeek, når de er nede, Geminis dagskvote er brugt op eller Go-loftet er nået, ingen OpenCode Go-planlægger falder tilbage til DeepSeek, og en opgave bliver på en cloud-model, der er for langsom |
 | `ORCH_SLOW_WAIT_S` | 60 | En cloud-model, der venter mindst så mange sekunder med sit første output fire kald i træk, er for langsom: opgaven flyttes til en anden model, og forsøget tæller ikke med. Det kan også være lokal Strata ved kun sky. `0` = aldrig |
 | `ORCH_STALL_S` | 300 | Et cloud-kald, der ikke har givet noget nyt i så mange sekunder, stoppes og spørges igen af live-proxyen; sker det to gange i træk, flyttes opgaven til en anden model. `0` = aldrig |
 | `ORCH_CLOUD_BASE_URL` | efter udbyder | Cloud-API'ets basis-URL, uden `/` til sidst |
 | `ORCH_CLOUD_API_KEY` | | Nøglen direkte, i stedet for miljøvariablen |
-| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Navnet på variablen med cloud-nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
+| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Navnet på variablen med cloud-nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY` / `OPENCODE_GO_API_KEY`) |
 | `ORCH_CLOUD_ONLY` | | `1`: alle opgaver i skyen |
-| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud-workerens model |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) / `deepseek-v4.1-flash` (OpenCode Go) | Cloud-workerens model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. cloud-kald. Cloud-workeren får højst 65.536, så dsh beholder mere af konteksten til opgaven; sætter du selv variablen, gælder den også for workeren |
 | `ORCH_CLOUD_MAX` | 4 | ☁-opgaver pr. milepæl |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Den kontekst dsh planlægger efter |
-| `ORCH_CLOUD_PRICES` | DeepSeeks priser | Overstyr eller tilføj priser som JSON: `{"flash": [cache hit, cache miss, output], ...}` i USD pr. 1M tokens; modelnavnet matches på en delstreng, `flash` og `pro` er reserve. DeepSeeks indbyggede priser gælder kun DeepSeek; loggen viser *gratis* for NVIDIA og *pris ukendt* for andre udbydere |
-| `ORCH_CLOUD_POOL` | | Cloud-modelpulje som JSON: en liste af `{"provider", "model"}` med udbyder `deepseek`, `nvidia` eller `gemini` (sættes også på Orchestrator-fanen; højst 20 modeller). Tom = den valgte cloud-model |
+| `ORCH_CLOUD_PRICES` | DeepSeeks priser | Overstyr eller tilføj priser som JSON: `{"flash": [cache hit, cache miss, output], ...}` i USD pr. 1M tokens; modelnavnet matches på en delstreng, `flash` og `pro` er reserve. DeepSeeks indbyggede priser gælder kun DeepSeek; loggen viser *gratis* for NVIDIA, *på Go-abonnementet* for OpenCode Go og *pris ukendt* for andre udbydere |
+| `ORCH_CLOUD_POOL` | | Cloud-modelpulje som JSON: en liste af `{"provider", "model"}` med udbyder `deepseek`, `nvidia`, `gemini` eller `opencode` (sættes også på Orchestrator-fanen; højst 20 modeller). Tom = den valgte cloud-model |
 | `ORCH_POOL_DOWN_MIN` | 30 | Minutter puljen springer en cloud-model over, efter den er fejlet |
 | `ORCH_POOL_MIN_TPS` | 8 | Cloud-modeller, der er målt langsommere end dette (tokens/s), bruges sidst i puljen |
 
@@ -95,10 +97,11 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 |---|---|---|
 | `ORCH_REVIEW_TESTS` | 1 | `0` slår test-review fra |
 | `ORCH_REVIEW_REPORTS` | 0 | `1` gennemgår analyserapporterne i reverse engineering-projekter mod koden (til i nye reverse engineering-projekter, der må bruge skyen) |
-| `ORCH_TEST_REVIEWER` | `deepseek` | Hvem der laver test- og rapport-review: `deepseek`, `claude`, `nvidia`, `gemini` eller `local` (Claude bruger dit abonnement og falder tilbage til DeepSeek, når den ikke svarer; en lokal model virker også med `--no-cloud`) |
+| `ORCH_TEST_REVIEWER` | `deepseek` | Hvem der laver test- og rapport-review: `deepseek`, `claude`, `nvidia`, `gemini`, `opencode` eller `local` (Claude bruger dit abonnement og falder tilbage til DeepSeek, når den ikke svarer; en lokal model virker også med `--no-cloud`) |
 | `ORCH_TEST_REVIEW_DEEPSEEK_MODEL` | | DeepSeek-modellen, når DeepSeek laver test-reviewet; tom = samme som planlæggerens DeepSeek-model |
 | `ORCH_TEST_REVIEW_NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Modellen, når NVIDIA laver test-reviewet |
 | `ORCH_TEST_REVIEW_GEMINI_MODEL` | `gemini-3.8-flash` | Modellen, når Gemini laver test-reviewet |
+| `ORCH_TEST_REVIEW_OPENCODE_MODEL` | `deepseek-v4.1-flash` | Modellen, når OpenCode Go laver test-reviewet |
 | `ORCH_TEST_REVIEW_LOCAL_MODEL` | `qwen4-35b-64k:latest` | Ollama-modellen, når en lokal model laver test-reviewet |
 | `ORCH_TEST_REVIEW_CLAUDE_MODEL` | `sonnet` | Claude-modellen, når Claude laver test-reviewet: `opus`, `sonnet` eller `haiku` |
 | `ORCH_REVIEW_MILESTONE` | 1 | `0` slår milepæls-review fra |

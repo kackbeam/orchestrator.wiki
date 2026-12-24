@@ -13,27 +13,31 @@ eller en lokal model.
 
 Cloud-workeren taler et OpenAI-kompatibelt API. DeepSeek er standard; cloud-workeren kan i
 stedet køre på NVIDIA NIM (`https://integrate.api.nvidia.com/v1`, nøgle i `NVIDIA_API_KEY`),
-valgt med `ORCH_CLOUD_PROVIDER=nvidia`, eller på Google Gemini
+valgt med `ORCH_CLOUD_PROVIDER=nvidia`, på Google Gemini
 (`https://generativelanguage.googleapis.com/v1beta/openai`, nøgle i `GEMINI_API_KEY`),
-valgt med `ORCH_CLOUD_PROVIDER=gemini`, begge også under ⚙ på websiden. Geminis gratis kvote
+valgt med `ORCH_CLOUD_PROVIDER=gemini`, eller på OpenCode Go
+(`https://opencode.ai/inference/go/openai/v1`, nøgle i `OPENCODE_GO_API_KEY`), valgt med
+`ORCH_CLOUD_PROVIDER=opencode`, alle også under ⚙ på websiden. Geminis gratis kvote
 tillader få kald pr. minut: ved minutgrænsen venter kaldet, så længe Google beder om (højst
 3 pauser pr. kald), og er dagens kvote brugt op, går cloud-workeren og test-reviewet videre
 til DeepSeek. Milepæls- og fejl-reviews bliver på DeepSeek som standard (en anden model kan
 vælges til hver); test-reviewet kan bruge Claude, NVIDIA,
-Gemini eller en lokal model (se [Test-review](#test-review)). Planlæggeren kan også køre på
-NVIDIA NIM (`--planner nvidia`) eller Gemini (`--planner gemini`). En ukendt udbyder
+Gemini, OpenCode Go eller en lokal model (se [Test-review](#test-review)). Planlæggeren kan også køre på
+NVIDIA NIM (`--planner nvidia`), Gemini (`--planner gemini`) eller OpenCode Go
+(`--planner opencode`); en OpenCode Go-planlægger lader DeepSeek planlægge, mens Go-loftet er
+nået. En ukendt udbyder
 kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
 
 | Variabel | Standard | Betydning |
 |---|---|---|
-| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek`, `nvidia` (NVIDIA NIM) eller `gemini` (Google Gemini) |
+| `ORCH_CLOUD_PROVIDER` | `deepseek` | Cloud-workerens API: `deepseek`, `nvidia` (NVIDIA NIM), `gemini` (Google Gemini) eller `opencode` (OpenCode Go) |
 | `ORCH_CLOUD_BASE_URL` | efter udbyder | API'ets basis-URL (uden `/` til sidst) |
 | `ORCH_CLOUD_API_KEY` | | Nøglen direkte, i stedet for miljøvariablen |
-| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Variablen med nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
-| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA eller Gemini til DeepSeek, når de er nede, eller Geminis dagskvote er brugt op, og en opgave bliver på en cloud-model, der er for langsom |
+| `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Variablen med nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY` / `OPENCODE_GO_API_KEY`) |
+| `ORCH_NO_FALLBACK` | | `1`: intet automatisk skift fra NVIDIA, Gemini eller OpenCode Go til DeepSeek, når de er nede, Geminis dagskvote er brugt op eller Go-loftet er nået, ingen OpenCode Go-planlægger falder tilbage til DeepSeek, og en opgave bliver på en cloud-model, der er for langsom |
 | `ORCH_SLOW_WAIT_S` | 60 | En cloud-model, der venter mindst så mange sekunder med sit første output fire kald i træk, flytter opgaven til en anden model. `0` = aldrig |
 | `ORCH_STALL_S` | 300 | Et cloud-kald, der ikke har givet noget nyt i så mange sekunder, stoppes og spørges igen af live-proxyen; sker det to gange i træk, flyttes opgaven til en anden model. `0` = aldrig |
-| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud-workerens model |
+| `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) / `deepseek-v4.1-flash` (OpenCode Go) | Cloud-workerens model |
 | `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. kald. Cloud-workeren får højst 65.536 af dem, så dsh beholder mere af konteksten til opgaven; sætter du selv variablen, gælder den også for workeren |
 
 Værdier, der kun findes i Windows' brugermiljø, læses fra registreringsdatabasen og kopieres ind
@@ -47,24 +51,27 @@ standard), Nemotron 3 Ultra 550B A55B (`nvidia/nemotron-3-ultra-550b-a55b`),
 `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` og
 `thinkingmachines/inkling-2-small`. For Gemini tilbyder den 6 modeller med Gemini 3.8 Flash
 (`gemini-3.8-flash`) som standard: `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`,
-`gemini-3.5-flash-lite` og `gemini-3.1-flash-lite`. `python
+`gemini-3.5-flash-lite` og `gemini-3.1-flash-lite`. For OpenCode Go tilbyder den 6
+modeller med `deepseek-v4.1-flash` som standard: `glm-5.3`, `glm-5.3-flash`,
+`kimi-k3.1-pro`, `hy4-flash` og `mimo-v2.6-flash`. `python
 orchestrator.py doctor` skriver udbyderen, dens basis-URL og om nøglen er sat.
 
 ### Automatisk skift til DeepSeek
 
-Er cloud-workeren sat til NVIDIA eller Gemini, og afviser udbyderen et prøvekald (fx en
-DEGRADED-funktion, eller Geminis dagskvote er brugt op), eller kommer to forsøg i træk ikke
-i gang, skifter cloud-workeren til DeepSeek resten af kørslen og sender en push-besked. De
-gemte indstillinger ændres ikke. `ORCH_NO_FALLBACK=1` slår det fra.
+Er cloud-workeren sat til NVIDIA, Gemini eller OpenCode Go, og afviser udbyderen et prøvekald
+(fx en DEGRADED-funktion, Geminis dagskvote er brugt op, eller Go-loftet er nået), eller
+kommer to forsøg i træk ikke i gang, skifter cloud-workeren til DeepSeek resten af kørslen og
+sender en push-besked. De gemte indstillinger ændres ikke. `ORCH_NO_FALLBACK=1` slår det fra.
+En OpenCode Go-planlægger lader også DeepSeek planlægge, mens Go-loftet er nået.
 
 ### Cloud-modelpulje
 
 Under **Cloud-modelpulje** på Orchestrator-fanen kan du lægge cloud-modeller (NVIDIA NIM,
-Google Gemini og DeepSeek) i en pulje. For hvert cloud-forsøg vælger orchestratoren den bedste brugbare model
+Google Gemini, OpenCode Go og DeepSeek) i en pulje. For hvert cloud-forsøg vælger orchestratoren den bedste brugbare model
 i den: modeller, der ikke er nede, først, efter deres point fra modeltesten afrundet til
 nærmeste 5 (nyeste resultat pr. opgave, fra v2 hvis modellen har nogen, uden stoppede eller
-nede tests), og en langsom model sidst. Ved lige point vinder den gratis NVIDIA- eller
-Gemini-model over betalt DeepSeek; en model, der ikke er testet, står lavest. En model, der fejler (eller
+nede tests), og en langsom model sidst. Ved lige point vinder en model uden ekstra pris
+(NVIDIA, Gemini eller OpenCode Go) over betalt DeepSeek; en model, der ikke er testet, står lavest. En model, der fejler (eller
 fejler et prøvekald), springes over i 30 min. (`ORCH_POOL_DOWN_MIN`), og en model, der er
 målt langsommere end 8 tokens/s (`ORCH_POOL_MIN_TPS`), tæller som langsom. Skift til en
 anden model laver en ny proxy og patch, som det automatiske skift også gør. En tom pulje,
@@ -101,7 +108,8 @@ overvåges aldrig sådan.
 ### En cloud-model, hvis kvote er brugt op
 
 Svarer en cloud-opgaves model med en HTTP 429-kvotefejl (i dsh's slutbesked eller `dsh: QUOTA:`
-i dens output), er modellens kvote brugt op. Forsøget tæller ikke, og opgaven går videre til en
+i dens output), er modellens kvote brugt op. OpenCode Gos brugsloft (`UsageLimitError`) og et
+afsluttet abonnement (`EntitlementError`) tæller på samme måde. Forsøget tæller ikke, og opgaven går videre til en
 anden model: først en anden model fra cloud-modelpuljen (den brugte model markeres som nede og
 springes over der), ellers DeepSeek. Loggen siger *kvoten er brugt op: forsøget tæller ikke, og
 opgaven går videre på en anden model*. En opgave flyttes højst 3 gange, og
@@ -148,7 +156,7 @@ Hver review-opgave kan få en model for sig: test- og rapport-reviewet, milepæl
 fejl-reviewet (som også hjælper en worker, der går i ring), worker-karakteren og vagtens
 dommer. Klik på dens linje til venstre i toppen på en bred skærm, eller vælg under ⚙ →
 Kontrol. Et valg er `provider` eller `provider:model`: `deepseek`, `claude` (med `opus`,
-`sonnet` eller `haiku`), `nvidia`, `gemini` eller `local` (med en Ollama-model). Uden et
+`sonnet` eller `haiku`), `nvidia`, `gemini`, `opencode` eller `local` (med en Ollama-model). Uden et
 valg er alt som før. Et valg gemmes med det samme og bruges fra næste opgave; en linje, hvis
 reviewer er ændret siden, viser det kommende valg i ravfarvet med →. Med `--no-cloud` bruges
 kun en lokal model, bortset fra at Claude stadig må give worker-karakteren og være dommer for
@@ -173,9 +181,9 @@ beskeder til workeren at vide. Slås fra med `ORCH_REVIEW_TESTS=0`.
 DeepSeek laver det som standard. `ORCH_TEST_REVIEW_DEEPSEEK_MODEL` vælger en anden DeepSeek-model
 til test-reviewet; tom = planlæggerens DeepSeek-model. Under ⚙ → Kontrol, eller med
 `ORCH_TEST_REVIEWER`, vælger du
-`claude`, `nvidia`, `gemini` eller `local` i stedet (`nvidia` og `gemini` falder tilbage til
-DeepSeek, når de er nede, eller Geminis dagskvote er brugt op, med mindre `ORCH_NO_FALLBACK` er
-sat; `claude` kører kun på dit Claude-abonnement, med `opus`, `sonnet` eller `haiku` fra
+`claude`, `nvidia`, `gemini`, `opencode` eller `local` i stedet (`nvidia`, `gemini` og
+`opencode` falder tilbage til DeepSeek, når de er nede, Geminis dagskvote er brugt op eller
+Go-loftet er nået, med mindre `ORCH_NO_FALLBACK` er sat; `claude` kører kun på dit Claude-abonnement, med `opus`, `sonnet` eller `haiku` fra
 `ORCH_TEST_REVIEW_CLAUDE_MODEL` (standard `sonnet`), og falder tilbage til DeepSeek, når Claude
 ikke svarer; det er slået fra med `--no-cloud`; `local` virker også med `--no-cloud`). Kører workeren på Strata, svarer Strata også på det
 lokale test-review, mens den har grafikkortet. Ventetiden på reviewet tæller ikke med i workerens
@@ -290,7 +298,8 @@ Grove tal med `deepseek-flash`:
 
 Efter hvert cloud-kald skriver orchestratoren tokens og en anslået pris (for DeepSeek ud fra
 dens prisside, inklusive billigere timer uden for spidsbelastning). For NVIDIA står der
-*gratis*, og for Gemini eller en anden udbyder *pris ukendt*, og totalen i loggen tæller kun
+*gratis*, for OpenCode Go *på Go-abonnementet* (kaldene tæller mod loftet pr. 5 timer, uge og
+måned), og for Gemini eller en anden udbyder *pris ukendt*, og totalen i loggen tæller kun
 DeepSeek (se API'ets egen forbrugsside; med en Gemini-nøgle i et
 projekt med betaling tager Google penge for kaldene, og kun dens forbrugsside ved det), og
 `ORCH_CLOUD_PRICES` gælder ikke. Overstyr

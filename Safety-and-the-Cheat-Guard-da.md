@@ -11,7 +11,7 @@ igennem ubemærket.
 Workeren kan ikke selv erklære en opgave bestået. Orchestratoren kører opgavens testkommando
 selv, uden for workerens session, og kun en bestået kørsel derfra tæller. Nye eller ændrede
 tests bliver også [reviewet](Cloud-Worker-and-Reviews-da) af den valgte model: DeepSeek,
-Claude, NVIDIA, Gemini eller en lokal.
+Claude, NVIDIA, Gemini, OpenCode Go eller en lokal.
 
 ## Snydevagten
 
@@ -162,9 +162,11 @@ hver opgave (DeepSeek som standard til test-, milepæls- og fejl-reviews; Claude
 worker-karakteren og planlæggeren til vagten, medmindre en anden model er valgt; i
 reverse engineering-projekter, hvor rapport-reviewet er slået til, sender det også rapporten
 og de metoder, den nævner), den valgte planlægger (DeepSeek som standard, NVIDIA NIM med
-`--planner nvidia`, eller Google Gemini med `--planner gemini`) og den valgte cloud-worker
+`--planner nvidia`, Google Gemini med `--planner gemini`, eller OpenCode Go med
+`--planner opencode`) og den valgte cloud-worker
 (DeepSeek, NVIDIA NIM med `ORCH_CLOUD_PROVIDER=nvidia`, Google Gemini med
-`ORCH_CLOUD_PROVIDER=gemini`, eller en model fra cloud-modelpuljen). På Geminis gratis kvote
+`ORCH_CLOUD_PROVIDER=gemini`, OpenCode Go med `ORCH_CLOUD_PROVIDER=opencode`, eller en model
+fra cloud-modelpuljen). På Geminis gratis kvote
 må Google bruge indholdet til at forbedre deres produkter. Når snyd-vagten markerer en
 ændring, læser dens dommer også ændringen: den valgte dommer til vagten, ellers planlæggeren, eller Claude når planlæggeren er
 lokal. Med `--no-cloud` bruges kun en lokal model, undtagen Claude til worker-karakteren og vagten. Brug `--no-cloud`

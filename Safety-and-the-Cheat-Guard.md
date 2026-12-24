@@ -11,7 +11,7 @@ through unnoticed.
 The worker can't declare a task passed. The orchestrator runs the task's test command
 itself, outside the worker's session, and only a pass from that run counts. New or changed
 tests are also [reviewed](Cloud-Worker-and-Reviews#test-review) by the chosen model:
-DeepSeek, Claude, NVIDIA, Gemini or a local one.
+DeepSeek, Claude, NVIDIA, Gemini, OpenCode Go or a local one.
 
 ## The cheat guard
 
@@ -160,9 +160,11 @@ for each job (DeepSeek by default for test, milestone and failure reviews; Claud
 worker score and the planner for the guard unless another model is chosen; in reverse
 engineering projects where report review is on, this also sends the report
 and the methods it names), the chosen planner (DeepSeek by default, NVIDIA NIM with
-`--planner nvidia`, or Google Gemini with `--planner gemini`) and the chosen cloud worker
+`--planner nvidia`, Google Gemini with `--planner gemini`, or OpenCode Go with
+`--planner opencode`) and the chosen cloud worker
 (DeepSeek, NVIDIA NIM with `ORCH_CLOUD_PROVIDER=nvidia`, Google Gemini with
-`ORCH_CLOUD_PROVIDER=gemini`, or a model from the cloud model pool). On Gemini's free quota
+`ORCH_CLOUD_PROVIDER=gemini`, OpenCode Go with `ORCH_CLOUD_PROVIDER=opencode`, or a model
+from the cloud model pool). On Gemini's free quota
 Google may use the content to improve its products. When the cheat guard flags a change, its
 judge reads the change too: the chosen guard model, else the planner, or Claude when the planner is local. With `--no-cloud` only a local model is used, except Claude for the worker score and guard. Use
 `--no-cloud` (or

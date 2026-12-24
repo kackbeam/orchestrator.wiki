@@ -15,9 +15,11 @@ Open **⚙** and scroll to the **🧪 Modeltest** card.
    For Claude you can pick the standard model, Opus, Sonnet or Haiku. Every entry in the list
    says whether it is tested as *planlægger* (planner) or *worker*.
    The cloud choices are DeepSeek (models from `/models`), 4 NVIDIA NIM models (Nemotron 3.5
-   Super 120B, Nemotron 3 Ultra 550B A55B, Qwen4 35B and Inkling 2 Mini) and 6 Google Gemini
+   Super 120B, Nemotron 3 Ultra 550B A55B, Qwen4 35B and Inkling 2 Mini), 6 Google Gemini
    models (`gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`,
-   `gemini-3.6-flash`, `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`), whichever cloud
+   `gemini-3.6-flash`, `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`) and 6 OpenCode Go
+   models (`deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `hy4-flash` and
+   `mimo-v2.6-flash`), whichever cloud
    worker is chosen under ⚙. Each local
    model shows how much of it fits on the GPU – 🟢 all on the GPU, 🟡 partly, 🔴 mostly
    in RAM (⚪ unknown) – and the label says *helt på GPU* (all on the GPU) or the share on the
@@ -170,7 +172,10 @@ change.
   `--planner nvidia` (Nemotron 3.5 Super 120B by default), and as with the NVIDIA cloud worker
   no cost is estimated. Planner tests on Gemini need `GEMINI_API_KEY`, use the same Gemini
   planner as `--planner gemini` (Gemini 3.8 Flash by default), have a free quota with limits
-  per minute and per day, and no cost is estimated.
+  per minute and per day, and no cost is estimated. Planner tests on OpenCode Go need
+  `OPENCODE_GO_API_KEY`, use the same OpenCode Go planner as `--planner opencode`
+  (`deepseek-v4.1-flash` by default), count against the Go subscription's limits, and no cost
+  is estimated.
 - **A model that is down.** If a cloud run gives no tokens at all and a quick probe shows
   the model doesn't answer (e.g. an HTTP error), the result is marked **⛔ nede, ikke målt**
   (down, not measured) and left out of the leaderboard's average instead of counting as 0
@@ -201,6 +206,8 @@ python bench.py planner --kind claude --model opus               # standard, opu
 python bench.py worker  --kind cloud                             # DeepSeek cloud worker
 python bench.py worker  --kind nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
 python bench.py worker  --kind gemini --model gemini-3.8-flash
+python bench.py planner --kind opencode --model deepseek-v4.1-flash
+python bench.py worker  --kind opencode --model deepseek-v4.1-flash
 python bench.py worker  --kind local --model qwen4-35b-256k --cases full
 python bench.py worker  --kind local --model strata-qwen4-35b-128k --cases full  # when Strata is installed
 

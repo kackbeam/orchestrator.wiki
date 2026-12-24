@@ -6,19 +6,19 @@ All commands are run with `python orchestrator.py <command> …`.
 
 ```powershell
 python orchestrator.py init   <project> --goal-file mål.md [--offset N]
-python orchestrator.py run    <project> [--planner deepseek|nvidia|gemini|claude|local] [--worker dsh|hermes|claude] [--no-cloud | --cloud-only]
+python orchestrator.py run    <project> [--planner deepseek|nvidia|gemini|opencode|claude|local] [--worker dsh|hermes|claude] [--no-cloud | --cloud-only]
 python orchestrator.py status <project>
 python orchestrator.py pause  <project>
 python orchestrator.py svar   <project> <text>
 python orchestrator.py ønske <project> <text>
-python orchestrator.py tip    <project> [--planner deepseek|nvidia|gemini|claude|local]
+python orchestrator.py tip    <project> [--planner deepseek|nvidia|gemini|opencode|claude|local]
 python orchestrator.py live   <project>
 python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
 python orchestrator.py notify
 python orchestrator.py doctor [<project>]
 
-python bench.py planner --kind deepseek|claude|nvidia|gemini|local [--model M] [--cases quick|full]
-python bench.py worker  --kind cloud|nvidia|gemini|local [--model M] [--cases quick|full]
+python bench.py planner --kind deepseek|claude|nvidia|gemini|opencode|local [--model M] [--cases quick|full]
+python bench.py worker  --kind cloud|nvidia|gemini|opencode|local [--model M] [--cases quick|full]
 
 python speed_test.py [--runs N] [--models a,b] [--local] [--local-model M]
 ```
@@ -48,6 +48,7 @@ put the project in the queue on the web page.
 | `--planner deepseek` | Default. DeepSeek (`DEEPSEEK_API_KEY`). The cloud worker's provider setting does not change the planner. |
 | `--planner nvidia` | NVIDIA NIM (`NVIDIA_API_KEY`), with Nemotron 3.5 Super 120B by default (`ORCH_NVIDIA_PLANNER_MODEL` changes it). Reviews still use DeepSeek. |
 | `--planner gemini` | Google Gemini (`GEMINI_API_KEY`), with Gemini 3.8 Flash by default (`ORCH_GEMINI_PLANNER_MODEL` changes it). It has a free quota with limits per minute and per day; at the minute limit the call waits as long as Google asks, and at the daily limit it fails. Reviews still use DeepSeek. |
+| `--planner opencode` | OpenCode Go (`OPENCODE_GO_API_KEY`), with `deepseek-v4.1-flash` by default (`ORCH_OPENCODE_PLANNER_MODEL` changes it). It has a subscription with limits per 5 hours, week and month; when the limit is reached, DeepSeek plans instead. Reviews still use DeepSeek. |
 | `--planner claude` | Claude via the Claude Code CLI (subscription), with `ANTHROPIC_API_KEY` as fallback. Model from `ORCH_CLAUDE_MODEL`: `opus`, `sonnet` or `haiku`; empty = Claude Code's own default. |
 | `--planner local` | Local model in Ollama (`ORCH_LOCAL_MODEL`). |
 | `--worker dsh` | Default. DeepSeek Harness, headless profile. |
@@ -104,7 +105,7 @@ when the worker runs on Strata, Strata answers the tip too.
 
 | Option | Meaning |
 |---|---|
-| `--planner …` | Which planner answers: `deepseek`, `nvidia`, `gemini`, `claude` or `local`. Default is the planner saved in the project's settings, otherwise DeepSeek. |
+| `--planner …` | Which planner answers: `deepseek`, `nvidia`, `gemini`, `opencode`, `claude` or `local`. Default is the planner saved in the project's settings, otherwise DeepSeek. |
 
 The optional question is set in the environment variable `ORCH_TIP_QUESTION`; empty gives the
 most important tip now. On the web view you write the question in the sheet.
@@ -149,8 +150,8 @@ leaderboard on the web view. See [Model Test](Model-Test).
 | Option | Meaning |
 |---|---|
 | `planner` / `worker` | What to test. |
-| `--kind` | Planner: `deepseek`, `claude`, `nvidia`, `gemini` or `local`. Worker: `cloud`, `nvidia`, `gemini` or `local`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM; `gemini` uses Google Gemini. |
-| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `qwen/qwen4-35b-a3b` or `thinkingmachines/inkling-2-mini`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), the Gemini model (for `gemini`, required for both planner and worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` or `gemini-3.1-flash-lite`), or a specific DeepSeek model; with `--kind claude` it picks `opus`, `sonnet` or `haiku` (empty = Claude Code's default); names may contain `/` and `@`. |
+| `--kind` | Planner: `deepseek`, `claude`, `nvidia`, `gemini`, `opencode` or `local`. Worker: `cloud`, `nvidia`, `gemini`, `opencode` or `local`. `deepseek` and `cloud` always use DeepSeek, whatever the cloud-worker setting says; `nvidia` uses NVIDIA NIM; `gemini` uses Google Gemini; `opencode` uses OpenCode Go. |
+| `--model M` | The Ollama model (for `local`), the NVIDIA model (for `nvidia`: `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `qwen/qwen4-35b-a3b` or `thinkingmachines/inkling-2-mini`; optional for the planner, which defaults to Nemotron 3.5 Super 120B), the Gemini model (for `gemini`, required for both planner and worker: `gemini-3.8-flash`, `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` or `gemini-3.1-flash-lite`), the OpenCode Go model (for `opencode`, required for both planner and worker: `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `hy4-flash` or `mimo-v2.6-flash`), or a specific DeepSeek model; with `--kind claude` it picks `opus`, `sonnet` or `haiku` (empty = Claude Code's default); names may contain `/` and `@`. |
 | `--cases quick` | Default: only the easy task. `full`: every case (three planner tasks, five worker tasks). |
 
 For a test with `--kind local`, `--model` can also be a Strata model (`strata-qwen4-35b-128k` or `strata-glimmer-1.5-abliterated-128k`), as planner or worker, when Strata is installed.
@@ -160,7 +161,7 @@ For a test with `--kind local`, `--model` can also be a Strata model (`strata-qw
 Measures how fast models write, separate from the [model test](Model-Test): the same prompt
 (a long Danish text about how a kettle works) is streamed to each model, 3 times by default,
 with no tools and no grading (at most 600 tokens per run). It covers DeepSeek
-(`deepseek-flash`), the NVIDIA NIM models and the Gemini models, and with `--local` also a
+(`deepseek-flash`), the NVIDIA NIM models, the Gemini models and the OpenCode Go models, and with `--local` also a
 local Ollama model (`qwen4-35b-128k:latest` by default). Gemini thinks without streaming it,
 so its thinking gets room and is not counted in the speed. Every run is appended to `bench\speed_results.jsonl`,
 and the average tokens/s per model is printed at the end. A model that gives no answer within
@@ -188,7 +189,7 @@ python reverse.py tools
 
 | Command | Does |
 |---|---|
-| `create` | Unpacks or decompiles the program(s) into a new project. One or more files (up to 20) become one project with one question; they must be of the same kind. Amiga disks (.adf) and programs work too. `--name` sets the project name (default `re-<file name>`); `--root` sets the working folder as a full path (e.g. `C:\Analyser`), where the project gets its own subfolder, and empty puts it next to the orchestrator; `--planner` picks the planner that starts the analysis: `deepseek`, `claude` (with `:opus`, `:sonnet` or `:haiku`), `nvidia` (with `:model`), `gemini` (with `:model`) or `local` (with an optional `:model`); `--worker` picks the worker that does the tasks: `deepseek`, `claude` (with `:opus` or `:haiku`; default `opus`), `nvidia:model`, `gemini:model` or `local` (with an optional `:model`); `--rules` gives your own rules for the worker (at most 4000 characters), saved as `worker_extra_rules` in the new project; `--local` uses only the local model, so no code goes to the cloud, and wins over `--planner` and `--worker` (a local model chosen with `--planner local:model` or `--worker local:model` is kept); the cheat guard then asks you every time. |
+| `create` | Unpacks or decompiles the program(s) into a new project. One or more files (up to 20) become one project with one question; they must be of the same kind. Amiga disks (.adf) and programs work too. `--name` sets the project name (default `re-<file name>`); `--root` sets the working folder as a full path (e.g. `C:\Analyser`), where the project gets its own subfolder, and empty puts it next to the orchestrator; `--planner` picks the planner that starts the analysis: `deepseek`, `claude` (with `:opus`, `:sonnet` or `:haiku`), `nvidia` (with `:model`), `gemini` (with `:model`), `opencode` (with `:model`) or `local` (with an optional `:model`); `--worker` picks the worker that does the tasks: `deepseek`, `claude` (with `:opus` or `:haiku`; default `opus`), `nvidia:model`, `gemini:model`, `opencode:model` or `local` (with an optional `:model`); `--rules` gives your own rules for the worker (at most 4000 characters), saved as `worker_extra_rules` in the new project; `--local` uses only the local model, so no code goes to the cloud, and wins over `--planner` and `--worker` (a local model chosen with `--planner local:model` or `--worker local:model` is kept); the cheat guard then asks you every time. |
 | `install` | Fetches one of the tools: `7zip`, `ilspy`, `jadx`, `ghidra`, `jdk` or `rea`. |
 | `tools` | Lists the tools with what they do, where they come from and whether they are present. |
 
