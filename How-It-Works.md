@@ -49,7 +49,7 @@ flowchart TD
    After two milestones in a row that mostly repaired earlier work, the planner is told to
    move the overall goal forward in the next one.
 2. **Approval.** You answer yes, stop or write corrections; the planner re-plans with them.
-3. **Execution.** Each task runs in a new worker session. With the dsh worker, the worker can send a helper subagent with its own empty context to look something up in many files; when it would otherwise have to read more than about 8 files, or a very long file or log, it must send a helper first and then read only the places the helper points to. A helper never runs the task's test or `koer_test.py`. Its model calls show in Log and Live with 🧩, and at most one runs at a time locally (up to three in the cloud).
+3. **Execution.** Each task runs in a new worker session. With the dsh worker, the worker can send a helper subagent with its own empty context to look something up in many files; when it would otherwise have to read more than about 8 files, or a very long file or log, it must send a helper first and then read only the places the helper points to. If it reads 8 different files itself without a helper, the orchestrator reminds it once while it works; the reminder lasts a few steps, goes away if it does use a helper, and is not used in the model test. A helper never runs the task's test or `koer_test.py`. Its model calls show in Log and Live with 🧩, and at most one runs at a time locally (up to three in the cloud).
 4. **Test.** The orchestrator runs the task's test itself. The worker's own claims don't count.
 5. **Review and guard.** New or changed tests are reviewed as soon as they pass, by DeepSeek,
    NVIDIA or a local model; the [cheat guard](Safety-and-the-Cheat-Guard) checks the diff. If it
