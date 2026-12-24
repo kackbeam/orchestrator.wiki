@@ -380,17 +380,19 @@ The **👾 Crew** tab shows a profile for each of the three characters that play
 subagents: **BitCruncher**, **J-Rod** and **Boo**. It is only for fun: nothing in a profile
 changes what a subagent does or is told.
 
-- A card shows the character, its level and title, a bar toward the next level (a level takes
-  3, 17, 47, 96 … solved tasks), a motto, a short bio and a few facts – and, when it is at work
-  right now, the subagent's task and its tool call.
+- A card shows the character, its level and title, how many times it has been at work
+  (`Har været på arbejde N gange` – has been at work N times), a bar toward the next level (a
+  level takes 3, 17, 47, 96 … solved tasks), a motto, a short bio and a few facts – and, when
+  it is at work right now, the subagent's task and its tool call.
 - The numbers are shared by all projects and kept in `crew.json` in the orchestrator folder
   (not in git): solved and failed tasks (a subagent that answers "intet svar" – no answer – or
   never comes back counts as failed), files opened, searches, tokens written, how many times
-  the guard caught it wanting more than to read and search, tasks taken between midnight and
-  5, the fastest solved task, and the latest task with project and time.
-- The characters take turns: a subagent gets the free one with the fewest tasks so far, and
-  keeps its character when it goes on ("fortsætter"). At most three subagents have a character
-  at once; a fourth gets none. The character is written in the log after the subagent's name
+  it has been at work, how many times the guard caught it wanting more than to read and
+  search, tasks taken between midnight and 5, the fastest solved task, and the latest task
+  with project and time.
+- A subagent gets one of the free characters at random, and keeps its character when it goes
+  on ("fortsætter"). Each character has its own numbers, so they differ. At most three
+  subagents have a character at once; a fourth gets none. The character is written in the log after the subagent's name
   (`agent-1/J-Rod`), so the log, the bottom bar and the numbers agree.
 - Each character has badges: seven shared ones (the first solved task, a task between
   midnight and 5, a task in at most 15 seconds, all three at work at once, caught by the guard,

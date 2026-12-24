@@ -354,16 +354,19 @@ Fanen **👾 Crew** viser en profil for hver af de tre figurer, der spiller work
 **BitCruncher**, **J-Rod** og **Boo**. Det er kun for sjov: intet i en profil ændrer, hvad en
 subagent gør, eller hvad den får at vide.
 
-- Et kort viser figuren, dens level og titel, en bjælke mod næste level (et level tager 3, 17,
+- Et kort viser figuren, dens level og titel, hvor mange gange den har været på arbejde
+  (`Har været på arbejde N gange`), en bjælke mod næste level (et level tager 3, 17,
   47, 96 … løste opgaver), et motto, en kort biografi og nogle få fakta – og, når den er på
   arbejde lige nu, subagentens opgave og dens værktøjskald.
 - Tallene er fælles for alle projekter og ligger i `crew.json` i orchestrator-mappen (ikke i
   git): løste og fejlede opgaver (en subagent, der svarer "intet svar", eller som aldrig kommer
-  tilbage, tæller som fejlet), åbnede filer, søgninger, skrevne tokens, hvor mange gange vagten
-  tog den på fersk gerning i at ville mere end at læse og søge, opgaver taget mellem midnat og
-  kl. 5, den hurtigste løste opgave og den seneste opgave med projekt og tidspunkt.
-- Figurerne skiftes: en subagent får den ledige, der har løst færrest opgaver, og beholder sin
-  figur, når den fortsætter. Højst tre subagenter har en figur ad gangen; en fjerde får ingen.
+  tilbage, tæller som fejlet), åbnede filer, søgninger, skrevne tokens, hvor mange gange
+  figuren har været på arbejde, hvor mange gange vagten tog den på fersk gerning i at ville
+  mere end at læse og søge, opgaver taget mellem midnat og kl. 5, den hurtigste løste opgave
+  og den seneste opgave med projekt og tidspunkt.
+- En subagent får en af de ledige figurer tilfældigt og beholder sin figur, når den fortsætter.
+  Hver figur har sine egne tal. Højst tre subagenter har en figur ad gangen; en fjerde får
+  ingen.
   Figuren skrives i loggen efter subagentens navn (`agent-1/J-Rod`), så log, bundbjælke og tal
   passer sammen.
 - Hver figur har badges: syv fælles (den første løste opgave, en opgave mellem midnat og kl. 5,
