@@ -79,7 +79,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_CLOUD_API_KEY_ENV` | efter udbyder | Navnet på variablen med cloud-nøglen (`DEEPSEEK_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY`) |
 | `ORCH_CLOUD_ONLY` | | `1`: alle opgaver i skyen |
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud-workerens model |
-| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. cloud-kald |
+| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. cloud-kald. Cloud-workeren får højst 65.536, så dsh beholder mere af konteksten til opgaven; sætter du selv variablen, gælder den også for workeren |
 | `ORCH_CLOUD_MAX` | 4 | ☁-opgaver pr. milepæl |
 | `ORCH_CLOUD_CONTEXT_K` | 256 | Den kontekst dsh planlægger efter |
 | `ORCH_CLOUD_PRICES` | DeepSeeks priser | Overstyr eller tilføj priser som JSON: `{"flash": [cache hit, cache miss, output], ...}` i USD pr. 1M tokens; modelnavnet matches på en delstreng, `flash` og `pro` er reserve. DeepSeeks indbyggede priser gælder kun DeepSeek; loggen viser *gratis* for NVIDIA og *pris ukendt* for andre udbydere |

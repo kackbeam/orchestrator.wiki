@@ -32,7 +32,7 @@ An unknown provider needs an explicit
 | `ORCH_SLOW_WAIT_S` | 60 | A cloud model that waits at least this many seconds before its first output, four calls in a row, moves the task to another model. `0` = never |
 | `ORCH_STALL_S` | 300 | A cloud call that has given nothing new for this many seconds is stopped and asked again by the live proxy; twice in a row, the task moves to another model. `0` = never |
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | The cloud worker's model |
-| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call |
+| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Max output tokens per call. The cloud worker gets at most 65536 of them, so dsh keeps more of the context for the task; setting the variable yourself applies to the worker too |
 
 Values that only exist in the Windows user environment are read from the registry and copied
 into the environment, so the dsh child gets the key too. A DeepSeek key must start with `sk-`.

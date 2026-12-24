@@ -31,7 +31,7 @@ kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
 | `ORCH_SLOW_WAIT_S` | 60 | En cloud-model, der venter mindst så mange sekunder med sit første output fire kald i træk, flytter opgaven til en anden model. `0` = aldrig |
 | `ORCH_STALL_S` | 300 | Et cloud-kald, der ikke har givet noget nyt i så mange sekunder, stoppes og spørges igen af live-proxyen; sker det to gange i træk, flyttes opgaven til en anden model. `0` = aldrig |
 | `ORCH_CLOUD_MODEL` | `deepseek-flash` (DeepSeek) / `nvidia/nemotron-3.5-super-vl-120b-a12b` (NVIDIA) / `gemini-3.8-flash` (Gemini) | Cloud-workerens model |
-| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. kald |
+| `ORCH_CLOUD_MAX_TOKENS` | 131072 (DeepSeek) / 65536 | Højst antal output-tokens pr. kald. Cloud-workeren får højst 65.536 af dem, så dsh beholder mere af konteksten til opgaven; sætter du selv variablen, gælder den også for workeren |
 
 Værdier, der kun findes i Windows' brugermiljø, læses fra registreringsdatabasen og kopieres ind
 i miljøet, så dsh-processen også får nøglen. En DeepSeek-nøgle skal starte med `sk-`. Gemte
