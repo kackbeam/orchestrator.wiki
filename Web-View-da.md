@@ -124,13 +124,15 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
   Det kræver https (Tailscale-adressen) og husker dit valg.
 - **📝 Tip** sender en besked til workeren. Din besked går forud for opgaven og dens "færdig
   når"; den føjes til workerens næste modelkald, mens den arbejder (via live-proxyen), og til
-  alle senere forsøg på opgaven. Reglerne for beskeden sendes i fuld længde i de tre første
-  modelkald i et forsøg; derefter kun selve beskeden med en note om at følge den uden at nævne
-  den igen. En ny besked sendes i fuld længde, og hvert forsøg starter forfra. Den har en kode,
+  alle senere forsøg på opgaven. En besked, der er skrevet før opgaven starter, gentages også i
+  hvert modelkald, ligesom dem, der skrives undervejs. Reglerne for beskeden sendes i fuld
+  længde i de tre første modelkald i et forsøg; derefter kun selve beskeden med en note om at
+  følge den uden at nævne den igen og gå videre med opgaven, når den har gjort det, beskeden
+  beder om. En ny besked sendes i fuld længde, og hvert forsøg starter forfra. Den har en kode,
   som kun orchestratoren kender, så tekst i en
   fil ikke kan udgive sig for at være en. Siger workeren, at den ikke kan følge den, får du en
   push, og beskeden står med **✋ workeren følger den ikke** under **Sendte beskeder**. Et tip
-  fra planlæggeren går ikke forud for opgaven.
+  fra planlæggeren går ikke forud for opgaven og gives kun én gang.
   Det samme vindue kan bede planlæggeren (den, du valgte i topbjælken) om ét konkret tip til projektet,
   med et valgfrit spørgsmål. Svaret viser en kort forklaring og beskeden til workeren. Et tip, du beder om her, sendes til workeren, så snart det er klar (også når vinduet er lukket), og arket viser **✓ Givet til workeren:**, når workeren har set det; indtil da står der **⏳ Lagt i kø til workeren (se Sendte beskeder nedenfor):**. Under **Sendte beskeder** står et tip, der aldrig nåede workeren, fordi opgaven blev færdig, med **⚠ <opgave> er færdig: aldrig givet til workeren**, og det kan fjernes med **Fjern**. Du kan fortryde det, til workeren har set det; så står der, ligesom når tippet ikke handler om kodningen, eller workeren gik i gang med en anden opgave imens, knapperne **📨 Send planlæggerens tip til workeren** og **✏️ Rediger først**, der lægger teksten i beskedfeltet, hvor du kan ændre den, før du sender.
   Planlæggeren kører i baggrunden, og svaret gemmes i `.orch/PLANNER_TIP.json`, som ikke committes.

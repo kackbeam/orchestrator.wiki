@@ -140,13 +140,15 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
   open. It needs https (the Tailscale address) and remembers your choice.
 - **📝 Tip** sends a message to the worker. Your message outranks the task and its "done
   when"; it is added to the worker's next model call while it works (via the live proxy) and
-  to every later attempt at the task. The order's rules are sent in full in the first 3 model
-  calls of an attempt; after that only the message itself, with a note to follow it without
-  mentioning it again. A new message is sent in full, and each attempt starts over. It
+  to every later attempt at the task. A message written before the task starts is repeated in
+  every model call too, like those written while it works. The order's rules are sent in full
+  in the first 3 model calls of an attempt; after that only the message itself, with a note to
+  follow it without mentioning it again and to move on with the task once it has done what
+  the message asks. A new message is sent in full, and each attempt starts over. It
   carries a code that only the orchestrator knows, so
   text in a file cannot pass for one. If the worker says it cannot follow it, you get a push
   and the message shows **✋ workeren følger den ikke** (the worker does not follow it) under
-  **Sendte beskeder**. A tip from the planner does not outrank the task.
+  **Sendte beskeder**. A tip from the planner does not outrank the task and is given once.
   The same sheet can ask the planner (the one chosen in the header) for one concrete tip about the
   project, with an optional question. The answer shows a short explanation and the message to the worker. A tip asked for here is sent to the worker as soon as it is ready (also when the sheet is closed), and the sheet shows **✓ Givet til workeren:** once the worker has seen it; until then it reads **⏳ Lagt i kø til workeren (se Sendte beskeder nedenfor):** (queued for the worker – see Sent messages below). Under **Sendte beskeder** a tip that never reached the worker because the task finished shows **⚠ <task> er færdig: aldrig givet til workeren** (the task is done: never given to the worker), and it can be removed with **Fjern** (remove). You can take it back until the worker has seen it; then, as when the tip is not about the coding or the worker started another task meanwhile, the sheet offers **📨 Send planlæggerens tip til workeren** (send the planner's tip to the worker) and **✏️ Rediger først** (edit first), which puts the text into the message field, where you can change it before sending.
   The planner runs in the background, and the answer is kept in `.orch/PLANNER_TIP.json`, which is not committed.
