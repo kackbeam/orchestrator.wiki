@@ -78,12 +78,13 @@ Altid synligt øverst:
 
 Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **✅ 2/5 · ⏳ ≈ 12 min**, derefter tid på opgaven og forsøg, plus **📝 Tip** og **⏸ Pause**. På telefonen står knapperne samlet og får deres egen linje, når der ikke er plads ved siden af tallene.
 
-- **Holdet** – mens subagenter arbejder, står op til tre små pixel-figurer i bunden:
-  **BitCruncher** (en 8-bit-figur), **J-Rod** (en alien) og **Boo** (et spøgelse). Hver står for én
+- **Holdet** – mens subagenter arbejder, står op til tre figurer i bunden:
+  **BitCruncher** (en 8-bit-figur), **J-Rod** (en alien med en sølvpapirshat, der vokser med hans
+  level) og **Boo** (et spøgelse). Hver står for én
   subagent og siger med få ord, hvad den laver (læser en fil, leder …). Når den slutter, siger den, at den er færdig et øjeblik, og dens plads kan gå
-  til en ny subagent. Et tryk viser figurens navn, subagenten og dens opgave og det
-  værktøjskald, den er i gang med. Hver beholder sin figur, mens den arbejder, og de
-  forsvinder, når forsøget slutter. På telefonen får de deres egen linje over knapperne. I loggen har subagentens rækker den samme figur.
+  til en ny subagent. Et tryk åbner dens profil på fanen **👾 Crew** (også fra figuren i
+  loggen). Hver beholder sin figur, mens den arbejder, og de
+  forsvinder, når forsøget slutter. På telefonen får de deres egen linje over knapperne. I loggen har subagentens rækker den samme figur, og figurens navn står efter subagentens navn (`agent-1/J-Rod`).
 
 - **Vigtige beskeder** – fejl, at dagsbudgettet er brugt op, at modellen går i ring, og at en opgave kører for længe, vises stort i bunden i 12 timer, nyeste først, uanset om push er sat op. Beskeden viser klokkeslættet og hvor mange der er flere; tryk på den for at skjule den og ældre beskeder.
 
@@ -208,7 +209,7 @@ et farvet mærke efter slags – læs, ret eller kør – og Ghidra og REA har d
 🧬 rea). Rækker lyser op, når musen er over dem.
 Kontekstandelen vises kun, når den flytter sig (mindst 3 procentpoint, eller ved eller over
 70 %), så en række ens procenter ikke roder loggen til. Workerens resultat (» RESULTAT) vises
-som dens opsummeringstekst i stedet for rå JSON. Linjer fra en subagent bærer 🧩 og subagentens navn. Gentager workeren det samme værktøjskald eller den samme bemærkning, samles det i én række med en tæller, fx ×3; en gentagen venten på et baggrundsjob (`job_output`, `wait_agent`) samles også, selv om en enkelt anden linje står imellem.
+som dens opsummeringstekst i stedet for rå JSON. Linjer fra en subagent bærer 🧩 og subagentens navn, og figurens navn står efter subagentens (`agent-1/J-Rod`). Gentager workeren det samme værktøjskald eller den samme bemærkning, samles det i én række med en tæller, fx ×3; en gentagen venten på et baggrundsjob (`job_output`, `wait_agent`) samles også, selv om en enkelt anden linje står imellem.
 
 - Filtrene **Alle / Vigtige / Fejl**; **Fejl** viser antallet af advarsler (gul) og fejl (rød) i den
   viste log.
@@ -346,6 +347,32 @@ Et filtræ til venstre og en læsevisning til højre. Træet viser dokumentation
 - Fanen husker den sidste fil, du åbnede. Første gang vælger den `README.da.md`, `README.md` eller `HANDOVER.md` fra projektet, hvis en findes, ellers den første fil på listen.
 - Fanen vises kun på pc'en, ikke på telefonen.
 - Kun de viste dokumentfiler kan læses – ikke kildekode, indstillinger eller nøgler. Et dokument over 2 MB vises afkortet fra begyndelsen med en note, og billeder over 15 MB vises ikke.
+
+### Crew
+Fanen **👾 Crew** viser en profil for hver af de tre figurer, der spiller workerens subagenter:
+**BitCruncher**, **J-Rod** og **Boo**. Det er kun for sjov: intet i en profil ændrer, hvad en
+subagent gør, eller hvad den får at vide.
+
+- Et kort viser figuren, dens level og titel, en bjælke mod næste level (et level tager 3, 17,
+  47, 96 … løste opgaver), et motto, en kort biografi og nogle få fakta – og, når den er på
+  arbejde lige nu, subagentens opgave og dens værktøjskald.
+- Tallene er fælles for alle projekter og ligger i `crew.json` i orchestrator-mappen (ikke i
+  git): løste og fejlede opgaver (en subagent, der svarer "intet svar", eller som aldrig kommer
+  tilbage, tæller som fejlet), åbnede filer, søgninger, skrevne tokens, hvor mange gange vagten
+  tog den på fersk gerning i at ville mere end at læse og søge, opgaver taget mellem midnat og
+  kl. 5, den hurtigste løste opgave og den seneste opgave med projekt og tidspunkt.
+- Figurerne skiftes: en subagent får den ledige, der har løst færrest opgaver, og beholder sin
+  figur, når den fortsætter. Højst tre subagenter har en figur ad gangen; en fjerde får ingen.
+  Figuren skrives i loggen efter subagentens navn (`agent-1/J-Rod`), så log, bundbjælke og tal
+  passer sammen.
+- Hver figur har badges: syv fælles (den første løste opgave, en opgave mellem midnat og kl. 5,
+  en opgave på højst 15 sekunder, alle tre på arbejde samtidig, taget på fersk gerning af
+  vagten, 250 åbnede filer, 100 løste opgaver) og ét af sine egne (BitCruncher: 65.536 tokens
+  skrevet; J-Rod: 51 løste opgaver; Boo: 13 løste opgaver). Et optjent badge er i farver; de
+  andre er grå, og når musen er over (eller du trykker), står der, hvordan man får det.
+- Når en figur stiger til et nyt level, siger en toast det.
+- På telefonen er fanen skjult; tryk på en figur i bunden eller i loggen for at åbne dens
+  profil.
 
 ### Indstillinger
 ⚙-fanen. Øverst deler tre grupper indstillingerne: **⚙ Kørsel**, **🧪 Modeller og test** og

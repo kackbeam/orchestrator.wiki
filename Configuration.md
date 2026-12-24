@@ -144,6 +144,7 @@ Settings come from three places, strongest first:
 | `report.json` | Morning report on/off and time |
 | `worker-lessons.json` | Learned rules per worker model: approved, waiting and rejected, shared by all projects |
 | `vision-model.txt` | The vision model chosen on the Orchestrator tab, shared by all projects |
+| `crew.json` | The crew's numbers across all projects: solved and failed tasks, files opened, searches, tokens, badges and the latest task per character (only for fun) |
 | `bench\` | [Model test](Model-Test) and speed test results, status, logs and temporary projects |
 | `reverse-job.json` | The latest [reverse engineering](Reverse-Engineering) job for the web view |
 | `re-tools\` | Downloaded tools for [reverse engineering](Reverse-Engineering) |

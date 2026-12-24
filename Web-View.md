@@ -86,14 +86,16 @@ Always visible at the top:
 
 The footer first shows the milestone's passed tasks and estimated time left, e.g. **✅ 2/5 · ⏳ ≈ 12 min**, then the time on the task and the attempt, plus **📝 Tip** and **⏸ Pause**. On the phone the buttons stand together and get a line of their own when there is no room beside the numbers.
 
-- **The crew** – while subagents work, up to three small pixel characters stand in the footer:
-  **BitCruncher** (an 8-bit figure), **J-Rod** (an alien) and **Boo** (a ghost). Each stands for one
+- **The crew** – while subagents work, up to three characters stand in the footer:
+  **BitCruncher** (an 8-bit figure), **J-Rod** (an alien with a tinfoil hat that grows with his
+  level) and **Boo** (a ghost). Each stands for one
   subagent and says in a few playful Danish words what it is doing (reading a file,
   searching …). When it finishes it says so for a moment, and its
-  place can go to a new subagent. A tap shows the character's name, the subagent and its task
-  and current tool call. Each keeps its character while it works, and they disappear when the
+  place can go to a new subagent. A tap opens its profile on the **👾 Crew** tab (also from its
+  character in the log). Each keeps its character while it works, and they disappear when the
   attempt ends. On the phone they get a line of their own above the buttons. In the log, the
-  subagent's rows show the same character.
+  subagent's rows show the same character, and the character's name is written after the
+  subagent's (`agent-1/J-Rod`).
 
 - **Important messages** – errors, the daily budget being used up, the model going in circles and a task running too long are shown large in the footer for 12 hours, newest first, whether or not push is set up. The message shows the time and how many more there are; tap it to hide it and older messages.
 
@@ -217,7 +219,7 @@ coloured chip by kind – read, edit or run; Ghidra and REA have their own (🐉
 – and rows highlight on hover. The context share is
 only shown when it moves (at least 3 points, or at or above 70 %), so a run of identical
 percentages doesn't clutter the log. The worker's result (» RESULTAT) is shown as its summary
-text rather than raw JSON. Lines from a subagent carry 🧩, the subagent's name and its character. The same
+text rather than raw JSON. Lines from a subagent carry 🧩, the subagent's name and its character, and the character's name is written after the subagent's (`agent-1/J-Rod`). The same
 tool call or remark the worker repeats is collected into one row with a counter, e.g. ×3; a
 repeated wait on a background job (`job_output`, `wait_agent`) is collected too, even when
 one other line stands between.
@@ -366,6 +368,32 @@ A file tree on the left and a reader on the right. The tree lists the documentat
 - The tab remembers the last file you opened. The first time, it picks `README.da.md`, `README.md` or `HANDOVER.md` from the project if one exists, otherwise the first listed file.
 - The tab is shown only on the computer, not on the phone.
 - Only the listed documentation files can be read – not source code, settings or keys. A document over 2 MB is shown cut at the start with a note, and images over 15 MB are not shown.
+
+### Crew
+The **👾 Crew** tab shows a profile for each of the three characters that play the worker's
+subagents: **BitCruncher**, **J-Rod** and **Boo**. It is only for fun: nothing in a profile
+changes what a subagent does or is told.
+
+- A card shows the character, its level and title, a bar toward the next level (a level takes
+  3, 17, 47, 96 … solved tasks), a motto, a short bio and a few facts – and, when it is at work
+  right now, the subagent's task and its tool call.
+- The numbers are shared by all projects and kept in `crew.json` in the orchestrator folder
+  (not in git): solved and failed tasks (a subagent that answers "intet svar" – no answer – or
+  never comes back counts as failed), files opened, searches, tokens written, how many times
+  the guard caught it wanting more than to read and search, tasks taken between midnight and
+  5, the fastest solved task, and the latest task with project and time.
+- The characters take turns: a subagent gets the free one with the fewest tasks so far, and
+  keeps its character when it goes on ("fortsætter"). At most three subagents have a character
+  at once; a fourth gets none. The character is written in the log after the subagent's name
+  (`agent-1/J-Rod`), so the log, the bottom bar and the numbers agree.
+- Each character has badges: seven shared ones (the first solved task, a task between
+  midnight and 5, a task in at most 15 seconds, all three at work at once, caught by the guard,
+  250 files opened, 100 solved tasks) and one of its own (BitCruncher: 65,536 tokens written;
+  J-Rod: 51 solved tasks; Boo: 13 solved tasks). An earned badge is in colour; the others are
+  greyed out, and hover or tap shows how to get it.
+- When a character rises to a new level, a toast says so.
+- On the phone the tab is hidden; tap a character in the bottom bar or in the log to open its
+  profile.
 
 ### Settings
 The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run), **🧪 Modeller og

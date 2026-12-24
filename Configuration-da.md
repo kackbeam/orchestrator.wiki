@@ -144,6 +144,7 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `report.json` | Morgenrapport til/fra og tidspunkt |
 | `worker-lessons.json` | Lærte regler pr. worker-model: godkendte, ventende og afviste, fælles for alle projekter |
 | `vision-model.txt` | Billedmodellen valgt på Orchestrator-fanen, fælles for alle projekter |
+| `crew.json` | Figurenes tal på tværs af alle projekter: løste og fejlede opgaver, åbnede filer, søgninger, tokens, badges og den seneste opgave pr. figur (kun for sjov) |
 | `bench\` | Resultater, status, logs og midlertidige projekter fra [modeltesten](Model-Test-da) og hastighedstesten |
 | `reverse-job.json` | Det seneste [reverse engineering](Reverse-Engineering-da)-job til websiden |
 | `re-tools\` | Hentede værktøjer til [reverse engineering](Reverse-Engineering-da) |
