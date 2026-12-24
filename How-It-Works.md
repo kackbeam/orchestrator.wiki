@@ -97,8 +97,10 @@ the milestone.
 - **The whole gate runs again.** The milestone's gate passed before this step, so the tests
   of all its done tasks run once more – those that wrote `analyse.md` or `HANDOVER.md` first,
   the last task's test (usually the combined gate with older milestones' regression gates)
-  last – stopping at the first red one. If the new text breaks the gate, the old text is put
-  back as sparingly as possible: first only `analyse.md`, then only `HANDOVER.md`, then both.
+  last – stopping at the first red one. A red test gets one more try before the new text is
+  blamed; if it passes the second time, the new text stays and the log says the test is
+  unstable and the documentation is not the cause. If the new text breaks the gate, the old
+  text is put back as sparingly as possible: first only `analyse.md`, then only `HANDOVER.md`, then both.
   What was undone is written in the commit message (`Doc-gate: …`), in the log and sent as a
   push. If the gate is red even without the new text, the new text is kept and that is
   reported. `ORCH_DOC_GATE=0` turns the re-run off.

@@ -94,8 +94,10 @@ får også listen, så `HANDOVER.md` ikke tilskriver milepælen dine commits.
 - **Hele gaten køres igen.** Milepælens gate bestod før dette trin, så testene fra alle dens
   færdige opgaver køres én gang til – dem, der skrev `analyse.md` eller `HANDOVER.md`, først,
   den sidste opgaves test (som regel den samlede gate med ældre milepæles regressions-gates)
-  sidst – og der stoppes ved den første røde. Bryder den nye tekst gaten, lægges den gamle
-  tekst tilbage så sparsomt som muligt: først kun `analyse.md`, så kun `HANDOVER.md`, så begge.
+  sidst – og der stoppes ved den første røde. En rød test køres én gang til, før den nye tekst
+  får skylden; består den i andet forsøg, bliver den nye tekst stående, og loggen siger, at
+  testen er ustabil, og at dokumentationen ikke er årsagen. Bryder den nye tekst gaten, lægges
+  den gamle tekst tilbage så sparsomt som muligt: først kun `analyse.md`, så kun `HANDOVER.md`, så begge.
   Hvad der blev rullet tilbage, står i commit-beskeden (`Doc-gate: …`), i loggen og sendes som
   push. Er gaten rød også uden den nye tekst, beholdes den nye tekst, og det meldes.
   `ORCH_DOC_GATE=0` slår genkørslen fra.
