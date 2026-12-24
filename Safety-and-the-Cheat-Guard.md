@@ -11,7 +11,7 @@ through unnoticed.
 The worker can't declare a task passed. The orchestrator runs the task's test command
 itself, outside the worker's session, and only a pass from that run counts. New or changed
 tests are also [reviewed](Cloud-Worker-and-Reviews#test-review) by the chosen model:
-DeepSeek, NVIDIA, Gemini or a local one.
+DeepSeek, Claude, NVIDIA, Gemini or a local one.
 
 ## The cheat guard
 

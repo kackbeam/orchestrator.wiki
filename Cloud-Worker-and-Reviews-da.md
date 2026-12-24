@@ -16,7 +16,7 @@ valgt med `ORCH_CLOUD_PROVIDER=nvidia`, eller på Google Gemini
 valgt med `ORCH_CLOUD_PROVIDER=gemini`, begge også under ⚙ på websiden. Geminis gratis kvote
 tillader få kald pr. minut: ved minutgrænsen venter kaldet, så længe Google beder om (højst
 3 pauser pr. kald), og er dagens kvote brugt op, går cloud-workeren og test-reviewet videre
-til DeepSeek. Milepæls- og fejl-reviews bliver på DeepSeek; test-reviewet kan bruge NVIDIA,
+til DeepSeek. Milepæls- og fejl-reviews bliver på DeepSeek; test-reviewet kan bruge Claude, NVIDIA,
 Gemini eller en lokal model (se [Test-review](#test-review)). Planlæggeren kan også køre på
 NVIDIA NIM (`--planner nvidia`) eller Gemini (`--planner gemini`). En ukendt udbyder
 kræver eksplicit `ORCH_CLOUD_BASE_URL` og `ORCH_CLOUD_API_KEY_ENV`.
@@ -138,7 +138,7 @@ vælger også, hvornår skyen bruges (kun sky, ved fejl eller fra), og hvilken c
 ## Reviews
 
 Når cloud-workeren er slået til, reviewer DeepSeek også. Det er almindelige API-kald – et review
-kan ikke ændre noget i projektet. Test-reviewet kan i stedet bruge NVIDIA, Gemini eller en
+kan ikke ændre noget i projektet. Test-reviewet kan i stedet bruge Claude, NVIDIA, Gemini eller en
 lokal model, og en lokal model virker også med `--no-cloud`.
 
 ### Test-review
