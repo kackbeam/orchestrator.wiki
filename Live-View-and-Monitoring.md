@@ -67,8 +67,9 @@ dsh's subagents talk to the model through the same proxy. Their model calls are 
 - The proxy is attached with `--patch .orch\logs\dsh-live.patch.yml`: a copy of your headless
   profile's Ollama section with only the address changed (for Strata, its model is added to
   the copy's Ollama model list). Your own dsh config isn't touched. The same overlay turns off
-  three dsh parts the worker does not use – the workflow tool, the subagent fork tool and the
-  browser tool – so their descriptions do not go into every model call (about 2,600 tokens).
+  five dsh parts the worker does not use – the workflow tool, the subagent fork tool, the
+  browser tool, the goal tool and the skill tool – so their descriptions do not go into every
+  model call (about 3,200 tokens).
 - The same overlay raises two dsh limits for Ollama to 60 minutes
   (`ORCH_DSH_MODEL_TIMEOUT_MIN`): the whole call (normally 10 min) and stream idle time
   (normally 5 min). Ollama sends a tool call in one piece when it's done, so writing a big file

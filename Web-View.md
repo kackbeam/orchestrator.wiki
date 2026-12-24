@@ -87,12 +87,13 @@ Always visible at the top:
 The footer first shows the milestone's passed tasks and estimated time left, e.g. **✅ 2/5 · ⏳ ≈ 12 min**, then the time on the task and the attempt, plus **📝 Tip** and **⏸ Pause**. On the phone the buttons stand together and get a line of their own when there is no room beside the numbers.
 
 - **The crew** – while subagents work, up to three small pixel characters stand in the footer:
-  **Bit** (an 8-bit figure), **Zorg** (an alien) and **Boo** (a ghost). Each stands for one
+  **BitCruncher** (an 8-bit figure), **J-Rod** (an alien) and **Boo** (a ghost). Each stands for one
   subagent and says in a few playful Danish words what it is doing (reading a file,
   searching …). When it finishes it says so for a moment, and its
   place can go to a new subagent. A tap shows the character's name, the subagent and its task
   and current tool call. Each keeps its character while it works, and they disappear when the
-  attempt ends. On the phone they get a line of their own above the buttons.
+  attempt ends. On the phone they get a line of their own above the buttons. In the log, the
+  subagent's rows show the same character.
 
 - **Important messages** – errors, the daily budget being used up, the model going in circles and a task running too long are shown large in the footer for 12 hours, newest first, whether or not push is set up. The message shows the time and how many more there are; tap it to hide it and older messages.
 
@@ -216,7 +217,7 @@ coloured chip by kind – read, edit or run; Ghidra and REA have their own (🐉
 – and rows highlight on hover. The context share is
 only shown when it moves (at least 3 points, or at or above 70 %), so a run of identical
 percentages doesn't clutter the log. The worker's result (» RESULTAT) is shown as its summary
-text rather than raw JSON. Lines from a subagent carry 🧩 and the subagent's name. The same
+text rather than raw JSON. Lines from a subagent carry 🧩, the subagent's name and its character. The same
 tool call or remark the worker repeats is collected into one row with a counter, e.g. ×3; a
 repeated wait on a background job (`job_output`, `wait_agent`) is collected too, even when
 one other line stands between.
