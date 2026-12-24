@@ -78,6 +78,14 @@ Altid synligt øverst:
 
 Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **✅ 2/5 · ⏳ ≈ 12 min**, derefter tid på opgaven og forsøg, plus **📝 Tip** og **⏸ Pause**. På telefonen står knapperne samlet og får deres egen linje, når der ikke er plads ved siden af tallene.
 
+- **Holdet** – mens subagenter arbejder, står op til tre små pixel-figurer i bunden:
+  **Bit** (en 8-bit-figur), **Zorg** (en alien) og **Boo** (et spøgelse). Hver står for én
+  subagent og siger med få ord, hvad den laver (læser en fil, leder, kører en kommando,
+  skriver …). Når den slutter, siger den, at den er færdig et øjeblik, og dens plads kan gå
+  til en ny subagent. Et tryk viser figurens navn, subagenten og dens opgave og det
+  værktøjskald, den er i gang med. Hver beholder sin figur, mens den arbejder, og de
+  forsvinder, når forsøget slutter. På telefonen får de deres egen linje over knapperne.
+
 - **Vigtige beskeder** – fejl, at dagsbudgettet er brugt op, at modellen går i ring, og at en opgave kører for længe, vises stort i bunden i 12 timer, nyeste først, uanset om push er sat op. Beskeden viser klokkeslættet og hvor mange der er flere; tryk på den for at skjule den og ældre beskeder.
 
 - **🧠 Planner → 🛠 Worker** ved siden af projektnavnet: mens kørslen er i gang, viser to små

@@ -86,6 +86,14 @@ Always visible at the top:
 
 The footer first shows the milestone's passed tasks and estimated time left, e.g. **✅ 2/5 · ⏳ ≈ 12 min**, then the time on the task and the attempt, plus **📝 Tip** and **⏸ Pause**. On the phone the buttons stand together and get a line of their own when there is no room beside the numbers.
 
+- **The crew** – while subagents work, up to three small pixel characters stand in the footer:
+  **Bit** (an 8-bit figure), **Zorg** (an alien) and **Boo** (a ghost). Each stands for one
+  subagent and says in a few playful Danish words what it is doing (reading a file,
+  searching, running a command, writing …). When it finishes it says so for a moment, and its
+  place can go to a new subagent. A tap shows the character's name, the subagent and its task
+  and current tool call. Each keeps its character while it works, and they disappear when the
+  attempt ends. On the phone they get a line of their own above the buttons.
+
 - **Important messages** – errors, the daily budget being used up, the model going in circles and a task running too long are shown large in the footer for 12 hours, newest first, whether or not push is set up. The message shows the time and how many more there are; tap it to hide it and older messages.
 
 - **🧠 Planner → 🛠 Worker** next to the project name: while the run is going, two small pills
