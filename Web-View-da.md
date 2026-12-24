@@ -113,7 +113,7 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
   med; en cloud-worker bruger højst 256k af modellens kontekst. Lokale modellers tal kommer fra
   dsh-profilen; Strata's kommer fra dens egen model. For hver model viser et **💭**-mærke, hvilke
   tænkeniveauer den kan sættes til, fx **💭 lav · høj · maks**; hold musen over for at se
-  modellens egen standard. En worker med en worker-karakter viser også sit gennemsnit på tværs af alle
+  modellens egen standard. I cloud-modellisterne er de to OpenCode Go-modeller, der bruger mindst af abonnementet pr. kald, mærket **billigst**, og de to, der bruger mest, **dyrest**, rangeret efter hvor mange kald loftet pr. 5 timer rækker til; DeepSeeks egne modeller er mærket **koster kredit**. Hold musen over et mærke for at se prisen pr. mio. tokens ind og ud og hvor mange kald på 5 timer, abonnementet rækker til. En worker med en worker-karakter viser også sit gennemsnit på tværs af alle
   projekter, fx **⭐ 7,5 (4)**: gennemsnittet og antal milepæle i parentes. Kun den bedste slags
   karakter, en model har, tæller: fra en dommer med review, fra en dommer uden review eller
   regnet ud fra tallene.

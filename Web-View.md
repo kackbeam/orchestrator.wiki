@@ -125,6 +125,11 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
   uses at most 256k of the model's context. Local models' numbers come from the dsh profile;
   Strata's comes from its own model. For each model a **💭** badge shows the thinking levels it
   can be set to, e.g. **💭 lav · høj · maks**; hover it to see the model's own default.
+  In the cloud model lists the two OpenCode Go models that use least of the subscription per
+  call are marked **billigst** (cheapest) and the two that use most **dyrest** (most
+  expensive), ranked by how many calls the 5-hour limit lasts for; DeepSeek's own models are
+  marked **koster kredit** (costs credit). Hover a mark to see the price per million tokens in
+  and out and how many calls on 5 hours it lasts for.
   A worker with a worker score also shows its average across all projects, e.g. **⭐ 7,5 (4)**:
   the average and the number of milestones in parentheses. Only the best kind of score a
   model has counts: from a judge with a review, from a judge without one, or calculated.
