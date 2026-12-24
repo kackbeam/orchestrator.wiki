@@ -5,7 +5,7 @@
 De fleste opgaver kan køre på en lokal model. De sværeste – og reviews – går til et cloud-API.
 Med Claude Code som worker til alle opgaver (`--worker claude`) er cloud-workeren slået fra:
 DeepSeek bruges så kun til reviews (hvis `DEEPSEEK_API_KEY` er sat, og reviews er slået til);
-test-reviewet kan i stedet bruge NVIDIA, Gemini eller en lokal model.
+test-reviewet kan i stedet bruge Claude, NVIDIA, Gemini eller en lokal model.
 
 ## Cloud-udbyder
 
@@ -154,9 +154,11 @@ milepæls-reviewet. Fund om, hvordan dokumentation testes, noteres kun. Reviewet
 beskeder til workeren at vide. Slås fra med `ORCH_REVIEW_TESTS=0`.
 
 DeepSeek laver det som standard. Under ⚙ → Kontrol, eller med `ORCH_TEST_REVIEWER`, vælger du
-`nvidia`, `gemini` eller `local` i stedet (`nvidia` og `gemini` falder tilbage til DeepSeek,
-når de er nede, eller Geminis dagskvote er brugt op, med mindre `ORCH_NO_FALLBACK` er sat;
-`local` virker også med `--no-cloud`). Kører workeren på Strata, svarer Strata også på det
+`claude`, `nvidia`, `gemini` eller `local` i stedet (`nvidia` og `gemini` falder tilbage til
+DeepSeek, når de er nede, eller Geminis dagskvote er brugt op, med mindre `ORCH_NO_FALLBACK` er
+sat; `claude` kører kun på dit Claude-abonnement, med `opus`, `sonnet` eller `haiku` fra
+`ORCH_TEST_REVIEW_CLAUDE_MODEL` (standard `sonnet`), og falder tilbage til DeepSeek, når Claude
+ikke svarer; det er slået fra med `--no-cloud`; `local` virker også med `--no-cloud`). Kører workeren på Strata, svarer Strata også på det
 lokale test-review, mens den har grafikkortet. Ventetiden på reviewet tæller ikke med i workerens
 tidsgrænse.
 

@@ -5,7 +5,7 @@
 Most tasks can run on a local model. The hardest ones – and reviews – go to a cloud API.
 With Claude Code as the worker for every task (`--worker claude`), the cloud worker is off:
 the milestone and failure reviews use DeepSeek (if `DEEPSEEK_API_KEY` is set and reviews are
-on); the test review can use NVIDIA, Gemini or a local model instead.
+on); the test review can use Claude, NVIDIA, Gemini or a local model instead.
 
 ## Cloud provider
 
@@ -17,7 +17,7 @@ chosen with `ORCH_CLOUD_PROVIDER=gemini`, both also under ⚙ in the web view. G
 tier allows few calls a minute: at the minute limit the call waits as long as Google asks
 (at most 3 pauses per call), and when the day's quota is used up the cloud worker and the
 test review move on to DeepSeek. Milestone and failure reviews stay on DeepSeek; the test
-review can use NVIDIA, Gemini or a local model (see [Test review](#test-review)). The
+review can use Claude, NVIDIA, Gemini or a local model (see [Test review](#test-review)). The
 planner can also run on NVIDIA NIM (`--planner nvidia`) or Gemini (`--planner gemini`).
 An unknown provider needs an explicit
 `ORCH_CLOUD_BASE_URL` and `ORCH_CLOUD_API_KEY_ENV`.
@@ -142,8 +142,8 @@ cloud model.
 ## Reviews
 
 When the cloud worker is enabled, DeepSeek also reviews. These are plain API calls – a review
-can't change anything in the project. The test review can use NVIDIA, Gemini or a local model
-instead, and a local model also works with `--no-cloud`.
+can't change anything in the project. The test review can use Claude, NVIDIA, Gemini or a local
+model instead, and a local model also works with `--no-cloud`.
 
 ### Test review
 If a task writes or changes a test (the test command's script, or `test_*`, `selftest_*`,
@@ -159,9 +159,11 @@ documentation is tested are only noted. The review is told the user's messages t
 Off with `ORCH_REVIEW_TESTS=0`.
 
 DeepSeek does it by default. Under ⚙ → Kontrol, or with `ORCH_TEST_REVIEWER`, you pick
-`nvidia`, `gemini` or `local` instead (`nvidia` and `gemini` fall back to DeepSeek when they
-are down, or Gemini's daily quota is used up, unless `ORCH_NO_FALLBACK` is set; `local` works
-also with `--no-cloud`). If the worker runs on Strata, Strata answers the local test review
+`claude`, `nvidia`, `gemini` or `local` instead (`nvidia` and `gemini` fall back to DeepSeek
+when they are down, or Gemini's daily quota is used up, unless `ORCH_NO_FALLBACK` is set;
+`claude` runs on your Claude subscription only, with `opus`, `sonnet` or `haiku` from
+`ORCH_TEST_REVIEW_CLAUDE_MODEL` (default `sonnet`), and falls back to DeepSeek when Claude does
+not answer; it is off with `--no-cloud`; `local` works also with `--no-cloud`). If the worker runs on Strata, Strata answers the local test review
 too while it has the graphics card. Waiting for the review does not count in the worker's time limit.
 
 ### Report review

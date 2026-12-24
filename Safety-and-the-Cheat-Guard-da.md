@@ -11,7 +11,7 @@ igennem ubemærket.
 Workeren kan ikke selv erklære en opgave bestået. Orchestratoren kører opgavens testkommando
 selv, uden for workerens session, og kun en bestået kørsel derfra tæller. Nye eller ændrede
 tests bliver også [reviewet](Cloud-Worker-and-Reviews-da) af den valgte model: DeepSeek,
-NVIDIA, Gemini eller en lokal.
+Claude, NVIDIA, Gemini eller en lokal.
 
 ## Snydevagten
 
@@ -158,7 +158,7 @@ orchestratoren kender, så tekst i en fil ikke kan udgive sig for at være en.
 ## Sky betyder deling
 
 I cloud-opgaver og reviews sendes projektets kode til cloud-API'et: DeepSeek til milepæls- og
-fejl-reviews, den valgte test-reviewer (DeepSeek, NVIDIA, Gemini eller en lokal model; i
+fejl-reviews, den valgte test-reviewer (DeepSeek, Claude, NVIDIA, Gemini eller en lokal model; i
 reverse engineering-projekter, hvor rapport-reviewet er slået til, sender det også rapporten
 og de metoder, den nævner), den valgte planlægger (DeepSeek som standard, NVIDIA NIM med
 `--planner nvidia`, eller Google Gemini med `--planner gemini`) og den valgte cloud-worker

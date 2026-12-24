@@ -156,7 +156,7 @@ orchestrator knows, so text in a file cannot pass for one.
 ## Cloud means sharing
 
 In cloud tasks and reviews, the project's code is sent to the cloud API: DeepSeek for
-milestone and failure reviews, the chosen test reviewer (DeepSeek, NVIDIA, Gemini or a local
+milestone and failure reviews, the chosen test reviewer (DeepSeek, Claude, NVIDIA, Gemini or a local
 model; in reverse engineering projects where report review is on, this also sends the report
 and the methods it names), the chosen planner (DeepSeek by default, NVIDIA NIM with
 `--planner nvidia`, or Google Gemini with `--planner gemini`) and the chosen cloud worker
