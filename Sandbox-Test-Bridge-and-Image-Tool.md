@@ -22,7 +22,11 @@ python .orch\logs\bridge\koer_test.py
   With `ORCH_TEST_ALLOW` set (e.g. `python,node`), a test that starts another program is
   refused; empty = all programs allowed.
 - The main window shows `⇄ worker bad om testkørsel uden sandkasse (#1)` (worker asked for a
-  test run outside the sandbox).
+  test run outside the sandbox), and that the worker waits for the test result, up to 30
+  minutes. While it waits, the heartbeat in the log says for how long:
+  `worker arbejder ... 12 min · venter på testresultat · 2 min af op til 30 min` (waiting for
+  the test result, 2 min of up to 30 min), and `venter på review af testen · 2 min` (waiting
+  for the review of the test) while the test review runs.
 - At most `ORCH_BRIDGE_MAX_RUNS` (20) runs per attempt. The helper waits
   `ORCH_BRIDGE_WAIT_S` (540 s); if the test takes longer it exits with code 3 and prints a
   `--vent` (wait) command to pick up the result.

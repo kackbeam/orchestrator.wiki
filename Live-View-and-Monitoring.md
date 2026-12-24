@@ -39,6 +39,8 @@ worker arbejder ... 14 min · modellen læser prompten (2 min, intet output endn
 *model call #7 was cut off by dsh – timeout?*). If nothing has come for more than 90 seconds,
 it says "stille i N min" (quiet for N min) and why.
 
+While the worker waits for a test it ordered through the [test bridge](Sandbox-Test-Bridge-and-Image-Tool), the heartbeat says so every minute instead of what the model does, e.g. `worker arbejder ... 14 min · venter på testresultat · 2 min af op til 30 min` (waiting for the test result, 2 min of up to 30 min), and `venter på review af testen · 2 min` (waiting for the review of the test) while the test is reviewed. In the Log tab of the [web view](Web-View) such a line reads `venter på testresultat · 2 min af op til 30 min`.
+
 ## Watching the model write: `live`
 
 ```powershell

@@ -37,6 +37,8 @@ worker arbejder ... 14 min · modellen læser prompten (2 min, intet output endn
 
 Er der ikke kommet noget i mere end 90 sekunder, står der "stille i N min" og hvorfor.
 
+Mens workeren venter på en test, den har bestilt via [testbroen](Sandbox-Test-Bridge-and-Image-Tool-da), siger livstegnet hvert minut det i stedet for, hvad modellen laver, fx `worker arbejder ... 14 min · venter på testresultat · 2 min af op til 30 min`, og `venter på review af testen · 2 min`, mens testen reviewes. I Log-fanen på [websiden](Web-View-da) står sådan en linje som `venter på testresultat · 2 min af op til 30 min`.
+
 ## Se modellen skrive: `live`
 
 ```powershell

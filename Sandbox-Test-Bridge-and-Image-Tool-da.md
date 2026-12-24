@@ -21,7 +21,10 @@ python .orch\logs\bridge\koer_test.py
 - Kun den testkommando, planlæggeren skrev, bliver kørt. Workeren kan ikke sende andre
   kommandoer igennem. Med `ORCH_TEST_ALLOW` sat (fx `python,node`) afvises en test, der starter
   et andet program; tom = alle programmer tilladt.
-- Hovedvinduet viser `⇄ worker bad om testkørsel uden sandkasse (#1)`.
+- Hovedvinduet viser `⇄ worker bad om testkørsel uden sandkasse (#1)` og at workeren venter på
+  testresultatet, op til 30 min. Mens den venter, siger livstegnet i loggen, hvor længe:
+  `worker arbejder ... 12 min · venter på testresultat · 2 min af op til 30 min`, og
+  `venter på review af testen · 2 min`, mens testen reviewes.
 - Højst `ORCH_BRIDGE_MAX_RUNS` (20) kørsler pr. forsøg. Hjælpescriptet venter
   `ORCH_BRIDGE_WAIT_S` (540 s); tager testen længere tid, afslutter det med kode 3 og skriver en
   `--vent`-kommando, der henter resultatet.

@@ -34,7 +34,7 @@ Always visible at the top:
   across phases while there is a tool call in the current turn. When the worker's newest step
   is a wait (`wait_agent`, `job_output` or a pause), the card says what it waits for instead:
   *Venter på sin subagent* (waiting for its subagent) or *Venter på et baggrundsjob* (waiting
-  on a background job); a wait that is over is not shown while the model thinks. Otherwise it says in plain
+  on a background job); a wait that is over is not shown while the model thinks. While the worker waits for a test it ordered through the [test bridge](Sandbox-Test-Bridge-and-Image-Tool), the card says that too: it waits for the test result, or for the review of the test. Otherwise it says in plain
   words what the worker is doing, e.g. *Læser projektinformation* (reading project
   info), *Retter kode* (fixing code), *Dokumenterer fund* (documenting findings), *Beder om en
   testkørsel* (asking for a test run), *Bygger firmware med ESPHome*, *Kører en kommando*
