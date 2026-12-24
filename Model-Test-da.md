@@ -14,8 +14,11 @@ modeller, du har testet før. Alle modeller får præcis de samme opgaver, så p
 2. Vælg modellen: en cloud-model, Claude (kun planlægger) eller en af dine lokale modeller. Er Strata installeret, tilbydes dens modeller også med ⚡ (se [Installation](Installation-da#strata-som-lokal-worker)); de kan testes både som planlægger og worker.
    For Claude kan du vælge standardmodellen, Opus, Sonnet eller Haiku. Hver post i listen siger,
    om den testes som *planlægger* eller *worker*. Cloud-valgene er DeepSeek (modeller fra
-   `/models`) og 4 NVIDIA NIM-modeller (Nemotron 3.5 Super 120B, Nemotron 3 Ultra 550B A55B,
-   Qwen4 35B og Inkling 2 Mini), uanset hvilken cloud-worker der er valgt under ⚙. Hver lokal
+   `/models`), 4 NVIDIA NIM-modeller (Nemotron 3.5 Super 120B, Nemotron 3 Ultra 550B A55B,
+   Qwen4 35B og Inkling 2 Mini), 6 Google Gemini-modeller (`gemini-3.8-flash`, `gemini-helium`,
+   `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` og `gemini-3.1-flash-lite`)
+   og 6 OpenCode Go-modeller (`deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`,
+   `hy4-flash` og `mimo-v2.6-flash`), uanset hvilken cloud-worker der er valgt under ⚙. Hver lokal
    model viser, hvor meget af den der kan være på GPU'en – 🟢 helt på GPU'en, 🟡 delvist, 🔴
    mest i RAM (⚪ ukendt) – og mærket siger *helt på GPU* eller andelen på GPU'en; et `~`
    betyder, at det er anslået ud fra modelstørrelse og kontekst, ellers er det målt. Kan den
