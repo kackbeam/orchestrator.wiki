@@ -47,6 +47,8 @@ Indstillinger kommer fra tre steder, det stærkeste først:
 | `ORCH_CLAUDE_WORKER_MODEL` | `opus` | Claude Code-modellen når Claude er worker til alle opgaver (`--worker claude`): `opus` eller `haiku` |
 | `ORCH_LOOP_ABORT` | 8 | Stopper workeren, når den kalder samme værktøj med samme argumenter så mange gange i træk, eller skifter frem og tilbage mellem de samme to kald i så mange runder; forsøget tæller som fejlet. Et tip fra vagten får først nogle kald til at virke; det dobbelte af grænsen stopper altid, og gentagen venten på et baggrundsjob (`job_output`, `wait_agent`) stopper først ved fem gange grænsen, og kun når den samme venten også har varet mindst 30 minutter. `0` = aldrig |
 | `ORCH_WORKER_EXTRA_RULES` | | Dine egne ekstra regler, sat sidst i hver worker-prompt fra næste forsøg (sættes også på Orchestrator-fanen) |
+| `ORCH_SCOUT` | 1 | `0` slår den hjælper fra, som orchestratoren selv sender ud før en stor opgave |
+| `ORCH_SCOUT_MIN_KB` | 100 | Hvor mange KB tekst opgavens filer skal fylde, før den hjælper sendes ud |
 | `ORCH_CRAFT_ANYTHING` | 0 | `1` giver workeren Craft Anythings læseværktøjer til programmer (dsh og Claude, ikke Hermes; kun filer i projektmappen; kræver, at Craft Anything er installeret). Til i nye reverse engineering-projekter |
 | `ORCH_WORKER_CONTEXT_K` | worker-modellens egen: en valgt model sin egen, ellers 256 (dsh) / 64 (hermes) | Workerens kontekst i k tokens, som den oplyses i prompterne |
 | `ORCH_DSH_MODEL_TIMEOUT_MIN` | 60 | Højst antal minutter pr. modelkald fra dsh til den lokale modelserver (Ollama eller Strata, via live-proxyen) |

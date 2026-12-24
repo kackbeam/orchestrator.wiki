@@ -120,6 +120,7 @@ Alt ligger i `<project>\.orch\logs\` (ikke i git):
 | `<task>-<attempt>.*` | Prompt, svar, tænkning, testoutput, hændelser, live-tekst, kørsler via broen |
 | `<task>-<attempt>.context.json` | Forsøgets worker, model og kontekststørrelse, og om modellen er skiftet siden sidste forsøg |
 | `last-worker.json` | Sidste worker og model, så næste forsøg kan se, om modellen er skiftet |
+| `scout-<task>-<base>.md` | Hjælperens oversigt før en stor opgave, gemt til senere forsøg på samme opgave |
 | `planner-*.live.txt` | Planlæggerens kald, som de blev skrevet |
 | `planner-context.json` | Hvor meget af sin kontekst planlæggeren brugte i det seneste kald, til planlægger-måleren på telefonen (reviews tæller ikke med) |
 | `review-M<n>.md` | Milepæls-review |

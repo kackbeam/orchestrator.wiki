@@ -89,7 +89,9 @@ dsh's subagents talk to the model through the same proxy. Their model calls are 
   that it was blocked – the worker's harness never sees it – and the log says 🛡 blokeret.
   A subagent can only read and search: the proxy removes its other tools from its requests,
   and a call to one is replaced with a blocked message the same way; the worker itself may
-  use all its tools.
+  use all its tools. A subagent the orchestrator sends out before a big task has a limit on
+  model calls: in its last call the tools are turned off and it is told to write its final
+  answer.
 - `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again). With a Strata
   worker the overlay is still written, without the proxy, because the profile only knows
   Ollama.
@@ -124,6 +126,7 @@ Everything is in `<project>\.orch\logs\` (not in git):
 | `<task>-<attempt>.*` | Prompt, reply, reasoning, test output, events, live text, bridge runs |
 | `<task>-<attempt>.context.json` | The attempt's worker, model and context size, and whether the model changed since the last attempt |
 | `last-worker.json` | The last worker and model, so the next attempt can see whether the model changed |
+| `scout-<task>-<base>.md` | The helper's overview before a big task, kept for later attempts at the same task |
 | `planner-*.live.txt` | Planner calls as they were written |
 | `planner-context.json` | How much of its context the planner used in its latest call, for the planner gauge on the phone (reviews do not count) |
 | `review-M<n>.md` | Milestone review |
