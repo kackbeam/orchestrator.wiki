@@ -89,7 +89,7 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
 - **The crew** – while subagents work, up to three small pixel characters stand in the footer:
   **Bit** (an 8-bit figure), **Zorg** (an alien) and **Boo** (a ghost). Each stands for one
   subagent and says in a few playful Danish words what it is doing (reading a file,
-  searching, running a command, writing …). When it finishes it says so for a moment, and its
+  searching …). When it finishes it says so for a moment, and its
   place can go to a new subagent. A tap shows the character's name, the subagent and its task
   and current tool call. Each keeps its character while it works, and they disappear when the
   attempt ends. On the phone they get a line of their own above the buttons.

@@ -86,8 +86,9 @@ dsh's subagents talk to the model through the same proxy. Their model calls are 
   answer is in, so a shell command can be checked first. A command that would stop programs by
   name (`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall` …) is replaced with a message
   that it was blocked – the worker's harness never sees it – and the log says 🛡 blokeret.
-  A command from a subagent that runs the task's test (or `koer_test.py`) is blocked the same
-  way; the worker itself may run it.
+  A subagent can only read and search: the proxy removes its other tools from its requests,
+  and a call to one is replaced with a blocked message the same way; the worker itself may
+  use all its tools.
 - `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again). With a Strata
   worker the overlay is still written, without the proxy, because the profile only knows
   Ollama.

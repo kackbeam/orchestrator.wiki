@@ -80,8 +80,7 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
 
 - **Holdet** – mens subagenter arbejder, står op til tre små pixel-figurer i bunden:
   **Bit** (en 8-bit-figur), **Zorg** (en alien) og **Boo** (et spøgelse). Hver står for én
-  subagent og siger med få ord, hvad den laver (læser en fil, leder, kører en kommando,
-  skriver …). Når den slutter, siger den, at den er færdig et øjeblik, og dens plads kan gå
+  subagent og siger med få ord, hvad den laver (læser en fil, leder …). Når den slutter, siger den, at den er færdig et øjeblik, og dens plads kan gå
   til en ny subagent. Et tryk viser figurens navn, subagenten og dens opgave og det
   værktøjskald, den er i gang med. Hver beholder sin figur, mens den arbejder, og de
   forsvinder, når forsøget slutter. På telefonen får de deres egen linje over knapperne.
