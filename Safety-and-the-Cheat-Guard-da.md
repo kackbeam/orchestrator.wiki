@@ -117,6 +117,13 @@ testen og committer bagefter.
 
 Workerens regler forbyder også mocks og nødløsninger, der kun er lavet for at bestå en test.
 
+**Workeren må ikke stoppe dine programmer.** En shell-kommando, der stopper programmer efter navn
+(`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall` …), når aldrig workerens harness:
+live-proxyen erstatter den med en besked om, at kommandoen blev blokeret, og loggen siger
+🛡 blokeret. At slå processer op (fx `Get-Process chrome`) er stadig tilladt. Workeren får
+besked på kun at stoppe programmer, den selv har startet i forsøget, og kun med deres
+proces-id; som Claude Code-worker er kommandoerne efter navn ikke tilladt.
+
 Med `ORCH_TEST_ALLOW` sat (fx `python,node`) afvises en test, der starter et andet program –
 både orchestratorens egen testkørsel og testbroen. Tom = alle programmer tilladt.
 

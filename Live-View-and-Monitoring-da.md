@@ -78,6 +78,11 @@ dsh's subagenter taler med modellen gennem den samme proxy. Deres modelkald skri
   selv igen. Er svaret allerede helt, slutter det bare. Livstegnskommentarer fra serveren tæller
   ikke som nyt. Sker det to gange i træk, flyttes opgaven til en anden model. En lokal model
   overvåges aldrig sådan.
+- Et svars tekst streamer som normalt, men værktøjskaldene sendes først videre, når hele svaret
+  er kommet, så en shell-kommando kan tjekkes først. En kommando, der ville stoppe programmer
+  efter navn (`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall` …), erstattes med en
+  besked om, at den blev blokeret – workerens harness ser den aldrig – og loggen siger
+  🛡 blokeret.
 - `ORCH_NO_LIVE=1` slår proxyen fra (og de gamle dsh-grænser gælder igen). Med en Strata-worker
   skrives overlayet stadig, uden proxyen, fordi profilen kun kender Ollama.
 - Proxyen anslår tokens ud fra tekstens længde (ca. 4 tegn pr. token, mindst 1 pr. streamet

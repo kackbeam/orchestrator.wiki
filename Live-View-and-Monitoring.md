@@ -80,6 +80,10 @@ dsh's subagents talk to the model through the same proxy. Their model calls are 
   itself. If the answer is already complete, it just ends. Keep-alive comments from the server
   do not count as new. Twice in a row, the task moves to another model. A local model is never
   watched this way.
+- An answer's text streams as usual, but its tool calls are only passed on when the whole
+  answer is in, so a shell command can be checked first. A command that would stop programs by
+  name (`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall` …) is replaced with a message
+  that it was blocked – the worker's harness never sees it – and the log says 🛡 blokeret.
 - `ORCH_NO_LIVE=1` turns the proxy off (and the old dsh limits apply again). With a Strata
   worker the overlay is still written, without the proxy, because the profile only knows
   Ollama.

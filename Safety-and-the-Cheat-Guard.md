@@ -114,6 +114,13 @@ web search are off. The orchestrator still runs the test and commits afterwards.
 
 The worker's rules also forbid mocks and fallbacks made only to pass a test.
 
+**The worker may not stop your programs.** A shell command that stops programs by name
+(`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall` …) never reaches the worker's
+harness: the live proxy replaces it with a message that the command was blocked, and the log
+says 🛡 blokeret. Looking processes up (e.g. `Get-Process chrome`) is still allowed. The
+worker is told to stop only programs it started itself in the attempt, and only by process
+id; with Claude Code as the worker, the by-name commands are disallowed.
+
 With `ORCH_TEST_ALLOW` set (e.g. `python,node`), a test that starts another program is
 refused – both the orchestrator's own test run and the test bridge. Empty = all programs
 allowed.
