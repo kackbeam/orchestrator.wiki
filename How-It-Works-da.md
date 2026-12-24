@@ -172,7 +172,10 @@ fortsætte fra de ucommittede ændringer.
   eller skifter frem og tilbage mellem de samme to kald i 3 runder.
   Hver giver ét push pr. forsøg. Når workeren gentager sig, sender vagten et fast tip ind i det
   kørende forsøg med det samme, og DeepSeek ser på de seneste trin og ændringerne indtil nu og
-  erstatter det med et konkret tip; højst `ORCH_LOOP_REVIEWS` (2) reviews pr. forsøg. Et tip
+  erstatter det med et konkret tip; højst `ORCH_LOOP_REVIEWS` (2) reviews pr. forsøg. Tippet
+  og reviewet får orchestratorens eget resultat af den nyeste kørsel af testen uden for
+  sandkassen – bestået, fejlet, i gang eller ikke kørt – og om filerne er ændret siden, så de
+  ikke kalder en test bestået, når den fejlede. Et tip
   når kun modellen med en ny forespørgsel, så når et svar går i ring, afbryder live-proxyen
   det og sender igen med tippet i samme svar til workeren – højst to gange pr. modelkald, og
   ikke mens et værktøjskald er i gang. At vente igen og igen på et baggrundsjob (`job_output`,

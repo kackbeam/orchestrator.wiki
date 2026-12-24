@@ -185,7 +185,10 @@ Fejl-reviewet får brugerens beskeder til workeren at vide.
 Når workeren kalder det samme værktøj med de samme argumenter 3 gange i træk, eller skifter
 frem og tilbage mellem de samme to kald i 3 runder (eller live-proxyen ser den samme tekst
 igen), ser DeepSeek på opgaven, de seneste trin og
-ændringerne indtil nu og sender en konkret vej frem ind i det kørende forsøg. Før svaret er
+ændringerne indtil nu og sender en konkret vej frem ind i det kørende forsøg. Det får
+resultatet af den nyeste kørsel af testen uden for sandkassen, som orchestratoren selv så den
+– bestået, fejlet, i gang eller ikke kørt, og om filerne er ændret siden – og det faste tip
+siger det samme, så ingen af dem kalder en test bestået, når den fejlede. Før svaret er
 klar, får workeren et fast tip med det samme. Et svar, der selv går i ring, afbryder
 live-proxyen og sender igen med tippet i samme svar til workeren (højst to gange pr.
 modelkald, og ikke mens et værktøjskald er i gang); det nye forsøg venter højst et minut på

@@ -177,7 +177,9 @@ continue from the uncommitted changes.
   repeats itself, the guard sends a fixed tip into the running attempt at once ("Du går i
   ring" – you are going in circles), and DeepSeek looks at the latest steps and the changes
   so far and replaces it with a concrete tip; at most `ORCH_LOOP_REVIEWS` (2) reviews per
-  attempt. A tip only reaches the model with a new request, so when an answer goes round in
+  attempt. The tip and the review are told what the orchestrator itself saw in the newest
+  run of the test outside the sandbox – passed, failed, still running or not run – and
+  whether the files have changed since, so they never call a test passed when it failed. A tip only reaches the model with a new request, so when an answer goes round in
   circles the live proxy cuts it off and asks again with the tip, inside the same answer to
   the worker – at most twice per model call, and not while a tool call is under way. Repeated
   waiting on a background job (`job_output`, `wait_agent`) gets no tip and stops the worker

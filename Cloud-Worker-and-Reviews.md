@@ -203,7 +203,10 @@ reviewed only once. The failure review is told the user's messages to the worker
 When the worker calls the same tool with the same arguments 3 times in a row, or goes back
 and forth between the same two calls for 3 rounds (or the live proxy sees the same text
 again), DeepSeek looks at the task, the latest steps and the
-changes so far, and sends a concrete way forward into the running attempt. Before the
+changes so far, and sends a concrete way forward into the running attempt. It gets the result
+of the newest run of the test outside the sandbox as the orchestrator saw it – passed,
+failed, still running or not run, and whether the files changed since – and the fixed tip
+says the same, so neither calls a test passed when it failed. Before the
 answer arrives, the worker gets a fixed tip at once. An answer that goes round in circles in
 itself is cut off by the live proxy and asked again with the tip in the same answer to the
 worker (at most twice per model call, and not while a tool call is under way); the retry
