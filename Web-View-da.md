@@ -272,6 +272,7 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
   den, eller at **▶ Start** laver den første.
 - **En milepæl:** en kort tekst om, hvordan det går eller gik, med nøgletal for opgaver,
   arbejdstid, anslået resterende tid, forsøg og prisen i skyen. Derunder:
+  - **🧪 Milepælens test** (på en milepæl med en bestået test): kører milepælens sidste beståede test (som regel den samlede gate) eller alle dens beståede tests igen, uden for sandkassen og på projektet, som det er nu. Viser hver tests resultat og udskrift og de filer, testen ændrede uden at committe, og kan stoppes. En kørsel, der startes imens, venter på testen.
   - **💡 Hvorfor denne milepæl?**: planlæggerens begrundelse.
   - **📋 Opgaver**: hvad hver opgave gav, eller dens mål, hvis den ikke er færdig. Den aktuelle
     opgave har en levende linje. Klik på en opgave for at læse mere.

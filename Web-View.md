@@ -291,6 +291,7 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
   work on it, or that **▶ Start** makes the first.
 - **A milestone:** a short text about how it is going or how it went, with key figures for tasks,
   working time, estimated time left, attempts and what the cloud cost. Below that:
+  - **🧪 Milepælens test** (the milestone's test, on a milestone with a passed test): runs the milestone's last passed test (usually the combined gate) or all its passed tests again, outside the sandbox and on the project as it is now. It shows each test's result and output and the files the test changed without committing, and can be stopped. A run started meanwhile waits for the test.
   - **💡 Hvorfor denne milepæl?** (why this milestone): the planner's reason.
   - **📋 Opgaver** (tasks): what each task gave, or its goal if it is not done. The current task
     has a live line. Click a task to read more.
