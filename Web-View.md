@@ -113,7 +113,7 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
   comes from the speed test. If the live proxy's summary only gives the call as
   whole minutes (an older proxy), the speed is estimated from that and shown with **≈** in
   front. Tap a pill to switch: a list opens with the
-  choices grouped by Claude Code, cloud, NVIDIA, Gemini, OpenCode Go and local (for the worker: Claude Opus or
+  choices grouped by Claude Code, local and cloud, with a heading per provider under cloud (DeepSeek, OpenCode Go, NVIDIA and Google Gemini) (for the worker: Claude Opus or
   Haiku for every task, all tasks in the cloud, a local model, or a local model with the
   cloud as fallback). The choice is saved at once and used
   from the next task; the task that is running is finished first. Each model in the list shows

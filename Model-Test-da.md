@@ -52,7 +52,7 @@ gang hvert 2. minut pr. opgave.
    kolonne, så en rullemenu ved siden af **Sortér efter** vælger **Lokale modeller** (standard)
    eller **Cloud-modeller**; browseren husker valget. For worker-tests har samme række en
    rullemenu **Testsæt v2 (W4–W6)** / **Gamle v1 (W1–W3, lette)**; resultater fra før v2 tæller
-   som v1. Cloud-resultater er grupperet efter udbyder og model. Hver række viser pointene og hvor
+   som v1. Cloud-resultater er grupperet efter udbyder og model, og den samme model hos to udbydere er to rækker; udbyderen står ved modellen. Hver række viser pointene og hvor
    mange opgaver der er testet, workerens tid pr. opgave, ventetid på første svar (⏳),
    skrivehastigheden (⚡ tok/s), point pr. minut og pris. Den sorterer
    efter point som standard (ved lige point kommer den hurtigste model først); **Sortér efter**
@@ -71,9 +71,10 @@ gang hvert 2. minut pr. opgave.
 
 Under resultattavlen viser **📊 Sammenligning af alle testede modeller** én tabel med alle
 modeller, der er testet: planlægger-point, worker-point, tokens/s (fra hastighedstesten, hvis
-den er kørt, ellers fra worker-testen) og tid pr. opgave. ★ markerer den bedste planlægger og den
-bedste worker. **✨ Brug de bedste** sætter dem som projektets planlægger og worker, når du har
-bekræftet; ændringen gælder fra næste start af kørslen.
+den er kørt, ellers fra worker-testen) og tid pr. opgave. Den samme model hos to udbydere står
+som to rækker, og udbyderen står ved modellen. ★ markerer den bedste planlægger og den
+bedste worker. **✨ Brug de bedste** sætter dem som projektets planlægger og worker, også
+udbyderen, når du har bekræftet; ændringen gælder fra næste start af kørslen.
 
 Kun én test kører ad gangen. Resultattavlen bruger det nyeste resultat for hver opgave.
 

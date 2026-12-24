@@ -101,7 +101,7 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
   stedet modellens nyeste hastighedstest med **≈**, og en hjælpetekst siger, at tallet kommer fra
   hastighedstesten. Giver live-proxyens opsummering kun kaldet i hele minutter (en
   ældre proxy), anslås hastigheden ud fra det og vises med **≈** foran. Tryk på en knap for at
-  skifte: en liste åbner med valgene grupperet efter Claude Code, sky, NVIDIA, Gemini, OpenCode Go og lokal (for
+  skifte: en liste åbner med valgene grupperet efter Claude Code, lokal og sky, hvor hver udbyder har sin egen overskrift under Sky (DeepSeek, OpenCode Go, NVIDIA og Google Gemini) (for
   workeren: Claude Opus eller Haiku til alle opgaver, alle opgaver i skyen, en lokal model,
   eller en lokal model med skyen som reserve). Valget gemmes
   med det samme og bruges fra næste opgave; den opgave, der kører, gøres færdig først. Hver

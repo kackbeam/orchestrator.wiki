@@ -57,7 +57,8 @@ fires at most once every 2 minutes per case.
    **Lokale modeller** (local models, the default) or **Cloud-modeller** (cloud models); the
    browser remembers the choice. For worker tests the same row has a dropdown **Testsæt v2
    (W4–W6)** / **Gamle v1 (W1–W3, lette)**; results from before v2 count as v1. Cloud results
-   are grouped by provider and model. Each row shows the points and how
+   are grouped by provider and model, and the same model at two providers is two rows; the
+   provider is shown next to the model. Each row shows the points and how
    many tasks were tested, the worker's time per task, the average wait for the first answer
    (⏳), the writing speed (⚡ tok/s), points per minute and cost. It sorts by points by default (with equal points the faster
    model ranks first); **Sortér efter** (sort by) above the columns switches to **Tokens pr.
@@ -80,9 +81,10 @@ fires at most once every 2 minutes per case.
 Below the leaderboard, **📊 Sammenligning af alle testede modeller** (comparison of all tested
 models) shows one table with every model that has been tested: planner score, worker score,
 tokens/s (from the speed test if it has been run, otherwise from the worker test) and time per
-task. ★ marks the best planner and the best worker. **✨ Brug de bedste** (use the best) sets
-them as the project's planner and worker after you confirm; the change applies from the next
-start of the run.
+task. The same model at two providers is two rows, with the provider next to the model. ★ marks
+the best planner and the best worker. **✨ Brug de bedste** (use the best) sets them as the
+project's planner and worker, the provider too, after you confirm; the change applies from the
+next start of the run.
 
 Only one test runs at a time. The leaderboard uses the newest result for each task.
 
