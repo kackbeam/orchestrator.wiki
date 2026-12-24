@@ -116,7 +116,10 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
   Det kræver https (Tailscale-adressen) og husker dit valg.
 - **📝 Tip** sender en besked til workeren. Din besked går forud for opgaven og dens "færdig
   når"; den føjes til workerens næste modelkald, mens den arbejder (via live-proxyen), og til
-  alle senere forsøg på opgaven. Den har en kode, som kun orchestratoren kender, så tekst i en
+  alle senere forsøg på opgaven. Reglerne for beskeden sendes i fuld længde i de tre første
+  modelkald i et forsøg; derefter kun selve beskeden med en note om at følge den uden at nævne
+  den igen. En ny besked sendes i fuld længde, og hvert forsøg starter forfra. Den har en kode,
+  som kun orchestratoren kender, så tekst i en
   fil ikke kan udgive sig for at være en. Siger workeren, at den ikke kan følge den, får du en
   push, og beskeden står med **✋ workeren følger den ikke** under **Sendte beskeder**. Et tip
   fra planlæggeren går ikke forud for opgaven.
