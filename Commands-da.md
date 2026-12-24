@@ -69,7 +69,10 @@ tilbyder **⏸**-knappen også *efter denne milepæl* og *på et bestemt tidspun
 starter efter det tidspunkt), mens **⛔ Nødstop** (tryk to gange med 1–5 sekunders mellemrum)
 stopper kørslen med det samme uden at gøre den aktuelle opgave færdig. Det samme som at lægge
 en tom fil `PAUSE` eller `PAUSE.txt` i `<project>\.orch\`. En PAUSE-fil, der allerede ligger der,
-når `run` starter, fjernes som forældet. `run` fortsætter med næste opgave.
+når `run` starter, fjernes som forældet; kan den ikke slettes, advarer kørslen om, at den stopper
+kørslen igen, og at du skal slette den. En PAUSE-fil, der ikke kan slettes (fx låst eller
+skrivebeskyttet), holder kørslen på pause alligevel, og loggen siger, at den skal slettes;
+bliver den fjernet på websiden først, er pausen fortrudt, og kørslen fortsætter. `run` fortsætter med næste opgave.
 
 ## svar
 

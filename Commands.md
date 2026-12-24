@@ -69,7 +69,10 @@ web view the **⏸** button also offers *after this milestone* and *at a set tim
 starts after that time), while **⛔ Nødstop** (tap twice, 1–5 seconds apart) stops the run at
 once without finishing the current task. The same as
 placing an empty file `PAUSE` or `PAUSE.txt` in `<project>\.orch\`. A PAUSE file that is
-already there when `run` starts is removed as stale. `run` continues with the next task.
+already there when `run` starts is removed as stale; one that cannot be deleted makes the run
+warn that it will pause again and to delete it. A PAUSE file that cannot be deleted (e.g.
+locked or read-only) still pauses, and the log says to delete it; if it is taken away on the
+web page first, the pause is cancelled and the run continues. `run` continues with the next task.
 
 ## svar
 
