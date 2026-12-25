@@ -191,20 +191,30 @@ På telefonen har siden sit eget dashboard. Fanerne ligger i bunden: **Hjem**, *
 - Stryg til siden for at skifte fane: Hjem, Plan, Arbejde (dens visninger), Crew og Mere;
   enderne stopper.
 
-## På en computer
+## På alle skærme undtagen telefonen
 
-Siden er bygget til telefonen først, men på en bred skærm deler alt – topkortet, logfiltrene,
-fanernes indhold, spørgsmålsarket og projektvælgeren – én centreret kolonne (højst 1240 px;
-Plan-fanen op til 1500 px med træet ved siden af infovinduet, og Orchestrator-fanen op til
-2000 px på en meget bred skærm), så den også er nem at læse på en ultrabred skærm. På en meget bred skærm står der til venstre for overskriften én linje for hver, der gennemgår arbejdet – Test reviewer, Milepæl reviewer, Fejl reviewer, Worker reviewer og Snydvagt – med hvem der gør det: en model, eller »fra«, »beregnet« eller »dig«. Klik på en linje for at vælge dens model i samme vælger som planlægger og worker; valget gemmes med det samme og bruges fra næste opgave. Et valg, kørslen ikke har taget endnu, står i ravfarvet med →. Linjen for det review, der kører lige nu, er blå, og mens en kørsel er i gang, viser den, hvad kørslen bruger.
+Alle skærme undtagen telefonen får computerens dashboard. Fanerne er en menu i venstre side:
+**Hjem**, **Log**, **Live**, **Plan**, **Crew** og **Mere**; i et smalt vindue bliver menuen
+til en stribe ikoner, og **To-do** står der også. **Mere** samler **Reviews**,
+**Orchestrator**, **Dokumentation**, **System og forbrug**, **Indstillinger**,
+**Modeller og test** og **Hold skærmen tændt**, og **Nulstil vinduernes størrelse**.
 
-### Info-ruder
+**Hjem** viser status og målere, milepælen, seneste nyt, **📍 Lige nu**,
+**🗺️ Det store billede** og hvem der gennemgår arbejdet, alt på én skærm. Træk i de små
+bjælker mellem vinduerne på Hjem, Live og Log for at ændre deres bredde, og i bjælkerne under
+vinduerne på Hjem for at ændre højden. Et dobbeltklik giver ét vindue standardstørrelsen igen,
+og **Mere → Nulstil vinduernes størrelse** nulstiller dem alle. Hver browser husker sine egne
+størrelser.
 
-På en computer (med mus) følger to info-ruder kørslen ved siden af siden. På en meget bred
-skærm (1860 px og derover) står de i de tomme kanter på hver sin side af kolonnen; på en
-smallere skærm (1000–1859 px) folder de sammen til én bjælke under overskriften, som åbnes
-med et klik. På telefonen vises de ikke. De læser direkte projektets filer og loggen, og den
-valgte planlægger skriver forklaringen i almindeligt dansk:
+Kortet **Hvem gennemgår arbejdet** på Hjem viser én linje for hver, der gennemgår arbejdet –
+Test reviewer, Milepæl reviewer, Fejl reviewer, Worker reviewer og Snydvagt – med hvem der gør
+det: en model, eller »fra«, »beregnet« eller »dig«. Klik på en linje for at vælge dens model i
+samme vælger som planlægger og worker; valget gemmes med det samme og bruges fra næste opgave.
+Et valg, kørslen ikke har taget endnu, står i ravfarvet med →. Linjen for det review, der kører
+lige nu, er blå, og mens en kørsel er i gang, viser den, hvad kørslen bruger.
+
+Kortene **📍 Lige nu** og **🗺️ Det store billede** læser direkte projektets filer og loggen, og
+den valgte planlægger skriver forklaringen i almindeligt dansk:
 
 - **📍 Lige nu**: et statusmærke (**Kører**, **Prøver igen**, **Venter på dig** eller
   **Stoppet**), forsøget og hvor længe opgaven har kørt, hvad opgaven går ud på, hvad der er
@@ -215,17 +225,16 @@ valgte planlægger skriver forklaringen i almindeligt dansk:
   næste opgaver.
 - **👤 Skal du gøre noget?**: ja, hvis et spørgsmål venter på dig, ellers nej – eller at
   projektet er stoppet.
-- **🧠 Planlægger og 🛠 Worker øverst i venstre rude**: en hjerne og et tandhjul lyser op,
-  mens planlæggeren og workeren arbejder – hjernen pulserer, tandhjulet drejer – med navn og
-  hvad de laver, og hvor længe (fx **PLANLÆGGER**, **REVIEWER** eller **TÆNKER** med
-  planlæggerens tekst, og **WORKER · arbejder på M1.T2**). Når de ikke arbejder, er kortene
-  dæmpede og siger *holder fri*. I den sammenfoldede bjælke står de to kort også, og
-  overskriften får 🧠 og 🛠, når de arbejder.
+- **🧠 Planlægger og 🛠 Worker**: en hjerne og et tandhjul lyser op, mens planlæggeren og
+  workeren arbejder – hjernen pulserer, tandhjulet drejer – med navn og hvad de laver, og hvor
+  længe (fx **PLANLÆGGER**, **REVIEWER** eller **TÆNKER** med planlæggerens tekst, og
+  **WORKER · arbejder på M1.T2**). Når de ikke arbejder, er kortene dæmpede og siger *holder
+  fri*.
 
 Planlæggeren bliver spurgt igen, når noget er sket: en ny opgave, et nyt forsøg, et spørgsmål
 eller en ny hændelse i loggen. Den spørges højst én gang i minuttet, 5 minutter efter en
 hændelse i loggen og 15 minutter, når workeren bare arbejder videre; efter en fejl venter
-den 10 minutter, før den prøver igen. Med en lokal planlægger venter ruderne, mens projektet
+den 10 minutter, før den prøver igen. Med en lokal planlægger venter kortene, mens projektet
 kører, så planlæggeren ikke tager grafikkortet fra workeren. Svaret ligger i `.orch/INFO.json`
 (ikke i git) og vises kun, så længe det handler om den aktuelle opgave; siden spørger hvert 5.
 sekund.
@@ -282,9 +291,10 @@ som i Log. Et modelsvar i JSON
   færdige; en ren nummereret plan beholder sin rækkefølge. Skridt-loggen står øverst, over
   planen fra overvejelserne, med det nyeste skridt øverst.
 
-På telefonen viser Live kun 🛠 Handlinger, og 📋 To-do vælges i bjælken under Arbejde; 💭
-Overvejelser vises ikke. På en computer står de tre ruder side om side som lige brede, faste
-kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
+På telefonen viser Live kun 🛠 Handlinger, og 📋 To-do vælges i bjælken under Arbejde; i et
+smalt vindue står To-do i venstre menu; 💭 Overvejelser vises ikke. På en bred skærm står de
+tre ruder side om side som lige brede, faste kolonner, og der er ingen ekstra faner. "↓ nyeste"
+genoptager at følge med.
 
 ![Live-visning på en computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
 
@@ -379,7 +389,7 @@ Et filtræ til venstre og en læsevisning til højre. Træet viser dokumentation
 - Feltet **Find en fil …** filtrerer efter sti, og **⇕** folder eller åbner alle mapper.
 - Vælg en fil for at læse den: Markdown vises formateret med overskrifter, lister, tabeller, kodeblokke, opgavelister og billeder; andre dokumentfiler som ren tekst. Et link til et andet dokument på listen åbner det, et overskriftslink hopper ned på siden, og eksterne links åbnes i en ny fane. Overskriften viser filens ændringstid og størrelse.
 - Fanen husker den sidste fil, du åbnede. Første gang vælger den `README.da.md`, `README.md` eller `HANDOVER.md` fra projektet, hvis en findes, ellers den første fil på listen.
-- Fanen vises kun på pc'en, ikke på telefonen.
+- Fanen vises på alle skærme undtagen telefonen.
 - Kun de viste dokumentfiler kan læses – ikke kildekode, indstillinger eller nøgler. Et dokument over 2 MB vises afkortet fra begyndelsen med en note, og billeder over 15 MB vises ikke.
 
 ### Crew
@@ -413,8 +423,8 @@ subagent gør, eller hvad den får at vide.
   eller i loggen for at åbne dens profil.
 
 ### Indstillinger
-⚙-fanen. Øverst deler tre grupper indstillingerne: **⚙ Kørsel**, **🧪 Modeller og test** og
-**🖥 System**, plus **Alle**; siden husker valget.
+Indstillingerne åbnes fra **Mere**: **System og forbrug** (system), **Indstillinger** (kørsel)
+og **Modeller og test** (modeller og test) viser hver sin del.
 
 Planlæggeren og workeren (med deres modeller) vælges med de to knapper øverst på siden;
 begge kan også sættes under ⚙. De tre felter øverst på ⚙ (planlægger, worker og sky) er også

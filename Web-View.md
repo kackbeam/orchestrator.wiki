@@ -208,19 +208,31 @@ On a phone the page has a dashboard of its own. The tabs sit at the bottom: **Hj
   within the tab first.
 - Swipe sideways to switch tab: Hjem, Plan, Arbejde (its views), Crew and Mere; the ends stop.
 
-## On a computer
+## On every screen except a phone
 
-The page is built phone-first, but on a wide screen everything – the top card, the log
-filters, the tabs' content, the question sheet and the project picker – shares one centred
-column (max 1240 px; the Plan tab up to 1500 px with the tree beside the info window, and the Orchestrator tab up to 2000 px on a very wide screen), so it reads well on an ultrawide monitor too. On a very wide screen, the empty strip to the left of the header lists who reviews what – Test reviewer, Milepæl reviewer, Fejl reviewer, Worker reviewer and Snydvagt – with who does it: a model, or **fra** (off), **beregnet** (calculated) or **dig** (you). Click a line to choose its model in the same picker as the planner and worker; the choice is saved at once and used from the next task. A choice the run has not taken yet is amber with →. The line for the review running right now is blue, and while a run is going it shows what the run uses.
+Every screen except a phone gets the computer's dashboard. The tabs are a menu on the left:
+**Hjem**, **Log**, **Live**, **Plan**, **Crew** and **Mere**; in a narrow window the menu
+becomes a strip of icons, and **To-do** appears there too. **Mere** gathers **Reviews**,
+**Orchestrator**, **Dokumentation**, **System og forbrug**, **Indstillinger**,
+**Modeller og test** and **Hold skærmen tændt**, and **Nulstil vinduernes størrelse**.
 
-### Info panels
+**Hjem** shows the status and gauges, the milestone, the latest news, **📍 Lige nu**,
+**🗺️ Det store billede**, and who reviews the work, all on one screen. Drag the small bars
+between the windows on Hjem, Live and Log to change their width, and the bars under the
+windows on Hjem to change their height. A double click gives one window the standard size
+again, and **Mere → Nulstil vinduernes størrelse** resets them all. Each browser remembers its
+own sizes.
 
-On a computer (with a mouse) two info panels follow the run alongside the page. On a very
-wide screen (1860 px and up) they stand in the empty margins on each side of the column; on a
-narrower screen (1000–1859 px) they fold into one bar under the header that opens with a
-click. On the phone they are not shown. They read the project's files and the log directly,
-and the chosen planner writes the explanation in plain Danish:
+The **Hvem gennemgår arbejdet** card on Hjem lists who reviews what – Test reviewer, Milepæl
+reviewer, Fejl reviewer, Worker reviewer and Snydvagt – with who does it: a model, or **fra**
+(off), **beregnet** (calculated) or **dig** (you). Click a line to choose its model in the
+same picker as the planner and worker; the choice is saved at once and used from the next
+task. A choice the run has not taken yet is amber with →. The line for the review running
+right now is blue, and while a run is going it shows what the run uses.
+
+The cards **📍 Lige nu** (right now) and **🗺️ Det store billede** (the big picture) read the
+project's files and the log directly, and the chosen planner writes the explanation in plain
+Danish:
 
 - **📍 Lige nu** (right now): a status (**Kører**, **Prøver igen**, **Venter på dig** or
   **Stoppet**), the attempt and how long the task has run, what the task is about, what is
@@ -231,19 +243,18 @@ and the chosen planner writes the explanation in plain Danish:
   latest events, and the next tasks.
 - **👤 Skal du gøre noget?** (do you need to do anything?): yes if a question waits for you,
   otherwise no – or that the project is stopped.
-- **🧠 Planner and 🛠 Worker at the top of the left panel**: a brain and a gear light up
+- **🧠 Planner and 🛠 Worker**: a brain and a gear light up
   while the planner and the worker work – the brain pulses, the gear turns – with a name and
   what they are doing and for how long (e.g. **PLANLÆGGER** (planner), **REVIEWER** or
   **TÆNKER** (thinking) with the planner's text, and **WORKER · arbejder på M1.T2** (working
-  on M1.T2)). While they rest, the cards are dimmed and say *holder fri* (resting). In the
-  folded bar the two cards sit too, and the summary line gets 🧠 and 🛠 when they work.
+  on M1.T2)). While they rest, the cards are dimmed and say *holder fri* (resting).
 
 The planner is asked again when something has happened: a new task, attempt or question, or a
 new event in the log. It is asked at most once a minute, 5 minutes after an event in the log
 and 15 minutes while the worker just works on; after a failure it waits 10 minutes before
-trying again. With a local planner the panels wait while the project runs, so the planner
-does not take the graphics card from the worker. The answer is kept in `.orch/INFO.json` (not
-in git) and shown only while it is about the current task; the page asks every 5 seconds.
+trying again. With a local planner the cards wait while the project runs, so the planner does
+not take the graphics card from the worker. The answer is kept in `.orch/INFO.json` (not in
+git) and shown only while it is about the current task; the page asks every 5 seconds.
 
 ## Tabs
 
@@ -307,8 +318,9 @@ The model while it works, split in three:
   plan from the thinking, with the newest step at the top.
 
 On the phone, Live shows 🛠 Handlinger only and 📋 To-do is chosen in the bar under Arbejde;
-💭 Overvejelser is not shown. On a computer the three panes stand side by side as equal, fixed
-columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
+in a narrow window To-do is in the left menu; 💭 Overvejelser is not shown. On a wide screen the
+three panes stand side by side as equal, fixed columns, and there are no extra tabs. "↓ nyeste"
+(newest) resumes following.
 
 ![Live view on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
 
@@ -405,7 +417,7 @@ A file tree on the left and a reader on the right. The tree lists the documentat
 - The field **Find en fil …** (find a file) filters by path, and **⇕** folds or unfolds all folders.
 - Pick a file to read it: Markdown is shown formatted with headings, lists, tables, code blocks, task lists and images; other doc files as plain text. A link to another listed document opens it, a heading link jumps down the page, and external links open in a new tab. The header shows the file's modified time and size.
 - The tab remembers the last file you opened. The first time, it picks `README.da.md`, `README.md` or `HANDOVER.md` from the project if one exists, otherwise the first listed file.
-- The tab is shown only on the computer, not on the phone.
+- The tab is shown on every screen except a phone.
 - Only the listed documentation files can be read – not source code, settings or keys. A document over 2 MB is shown cut at the start with a note, and images over 15 MB are not shown.
 
 ### Crew
@@ -438,8 +450,8 @@ changes what a subagent does or is told.
   Hjem or in the log to open its profile.
 
 ### Settings
-The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run), **🧪 Modeller og
-test** (models and test) and **🖥 System**, plus **Alle** (all); the page remembers the choice.
+Settings are opened from **Mere**: **System og forbrug** (system and usage), **Indstillinger**
+(run) and **Modeller og test** (models and test) show each part.
 
 The planner and the worker (with their models) are chosen with the two pills at the top of
 the page; both are also set under ⚙. The three fields at the top of ⚙ (planner, worker and
