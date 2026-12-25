@@ -97,8 +97,10 @@ dsh's subagents talk to the model through the same proxy. Their model calls are 
   A subagent can only read and search: the proxy removes its other tools from its requests,
   and a call to one is replaced with a blocked message the same way; the worker itself may
   use all its tools. A subagent the orchestrator sends out before a big task has a limit on
-  model calls: in its last call the tools are turned off and it is told to write its final
-  answer.
+  model calls and time: in its last call, and once its time to answer has come, the tools are
+  turned off and it is told to write its final answer. The scout before a big task must answer
+  after 3 minutes in the cloud (6 minutes in all) or after 2½ minutes with a local model
+  (10 minutes in all).
 - For OpenCode Go the proxy adds the headers the provider wants on every call (a program name
   and a session id), and it is then used even with `ORCH_NO_LIVE=1`, because dsh does not send
   them; each worker attempt and each subagent gets its own session id.
