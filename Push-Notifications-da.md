@@ -25,6 +25,7 @@ projektmappens navn, opgavens id og en kort årsag – aldrig kode eller testout
 | En milepæl eller hele kørslen er færdig | til |
 | En opgave har kørt længere end `ORCH_NOTIFY_HOURS` (3) uden at bestå | til |
 | Modellen ser ud til at gå i ring | til |
+| Et ønske udsættes, så du skal vælge (det kan ikke lade sig gøre, eller der var ikke plads tre gange i træk) | til |
 | Dagens DeepSeek-budget er brugt (én gang om dagen) | til |
 
 Kan [websiden](Web-View-da) nås via Tailscale, åbner den, når du trykker på en besked.

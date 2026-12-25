@@ -95,7 +95,9 @@ On the computer the footer first shows the milestone's passed tasks and estimate
   searching …). When it finishes it says so for a moment, and its
   place can go to a new subagent. A tap opens its profile on the **👾 Crew** tab (also from its
   character in the log). Each keeps its character while it works, and they disappear when the
-  attempt ends. On the phone they get a line of their own above the buttons. In the log, every
+  attempt ends. A scout the orchestrator sends out before a big task also disappears when its
+  overview goes into the worker's prompt, or when it fails or gives no overview. On the phone
+  they get a line of their own above the buttons. In the log, every
   row of a subagent shows the same character's name, and the first and last also say
   `agent · <name>`.
 
@@ -161,9 +163,13 @@ On the computer the footer first shows the milestone's passed tasks and estimate
   While the planner works, the sheet shows how long the tip has waited (from 5 seconds). After 20 seconds it explains that a local model answers one thing at a time and may be in the queue behind the worker, the planner or another program on the PC; a cloud planner says after 90 seconds that it takes longer than usual. **⏹ Stop tippet** (stop the tip) stops the process, so the call also leaves the queue at Ollama; an answer to a stopped tip is thrown away. If no answer has come after 15 minutes, it is shown as failed.
 - **💡 Ønske** (wish) asks for a new feature for the planner, which takes it into the next
   milestone with code, test and documentation. The sheet shows your wishes with status: waiting
-  for the next planning, planned in M*n*, done, or deferred with the planner's reason. Waiting
-  and deferred wishes can be edited, retried or deleted; done ones can be removed. A badge shows
-  how many are waiting. A planned wish is written into the project's goal.
+  for the next planning, planned in M*n*, done, or deferred with the planner's reason. A wish
+  there was no room for in the milestone stays waiting and comes along with the next milestone
+  by itself (at most three times in a row), shown as *⏳ venter, ikke plads i M*n*: …* (waiting,
+  no room in M*n*); one that cannot be done is put off with a push, so you can choose. Editing
+  or retrying a wish starts the count over. Waiting and deferred wishes can be edited, retried
+  or deleted; done ones can be removed. A badge shows how many are waiting. A planned wish is
+  written into the project's goal.
   **✨ Gør ønsket mere præcist** asks the planner (the one chosen in the header) to turn the wish into
   a precise order first. The proposal also lists what the planner chose itself and what you should
   decide. **Brug forslaget** puts it in the text field, where you can change it before you send it;
@@ -327,7 +333,7 @@ columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
   - **💡 Hvorfor denne milepæl?** (why this milestone): the planner's reason.
   - **📋 Opgaver** (tasks): what each task gave, or its goal if it is not done. The current task
     has a live line. Click a task to read more.
-  - **🙋 Dine ønsker** (your wishes): those that are part of the milestone and those put off.
+  - **🙋 Dine ønsker** (your wishes): those that are part of the milestone (✅), those there was no room for in this milestone (⏳) and those put off (⏭).
   - **⭐ Workerens karakter** (the worker's score): after the milestone, each model that worked in it gets a 1–10 score with a few sentences on how it went and what cost extra tries, plus up to three plus and minus points. A line below sums up the counted facts: tasks, attempts, failed tests, repeated tool calls and tool errors. A small label says who judged it (*bedømt af Claude* or *bedømt af DeepSeek*) or that it was calculated from the numbers (*regnet ud fra tallene*); when nobody reviewed the milestone's work it adds *· ingen review af arbejdet* (no review of the work). Off with `ORCH_WORKER_SCORE=0`.
   - **🧐 Gennemgang af milepælen** (review): the reviewer's summary and findings. A finding shows when it happens (`Sker når: …`).
   - **🕒 Tidslinje** (timeline): every attempt on a time axis, coloured local / cloud / Claude / failed.

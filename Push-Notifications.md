@@ -26,7 +26,7 @@ output.
 | A milestone or the whole run is done | on |
 | A task has run longer than `ORCH_NOTIFY_HOURS` (3) without passing | on |
 | The model seems to go in circles | on |
-
+| A wish is put off, so you must choose (it cannot be done, or there was no room three times in a row) | on |
 | The daily DeepSeek budget is used up (once a day) | on |
 
 If the [web view](Web-View) is reachable via Tailscale, tapping a notification opens it.

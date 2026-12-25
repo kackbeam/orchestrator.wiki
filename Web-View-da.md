@@ -85,7 +85,11 @@ På computeren viser bunden først milepælens beståede opgaver og anslået tid
   subagent og siger med få ord, hvad den laver (læser en fil, leder …). Når den slutter, siger den, at den er færdig et øjeblik, og dens plads kan gå
   til en ny subagent. Et tryk åbner dens profil på fanen **👾 Crew** (også fra figuren i
   loggen). Hver beholder sin figur, mens den arbejder, og de
-  forsvinder, når forsøget slutter. På telefonen får de deres egen linje over knapperne. I loggen har hver række af subagenten den samme figurs navn, og den første og sidste siger også `agent · <navn>`.
+  forsvinder, når forsøget slutter. En spejder, som orchestratoren selv sender ud før en stor
+  opgave, forsvinder også, når dens oversigt kommer med i workerens prompt, eller når den fejler
+  eller ikke giver nogen oversigt. På telefonen får de deres egen linje over knapperne. I loggen
+  har hver række af subagenten den samme figurs navn, og den første og sidste siger også
+  `agent · <navn>`.
 
 - **Vigtige beskeder** – fejl, at dagsbudgettet er brugt op, at modellen går i ring, og at en opgave kører for længe, vises stort i bunden på computeren og i **Hjem** på telefonen i 12 timer, nyeste først, uanset om push er sat op. Beskeden viser klokkeslættet og hvor mange der er flere; tryk på den for at skjule den og ældre beskeder.
 
@@ -144,9 +148,12 @@ På computeren viser bunden først milepælens beståede opgaver og anslået tid
   Mens planlæggeren arbejder, viser arket, hvor længe tippet har ventet (fra 5 sekunder). Efter 20 sekunder forklarer det, at en lokal model svarer på én ting ad gangen og kan stå i kø bag workeren, planlæggeren eller et andet program på pc'en; en cloud-planlægger siger efter 90 sekunder, at det tager længere tid end normalt. **⏹ Stop tippet** stopper processen, så kaldet også forsvinder fra køen hos Ollama; svar på et stoppet tip smides væk. Er svaret ikke kommet efter 15 minutter, vises det som fejlet.
 - **💡 Ønske** beder planlæggeren om en ny funktion, som den tager med i næste milepæl med kode,
   test og dokumentation. Arket viser dine ønsker med status: venter på næste planlægning,
-  planlagt i M*n*, udført, eller udskudt med planlæggerens begrundelse. Ventende og udskudte
-  ønsker kan rettes, prøves igen eller slettes; udførte kan fjernes. Et mærke viser, hvor mange
-  der venter. Et planlagt ønske skrives ind i projektets mål.
+  planlagt i M*n*, udført, eller udskudt med planlæggerens begrundelse. Et ønske, der ikke var
+  plads til i milepælen, venter og kommer selv med i næste milepæl (højst tre gange i træk) og
+  står med *⏳ venter, ikke plads i M*n*: …*; et, der ikke kan lade sig gøre, bliver udsat med en
+  push, så du kan vælge. At rette et ønske eller prøve det igen starter tællingen forfra.
+  Ventende og udskudte ønsker kan rettes, prøves igen eller slettes; udførte kan fjernes. Et
+  mærke viser, hvor mange der venter. Et planlagt ønske skrives ind i projektets mål.
   **✨ Gør ønsket mere præcist** beder først planlæggeren (den, du valgte i topbjælken) om at skrive
   ønsket om til en præcis bestilling. Forslaget viser også, hvad planlæggeren selv har valgt, og hvad
   du bør tage stilling til. **Brug forslaget** lægger det i tekstfeltet, hvor du kan rette det, før du
@@ -302,7 +309,7 @@ kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
   - **💡 Hvorfor denne milepæl?**: planlæggerens begrundelse.
   - **📋 Opgaver**: hvad hver opgave gav, eller dens mål, hvis den ikke er færdig. Den aktuelle
     opgave har en levende linje. Klik på en opgave for at læse mere.
-  - **🙋 Dine ønsker**: dem, der er med i milepælen, og dem, der er udsat.
+  - **🙋 Dine ønsker**: dem, der er med i milepælen (✅), dem, der ikke var plads til i denne milepæl (⏳), og dem, der er udsat (⏭).
   - **⭐ Workerens karakter**: efter milepælen får hver model, der arbejdede i den, en karakter fra 1 til 10 med et par sætninger om, hvordan det gik, og hvad der kostede ekstra forsøg, plus op til tre plus- og minuspunkter. En linje nedenunder summerer de talte fakta: opgaver, forsøg, fejlede tests, gentagne værktøjskald og værktøjsfejl. En lille tekst siger, hvem der bedømte (*bedømt af Claude* eller *bedømt af DeepSeek*), eller at den er *regnet ud fra tallene*; har ingen reviewet milepælens arbejde, står der *· ingen review af arbejdet*. Slås fra med `ORCH_WORKER_SCORE=0`.
   - **🧐 Gennemgang af milepælen**: reviewerens opsummering og fund. Et fund viser, hvornår det sker (`Sker når: …`).
   - **🕒 Tidslinje**: alle forsøg på en tidsakse, farvet lokal / sky / Claude / fejlet.

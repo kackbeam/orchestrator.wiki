@@ -85,9 +85,11 @@ Answers a pending question from another window ("svar" = answer), e.g.
 Wish for a new feature ("ønske" = wish; `onske` and `wish` work too), e.g.
 `python orchestrator.py ønske C:\proj "Mulighed for at udskrive loggen som PDF"`. The wish is
 saved in `.orch\WISHES.json` and the planner takes it into the next milestone, planning tasks
-with code, test and documentation for it. At approval each wish is either planned (and
-written into the project's goal, so it keeps working) or deferred with a reason. When the
-milestone is done, the wish is marked done. You can also send and manage wishes on the
+with code, test and documentation for it. At approval each wish is planned (and written into
+the project's goal, so it keeps working). If there was no room in the milestone it stays
+waiting and comes along with the next milestone by itself (at most three times in a row); if
+it cannot be done it is deferred with a reason and a push. When the milestone is done, the
+wish is marked done. You can also send and manage wishes on the
 [web view](Web-View) with the **💡 Ønske** button. Without a text the command shows the list of
 wishes with their status.
 

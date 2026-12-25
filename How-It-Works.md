@@ -42,7 +42,9 @@ flowchart TD
    `HANDOVER.md` and `analyse.md` it reads the newest milestones, status and next steps, not
    just the start of the files. Feature wishes
    you sent with the **💡 Ønske** button or the `ønske` command are included: the planner plans
-   tasks for each, or defers it with a reason. Planned wishes are written into the goal.
+   tasks for each, or says there was no room in this milestone, so it waits and comes along with
+   the next one (at most three times in a row), or that it cannot be done, so it is put off
+   with a reason and a push. Planned wishes are written into the goal.
    Your standing instructions are included at every planning: **🧭 Stående instrukser**
    under ⚙ › Kørsel on the [web page](Web-View), saved in `<project>/.orch/USER_NOTE.txt`,
    and `"user_note"` in `plan.json` (both count; a copy of the same text is used once).

@@ -85,9 +85,11 @@ Websiden bruger samme mekanisme.
 Ønske om en ny funktion (`onske` og `wish` virker også), fx
 `python orchestrator.py ønske C:\proj "Mulighed for at udskrive loggen som PDF"`. Ønsket gemmes i
 `.orch\WISHES.json`, og planlæggeren tager det med i næste milepæl og planlægger opgaver med
-kode, test og dokumentation til det. Ved godkendelsen bliver hvert ønske enten planlagt (og
-skrevet ind i projektets mål, så det bliver ved med at virke) eller udskudt med en begrundelse.
-Når milepælen er færdig, markeres ønsket som udført. Du kan også sende og styre ønsker på
+kode, test og dokumentation til det. Ved godkendelsen bliver hvert ønske planlagt (og skrevet
+ind i projektets mål, så det bliver ved med at virke). Var der ikke plads i milepælen, venter
+det og kommer selv med i næste milepæl (højst tre gange i træk); kan det ikke lade sig gøre,
+bliver det udsat med en begrundelse og en push. Når milepælen er færdig, markeres ønsket som
+udført. Du kan også sende og styre ønsker på
 [websiden](Web-View-da) med knappen **💡 Ønske**. Uden tekst viser kommandoen listen over ønsker
 med deres status.
 
