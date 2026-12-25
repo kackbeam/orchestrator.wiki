@@ -37,6 +37,13 @@ worker arbejder ... 14 min · modellen læser prompten (2 min, intet output endn
 
 Er der ikke kommet noget i mere end 90 sekunder, står der "stille i N min" og hvorfor.
 
+Også planlæggerens kald har et livstegn: hvert minut siger loggen, hvor længe kaldet har
+kørt, hvad det laver, og hvor mange tokens det har skrevet, fx `planlægning ... 12 min ·
+skriver · 3.412 tokens`. Claude viser ikke sine tanker, så mens en Claude-planlægger endnu
+ikke har skrevet noget, står der `tænker` i stedet for `venter`, og linjen tilføjer, hvor
+længe de seneste tre færdige kald af samme slags tog i alt, fx `plejer at tage 16–28 min i
+alt`; kald, der ikke skrev nogen tokens, tæller ikke med.
+
 Mens workeren venter på en test, den har bestilt via [testbroen](Sandbox-Test-Bridge-and-Image-Tool-da), siger livstegnet hvert minut det i stedet for, hvad modellen laver, fx `worker arbejder ... 14 min · venter på testresultat · 2 min af op til 30 min`, og `venter på review af testen · 2 min`, mens testen reviewes. I Log-fanen på [websiden](Web-View-da) står sådan en linje som `venter på testresultat · 2 min af op til 30 min`.
 
 ## Se modellen skrive: `live`
