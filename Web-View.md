@@ -598,14 +598,15 @@ Tap the project name at the top ("MyProject ▾"):
   in git's remotes. A folder that holds the orchestrator, the user profile, one of Windows' own
   folders or another project is never deleted from here. Deleting the folder needs a second
   tap.
+- **➕ Tilføj projekt** (add project) – at the top of the project picker. Pick **📁 Fra computeren** (from the computer) and a folder: a folder that already has a plan (`.orch/plan.json`) goes on the list as it is; any other folder gets a plan with the goal you write (up to 100,000 characters), and becomes a git project if it is not one. Its files are then committed once on the PC (at most 5,000 files and 500 MB; without a `.gitignore` one is written that keeps `node_modules/`, `__pycache__/`, `.venv/`, `venv/`, `.env`, `.env.*`, `*.pem` and `*.key` out). In an existing git project only `.gitignore` and `.orch/plan.json` are committed; your own changes are not touched. Pick **🐙 Fra din GitHub** (from your GitHub) to list your own repositories (newest first, with search) and download one to its own folder under a folder you choose (next to the orchestrator by default): a repository already on the list is shown as such, and one already on the PC is opened instead of downloaded. A download shows its progress and goes on if you close the sheet. This needs GitHub CLI (`gh`) installed and signed in (`gh auth login`). A folder that becomes a git project is committed on the PC only; nothing is sent to GitHub. When the project is on the list you can open it or start it at once.
 
 If another project than the one shown is running or waiting for an answer, a bar above the
 tabs says so, e.g. **🟢 <name> kører** (running) or **❓ <name> venter på dit svar** (waiting
 for your answer), with **👁 Vis** (show). One tap switches to that project. A run started in
 another browser does not change which project this browser shows.
 
-At the top of the project picker is **🔬 Reverse engineer et program** (reverse engineer a
-program). It opens a sheet where you pick one or more program files (up to 20; Ctrl+click;
+At the top of the project picker are **➕ Tilføj projekt** (add project; see above) and
+**🔬 Reverse engineer et program** (reverse engineer a program). The reverse engineering sheet opens where you pick one or more program files (up to 20; Ctrl+click;
 they must be of the same kind), write what you want to know,
 optionally name the project, pick a working folder under **Arbejdsmappe** (each analysis gets
 its own subfolder there), choose the planner under **Planlægger** (DeepSeek, Claude with Opus,

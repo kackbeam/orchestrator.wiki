@@ -18,6 +18,7 @@ Optional:
 - [Strata](https://github.com/Niko1221/Strata) – a faster local worker (see [Strata as local worker](#strata-as-local-worker)).
 - [ntfy](https://ntfy.sh) – [push notifications](Push-Notifications) on your phone.
 - [Tailscale](https://tailscale.com) – [reach the web view](Remote-Access-with-Tailscale) away from home.
+- [GitHub CLI](https://cli.github.com) (`gh`, signed in with `gh auth login`) – to add a project from one of your own GitHub repositories from the web view.
 - Node.js – for `kontekst.mjs` (context usage of the newest dsh session).
 
 ## 1. Get the code

@@ -18,6 +18,7 @@ Valgfrit:
 - [Strata](https://github.com/Niko1221/Strata) – en hurtigere lokal worker (se [Strata som lokal worker](#strata-som-lokal-worker)).
 - [ntfy](https://ntfy.sh) – [push-beskeder](Push-Notifications-da) på telefonen.
 - [Tailscale](https://tailscale.com) – [nå websiden](Remote-Access-with-Tailscale-da) væk hjemmefra.
+- [GitHub CLI](https://cli.github.com) (`gh`, logget ind med `gh auth login`) – til at tilføje et projekt fra et af dine egne GitHub-repositories fra websiden.
 - Node.js – til `kontekst.mjs` (kontekstforbrug i den nyeste dsh-session).
 
 ## 1. Hent koden

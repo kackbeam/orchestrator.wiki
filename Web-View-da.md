@@ -570,13 +570,14 @@ Tryk på projektnavnet øverst ("MitProjekt ▾"):
   ikke er en kopi i gits remotes. En mappe, der indeholder orchestratoren, din brugerprofil, en
   af Windows' egne mapper eller et andet projekt, slettes aldrig herfra. Sletning af mappen
   kræver et tryk mere.
+- **➕ Tilføj projekt** – øverst i projektvælgeren. Vælg **📁 Fra computeren** og en mappe: en mappe, der allerede har en plan (`.orch/plan.json`), kommer på listen som den er; enhver anden mappe får en plan med det mål, du skriver (højst 100.000 tegn), og bliver et git-projekt, hvis den ikke er det. Filerne bliver så committet én gang på pc'en (højst 5.000 filer og 500 MB; mangler der en `.gitignore`, laves en, der holder `node_modules/`, `__pycache__/`, `.venv/`, `venv/`, `.env`, `.env.*`, `*.pem` og `*.key` ude). I et eksisterende git-projekt committes kun `.gitignore` og `.orch/plan.json`; dine egne ændringer røres ikke. Vælg **🐙 Fra din GitHub** for at se dine egne repositories (nyeste først, med søgning) og hente ét til sin egen mappe under en mappe, du vælger (ved siden af orchestratoren som standard): et repository, der allerede er på listen, står som sådan, og et, der allerede ligger på pc'en, åbnes i stedet for at blive hentet. En hentning viser hvor langt den er, og fortsætter, hvis du lukker arket. Det kræver GitHub CLI (`gh`) installeret og logget ind (`gh auth login`). En mappe, der bliver et git-projekt, committes kun på pc'en; intet sendes til GitHub. Når projektet er på listen, kan du åbne det eller starte det med det samme.
 
 Kører et andet projekt end det viste, eller venter det på svar, står det i en bjælke over
 fanerne, fx **🟢 <navn> kører** eller **❓ <navn> venter på dit svar**, med **👁 Vis**. Ét tryk
 skifter til det projekt. En kørsel startet i en anden browser ændrer ikke, hvilket projekt
 den her browser viser.
 
-Øverst i projektvælgeren står **🔬 Reverse engineer et program**. Den åbner et ark, hvor du
+Øverst i projektvælgeren står **➕ Tilføj projekt** (se ovenfor) og **🔬 Reverse engineer et program**. Det reverse engineering-ark åbner, hvor du
 vælger én eller flere programfiler (op til 20; Ctrl+klik; de skal være af samme slags), skriver hvad du vil vide, eventuelt giver projektet et navn, vælger en
 arbejdsmappe under **Arbejdsmappe** (hver analyse får sin egen undermappe i den), vælger
 planlæggeren under **Planlægger** (DeepSeek, Claude med Opus, Sonnet eller Haiku, en
