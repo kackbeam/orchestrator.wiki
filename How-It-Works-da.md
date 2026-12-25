@@ -42,8 +42,10 @@ flowchart TD
    og `analyse.md` læser den de nyeste milepæle, status og næste skridt, ikke kun filernes
    begyndelse. Ønsker om nye
    funktioner, du har sendt med knappen **💡 Ønske** eller kommandoen `ønske`, kommer med:
-   planlæggeren planlægger opgaver til hvert ønske eller udskyder det med en begrundelse.
-   Planlagte ønsker skrives ind i målet.
+   planlæggeren planlægger opgaver til hvert ønske, eller siger, at der ikke var plads i denne
+   milepæl, så det venter og kommer med i den næste (højst tre gange i træk), eller at det ikke
+   kan lade sig gøre, så det bliver udsat med en begrundelse og en push. Planlagte ønsker skrives
+   ind i målet.
    Dine stående instrukser kommer med ved hver planlægning: **🧭 Stående instrukser**
    under ⚙ › Kørsel på [websiden](Web-View), gemt i `<project>/.orch/USER_NOTE.txt`,
    og `"user_note"` i `plan.json` (begge tæller; en kopi af samme tekst bruges én gang).
