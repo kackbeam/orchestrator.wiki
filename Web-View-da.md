@@ -23,7 +23,7 @@ Brugerfladen er på dansk. Den er bygget til telefonen først, men virker også 
 
 ## Topkortet: modellens status
 
-Altid synligt øverst:
+Øverst på computeren og i **Hjem** på telefonen:
 
 - **Fasen** – læser prompten, tænker, skriver, kalder et værktøj eller kører et værktøj – med
   modelkaldets nummer, antal værktøjskald og et ur, der tikker. Mens en subagent arbejder, står
@@ -77,9 +77,9 @@ Altid synligt øverst:
   Fejl vises med rødt. Årsagen læses fra `.orch/STOPPED.json` eller findes i loggen, når
   kørslen blev sat på pause; kendes ingen, står der *ingen årsag registreret*.
 
-Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **✅ 2/5 · ⏳ ≈ 12 min**, derefter tid på opgaven og forsøg, plus **📝 Tip** og **⏸ Pause**. På telefonen står knapperne samlet og får deres egen linje, når der ikke er plads ved siden af tallene.
+På computeren viser bunden først milepælens beståede opgaver og anslået tid tilbage, fx **✅ 2/5 · ⏳ ≈ 12 min**, derefter tid på opgaven og forsøg, plus **📝 Tip** og **⏸ Pause**. På telefonen er bunden skjult, og delene står i **Hjem**.
 
-- **Holdet** – mens subagenter arbejder, står op til tre figurer i bunden:
+- **Holdet** – mens subagenter arbejder, står op til tre figurer i bunden på computeren og i **Hjem** på telefonen:
   **BitCruncher** (en 8-bit-figur), **J-Rod** (en alien med en sølvpapirshat, der vokser med hans
   level) og **Boo** (et spøgelse). Hver står for én
   subagent og siger med få ord, hvad den laver (læser en fil, leder …). Når den slutter, siger den, at den er færdig et øjeblik, og dens plads kan gå
@@ -87,13 +87,14 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
   loggen). Hver beholder sin figur, mens den arbejder, og de
   forsvinder, når forsøget slutter. På telefonen får de deres egen linje over knapperne. I loggen har hver række af subagenten den samme figurs navn, og den første og sidste siger også `agent · <navn>`.
 
-- **Vigtige beskeder** – fejl, at dagsbudgettet er brugt op, at modellen går i ring, og at en opgave kører for længe, vises stort i bunden i 12 timer, nyeste først, uanset om push er sat op. Beskeden viser klokkeslættet og hvor mange der er flere; tryk på den for at skjule den og ældre beskeder.
+- **Vigtige beskeder** – fejl, at dagsbudgettet er brugt op, at modellen går i ring, og at en opgave kører for længe, vises stort i bunden på computeren og i **Hjem** på telefonen i 12 timer, nyeste først, uanset om push er sat op. Beskeden viser klokkeslættet og hvor mange der er flere; tryk på den for at skjule den og ældre beskeder.
 
 - **🧠 Planner → 🛠 Worker** ved siden af projektnavnet: mens kørslen er i gang, viser to små
   knapper planlæggeren og workeren på den aktuelle opgave, fx **🧠 Planner DeepSeek → 🛠 Worker
   Qwen4 35B · 64k**. Workeren kommer fra opgavens startlinje i loggen (ikon og model), med
-  kørslens worker som reserve. På telefonen udelades ordene Planner og Worker, og knapperne
-  forsvinder, når den er stoppet. Worker-knappen viser også workerens hastighed på dens seneste
+  kørslens worker som reserve. På telefonen står knapperne under **Mere** (under Modeller),
+  og ordene Planner og Worker udelades; de forsvinder, når den er stoppet. Worker-knappen
+  viser også workerens hastighed på dens seneste
   modelkald, fx **⚡ 42 tok/s**. Et nyt forsøg med samme model beholder den seneste måling.
   Vælger du en anden worker eller model, mens kørslen er i gang, vises et gult mærke med ⏳ og
   den valgte models korte navn under worker-knappen, indtil kørslen tager den i brug fra næste
@@ -122,7 +123,8 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
   ikke er workeren (også mens projektet er stoppet). Til sender alle opgaver til skyen; fra
   kører kun på den lokale model. Valget gemmes med det samme og bruges fra næste opgave.
 - **☀️ Skærm** ved siden af projektnavnet holder telefonens skærm tændt, mens siden er åben.
-  Det kræver https (Tailscale-adressen) og husker dit valg.
+  Det kræver https (Tailscale-adressen) og husker dit valg. På telefonen er det kontakten
+  **Hold skærmen tændt** under Mere.
 - **📝 Tip** sender en besked til workeren. Din besked går forud for opgaven og dens "færdig
   når"; den føjes til workerens næste modelkald, mens den arbejder (via live-proxyen), og til
   alle senere forsøg på opgaven. En besked, der er skrevet før opgaven starter, gentages også i
@@ -162,6 +164,25 @@ Bunden viser først milepælens beståede opgaver og anslået tid tilbage, fx **
 - **🌅 Morgenkort** – efter en nats kørsel opsummerer et kort øverst, hvad der skete pr. projekt
   (bestået, fejlet, milepæle, pris, nedbrud). Detaljerne starter sammenfoldet; knappen ▾ åbner
   dem. Se [Push-beskeder](Push-Notifications-da).
+
+## På telefonen
+
+På telefonen har siden sit eget dashboard. Fanerne ligger i bunden: **Hjem**, **Plan**,
+**Arbejde**, **Crew** og **Mere**.
+
+- **Hjem** samler statuskortet med tre målere (workerens kontekst, planlæggerens kontekst og
+  VRAM), milepælen med den aktuelle eller næste opgave, den efter og tiden, crewet, knapperne
+  og **Seneste nyt**: de nyeste fem loglinjer, der er værd at vide, nyeste først, med fejl og
+  beståede opgaver markeret. **Hele loggen ›** åbner loggen.
+- **Arbejde** rummer **Log**, **Live** og **To-do**, valgt i en bjælke øverst i fanen.
+- **Mere** rummer **Reviews**, **Orchestrator**, **System og forbrug**, **Indstillinger** og
+  **Modeller og test**, knapperne til planlægger og worker, kontakten **Hold skærmen tændt**
+  og **Gå til den gamle visning**. Valget huskes, og den gamle visning viser så en knap øverst
+  til at prøve den nye telefonvisning igen.
+- En underside har en bjælke med **‹ Mere** og undersidens titel. Telefonens tilbage-knap går
+  først tilbage inde i fanen.
+- Stryg til siden for at skifte fane: Hjem, Plan, Arbejde (dens visninger), Crew og Mere;
+  enderne stopper.
 
 ## På en computer
 
@@ -254,8 +275,8 @@ som i Log. Et modelsvar i JSON
   færdige; en ren nummereret plan beholder sin rækkefølge. Skridt-loggen står øverst, over
   planen fra overvejelserne, med det nyeste skridt øverst.
 
-På telefonen viser Live kun 🛠 Handlinger, og 📋 To-do har sin egen fane; 💭 Overvejelser vises
-ikke. På en computer står de tre ruder side om side som lige brede, faste
+På telefonen viser Live kun 🛠 Handlinger, og 📋 To-do vælges i bjælken under Arbejde; 💭
+Overvejelser vises ikke. På en computer står de tre ruder side om side som lige brede, faste
 kolonner, og der er ingen ekstra faner. "↓ nyeste" genoptager at følge med.
 
 ![Live-visning på en computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
@@ -380,8 +401,8 @@ subagent gør, eller hvad den får at vide.
   skrevet; J-Rod: 51 løste opgaver; Boo: 13 løste opgaver). Et optjent badge er i farver; de
   andre er grå, og når musen er over (eller du trykker), står der, hvordan man får det.
 - Når en figur stiger til et nyt level, siger en toast det.
-- På telefonen er fanen skjult; tryk på en figur i bunden eller i loggen for at åbne dens
-  profil.
+- På telefonen er **Crew** en af fanerne i bunden; du kan også trykke på en figur i Hjem
+  eller i loggen for at åbne dens profil.
 
 ### Indstillinger
 ⚙-fanen. Øverst deler tre grupper indstillingerne: **⚙ Kørsel**, **🧪 Modeller og test** og

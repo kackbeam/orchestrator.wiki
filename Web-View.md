@@ -24,7 +24,7 @@ works on a big screen too.
 
 ## The top card: model status
 
-Always visible at the top:
+At the top on the computer, and in **Hjem** on the phone:
 
 - **The phase** – reading the prompt, thinking, writing, calling a tool or running a tool –
   with the model-call number, the number of tool calls and a ticking clock. While a subagent
@@ -57,8 +57,9 @@ Always visible at the top:
 - **Five rings** on the right of the card: the worker's context, the graphics card's load,
   its memory, **VRAM**, system **RAM** and the graphics card's **TEMP**. Each ring fills like
   a gauge: the filled part runs green → yellow → red along the ring; the TEMP ring is full
-  at 100 °C. On the phone only two rings are shown: the worker's context (**WORKER**) and the
-  planner's context in its latest call (**PLANNER**). The planner's figure is how much of its
+  at 100 °C. On the phone three rings are shown: the worker's context (**WORKER**), the
+  planner's context in its latest call (**PLANNER**) and **VRAM**; RAM, load and temperature
+  are hidden. The planner's figure is how much of its
   context the planner used in the newest call (each call starts empty); it is saved in
   `.orch/logs/planner-context.json` for all four planners, and reviews do not count. Each ring shows the
   figure in the middle (percent, or °C for TEMP) and fades out while there are no figures
@@ -85,9 +86,9 @@ Always visible at the top:
   `.orch/STOPPED.json`, or found in the log when the run was paused; if none is known, it
   says *ingen årsag registreret* (no reason registered).
 
-The footer first shows the milestone's passed tasks and estimated time left, e.g. **✅ 2/5 · ⏳ ≈ 12 min**, then the time on the task and the attempt, plus **📝 Tip** and **⏸ Pause**. On the phone the buttons stand together and get a line of their own when there is no room beside the numbers.
+On the computer the footer first shows the milestone's passed tasks and estimated time left, e.g. **✅ 2/5 · ⏳ ≈ 12 min**, then the time on the task and the attempt, plus **📝 Tip** and **⏸ Pause**. On the phone the footer is hidden, and these parts sit in **Hjem**.
 
-- **The crew** – while subagents work, up to three characters stand in the footer:
+- **The crew** – while subagents work, up to three characters stand in the footer on the computer and in **Hjem** on the phone:
   **BitCruncher** (an 8-bit figure), **J-Rod** (an alien with a tinfoil hat that grows with his
   level) and **Boo** (a ghost). Each stands for one
   subagent and says in a few playful Danish words what it is doing (reading a file,
@@ -98,13 +99,14 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
   row of a subagent shows the same character's name, and the first and last also say
   `agent · <name>`.
 
-- **Important messages** – errors, the daily budget being used up, the model going in circles and a task running too long are shown large in the footer for 12 hours, newest first, whether or not push is set up. The message shows the time and how many more there are; tap it to hide it and older messages.
+- **Important messages** – errors, the daily budget being used up, the model going in circles and a task running too long are shown large in the footer on the computer and in **Hjem** on the phone for 12 hours, newest first, whether or not push is set up. The message shows the time and how many more there are; tap it to hide it and older messages.
 
 - **🧠 Planner → 🛠 Worker** next to the project name: while the run is going, two small pills
   show the planner and the worker on the current task, e.g. **🧠 Planner DeepSeek → 🛠 Worker
   Qwen4 35B · 64k**. The worker comes from the task's start line in the log (icon and model),
-  with the run's worker as fallback. On the phone the words Planner and Worker are left out,
-  and the pills disappear when it has stopped. The worker pill also shows the worker's speed
+  with the run's worker as fallback. On the phone the pills sit under **Mere** (under
+  Modeller), and the words Planner and Worker are left out; they disappear when it has
+  stopped. The worker pill also shows the worker's speed
   on its last model call, e.g. **⚡ 42 tok/s**. A new attempt with the same model keeps the last
   measurement. If you choose another worker or model while the run is going, a yellow badge
   with ⏳ and the chosen model's short name appears below the worker pill until the run uses
@@ -138,7 +140,8 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
   Claude is the worker (also while the project is stopped). On sends every task to the cloud;
   off runs on the local model only. The choice is saved at once and used from the next task.
 - **☀️ Skærm** (screen) next to the project name keeps the phone's screen on while the page is
-  open. It needs https (the Tailscale address) and remembers your choice.
+  open. It needs https (the Tailscale address) and remembers your choice. On the phone it is
+  the **Hold skærmen tændt** switch under Mere.
 - **📝 Tip** sends a message to the worker. Your message outranks the task and its "done
   when"; it is added to the worker's next model call while it works (via the live proxy) and
   to every later attempt at the task. A message written before the task starts is repeated in
@@ -179,6 +182,25 @@ The footer first shows the milestone's passed tasks and estimated time left, e.g
 - **🌅 Morning card** – after a night's run, a card at the top sums up what happened per project
   (passed, failed, milestones, cost, crashes). The details start folded; the ▾ button opens
   them. See [Push Notifications](Push-Notifications#morning-report).
+
+## On the phone
+
+On a phone the page has a dashboard of its own. The tabs sit at the bottom: **Hjem** (home),
+**Plan**, **Arbejde** (work), **Crew** and **Mere** (more).
+
+- **Hjem** gathers the status card with three gauges (the worker's context, the planner's
+  context and VRAM), the milestone with the current or next task, the one after and the time,
+  the crew, the buttons, and **Seneste nyt** (latest news): the newest five log lines worth
+  knowing, newest first, with errors and passes marked. **Hele loggen ›** opens the log.
+- **Arbejde** holds **Log**, **Live** and **To-do**, chosen in a bar at the top of the tab.
+- **Mere** holds **Reviews**, **Orchestrator**, **System og forbrug** (system and usage),
+  **Indstillinger** (settings) and **Modeller og test** (models and test), the planner and
+  worker pills, the **Hold skærmen tændt** (keep the screen on) switch and **Gå til den gamle
+  visning** (go to the old view). The choice is remembered, and the old view then shows a
+  button at the top to try the new phone view again.
+- A subpage has a bar with **‹ Mere** and the page's title. The phone's back button goes back
+  within the tab first.
+- Swipe sideways to switch tab: Hjem, Plan, Arbejde (its views), Crew and Mere; the ends stop.
 
 ## On a computer
 
@@ -278,8 +300,8 @@ The model while it works, split in three:
   then the done ones; a plain numbered plan keeps its order. The step log stands above the
   plan from the thinking, with the newest step at the top.
 
-On the phone, Live shows 🛠 Handlinger only and 📋 To-do has a tab of its own; 💭 Overvejelser is
-not shown. On a computer the three panes stand side by side as equal, fixed
+On the phone, Live shows 🛠 Handlinger only and 📋 To-do is chosen in the bar under Arbejde;
+💭 Overvejelser is not shown. On a computer the three panes stand side by side as equal, fixed
 columns, and there are no extra tabs. "↓ nyeste" (newest) resumes following.
 
 ![Live view on a computer](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/desktop-live.png)
@@ -405,8 +427,8 @@ changes what a subagent does or is told.
   J-Rod: 51 solved tasks; Boo: 13 solved tasks). An earned badge is in colour; the others are
   greyed out, and hover or tap shows how to get it.
 - When a character rises to a new level, a toast says so.
-- On the phone the tab is hidden; tap a character in the bottom bar or in the log to open its
-  profile.
+- On the phone **Crew** is one of the tabs in the bottom bar; you can also tap a character in
+  Hjem or in the log to open its profile.
 
 ### Settings
 The ⚙ tab. At the top, three groups split the settings: **⚙ Kørsel** (run), **🧪 Modeller og
