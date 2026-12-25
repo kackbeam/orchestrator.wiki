@@ -407,7 +407,7 @@ The **👾 Crew** tab shows a profile for each of the three characters that play
 subagents: **BitCruncher**, **J-Rod** and **Boo**. It is only for fun: nothing in a profile
 changes what a subagent does or is told.
 
-- With the dsh worker, the tab also has a switch for the scout before big tasks, **🧩 Spejder før store opgaver**. On, a helper finds the places in the code before the worker starts on a task whose files hold at least 50 KB of text; off, the worker starts at once and finds the places itself. The choice is saved at once and used from the next task, and the switch is hidden with another worker.
+- With the dsh worker, the tab also has switches for the scout before big tasks, **🧩 Spejder før store opgaver**, and for the worker's own subagents, **🤝 Workerens egne subagenter**. The scout switch: on, a helper finds the places in the code before the worker starts on a task whose files hold at least 50 KB of text; off, the worker starts at once and finds the places itself. The subagent switch: on, the worker may send out helpers itself; off, it gets no subagent tools and the rule about them is not in its prompt. The scout has its own switch. The choices are saved at once and used from the next task, and the switches are hidden with another worker.
 - A card shows the character, its level and title, how many times it has been at work
   (`Har været på arbejde N gange` – has been at work N times), a bar toward the next level (a
   level takes 3, 17, 47, 96 … solved tasks), a motto, a short bio and a few facts – and, when

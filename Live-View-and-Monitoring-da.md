@@ -74,7 +74,8 @@ dsh's subagenter taler med modellen gennem den samme proxy. Deres modelkald skri
   Ollama-modelliste). Din egen dsh-opsætning røres ikke. Samme overlay slår fem dele af dsh fra,
   som workeren ikke bruger – workflow-værktøjet, subagent-fork-værktøjet, browserværktøjet,
   mål-værktøjet og skill-værktøjet – så deres beskrivelser ikke kommer med i hvert modelkald
-  (ca. 3.200 tokens).
+  (ca. 3.200 tokens). Er workerens egne subagenter slået fra, slår overlayet også
+  subagentværktøjerne fra (`tool-subagent` og `tool-subagent-control`).
 - Samme overlay hæver to dsh-grænser for Ollama til 60 minutter
   (`ORCH_DSH_MODEL_TIMEOUT_MIN`): hele kaldet (normalt 10 min) og tavshed i streamen (normalt
   5 min). Ollama sender et værktøjskald i ét stykke, når det er færdigt, så at skrive en stor fil

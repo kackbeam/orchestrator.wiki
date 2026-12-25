@@ -76,7 +76,8 @@ dsh's subagents talk to the model through the same proxy. Their model calls are 
   the copy's Ollama model list). Your own dsh config isn't touched. The same overlay turns off
   five dsh parts the worker does not use – the workflow tool, the subagent fork tool, the
   browser tool, the goal tool and the skill tool – so their descriptions do not go into every
-  model call (about 3,200 tokens).
+  model call (about 3,200 tokens). With the worker's own subagents turned off, the overlay
+  also turns off the subagent tools (`tool-subagent` and `tool-subagent-control`).
 - The same overlay raises two dsh limits for Ollama to 60 minutes
   (`ORCH_DSH_MODEL_TIMEOUT_MIN`): the whole call (normally 10 min) and stream idle time
   (normally 5 min). Ollama sends a tool call in one piece when it's done, so writing a big file

@@ -380,7 +380,7 @@ Fanen **👾 Crew** viser en profil for hver af de tre figurer, der spiller work
 **BitCruncher**, **J-Rod** og **Boo**. Det er kun for sjov: intet i en profil ændrer, hvad en
 subagent gør, eller hvad den får at vide.
 
-- Med dsh-workeren har fanen også en kontakt til spejderen før store opgaver, **🧩 Spejder før store opgaver**. Til: en hjælper finder stederne i koden, før workeren går i gang med en opgave, hvis filer fylder mindst 50 KB tekst. Fra: workeren går i gang med det samme og finder selv stederne. Valget gemmes med det samme og bruges fra næste opgave, og kontakten vises ikke med en anden worker.
+- Med dsh-workeren har fanen også kontakter til spejderen før store opgaver, **🧩 Spejder før store opgaver**, og til workerens egne subagenter, **🤝 Workerens egne subagenter**. Spejderkontakten: Til, en hjælper finder stederne i koden, før workeren går i gang med en opgave, hvis filer fylder mindst 50 KB tekst; Fra, workeren går i gang med det samme og finder selv stederne. Subagentkontakten: Til, workeren må selv sende hjælpere ud; Fra, får den slet ikke værktøjerne, og reglen om dem er ikke i dens prompt. Spejderen har sin egen kontakt. Valgene gemmes med det samme og bruges fra næste opgave, og kontakterne vises ikke med en anden worker.
 - Et kort viser figuren, dens level og titel, hvor mange gange den har været på arbejde
   (`Har været på arbejde N gange`), en bjælke mod næste level (et level tager 3, 17,
   47, 96 … løste opgaver), et motto, en kort biografi og nogle få fakta – og, når den er på
