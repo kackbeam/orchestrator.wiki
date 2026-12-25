@@ -244,6 +244,7 @@ started; under a minute the time is shown in seconds, and with no time given, 30
 - 🔍 search hides non-matching rows.
 - Paths are shown relative to the project, file names in bold; long tool lines fill the row
   and end in "…"; click the row to see the whole command.
+- A 👁 line from the image tool can be clicked (or opened with Enter): a sheet shows the picture or the video's frames that the vision model saw, with the question and the answer. It comes from a copy kept in `.orch/logs/vision` (the newest 200 per project). An older line shows the project's file as it is now.
 - **🧾 Task details**: the commit diff, the last test output, the review, the guard's decisions
   and the worker's reply. **🛡 Vagten** lists each flagged change: what the guard reacted to,
   whether the guard or you decided, the judge and its confidence, summary, reasons and any

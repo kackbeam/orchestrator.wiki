@@ -214,7 +214,7 @@ continue from the uncommitted changes.
 
 `run` starts the orchestrator itself as a child process. Between tasks (and before planning
 a new milestone) it checks whether `orchestrator.py`, `liveproxy.py`, `strata_server.py`, `worker_score.py`, `worker_lessons.py`,
-`orch_common.py`, `scout.py`, `report_review.py` or the orchestrator's `tests/check_report.py` changed. If so, and
+`orch_common.py`, `scout.py`, `image_looks.py`, `report_review.py` or the orchestrator's `tests/check_report.py` changed. If so, and
 the new code compiles, it saves its state and restarts on the new code ("↻ Ny
 orchestrator-kode fundet"). The running task is always finished first; new code with a
 syntax error is ignored (with one warning). The same mechanism applies settings saved on the

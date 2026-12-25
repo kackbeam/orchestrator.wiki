@@ -132,6 +132,7 @@ Everything is in `<project>\.orch\logs\` (not in git):
 | `scout-<task>-<base>.md` | The helper's overview before a big task, kept for later attempts at the same task |
 | `planner-*.live.txt` | Planner calls as they were written |
 | `planner-context.json` | How much of its context the planner used in its latest call, for the planner gauge on the phone (reviews do not count) |
+| `vision\` | Copies of the pictures the vision model saw, with the question and the answer (the newest 200 per project), shown from the 👁 line in the log |
 | `review-M<n>.md` | Milestone review |
 | `cloud-usage.jsonl` | Every cloud call with tokens and estimated cost |
 | `push-log.jsonl` | Every push and whether it was sent |

@@ -71,7 +71,8 @@ der sker og ændrer sig over tid (lyden kan den ikke høre).
 | Strata | Er ingen Qwen4 indlæst, og har Strata grafikkortet, slipper Strata det mens modellen svarer og starter igen bagefter. Skriver Strata stadig, siger værktøjet, at modellen ikke kan indlæses nu, og at du skal prøve igen om lidt. |
 | Video | mp4, webm, mov, avi og mkv læses som `ORCH_VIDEO_FRAMES` (8) enkeltbilleder fordelt over videoen, første og sidste med, uden lyd. Kræver OpenCV (`pip install opencv-python-headless`). |
 | Grænser | Kun filer inde i projektet; et billede højst 25 MB og en video højst 500 MB; højst `ORCH_VISION_MAX` (15) filer pr. forsøg. |
-| Loglinje | `👁 billede <file> beskrevet af <model> (N s)` (eller `video` i stedet for `billede`) |
+| Loglinje | `👁 billede <file> beskrevet af <model> (N s) #<id>` (eller `video` i stedet for `billede`); id'et navngiver den gemte kopi |
+| Gemt kopi | En kopi af det, modellen så, gemmes i `.orch/logs/vision` (de nyeste 200 pr. projekt) med spørgsmål og svar, så den bliver, når projektets fil overskrives eller slettes. Tryk på 👁-linjen i Log-fanen for at se den. En ældre linje har ingen kopi og viser projektets fil, som den ser ud nu. |
 
 En model, der kun læser billeder (`qwen2.5vl:7b`), står ikke som planlægger eller worker på modellisterne.
 

@@ -128,6 +128,7 @@ Alt ligger i `<project>\.orch\logs\` (ikke i git):
 | `scout-<task>-<base>.md` | Hjælperens oversigt før en stor opgave, gemt til senere forsøg på samme opgave |
 | `planner-*.live.txt` | Planlæggerens kald, som de blev skrevet |
 | `planner-context.json` | Hvor meget af sin kontekst planlæggeren brugte i det seneste kald, til planlægger-måleren på telefonen (reviews tæller ikke med) |
+| `vision\` | Kopier af de billeder, billedmodellen så, med spørgsmål og svar (de nyeste 200 pr. projekt), vist fra 👁-linjen i loggen |
 | `review-M<n>.md` | Milepæls-review |
 | `cloud-usage.jsonl` | Hvert cloud-kald med tokens og anslået pris |
 | `push-log.jsonl` | Hver push-besked og om den blev sendt |

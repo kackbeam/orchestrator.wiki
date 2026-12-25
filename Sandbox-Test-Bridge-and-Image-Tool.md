@@ -67,7 +67,8 @@ changes over time (the sound is not heard).
 | Strata | If no Qwen4 is loaded and Strata holds the graphics card, Strata lets go of it while the model answers and starts again afterwards. If Strata is still writing, the tool says the model can't be loaded now and to try again in a moment. |
 | Video | mp4, webm, mov, avi and mkv are read as `ORCH_VIDEO_FRAMES` (8) single frames spread over the video, first and last included, without sound. Needs OpenCV (`pip install opencv-python-headless`). |
 | Limits | Only files inside the project; an image at most 25 MB and a video at most 500 MB; at most `ORCH_VISION_MAX` (15) files per attempt. |
-| Log line | `👁 billede <file> beskrevet af <model> (N s)` (or `video` instead of `billede`) |
+| Log line | `👁 billede <file> beskrevet af <model> (N s) #<id>` (or `video` instead of `billede`); the id names the kept copy |
+| Kept copy | A copy of what the model saw is kept in `.orch/logs/vision` (the newest 200 per project) with the question and the answer, so it stays when the project's file is overwritten or deleted. In the Log tab, click the 👁 line to see it. An older line has no copy and shows the project's file as it is now. |
 
 A model that only reads images (`qwen2.5vl:7b`) is not offered as a planner or worker in the model lists.
 

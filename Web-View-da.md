@@ -221,6 +221,7 @@ som dens opsummeringstekst i stedet for rå JSON. Linjer fra en subagent bærer 
 - 🔍-søgning skjuler rækker, der ikke passer.
 - Stier vises i forhold til projektet, filnavne med fed; lange værktøjslinjer fylder rækken og
   ender med "…"; klik på rækken for at se hele kommandoen.
+- En 👁-linje fra billedværktøjet kan klikkes på (eller åbnes med Enter): et ark viser det billede eller de enkeltbilleder af videoen, som billedmodellen så, med spørgsmålet og svaret. Det kommer fra en kopi i `.orch/logs/vision` (de nyeste 200 pr. projekt). En ældre linje viser projektets fil, som den ser ud nu.
 - **🧾 Opgavedetaljer**: commit-diffen, det sidste testoutput, reviewet, vagtens afgørelser og
   workerens svar. **🛡 Vagten** viser hver markeret ændring: hvad vagten reagerede på, om
   vagten eller du afgjorde det, dommeren og dens sikkerhed, opsummering, grunde og en eventuel
