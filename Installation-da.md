@@ -124,7 +124,7 @@ Med dsh-workeren står **Strata Qwen4 35B · 128k** så på listen over lokale m
 ## 4. Valgfrit ekstra
 
 ```powershell
-# The shared web page starts by itself when you log in to Windows
+# The shared web page starts by itself when you log in to Windows, and again within a minute if it closes
 .\autostart.ps1
 
 # Push notifications

@@ -605,7 +605,11 @@ A project is listed once you run `init` or `run` on it (`projects.json`, not in 
 ## The shared, always-on page
 
 The page also runs in the background (`pythonw.exe`, no window) and shows all projects when
-nothing is running. `autostart.ps1` starts it when you log in to Windows. If a `run` already
+nothing is running. `autostart.ps1` starts it when you log in to Windows, and makes a task in
+Windows' Task Scheduler that starts it again within a minute if it closes. The page then does
+not belong to the program that started it, and stays up when that program ends. `web --stop`
+keeps it stopped until you start it yourself; `web --restart` starts it again without touching
+the projects that are running. If a `run` already
 owns the port, the shared page waits and takes over when the run ends. It can only start
 `orchestrator.py run` on listed projects, and only with the key.
 

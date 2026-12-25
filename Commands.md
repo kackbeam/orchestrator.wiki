@@ -13,7 +13,7 @@ python orchestrator.py svar   <project> <text>
 python orchestrator.py ønske <project> <text>
 python orchestrator.py tip    <project> [--planner deepseek|nvidia|gemini|opencode|claude|local]
 python orchestrator.py live   <project>
-python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
+python orchestrator.py web    [<project>] [--port N] [--wait] [--stop] [--restart]
 python orchestrator.py notify
 python orchestrator.py doctor [<project>]
 
@@ -123,9 +123,10 @@ Starts the web view by itself.
 | Form | Meaning |
 |---|---|
 | `web <project>` | Web view for one project, e.g. when nothing is running, or to print the links again. |
-| `web` | The shared page for all projects. |
+| `web` | The shared page for all projects. It starts again by itself if it closes (see `autostart.ps1`). |
 | `web --wait` | Start the shared page; if the port is busy (a `run` owns it), wait and take over when it ends. |
-| `web --stop` | Stop the shared page. |
+| `web --stop` | Stop the shared page. It stays stopped until you start it yourself; projects that run go on. |
+| `web --restart` | Restart the shared page; projects that are running go on. |
 | `--port N` | Another port than 8765. |
 
 ## notify
@@ -199,8 +200,8 @@ The web view starts the same commands in the background.
 
 | Command | What it does |
 |---|---|
-| `.\autostart.ps1` | Puts the shared web page in Windows' Startup folder. |
-| `.\autostart.ps1 -Remove` | Removes it again. |
+| `.\autostart.ps1` | Puts the shared web page in Windows' Startup folder, and makes a task in Windows' Task Scheduler that starts it again within a minute if it closes. |
+| `.\autostart.ps1 -Remove` | Removes both again. |
 | `node kontekst.mjs <project> [--watch]` | Model, context used, steps and compactions of the newest dsh session. |
 | `python speed_test.py` | Speed test: the same prompt, 3 runs per model, no tools; average in tokens/s. |
 | `python docs_sync.py --install` | Puts post-commit and post-merge hooks in `.git/hooks` that update README and the wiki after each commit, merge and pull in the main folder with DeepSeek; an existing hook that is not docs_sync is left alone. In a git worktree it does nothing. `--uninstall` removes the hooks again, `--dry-run` shows the edits without writing or fetching the wiki. |

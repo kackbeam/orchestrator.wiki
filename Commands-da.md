@@ -13,7 +13,7 @@ python orchestrator.py svar   <project> <text>
 python orchestrator.py ønske <project> <text>
 python orchestrator.py tip    <project> [--planner deepseek|nvidia|gemini|opencode|claude|local]
 python orchestrator.py live   <project>
-python orchestrator.py web    [<project>] [--port N] [--wait] [--stop]
+python orchestrator.py web    [<project>] [--port N] [--wait] [--stop] [--restart]
 python orchestrator.py notify
 python orchestrator.py doctor [<project>]
 
@@ -122,9 +122,10 @@ Starter websiden alene.
 | Form | Betydning |
 |---|---|
 | `web <project>` | Webside for ét projekt, fx når intet kører, eller for at skrive linkene igen. |
-| `web` | Den fælles side for alle projekter. |
+| `web` | Den fælles side for alle projekter. Den starter igen af sig selv, hvis den lukkes (se `autostart.ps1`). |
 | `web --wait` | Start den fælles side; er porten optaget (en `run` ejer den), venter den og tager over, når den slutter. |
-| `web --stop` | Stop den fælles side. |
+| `web --stop` | Stop den fælles side. Den bliver stoppet, til du selv starter den; projekter, der kører, fortsætter. |
+| `web --restart` | Genstart den fælles side; projekter, der kører, fortsætter. |
 | `--port N` | En anden port end 8765. |
 
 ## notify
@@ -196,8 +197,8 @@ Websiden starter de samme kommandoer i baggrunden.
 
 | Kommando | Hvad den gør |
 |---|---|
-| `.\autostart.ps1` | Lægger den fælles webside i Windows' Start-mappe. |
-| `.\autostart.ps1 -Remove` | Fjerner den igen. |
+| `.\autostart.ps1` | Lægger den fælles webside i Windows' Start-mappe og laver en opgave i Windows' Opgavestyring, der starter den igen inden for et minut, hvis den lukkes. |
+| `.\autostart.ps1 -Remove` | Fjerner begge dele igen. |
 | `node kontekst.mjs <project> [--watch]` | Model, brugt kontekst, trin og komprimeringer i den nyeste dsh-session. |
 | `python speed_test.py` | Hastighedstest: samme prompt, 3 kørsler pr. model, ingen værktøjer; gennemsnit i tokens/s. |
 | `python docs_sync.py --install` | Lægger post-commit- og post-merge-hooks i `.git/hooks`, der opdaterer README og wikien efter hvert commit, merge og pull i hovedmappen med DeepSeek; en eksisterende hook, der ikke er docs_sync, får lov at ligge. I et git-worktree gør den intet. `--uninstall` fjerner hookene igen, `--dry-run` viser rettelserne uden at skrive eller hente wikien. |

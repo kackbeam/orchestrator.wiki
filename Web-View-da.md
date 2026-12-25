@@ -576,7 +576,11 @@ Et projekt kommer på listen, når du kører `init` eller `run` på det (`projec
 ## Den fælles side, der altid kører
 
 Siden kører også i baggrunden (`pythonw.exe`, uden vindue) og viser alle projekter, når intet
-kører. `autostart.ps1` starter den, når du logger ind i Windows. Ejer en `run` allerede porten,
+kører. `autostart.ps1` starter den, når du logger ind i Windows, og laver en opgave i Windows'
+Opgavestyring, der starter den igen inden for et minut, hvis den bliver lukket. Siden hører så
+ikke til det program, den blev startet fra, og bliver oppe, når det program slutter. `web --stop`
+holder den stoppet, til du selv starter den; `web --restart` starter den igen uden at røre
+projekterne, der kører. Ejer en `run` allerede porten,
 venter den fælles side og tager over, når kørslen slutter. Den kan kun starte
 `orchestrator.py run` på projekter på listen, og kun med nøglen.
 
