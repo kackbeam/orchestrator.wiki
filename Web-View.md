@@ -191,13 +191,12 @@ On a phone the page has a dashboard of its own. The tabs sit at the bottom: **Hj
 - **Hjem** gathers the status card with three gauges (the worker's context, the planner's
   context and VRAM), the milestone with the current or next task, the one after and the time,
   the crew, the buttons, and **Seneste nyt** (latest news): the newest five log lines worth
-  knowing, newest first, with errors and passes marked. **Hele loggen ›** opens the log.
+  knowing, newest first, with errors and passes marked. The worker's own small tool failures
+  are left out there. **Hele loggen ›** opens the log.
 - **Arbejde** holds **Log**, **Live** and **To-do**, chosen in a bar at the top of the tab.
 - **Mere** holds **Reviews**, **Orchestrator**, **System og forbrug** (system and usage),
   **Indstillinger** (settings) and **Modeller og test** (models and test), the planner and
-  worker pills, the **Hold skærmen tændt** (keep the screen on) switch and **Gå til den gamle
-  visning** (go to the old view). The choice is remembered, and the old view then shows a
-  button at the top to try the new phone view again.
+  worker pills and the **Hold skærmen tændt** (keep the screen on) switch.
 - A subpage has a bar with **‹ Mere** and the page's title. The phone's back button goes back
   within the tab first.
 - Swipe sideways to switch tab: Hjem, Plan, Arbejde (its views), Crew and Mere; the ends stop.

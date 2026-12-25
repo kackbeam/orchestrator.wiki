@@ -173,12 +173,10 @@ På telefonen har siden sit eget dashboard. Fanerne ligger i bunden: **Hjem**, *
 - **Hjem** samler statuskortet med tre målere (workerens kontekst, planlæggerens kontekst og
   VRAM), milepælen med den aktuelle eller næste opgave, den efter og tiden, crewet, knapperne
   og **Seneste nyt**: de nyeste fem loglinjer, der er værd at vide, nyeste først, med fejl og
-  beståede opgaver markeret. **Hele loggen ›** åbner loggen.
+  beståede opgaver markeret. Workerens små værktøjsfejl vises ikke der. **Hele loggen ›** åbner loggen.
 - **Arbejde** rummer **Log**, **Live** og **To-do**, valgt i en bjælke øverst i fanen.
 - **Mere** rummer **Reviews**, **Orchestrator**, **System og forbrug**, **Indstillinger** og
-  **Modeller og test**, knapperne til planlægger og worker, kontakten **Hold skærmen tændt**
-  og **Gå til den gamle visning**. Valget huskes, og den gamle visning viser så en knap øverst
-  til at prøve den nye telefonvisning igen.
+  **Modeller og test**, knapperne til planlægger og worker og kontakten **Hold skærmen tændt**.
 - En underside har en bjælke med **‹ Mere** og undersidens titel. Telefonens tilbage-knap går
   først tilbage inde i fanen.
 - Stryg til siden for at skifte fane: Hjem, Plan, Arbejde (dens visninger), Crew og Mere;
