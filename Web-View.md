@@ -7,9 +7,9 @@ your phone. There is also a shared page that runs all the time and shows every p
 The interface is in Danish; this page explains it in English. It's built phone-first but
 works on a big screen too.
 
-| Plan | Live | Settings |
-|---|---|---|
-| ![Plan](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-plan.png) | ![Live](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-live.png) | ![Settings](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-settings.png) |
+| Home (Hjem) | Plan | Live | Settings |
+|---|---|---|---|
+| ![Home](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-home.png) | ![Plan](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-plan.png) | ![Live](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-live.png) | ![Settings](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-settings.png) |
 
 ## First visit and access
 

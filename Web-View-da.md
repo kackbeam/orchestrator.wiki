@@ -6,9 +6,9 @@
 telefonen. Der er også en fælles side, der kører hele tiden og viser alle projekter.
 Brugerfladen er på dansk. Den er bygget til telefonen først, men virker også på en stor skærm.
 
-| Plan | Live | Indstillinger |
-|---|---|---|
-| ![Plan](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-plan.png) | ![Live](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-live.png) | ![Indstillinger](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-settings.png) |
+| Hjem | Plan | Live | Indstillinger |
+|---|---|---|---|
+| ![Hjem](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-home.png) | ![Plan](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-plan.png) | ![Live](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-live.png) | ![Indstillinger](https://github.com/kackbeam/orchestrator/raw/main/docs/screenshots/phone-settings.png) |
 
 ## Første besøg og adgang
 
