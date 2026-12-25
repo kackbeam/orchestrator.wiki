@@ -587,7 +587,7 @@ Tap the project name at the top ("MyProject ▾"):
   running, the sheet offers only to pause the other first; the new one then starts by itself
   when the running task is committed ("⏳ X starts after Y"; **✕ Fortryd kø** cancels). Only
   one project runs at a time.
-- **⏸ Pause / ▶ Fortryd pause** – pause or un-pause the selected project.
+- **⏸ Pause / ▶ Fortryd pause** – pause or un-pause the selected project. On the phone the button reads **⏹ Stop** and **▶ Fortryd stop**, and the badge says **⏹ stop efter opgaven** (stop after the task); the computer says Pause.
 - **➕ Kø** (queue) – put a stopped project in line; it starts by itself when the running one
   stops, and only when no other project runs. **⬆** moves it up, **✕ Ud af køen** takes it
   out. The queue is shown under the name.

@@ -559,7 +559,7 @@ Tryk på projektnavnet øverst ("MitProjekt ▾"):
   tilbyder arket kun at sætte det andet på pause først; det nye starter så selv, når den kørende
   opgave er committet ("⏳ X starter efter Y"; **✕ Fortryd kø** annullerer). Kun ét projekt kører
   ad gangen.
-- **⏸ Pause / ▶ Fortryd pause** – sæt det valgte projekt på pause eller fortryd pausen.
+- **⏸ Pause / ▶ Fortryd pause** – sæt det valgte projekt på pause eller fortryd pausen. På telefonen hedder knapperne **⏹ Stop** og **▶ Fortryd stop**, og mærkatet siger **⏹ stop efter opgaven**; pc'en siger Pause.
 - **➕ Kø** – sæt et stoppet projekt i kø; det starter selv, når det kørende stopper, og kun når
   ingen andre projekter kører. **⬆** flytter det op, **✕ Ud af køen** tager det ud. Køen vises
   under navnet.
