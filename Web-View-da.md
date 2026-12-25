@@ -26,7 +26,8 @@ Brugerfladen er på dansk. Den er bygget til telefonen først, men virker også 
 Altid synligt øverst:
 
 - **Fasen** – læser prompten, tænker, skriver, kalder et værktøj eller kører et værktøj – med
-  modelkaldets nummer, antal værktøjskald og et ur, der tikker.
+  modelkaldets nummer, antal værktøjskald og et ur, der tikker. Mens en subagent arbejder, står
+  figurens navn i fasen, som i loggen.
 - **Hvad den laver** – workerens seneste værktøjskald med samme mærke og farver som rækkerne
   i Live: filen og hvor mange linjer der er lagt til eller fjernet, eller kommandoen. En venten på `wait_agent` vises som ⏳ venter og står som *Holder pause og venter*, fordi workeren også bruger den til en almindelig pause. Er workerens nyeste skridt en venten (`wait_agent`, `job_output` eller en pause), siger kortet i stedet, hvad den venter på: *Venter på sin subagent* eller *Venter på et baggrundsjob*; en venten, der er slut, bliver ikke stående, mens modellen tænker. Mens workeren venter på en test, den har bestilt via [testbroen](Sandbox-Test-Bridge-and-Image-Tool-da), siger kortet også det: den venter på testresultatet eller på reviewet af testen. En lang
   kommando skæres af med "…" i stedet for at løbe ud af kortet. Det vises

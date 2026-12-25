@@ -27,7 +27,8 @@ works on a big screen too.
 Always visible at the top:
 
 - **The phase** – reading the prompt, thinking, writing, calling a tool or running a tool –
-  with the model-call number, the number of tool calls and a ticking clock.
+  with the model-call number, the number of tool calls and a ticking clock. While a subagent
+  works, the phase names the character that plays it, as the log does.
 - **What it is doing** – the worker's latest tool call with the same chip and colours as the
   rows in Live: the file and how many lines were added or removed, or the command. A wait on `wait_agent` shows as ⏳ venter (waiting) and reads *Holder pause og venter* (taking a pause and waiting), since the worker also uses it as a plain pause. A long
   command is cut off with "…" instead of running out of the card. It shows
