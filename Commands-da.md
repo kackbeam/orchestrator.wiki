@@ -103,6 +103,11 @@ set det, og arket viser så **📨 Send planlæggerens tip til workeren** og **�
 Tippet kommer med en kort forklaring og en foreslået besked til workeren. Med en lokal
 planlægger svarer Strata også på tippet, når workeren kører på Strata.
 
+Kører der en opgave, er et tip, der bedes om på websiden, i stedet et tjek af workeren:
+planlæggeren ser opgaven, workerens seneste trin, ændringerne indtil nu og testens output og
+vurderer, om workeren er på rette kurs, kører i ring eller er på vildspor. Er den på rette
+kurs, får den ingen besked; ellers sendes tippet med det samme som før.
+
 | Valg | Betydning |
 |---|---|
 | `--planner …` | Hvilken planlægger der svarer: `deepseek`, `nvidia`, `gemini`, `opencode`, `claude` eller `local`. Standard er planlæggeren, der er gemt i projektets indstillinger, ellers DeepSeek. |

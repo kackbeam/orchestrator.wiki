@@ -103,6 +103,11 @@ the sheet then offers **📨 Send planlæggerens tip til workeren** and **✏️
 The tip comes with a short reason and a suggested message to the worker. With a local planner,
 when the worker runs on Strata, Strata answers the tip too.
 
+While a task runs, a tip asked for on the web page is a check of the worker instead: the
+planner sees the task, the worker's latest steps, the changes so far and the test output, and
+judges whether the worker is on track, going round in circles or off course. A worker on track
+gets no message; otherwise the tip is sent at once as before.
+
 | Option | Meaning |
 |---|---|
 | `--planner …` | Which planner answers: `deepseek`, `nvidia`, `gemini`, `opencode`, `claude` or `local`. Default is the planner saved in the project's settings, otherwise DeepSeek. |
