@@ -51,8 +51,8 @@ Brugerfladen er på dansk. Den er bygget til telefonen først, men virker også 
 - **Fem ringe** i højre side af kortet: workerens kontekst, grafikkortets belastning, dets
   hukommelse **VRAM**, systemets **RAM** og grafikkortets **TEMP**. Hver ring fyldes som en
   måler: den fyldte del går grøn → gul → rød langs ringen; TEMP-ringen er fuld ved 100 °C. På
-  telefonen vises kun to ringe: workerens kontekst (**WORKER**) og planlæggerens kontekst i
-  dens seneste kald (**PLANNER**). Planlæggerens tal viser, hvor meget af sin kontekst
+  telefonen vises tre ringe: workerens kontekst (**WORKER**), planlæggerens kontekst i dens
+  seneste kald (**PLANNER**) og **VRAM**; RAM, belastning og temperatur er skjult. Planlæggerens tal viser, hvor meget af sin kontekst
   planlæggeren brugte i det seneste kald (hvert kald starter tomt); det gemmes i
   `.orch/logs/planner-context.json` for alle fire planlæggere, og reviews tæller ikke med.
   Hver ring viser tallet i midten (procent,
