@@ -95,8 +95,10 @@ dsh's subagenter taler med modellen gennem den samme proxy. Deres modelkald skri
   🛡 blokeret. En subagent kan kun læse og søge: proxyen fjerner de andre værktøjer fra dens
   forespørgsler, og et kald til et af dem erstattes med en besked om, at det blev blokeret, på
   samme måde; workeren selv må gerne bruge dem alle. En subagent, som orchestratoren
-  sender ud før en stor opgave, har en grænse for modelkald: i det sidste kald er værktøjerne
-  slået fra, og den får besked på at skrive sit endelige svar.
+  sender ud før en stor opgave, har en grænse for modelkald og tid: i det sidste kald, og når
+  tiden til at svare er gået, er værktøjerne slået fra, og den får besked på at skrive sit
+  endelige svar. Spejderen før en stor opgave skal svare efter 3 minutter i skyen (6 minutter
+  i alt) eller efter 2½ minut med en lokal model (10 minutter i alt).
 - For OpenCode Go sætter proxyen de headers på hvert kald, som udbyderen kræver (et
   programnavn og et samtale-id), og den bruges så også med `ORCH_NO_LIVE=1`, fordi dsh ikke
   sender dem; hvert worker-forsøg og hver subagent får sit eget samtale-id.

@@ -407,6 +407,7 @@ The **👾 Crew** tab shows a profile for each of the three characters that play
 subagents: **BitCruncher**, **J-Rod** and **Boo**. It is only for fun: nothing in a profile
 changes what a subagent does or is told.
 
+- With the dsh worker, the tab also has a switch for the scout before big tasks, **🧩 Spejder før store opgaver**. On, a helper finds the places in the code before the worker starts on a task whose files hold at least 50 KB of text; off, the worker starts at once and finds the places itself. The choice is saved at once and used from the next task, and the switch is hidden with another worker.
 - A card shows the character, its level and title, how many times it has been at work
   (`Har været på arbejde N gange` – has been at work N times), a bar toward the next level (a
   level takes 3, 17, 47, 96 … solved tasks), a motto, a short bio and a few facts – and, when
@@ -444,7 +445,7 @@ Gemini, OpenCode Go or local) and the Claude model for the planner (Opus, Sonnet
 Code uses itself), the worker (dsh, Hermes or Claude,
 and for Claude Opus or Haiku), the cloud worker (on / off / cloud only) and its provider, the
 local model for Hermes (Qwen4 35B · 64k by default), the cloud worker's model, the planner model for DeepSeek and for a
-local model, planner thinking, worker thinking, max ☁ tasks per milestone, reviews, worker timeout and
+local model, planner thinking, worker thinking, max ☁ tasks per milestone, reviews, the scout before big tasks, worker timeout and
 when a long task pushes. Then press **Gem** (save).
 
 The cloud worker's provider is DeepSeek, NVIDIA NIM, Google Gemini or OpenCode Go. The planner has its own

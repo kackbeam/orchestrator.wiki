@@ -380,6 +380,7 @@ Fanen **👾 Crew** viser en profil for hver af de tre figurer, der spiller work
 **BitCruncher**, **J-Rod** og **Boo**. Det er kun for sjov: intet i en profil ændrer, hvad en
 subagent gør, eller hvad den får at vide.
 
+- Med dsh-workeren har fanen også en kontakt til spejderen før store opgaver, **🧩 Spejder før store opgaver**. Til: en hjælper finder stederne i koden, før workeren går i gang med en opgave, hvis filer fylder mindst 50 KB tekst. Fra: workeren går i gang med det samme og finder selv stederne. Valget gemmes med det samme og bruges fra næste opgave, og kontakten vises ikke med en anden worker.
 - Et kort viser figuren, dens level og titel, hvor mange gange den har været på arbejde
   (`Har været på arbejde N gange`), en bjælke mod næste level (et level tager 3, 17,
   47, 96 … løste opgaver), et motto, en kort biografi og nogle få fakta – og, når den er på
@@ -418,7 +419,7 @@ Gemini, OpenCode Go eller lokal) og Claude-modellen til planlæggeren (Opus, Son
 Claude Code selv står til), workeren (dsh, Hermes eller Claude, og
 for Claude Opus eller Haiku), cloud-workeren (til / fra / kun sky) og dens udbyder, den lokale
 model til Hermes, cloud-workerens model, planlægger-modellen til DeepSeek og til en lokal
-model, planlægger-tænkning, worker-tænkning, højst antal ☁-opgaver pr. milepæl, reviews, worker-timeout og
+model, planlægger-tænkning, worker-tænkning, højst antal ☁-opgaver pr. milepæl, reviews, spejderen før store opgaver, worker-timeout og
 hvornår en lang opgave sender besked. Tryk så **Gem**.
 
 Cloud-workerens udbyder er DeepSeek, NVIDIA NIM, Google Gemini eller OpenCode Go. Planlæggeren har sit
