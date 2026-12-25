@@ -152,11 +152,13 @@ På computeren viser bunden først milepælens beståede opgaver og anslået tid
   du bør tage stilling til. **Brug forslaget** lægger det i tekstfeltet, hvor du kan rette det, før du
   sender det; **Kassér** fjerner det. Forslaget ligger i `.orch/WISHES_DRAFT.json`, som ikke committes.
 - **⏸** stopper *efter denne opgave*, *efter denne milepæl* eller *på et bestemt tidspunkt*
-  (ingen ny opgave starter efter det). Knappen viser, hvad der er valgt.
+  (ingen ny opgave starter efter det). Knappen viser, hvad der er valgt. På telefonen hedder
+  knappen **⏹ Stop**; den åbner samme menu.
 - **⛔ Nødstop** vises, mens orchestratoren kører. Tryk to gange: kørslen dræbes med det samme,
   og den aktuelle opgave gøres ikke færdig (dens ændringer forbliver ucommittede). Efter første
   tryk bliver knappen rød og siger *⚠ Tryk igen for at stoppe*; andet tryk skal komme 1–5
-  sekunder senere – et hurtigt dobbelttryk tæller ikke. **⏸ Pause** gør opgaven færdig først.
+  sekunder senere – et hurtigt dobbelttryk tæller ikke. **⏸ Pause** (på telefonen **⏹ Stop**)
+  gør opgaven færdig først.
 - Når det viste projekt er stoppet, bliver samme knap grøn og hedder **▶ Start**. Den starter
   projektet. Kører et andet projekt, tilbyder arket kun at sætte det andet på pause først; kun ét
   projekt kører ad gangen, så det nye starter, når den kørende opgave er committet. Et projekt

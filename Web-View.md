@@ -169,12 +169,13 @@ On the computer the footer first shows the milestone's passed tasks and estimate
   decide. **Brug forslaget** puts it in the text field, where you can change it before you send it;
   **Kassér** drops it. The proposal is kept in `.orch/WISHES_DRAFT.json`, which is not committed.
 - **⏸** stops *after this task*, *after this milestone* or *at a set time* (no new task starts
-  after it). The button shows what's set.
+  after it). The button shows what's set. On the phone the button is called **⏹ Stop**; it
+  opens the same menu.
 - **⛔ Nødstop** (emergency stop) appears while the orchestrator runs. Tap it twice: the run
   is killed at once, and the current task is not finished (its changes stay uncommitted).
   After the first tap the button turns red and says *⚠ Tryk igen for at stoppe* (tap again to
   stop); the second tap must come 1–5 seconds later – a quick double tap doesn't count.
-  **⏸ Pause** finishes the task first.
+  **⏸ Pause** (on the phone **⏹ Stop**) finishes the task first.
 - When the project shown is stopped, the same button turns green and becomes **▶ Start**. It
   starts the project. If another project is running, the sheet offers only to pause the other
   first; only one project runs at a time, so the new one then starts when the running task is
