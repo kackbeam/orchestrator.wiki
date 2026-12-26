@@ -25,6 +25,7 @@ Brugerfladen er på dansk. Den er bygget til telefonen først, men virker også 
 
 Øverst på computeren og i **Hjem** på telefonen:
 
+- **🧠 PLANLÆGGER** – mens planlæggeren arbejder, står en stor knap øverst på alle faner med, hvad den laver, og hvor længe, fx **PLANLÆGGER · Planlægning af næste milepæl · ⏱ 1:05**; tryk på den for at åbne Plan-fanen, hvor dens output vises live. Reviews har deres egne reviewere og viser ikke knappen.
 - **Fasen** – læser prompten, tænker, skriver, kalder et værktøj eller kører et værktøj – med
   modelkaldets nummer, antal værktøjskald og et ur, der tikker. Mens en subagent arbejder, står
   figurens navn i fasen, som i loggen.

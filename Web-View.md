@@ -26,6 +26,7 @@ works on a big screen too.
 
 At the top on the computer, and in **Hjem** on the phone:
 
+- **🧠 PLANLÆGGER** – while the planner works, a big button sits at the top of every tab with what it is doing and how long, e.g. **PLANLÆGGER · Planlægning af næste milepæl · ⏱ 1:05**; tap it to open the Plan tab, where its output is shown live. Reviews have their own reviewers and do not show the button.
 - **The phase** – reading the prompt, thinking, writing, calling a tool or running a tool –
   with the model-call number, the number of tool calls and a ticking clock. While a subagent
   works, the phase names the character that plays it, as the log does.
